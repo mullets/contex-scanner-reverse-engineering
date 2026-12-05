@@ -52,7 +52,12 @@ Resumo do que já estava nos relatórios [research/psu/04](../../research/psu/04
 
 ## O que fazer, em ordem
 
-1. Corrigir o 3,3 V (solução barata ou ajuste) e confirmar 3,25 a 3,35 V no J18 e na placa IMDB.
-2. No PC original: remover o scanner do Gerenciador de Dispositivos, desinstalar um dos dois pacotes (HP 3.0.1 ou WIDEsystem), reiniciar, instalar só um e conectar o scanner por último.
-3. Se continuar com Código 10: capturar no Linux (`dmesg` com `firewire_ohci debug=3`) para ver onde para.
-4. Pedir acesso à área de serviço da Contex.
+O plano completo, com as fontes, está na síntese da busca em dez idiomas: [research/equivalentes-erros](../../research/equivalentes-erros/README.md).
+
+1. Fotografar a chave de ID do painel do operador e não mexer nela.
+2. Na fonte original, baixar o 5,3 V (SVR1) para 5,25–5,30 V e medir o 3,3 V. Se o 3,3 V ficar abaixo de 3,14 V, o trimpot não corrige: o defeito é no regulador mag-amp ou é sobrecarga.
+3. Numa partida que falhar, medir se o tiristor BT169D disparou (proteção de sobretensão travada).
+4. Fazer o teste de carga mínima: 2,5 Ω/25 W no 5,3 V e 56 Ω/5 W no 12 V.
+5. Corrigir o 3,3 V (solução barata) e confirmar 3,25–3,35 V no J18 e na placa IMDB. O chip FireWire precisa de pelo menos 3,0 V.
+6. No PC: conferir se é Windows 2000 SP4; ver o chip da placa FireWire (TI ou NEC é bom, VIA é ruim); conectar tudo e ligar o PC por último; remover o scanner do Gerenciador e deixar só um pacote de driver (HP 3.0.1 ou WIDEsystem); se preciso, apagar UpperFilters/LowerFilters, com backup do registro.
+7. Se continuar com Código 10, capturar no Linux com `firewire_ohci debug=3`.

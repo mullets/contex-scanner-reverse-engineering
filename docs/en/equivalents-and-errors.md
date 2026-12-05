@@ -52,7 +52,12 @@ Summary of reports [research/psu/04](../../research/psu/04-contex-scanner-psu-re
 
 ## What to do, in order
 
-1. Fix 3.3 V (low-cost solution or trim) and confirm 3.25-3.35 V at J18 and on the IMDB board.
-2. On the original PC: remove the scanner from Device Manager, uninstall one of the two packages (HP 3.0.1 or WIDEsystem), reboot, install only one, connect the scanner last.
-3. If Code 10 persists: capture on Linux (`dmesg` with `firewire_ohci debug=3`) to see where it stops.
-4. Request access to the Contex service area.
+Full plan with sources: [research/equivalentes-erros](../../research/equivalentes-erros/README.md).
+
+1. Photograph the operator-panel ID switch and do not change it.
+2. On the original PSU, lower 5.3 V (SVR1) to 5.25–5.30 V and measure 3.3 V. If 3.3 V stays below 3.14 V, the trimmer cannot fix it: the mag-amp regulator is faulty or the rail is overloaded.
+3. On a failed start, check whether the BT169D thyristor fired (latched OVP).
+4. Minimum-load test: 2.5 Ω/25 W on 5.3 V and 56 Ω/5 W on 12 V.
+5. Fix 3.3 V (low-cost solution) and confirm 3.25–3.35 V at J18 and on the IMDB board. The FireWire chip needs at least 3.0 V.
+6. On the PC: confirm Windows 2000 SP4; check the FireWire card chip (TI or NEC good, VIA bad); connect everything and power the PC last; remove the scanner from Device Manager and keep only one driver package (HP 3.0.1 or WIDEsystem); if needed, delete UpperFilters/LowerFilters after backing up the registry.
+7. If Code 10 persists, capture on Linux with `firewire_ohci debug=3`.
