@@ -7,6 +7,7 @@ Análise estática do firmware 6G_1094 ligada à placa SUCF01 (5/dez/2026). Rót
 3. [FireWire IMDB / SBP-2](03-firewire-imdb-sbp2.md)
 4. [Câmeras e caminho da imagem](04-cameras-image-path.md)
 5. [Boot, flash, reset, serial](05-boot-flash-reset-serial.md)
+6. [O que acontece quando a inicialização tem erro](06-falha-de-inicializacao.md) — laço de falha e Código 10
 
 Scripts: ../../tools/links/ (vários foram escritos em paralelo; os prefixos l02_, l04_, ex_ indicam o relatório a que pertencem).
 
