@@ -26,6 +26,8 @@ Situação: **estudo de projeto, pausado no portão 0.** Nada foi montado, simul
 - A revisão crítica recomenda não fazer a placa agora: primeiro medir correntes, contar falhas, testar carga mínima e rodar o scanner com fontes prontas. Projetos de computadores antigos já usam "Mean Well + adaptador" com sucesso.
 - Antes de qualquer esquema há 14 contradições entre relatórios para resolver (listadas abaixo).
 
+**Current path (5 Dec): the low-cost solution** in [docs/en/cheap-psu-solution.md](../../docs/en/cheap-psu-solution.md). This board stays paused.
+
 ## Plano em etapas / Staged plan with decision gates
 
 | Gate | Experiment | Cost | Decision |

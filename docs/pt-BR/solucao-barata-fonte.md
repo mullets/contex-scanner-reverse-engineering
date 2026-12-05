@@ -1,5 +1,7 @@
 # Solução barata para alimentar o HP 815mfp (Contex GB67M)
 
+English version: [cheap-psu-solution.md](../en/cheap-psu-solution.md)
+
 Status: **plano, ainda não montado nem testado** (05/12/2026).
 Objetivo: entregar 3,3 V e 5,3 V ajustáveis e corretos no J18, sem depender da fonte original PPQ-1003D. Usa material que já temos.
 
