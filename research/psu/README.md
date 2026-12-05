@@ -1,8 +1,8 @@
 # Pesquisa da fonte / Power supply research: Mean Well PPQ-1003D (5 dez 2026)
 
-Dez relatórios de pesquisa sobre a fonte do scanner. Cada um começa com resumo em pt-BR e traz o link de cada afirmação. Nada aqui foi medido na nossa unidade; as causas abaixo são candidatas, não conclusões.
+Dez relatórios de pesquisa sobre a fonte do scanner. Cada um está em português (o original em inglês fica no arquivo `.en.md` ao lado) e traz o link de cada afirmação. Nada aqui foi medido na nossa unidade; as causas abaixo são candidatas, não conclusões.
 
-Ten web-research reports on the scanner's power supply. Each starts with a pt-BR summary and gives a source URL per claim, labelled VERIFIED (read on the page), REPORTED (forum anecdote) or UNVERIFIED. Nothing here was measured on our unit; the causes below are candidates, not conclusions.
+Ten web-research reports on the scanner's power supply. Each is in Portuguese, with the English original in a `.en.md` file, and gives a source URL per claim, labelled VERIFIED (read on the page), REPORTED (forum anecdote) or UNVERIFIED. Nothing here was measured on our unit; the causes below are candidates, not conclusions.
 
 | # | Relatório | Assunto |
 |---|---|---|

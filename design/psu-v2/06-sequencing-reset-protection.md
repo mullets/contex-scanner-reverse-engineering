@@ -1,58 +1,60 @@
-# 06 - Sequencing, power-good / reset assistance and protection layer (PSU v2)
+# 06 - Sequenciamento, auxílio de power-good / reset e camada de proteção (Fonte v2)
 
-Date: 5 Dec 2026. Status: design on paper. Nothing here has been built, simulated or measured.
-Scope: the supervisory layer of the custom low-voltage PCB that replaces the Mean Well PPQ-1003D in the HP Designjet 815mfp (Contex GB67M, main board SUCF01). It sits between the 24 V bus (doc 02) and the rail converters/eFuses (docs 03 and 05, and the 3.3 V document that is still to be written). Requirement IDs (R-xxx) refer to [`01-requirements.md`](01-requirements.md).
+English version: [06-sequencing-reset-protection.en.md](06-sequencing-reset-protection.en.md)
+
+Data: 5 dez. 2026. Status: projeto no papel. Nada aqui foi montado, simulado ou medido.
+Escopo: a camada de supervisão da PCB de baixa tensão sob medida que substitui a Mean Well PPQ-1003D no HP Designjet 815mfp (Contex GB67M, placa principal SUCF01). Ela fica entre o barramento de 24 V (doc 02) e os conversores/fusíveis eletrônicos dos trilhos (docs 03 e 05, e o documento do 3,3 V que ainda será escrito). Os IDs de requisito (R-xxx) se referem ao [`01-requirements.md`](01-requirements.md).
 
 ## Resumo (pt-BR)
 
 - **Sequenciador recomendado: ADI ADM1186-1** (4 canais, QSOP-20). Ele liga os trilhos em ordem e **confere cada um** (limiar de 0,6 V ±0,8 %) antes de passar ao próximo. Desliga na ordem inversa e corta tudo em microssegundos se algum trilho cair. Não precisa de firmware. O LM3880 foi descartado: se o enable cai no meio da partida, ele termina de ligar e só desliga uns 120 ms depois, o pior caso para uma queda de rede.
-- **Ordem padrão, tipo ATX (R-SEQ-01):** 3,3 V, 5,3 V e 12 V saem juntos por eFuses com rampas de 4,9 / 5,4 / 5,2 ms. O 5,3 V sobe mais rápido que o 3,3 V e um Schottky SS34 garante 5,3 V ≥ 3,3 V − ~0,3 V. Os 24 V (motor) só ligam depois dos três conferidos. Pontes de 0 Ω permitem trocar a ordem sem refazer o layout.
+- **Ordem padrão, tipo ATX (R-SEQ-01):** 3,3 V, 5,3 V e 12 V saem juntos por fusíveis eletrônicos com rampas de 4,9 / 5,4 / 5,2 ms. O 5,3 V sobe mais rápido que o 3,3 V e um Schottky SS34 garante 5,3 V ≥ 3,3 V − ~0,3 V. Os 24 V (motor) só ligam depois dos três conferidos. Pontes de 0 Ω permitem trocar a ordem sem refazer o layout.
 - **Partida limpa:** os trilhos ficam desligados até o barramento passar de 22,3 V e ficar estável por **1,03 s** (TPS3808 com CT = 180 nF). Depois vêm rampas rápidas e monotônicas, parecidas com a reconexão a quente que "conserta" o scanner hoje.
-- **Queda de rede:** abaixo de 20,5-20,8 V o PWR_OK cai na hora; 1 ms depois desliga o 24 V e 3 ms depois o resto, com descarga ativa. Só religa depois de **no mínimo 1,03 s desligado**, o que garante reset completo da placa (que não tem watchdog).
-- **Proteções:** OVP independente por trilho (TPS3700) que corta tudo e trava. Crowbar com SCR no 3,3 V e no 5,3 V. eFuses com limite de corrente e corte por sobretensão. Proteção contra inversão de polaridade e TVS na entrada. Sensor de temperatura (100 °C). Três travas de falha com LEDs e um botão REINICIAR, que também serve para fazer um ciclo de energia limpo quando o scanner trava.
-- **Saída opcional de reset** num conector reserva: open-drain ativo baixo (nPWR_OK) e, por opção na montagem, ativo alto de 5,3 V. **Não ligar no pino 110 da CPU** antes de identificar o gerador de reset da placa: puxar esse pino para baixo *solta* o reset.
+- **Queda de rede:** abaixo de 20,5 a 20,8 V o PWR_OK cai na hora; 1 ms depois desliga o 24 V e 3 ms depois o resto, com descarga ativa. Só religa depois de **no mínimo 1,03 s desligado**, o que garante reset completo da placa (que não tem watchdog).
+- **Proteções:** OVP independente por trilho (TPS3700) que corta tudo e trava. Crowbar com SCR no 3,3 V e no 5,3 V. Fusíveis eletrônicos com limite de corrente e corte por sobretensão. Proteção contra inversão de polaridade e TVS na entrada. Sensor de temperatura (100 °C). Três travas de falha com LEDs e um botão REINICIAR, que também serve para fazer um ciclo de energia limpo quando o scanner trava.
+- **Saída opcional de reset** num conector reserva: dreno aberto ativo baixo (nPWR_OK) e, por opção na montagem, ativo alto de 5,3 V. **Não ligar no pino 110 da CPU** antes de identificar o gerador de reset da placa: puxar esse pino para baixo *solta* o reset.
 - Pontos que contrariam o doc 01 (para decidir): descarga até 10 % em ~11 ms, e não em 1 ms; trava na primeira falha de corrente, e não após 3 tentativas; o limite de subtensão do 24 V tem de ficar abaixo do limite do barramento.
 
-## 0. How to read this file
+## 0. Como ler este arquivo
 
-- **VERIFIED**: read by me in this session on the manufacturer page or datasheet whose URL is given in the same row. Datasheets were read through a text-extraction fetch tool, so page numbers are not given.
-- **UNVERIFIED**: not confirmed in a source I opened (general engineering knowledge, or a value I could not find).
-- **INFERENCE**: my own design reasoning or arithmetic on VERIFIED numbers.
-- Project facts (CPU, FPGAs, PPQ behaviour) come from the repository reports named in brackets, e.g. [P08 §1] = `research/psu/08-...md` section 1, [L05] = `analysis/links/05-boot-flash-reset-serial.md`.
-- No quotations are used; everything is paraphrased.
+- **VERIFICADO**: lido por mim nesta sessão na página ou datasheet do fabricante cuja URL aparece na mesma linha. Os datasheets foram lidos por uma ferramenta de busca com extração de texto, então os números de página não são dados.
+- **NÃO VERIFICADO**: não confirmado numa fonte que abri (conhecimento geral de engenharia, ou um valor que não encontrei).
+- **DEDUÇÃO**: raciocínio de projeto ou aritmética minha sobre números VERIFICADOS.
+- Os fatos do projeto (CPU, FPGAs, comportamento da PPQ) vêm dos relatórios do repositório indicados entre colchetes, por ex. [P08 §1] = `research/psu/08-...md` seção 1, [L05] = `analysis/links/05-boot-flash-reset-serial.md`.
+- Não há citações literais; tudo está parafraseado.
 
-**Assumptions taken from sibling documents (not re-verified here)**: bus = 24 V from the Mean Well AC-DC unit chosen in doc 02 (16 ms hold-up); 24 V rail = bus passed through a TPS26600 eFuse (doc 05); 12 V rail = buck with PGOOD feeding a TPS259474 eFuse whose EN/UVLO node is a divider from the buck output (doc 05); 5.3 V rail = synchronous buck controller with RUN (1.2 V threshold, bus-UVLO divider) and open-drain PGOOD, soft-start 13 ms (doc 03). The 3.3 V converter is assumed to have the same kind of interface. If a sibling document changes, re-check sections 3 and 6.
+**Premissas tiradas dos documentos irmãos (não reverificadas aqui)**: barramento = 24 V da unidade AC-DC Mean Well escolhida no doc 02 (hold-up de 16 ms); trilho de 24 V = barramento passando por um fusível eletrônico TPS26600 (doc 05); trilho de 12 V = buck com PGOOD alimentando um fusível eletrônico TPS259474 cujo nó EN/UVLO é um divisor a partir da saída do buck (doc 05); trilho de 5,3 V = controlador buck síncrono com RUN (limiar de 1,2 V, divisor de UVLO do barramento) e PGOOD em dreno aberto, soft-start de 13 ms (doc 03). Supõe-se que o conversor de 3,3 V tenha o mesmo tipo de interface. Se um documento irmão mudar, reconferir as seções 3 e 6.
 
 ---
 
-## 1. What the loads need and what the original did
+## 1. O que as cargas precisam e o que o original fazia
 
-| Fact | Consequence for this layer | Label / source |
+| Fato | Consequência para esta camada | Rótulo / fonte |
 |---|---|---|
-| APEX 20KE and FLEX 6000: VCC rise ≤ 100 ms and monotonic; any VCCINT/VCCIO order; pins may be driven before power | Each rail must ramp once, monotonically, well under 100 ms; order between 3.3 V and 5.3 V is not dictated by the FPGAs | VERIFIED in [P08 §1.1-1.2] |
-| FPGA brown-out in user mode: stops, holds nSTATUS low, must be reconfigured; in passive schemes the host restarts it | A partial dip is worse than a clean power cycle | VERIFIED in [P08 §1.3] |
-| 386EX (5 V part): VCC 4.5-5.5 V, abs max 6.5 V, other pins −0.5 V to VCC + 0.5 V; RESET active HIGH on pin 110, Schmitt input, no noise filter, ≥ 16 CLK2 cycles | (a) No 3.3 V signal may drive a CPU pin while the CPU's 5 V is absent → **5.3 V must not lag 3.3 V**. (b) Reset assistance must be a clean edge and must respect the active-high polarity | VERIFIED in [P08 §2], [L05 §2, §4] |
-| No firmware watchdog; a CPU released badly stays hung until power is cycled | Never re-apply power to a partly charged board; enforce a minimum off time with discharged rails | VERIFIED in [L05 §2.4] |
-| Am29F-type flash (IDs match Am29F160D): write lock-out below VLKO 3.2-4.2 V; tVCS 50 µs | Fast, monotonic 5.3 V ramp shortens the time spent between VLKO and 4.5 V | VERIFIED in [P08 §3], [L05 §1.3] |
-| MIC29302 (APEX 1.8 V core) is fed from a PSU rail; enable on at ≥ 2.4 V, off ≤ 0.8 V; 7 mA minimum load | The 1.8 V core inherits the ramp shape of its input rail, so the input rail's ramp must be monotonic | VERIFIED in [P08 §5] |
-| PPQ-1003D: set-up 800 ms, rise 50 ms, no power-good, no stated rail order, latching OVP | The scanner has lived with roughly simultaneous rails rising in about 50 ms. The plan below stays inside that envelope (all logic rails within ~6 ms, 24 V within ~0.2 s) | VERIFIED in [P07 §1], [P08 §6.1] |
-| On the PPQ, 3.3 V comes from a mag-amp on the 5 V winding, which can only subtract from that winding | 3.3 V most likely rose with or slightly after 5 V; ATX also requires 5 V ≥ 3.3 V during the ramp | Mag-amp VERIFIED in [P14 §2.1]; ordering INFERENCE; ATX rule VERIFIED in [P08 §6.3] |
-| Board start-up "cured" by live re-plugging (fast edge, new reset attempt) | A fast, clean, monotonic ramp after a stable bus is the closest controlled equivalent | INFERENCE from [P07 §3], [L05 §2.5] |
-| Load map: 3.3 V and 5.3 V feed SUC **and** the interface board (IMB/IMD); 12 V feeds LME, camera boards, motors, fan; 24 V only the stepper driver on LME | Interface board and main board must see the *same* rail node, switched by the same eFuse | VERIFIED in [P04 §1] |
+| APEX 20KE e FLEX 6000: subida de VCC ≤ 100 ms e monotônica; qualquer ordem entre VCCINT/VCCIO; os pinos podem ser acionados antes da alimentação | Cada trilho deve subir uma vez, de forma monotônica, bem abaixo de 100 ms; a ordem entre 3,3 V e 5,3 V não é ditada pelos FPGAs | VERIFICADO em [P08 §1.1-1.2] |
+| Brown-out do FPGA em modo de usuário: para, mantém nSTATUS baixo, precisa ser reconfigurado; nos esquemas passivos o host o reinicia | Um afundamento parcial é pior que um ciclo de energia limpo | VERIFICADO em [P08 §1.3] |
+| 386EX (peça de 5 V): VCC de 4,5 a 5,5 V, máx. absoluto 6,5 V, outros pinos de −0,5 V a VCC + 0,5 V; RESET ativo ALTO no pino 110, entrada Schmitt, sem filtro de ruído, ≥ 16 ciclos de CLK2 | (a) Nenhum sinal de 3,3 V pode acionar um pino da CPU enquanto o 5 V da CPU estiver ausente → **o 5,3 V não pode ficar atrás do 3,3 V**. (b) O auxílio de reset precisa ser uma borda limpa e respeitar a polaridade ativa alta | VERIFICADO em [P08 §2], [L05 §2, §4] |
+| Sem watchdog de firmware; uma CPU liberada de forma ruim fica travada até um ciclo de energia | Nunca reaplicar energia a uma placa parcialmente carregada; impor um tempo mínimo desligado com os trilhos descarregados | VERIFICADO em [L05 §2.4] |
+| Flash do tipo Am29F (IDs batem com o Am29F160D): bloqueio de escrita abaixo de VLKO, 3,2 a 4,2 V; tVCS de 50 µs | Uma rampa rápida e monotônica do 5,3 V encurta o tempo passado entre VLKO e 4,5 V | VERIFICADO em [P08 §3], [L05 §1.3] |
+| O MIC29302 (núcleo de 1,8 V do APEX) é alimentado por um trilho da fonte; enable liga em ≥ 2,4 V e desliga em ≤ 0,8 V; carga mínima de 7 mA | O núcleo de 1,8 V herda a forma da rampa do seu trilho de entrada, então a rampa do trilho de entrada precisa ser monotônica | VERIFICADO em [P08 §5] |
+| PPQ-1003D: estabelecimento de 800 ms, subida de 50 ms, sem power-good, sem ordem de trilhos declarada, OVP com trava | O scanner conviveu com trilhos subindo de forma mais ou menos simultânea em cerca de 50 ms. O plano abaixo fica dentro desse envelope (todos os trilhos lógicos em ~6 ms, o 24 V em ~0,2 s) | VERIFICADO em [P07 §1], [P08 §6.1] |
+| Na PPQ, o 3,3 V vem de um mag-amp no enrolamento de 5 V, que só consegue subtrair desse enrolamento | O 3,3 V muito provavelmente subia junto com o 5 V ou um pouco depois; o ATX também exige 5 V ≥ 3,3 V durante a rampa | Mag-amp VERIFICADO em [P14 §2.1]; ordem por DEDUÇÃO; regra ATX VERIFICADA em [P08 §6.3] |
+| Partida da placa "consertada" pela reconexão a quente (borda rápida, nova tentativa de reset) | Uma rampa rápida, limpa e monotônica depois de um barramento estável é o equivalente controlado mais próximo | DEDUÇÃO a partir de [P07 §3], [L05 §2.5] |
+| Mapa de cargas: 3,3 V e 5,3 V alimentam a SUC **e** a placa de interface (IMB/IMD); 12 V alimenta a LME, as placas de câmera, motores e ventilador; 24 V só o driver do motor de passo na LME | A placa de interface e a placa principal precisam ver o *mesmo* nó de trilho, comutado pelo mesmo fusível eletrônico | VERIFICADO em [P04 §1] |
 
-### 1.1 Latch-up and back-powering risks (INFERENCE unless noted)
+### 1.1 Riscos de latch-up e de alimentação reversa (DEDUÇÃO salvo indicação)
 
-1. **3.3 V before 5.3 V**: 3.3 V outputs (FPGAs, interface board, LVC logic) would drive into an unpowered 386EX, outside its VCC + 0.5 V limit. Classic latch-up/back-power path → **forbidden**. Guard: 5.3 V eFuse ramps faster (0.98 V/ms) than 3.3 V (0.68 V/ms), plus an SS34 Schottky from 3.3 V (anode) to 5.3 V (cathode). If 3.3 V ever leads, the diode feeds 5.3 V from 3.3 V and keeps V5.3 ≥ V3.3 − VF.
-2. **5.3 V before 3.3 V**: CPU outputs drive unpowered 3.3 V parts. The FPGAs tolerate it (VERIFIED in [P08 §1]). The interface board's 1394 chips are UNVERIFIED. This is the ATX order the board already accepts, so it is the lesser risk and is kept short (≤ ~1 ms skew in the default set-up).
-3. **Partly back-powered 3.3 V rail**: while 3.3 V is off and 5.3 V is on, clamp diodes inside 3.3 V parts can lift the 3.3 V rail to an undefined level. The 3.3 V discharge FET (on whenever 3.3 V is disabled) holds it near 0 V.
-4. **12 V / 24 V before logic**: motor and lamp drivers with unpowered logic can turn outputs on uncontrolled. So logic goes first and 24 V last; at power-down 24 V goes first.
-5. **Interface board vs main board**: if each board had its own eFuse, one could trip while the other stays powered, and J21 signals would back-power the dead board. **Rule: one eFuse per rail, feeding one rail node, and both boards' wires leave from that node.** Sensing (ADM1186, TPS3700, crowbar) sits on that node.
-6. **Host PC through FireWire**: with the scanner off and the 1394 cable plugged into a powered PC, the PHY may be back-fed from the cable. UNVERIFIED; measure the 3.3 V rail with the scanner off and the cable connected (test TP-B5 in section 8).
-7. **Our own outputs back-fed by the scanner**: the eFuses chosen block reverse current or are off. Converters see no pre-bias because they run behind open eFuses (section 3.2).
+1. **3,3 V antes de 5,3 V**: as saídas de 3,3 V (FPGAs, placa de interface, lógica LVC) acionariam um 386EX sem alimentação, fora do seu limite de VCC + 0,5 V. Caminho clássico de latch-up/alimentação reversa → **proibido**. Proteção: o fusível eletrônico do 5,3 V sobe mais rápido (0,98 V/ms) que o do 3,3 V (0,68 V/ms), mais um Schottky SS34 do 3,3 V (anodo) para o 5,3 V (catodo). Se o 3,3 V algum dia sair na frente, o diodo alimenta o 5,3 V a partir do 3,3 V e mantém V5,3 ≥ V3,3 − VF.
+2. **5,3 V antes de 3,3 V**: as saídas da CPU acionam peças de 3,3 V sem alimentação. Os FPGAs toleram isso (VERIFICADO em [P08 §1]). Os chips 1394 da placa de interface: NÃO VERIFICADO. Essa é a ordem ATX que a placa já aceita, então é o risco menor e é mantido curto (defasagem ≤ ~1 ms na configuração padrão).
+3. **Trilho de 3,3 V parcialmente alimentado de forma reversa**: enquanto o 3,3 V está desligado e o 5,3 V ligado, os diodos de grampeamento dentro das peças de 3,3 V podem levantar o trilho de 3,3 V a um nível indefinido. O FET de descarga do 3,3 V (ligado sempre que o 3,3 V está desabilitado) o mantém perto de 0 V.
+4. **12 V / 24 V antes da lógica**: drivers de motor e de lâmpada com a lógica sem alimentação podem ligar saídas sem controle. Por isso a lógica vem primeiro e o 24 V por último; no desligamento, o 24 V sai primeiro.
+5. **Placa de interface vs. placa principal**: se cada placa tivesse o seu próprio fusível eletrônico, um poderia disparar enquanto o outro continua alimentado, e os sinais do J21 alimentariam de forma reversa a placa desligada. **Regra: um fusível eletrônico por trilho, alimentando um nó de trilho, e os fios das duas placas saem desse nó.** O sensoriamento (ADM1186, TPS3700, crowbar) fica nesse nó.
+6. **PC host pelo FireWire**: com o scanner desligado e o cabo 1394 ligado a um PC energizado, o PHY pode ser alimentado de forma reversa pelo cabo. NÃO VERIFICADO; medir o trilho de 3,3 V com o scanner desligado e o cabo conectado (teste TP-B5 na seção 8).
+7. **Nossas próprias saídas alimentadas de forma reversa pelo scanner**: os fusíveis eletrônicos escolhidos bloqueiam corrente reversa ou estão desligados. Os conversores não veem pré-polarização porque funcionam atrás de fusíveis eletrônicos abertos (seção 3.2).
 
 ---
 
-## 2. Block diagram (text)
+## 2. Diagrama de blocos (texto)
 
 ```
  J_BUS 24 V ──F1──┬─ D1 SMBJ33CA (bidir TVS)
@@ -92,410 +94,412 @@ Scope: the supervisory layer of the custom low-voltage PCB that replaces the Mea
  S1 RESTART/CLEAR: clears latches (CLR#) and forces an orderly power cycle (MR#)
 ```
 
+(Legenda: bidir TVS = TVS bidirecional; reverse block = bloqueio reverso; housekeeping, always on = auxiliar, sempre ligado; latched OV = OV travada; rail converters = conversores dos trilhos, sempre habilitados pelo próprio UVLO do barramento e desligados só pela L_OV; EN nodes = AND of = nós EN = E lógico de PGOOD do conversor, CTRL_x (sequenciador) e divisor de UVLO de entrada; discharge Q = FET de descarga; JST VH outputs = saídas em conectores JST VH; divider + hysteresis = divisor + histerese; any latched fault, RESTART button = qualquer falha travada, botão REINICIAR; UV dividers = divisores de UV; 0 Ω link matrix = matriz de pontes de 0 Ω; latch = trava; monitor header = conector de monitoração; optional ... DNP = opcional, não montado; OV comparators (one per rail, converter side) = comparadores de OV, um por trilho, lado do conversor; red LEDs = LEDs vermelhos; blocks restart = bloqueia o religamento; clears latches and forces an orderly power cycle = limpa as travas e força um ciclo de energia ordenado.)
+
 ---
 
-## 3. Power sequencing
+## 3. Sequenciamento da alimentação
 
-### 3.1 Implementation options compared
+### 3.1 Opções de implementação comparadas
 
-| Option | What it is | Rail check before next step | Power-down order | Behaviour if enable drops mid-start | Config effort | Verdict |
+| Opção | O que é | Confere o trilho antes do próximo passo | Ordem de desligamento | Comportamento se o enable cair no meio da partida | Esforço de configuração | Veredito |
 |---|---|---|---|---|---|---|
-| Cascaded PG→EN | Each converter's PG enables the next, RC for delays | Yes, implicitly | Not reversed (dropping the first EN collapses the chain in forward order or all at once) | Chain collapses | None | Workable but no reverse order, no fault latch, no central PG; INFERENCE |
-| **TI LM3880** | 3 open-drain flags, fixed delays 2/10/16/30/60/120 ms (±15 %, ±20 % for 2 ms), reverse power-down, SOT-23-6, VCC 2.7-5.5 V | **No** (open-loop timer) | Reversed | If EN falls after td1, it **finishes power-up**, then powers down about 120 ms after the last flag | Order code only | Rejected for this use: the mid-start behaviour is exactly wrong for a brown-out. VERIFIED https://www.ti.com/lit/gpn/LM3880 |
-| **ADI ADM1186-1** | 4 UV comparators (0.6 V, 0.8 % worst case), 4 open-drain enables, capacitor delays (t = C × 0.1 s/µF, 1-220 ms), blanking timer, reverse power-down, FAULT (bidirectional), PWRGD, SEQ_DONE, QSOP-20, VCC 2.7-5.5 V | **Yes** (each VIN must reach threshold within blanking) | Reversed, same delays | Falling DOWN edge during power-up = internal fault → all outputs off at once | Resistors and capacitors only | **Recommended.** VERIFIED https://www.analog.com/media/en/technical-documentation/data-sheets/adm1186.pdf |
-| ADI LTC2937 | 6-channel sequencer/supervisor, 12 programmable UV/OV comparators (±0.75 %), EEPROM configuration and fault log, I2C/SMBus, 2.9-16.5 V, QFN-28 | Yes | Programmable | Programmable | Must be programmed (LTpowerPlay + I2C adapter) | Capable but needs a programming flow; QFN. VERIFIED https://www.analog.com/en/products/ltc2937.html |
-| TI UCD90120A | 12-rail PMBus sequencer/monitor, 12-bit ADC, 4 UV/OV thresholds per rail, fault logging, watchdog, 64-pin VQFN, Iq about 50 mA | Yes | Programmable | Programmable | Fusion Digital Power Designer GUI + PMBus adapter | Overkill, 9 × 9 mm QFN, firmware-like configuration risk. VERIFIED https://www.ti.com/product/UCD90120A |
-| TI TPS38700 (probably what "TPS3870x" means) | I2C-programmable multichannel sequencer with window watchdog, up to 12 channels, VQFN-24 | Not checked | Not checked | Not checked | I2C programming | Not evaluated in depth; seen only in search excerpts of datasheet mirrors (e.g. https://www.alldatasheet.com/datasheet-pdf/pdf/2122823/TI1/TPS38700801NRGER.html). UNVERIFIED |
-| Small MCU | Timers in firmware | As coded | As coded | As coded | Firmware | Violates R-SEQ-04 (no firmware in the protection path). Rejected |
+| PG→EN em cascata | O PG de cada conversor habilita o seguinte, RC para os atrasos | Sim, implicitamente | Não invertida (derrubar o primeiro EN desmonta a cadeia na ordem direta ou tudo de uma vez) | A cadeia desmonta | Nenhum | Viável, mas sem ordem inversa, sem trava de falha, sem PG central; DEDUÇÃO |
+| **TI LM3880** | 3 sinais em dreno aberto, atrasos fixos de 2/10/16/30/60/120 ms (±15 %, ±20 % para 2 ms), desligamento em ordem inversa, SOT-23-6, VCC de 2,7 a 5,5 V | **Não** (temporizador em malha aberta) | Invertida | Se o EN cair depois de td1, ele **termina a energização** e então desliga cerca de 120 ms depois do último sinal | Só o código de pedido | Rejeitado para este uso: o comportamento no meio da partida é exatamente o errado para um brown-out. VERIFICADO https://www.ti.com/lit/gpn/LM3880 |
+| **ADI ADM1186-1** | 4 comparadores de UV (0,6 V, 0,8 % no pior caso), 4 enables em dreno aberto, atrasos por capacitor (t = C × 0,1 s/µF, 1 a 220 ms), temporizador de mascaramento, desligamento em ordem inversa, FAULT (bidirecional), PWRGD, SEQ_DONE, QSOP-20, VCC de 2,7 a 5,5 V | **Sim** (cada VIN precisa atingir o limiar dentro do mascaramento) | Invertida, mesmos atrasos | Borda de descida no DOWN durante a energização = falha interna → todas as saídas desligam de uma vez | Só resistores e capacitores | **Recomendado.** VERIFICADO https://www.analog.com/media/en/technical-documentation/data-sheets/adm1186.pdf |
+| ADI LTC2937 | Sequenciador/supervisor de 6 canais, 12 comparadores de UV/OV programáveis (±0,75 %), configuração em EEPROM e registro de falhas, I2C/SMBus, 2,9 a 16,5 V, QFN-28 | Sim | Programável | Programável | Precisa ser programado (LTpowerPlay + adaptador I2C) | Capaz, mas exige um fluxo de programação; QFN. VERIFICADO https://www.analog.com/en/products/ltc2937.html |
+| TI UCD90120A | Sequenciador/monitor PMBus de 12 trilhos, ADC de 12 bits, 4 limiares de UV/OV por trilho, registro de falhas, watchdog, VQFN de 64 pinos, Iq de cerca de 50 mA | Sim | Programável | Programável | GUI Fusion Digital Power Designer + adaptador PMBus | Exagero, QFN de 9 × 9 mm, risco de configuração parecido com firmware. VERIFICADO https://www.ti.com/product/UCD90120A |
+| TI TPS38700 (provavelmente o que "TPS3870x" quer dizer) | Sequenciador multicanal programável por I2C com watchdog de janela, até 12 canais, VQFN-24 | Não conferido | Não conferido | Não conferido | Programação por I2C | Não avaliado a fundo; visto só em trechos de busca de espelhos de datasheet (por ex. https://www.alldatasheet.com/datasheet-pdf/pdf/2122823/TI1/TPS38700801NRGER.html). NÃO VERIFICADO |
+| MCU pequeno | Temporizadores em firmware | Conforme o código | Conforme o código | Conforme o código | Firmware | Viola o R-SEQ-04 (sem firmware no caminho de proteção). Rejeitado |
 
-**Recommendation (INFERENCE):** ADM1186-1. It is the simplest part that is *closed-loop*: it confirms each rail before going on, catches a rail that collapses later, reverses the order on power-down and needs only passive parts to configure. An unexpected edge forces a hard all-off, so the system always ends in a defined state.
+**Recomendação (DEDUÇÃO):** ADM1186-1. É a peça mais simples que trabalha em *malha fechada*: confirma cada trilho antes de seguir, pega um trilho que cai depois, inverte a ordem no desligamento e só precisa de peças passivas para ser configurada. Uma borda inesperada força um desligamento total imediato, então o sistema sempre termina num estado definido.
 
-### 3.2 Architecture choice: sequence the eFuses, not the converters
+### 3.2 Escolha de arquitetura: sequenciar os fusíveis eletrônicos, não os conversores
 
-The converters (docs 03/05) run whenever the bus is above their own UVLO. Their outputs stay behind open eFuses until the sequencer closes them. Reasons (INFERENCE):
+Os conversores (docs 03/05) funcionam sempre que o barramento está acima do UVLO de cada um. Suas saídas ficam atrás de fusíveis eletrônicos abertos até o sequenciador fechá-los. Razões (DEDUÇÃO):
 
-- The load sees the **eFuse dVdt ramp**, which is set by one capacitor and is monotonic. It does not depend on each converter's soft start (doc 03 uses 13 ms, others may differ), so 3.3/5.3/12 V can start from the *same instant* (R-SEQ-01).
-- Converter start-up overshoot never reaches the scanner: each eFuse EN node also waits for its converter's PGOOD.
-- At brown-out the converters keep regulating while the eFuses open in order. A converter that has lost its input cannot shape the shutdown.
-- Requirement passed to docs 03/05 and the 3.3 V document: **converter bus-UVLO falling threshold ≤ 16 V** (below the 20.5 V bus warning), open-drain PGOOD, and converter RUN/EN able to be pulled low by an external diode (for the OV latch).
+- A carga vê a **rampa de dVdt do fusível eletrônico**, que é definida por um capacitor e é monotônica. Ela não depende do soft-start de cada conversor (o doc 03 usa 13 ms, outros podem ser diferentes), então 3,3/5,3/12 V podem partir do *mesmo instante* (R-SEQ-01).
+- O sobressinal de partida do conversor nunca chega ao scanner: o nó EN de cada fusível eletrônico também espera o PGOOD do seu conversor.
+- No brown-out, os conversores continuam regulando enquanto os fusíveis eletrônicos abrem em ordem. Um conversor que perdeu a entrada não consegue dar forma ao desligamento.
+- Requisito repassado aos docs 03/05 e ao documento do 3,3 V: **limiar descendente do UVLO de barramento do conversor ≤ 16 V** (abaixo do aviso de barramento de 20,5 V), PGOOD em dreno aberto, e RUN/EN do conversor capaz de ser puxado para baixo por um diodo externo (para a trava de OV).
 
-### 3.3 Order and timing (default "ATX-like", R-SEQ-01)
+### 3.3 Ordem e tempos (padrão "tipo ATX", R-SEQ-01)
 
-Link matrix: OUT1 → CTRL_3V3 + CTRL_5V3 + CTRL_12; OUT2, OUT3 → nothing (their VIN2/VIN3 still monitor 5.3 V and 12 V); OUT4 → CTRL_24.
-VIN1 = 3.3 V, VIN2 = 5.3 V, VIN3 = 12 V, VIN4 = 24 V (UV dividers, section 3.5).
+Matriz de pontes: OUT1 → CTRL_3V3 + CTRL_5V3 + CTRL_12; OUT2, OUT3 → nada (seus VIN2/VIN3 continuam monitorando 5,3 V e 12 V); OUT4 → CTRL_24.
+VIN1 = 3,3 V, VIN2 = 5,3 V, VIN3 = 12 V, VIN4 = 24 V (divisores de UV, seção 3.5).
 
-| Step | Event | Time after RUN rises (INFERENCE) |
+| Passo | Evento | Tempo após RUN subir (DEDUÇÃO) |
 |---|---|---|
-| 0 | RUN rises: bus has been above 22.3 V for 1.03 s, no latched fault | 0 |
-| 1 | DLY1 (10 nF → 1.0 ms) ends; OUT1 high; 3.3, 5.3 and 12 V eFuses start (each gated by its converter PGOOD, already high) | 1 ms |
-| 2 | Ramps: 5.3 V at 0.979 V/ms (5.4 ms), 3.3 V at 0.676 V/ms (4.9 ms), 12 V at 2.44 V/ms (5.2 ms to 12.6 V) | in window by ≈ 7 ms |
-| 3 | VIN1 confirmed within blanking (470 nF → 47 ms) → DLY2 → OUT2 (no load) → VIN2 confirmed → DLY3 → OUT3 → VIN3 confirmed → DLY4 | — |
-| 4 | OUT4 high; 24 V eFuse ramps 0 → 24 V in ≈ 42 ms (TPS26600 dVdT 220 nF) | ≈ 10 ms best case, ≈ 145 ms worst case (see note) |
-| 5 | VIN4 confirmed → PWRGD high → U5 delay 223 ms → nPOK released (PWR_OK) | ≈ 0.28-0.41 s |
+| 0 | RUN sobe: o barramento está acima de 22,3 V há 1,03 s, nenhuma falha travada | 0 |
+| 1 | DLY1 (10 nF → 1,0 ms) termina; OUT1 alto; os fusíveis eletrônicos de 3,3, 5,3 e 12 V partem (cada um condicionado ao PGOOD do seu conversor, já alto) | 1 ms |
+| 2 | Rampas: 5,3 V a 0,979 V/ms (5,4 ms), 3,3 V a 0,676 V/ms (4,9 ms), 12 V a 2,44 V/ms (5,2 ms até 12,6 V) | na janela em ≈ 7 ms |
+| 3 | VIN1 confirmado dentro do mascaramento (470 nF → 47 ms) → DLY2 → OUT2 (sem carga) → VIN2 confirmado → DLY3 → OUT3 → VIN3 confirmado → DLY4 | — |
+| 4 | OUT4 alto; o fusível eletrônico do 24 V sobe de 0 a 24 V em ≈ 42 ms (TPS26600, dVdT de 220 nF) | ≈ 10 ms no melhor caso, ≈ 145 ms no pior caso (ver nota) |
+| 5 | VIN4 confirmado → PWRGD alto → atraso de 223 ms do U5 → nPOK liberado (PWR_OK) | ≈ 0,28 a 0,41 s |
 
-Note on the ADM1186 delay reference: the datasheet text I read says each DLY runs from the end of the blanking period to the next enable, and also that the state machine moves on once VIN reaches threshold. If delays count from blanking expiry, each step costs 47 + 1 ms (worst case above). Either way the logic rails are already up together; only the 24 V start moves. VERIFIED wording / INFERENCE on timing; confirm on the bench.
+Nota sobre a referência de atraso do ADM1186: o texto do datasheet que li diz que cada DLY corre do fim do período de mascaramento até o enable seguinte, e também que a máquina de estados avança assim que VIN atinge o limiar. Se os atrasos contarem a partir do fim do mascaramento, cada passo custa 47 + 1 ms (pior caso acima). De qualquer forma, os trilhos lógicos já sobem juntos; só a partida do 24 V muda. Redação VERIFICADA / tempos por DEDUÇÃO; confirmar na bancada.
 
-Checks (INFERENCE):
-- V5.3 ≥ V3.3 during the common ramp: 0.979 > 0.676 V/ms. With an eFuse turn-on skew Δt, the condition holds if 0.676·Δt < 0.2 V, i.e. Δt < 0.3 ms. Beyond that, the SS34 clamps at VF (a few hundred mV at low current).
-- V12 ≥ V3.3: 2.44 > 0.676 V/ms. ✓
-- All three logic rails within 20 ms of each other: ✓ (≤ 6.4 ms).
-- 24 V only after 3.3, 5.3 and 12 V are confirmed: ✓ (R-SEQ-01).
-- Total time from bus valid to all rails in window: 1.03 s + ≤ 0.15 s. That is slightly over R-RAMP-04 (1.0 s) because of the 1 s minimum-off rule (section 5.4).
+Conferências (DEDUÇÃO):
+- V5,3 ≥ V3,3 durante a rampa comum: 0,979 > 0,676 V/ms. Com uma defasagem de acionamento Δt entre fusíveis eletrônicos, a condição vale se 0,676·Δt < 0,2 V, ou seja, Δt < 0,3 ms. Além disso, o SS34 grampeia em VF (algumas centenas de mV com corrente baixa).
+- V12 ≥ V3,3: 2,44 > 0,676 V/ms. ✓
+- Os três trilhos lógicos a menos de 20 ms um do outro: ✓ (≤ 6,4 ms).
+- 24 V só depois de 3,3, 5,3 e 12 V confirmados: ✓ (R-SEQ-01).
+- Tempo total de barramento válido até todos os trilhos na janela: 1,03 s + ≤ 0,15 s. Isso passa um pouco do R-RAMP-04 (1,0 s) por causa da regra de 1 s mínimo desligado (seção 5.4).
 
-**Alternative order (BOM only, R-SEQ-02):** "strict" 5.3 → 3.3 → 12 → 24. Move the links to OUT1 → CTRL_5V3, OUT2 → CTRL_3V3, OUT3 → CTRL_12, OUT4 → CTRL_24, and reassign VIN1 = 5.3 V and VIN2 = 3.3 V (0 Ω links on the VIN divider taps). Delays: any of 1-220 ms per step by DLY capacitor.
+**Ordem alternativa (só no BOM, R-SEQ-02):** "estrita" 5,3 → 3,3 → 12 → 24. Mover as pontes para OUT1 → CTRL_5V3, OUT2 → CTRL_3V3, OUT3 → CTRL_12, OUT4 → CTRL_24, e reatribuir VIN1 = 5,3 V e VIN2 = 3,3 V (pontes de 0 Ω nas tomadas dos divisores de VIN). Atrasos: qualquer valor de 1 a 220 ms por passo, pelo capacitor de DLY.
 
-**Power-down (reverse, same delays, no blanking; VERIFIED behaviour of ADM1186):** 24 V off at 1 ms, then OUT3/OUT2 (no load), then 3.3/5.3/12 V off together at 4 ms after RUN falls.
+**Desligamento (inverso, mesmos atrasos, sem mascaramento; comportamento do ADM1186 VERIFICADO):** 24 V desliga em 1 ms, depois OUT3/OUT2 (sem carga), depois 3,3/5,3/12 V desligam juntos 4 ms após RUN cair.
 
-### 3.4 ADM1186-1 circuit (U4)
+### 3.4 Circuito do ADM1186-1 (U4)
 
-| Pin / item | Connection / value | Basis |
+| Pino / item | Ligação / valor | Base |
 |---|---|---|
-| VCC | VAUX 3.3 V, 100 nF + 1 µF | VCC 2.7-5.5 V, UVLO 2.46 V falling: VERIFIED S2 |
-| UP, DOWN | Both tied to RUN (U3 RESET, 10 kΩ pull-up to VAUX) | UP starts on a rising edge, DOWN powers down on a falling edge; threshold 1.4 V, inputs tolerant to 5.5 V; UP must be low when VCC comes up, so never tie UP to VCC: VERIFIED S2. U3 holds RUN low at power-up, which satisfies this (INFERENCE) |
-| DLY_EN_OUT1..4 | 10 nF C0G each → 1.0 ms (t = 0.01 µF × 0.1 s/µF) | Formula and 10 nF-2.2 µF range: VERIFIED S2 |
-| BLANK_DLY | 470 nF X7R → 47 ms | Same formula: VERIFIED S2. Must exceed the slowest rail's time to its UV threshold: 24 V, 19.56 V / 0.571 V/ms = 34 ms, plus eFuse turn-on (INFERENCE) |
-| VIN1..4 | UV dividers (section 3.5) + 1 nF to GND each | 0.6 V reference, no hysteresis, digital glitch filter (positive ≈ 26.6 µs, negative ≈ 4.7 µs at 50 mV overdrive); VIN may exceed VCC; abs max 6 V: VERIFIED S2 |
-| OUT1..4 | To link matrix → CTRL_x nets, each CTRL net 100 kΩ pull-up to VAUX | Open-drain active-high, VOL ≤ 0.4 V at 2 mA, abs max 6 V: VERIFIED S2 |
-| FAULT | 10 kΩ pull-up to VAUX; → L_PWR PRE#; ← BAT54 from L_OV Q# | Bidirectional open-drain, external pull-low forces a fault, all OUT off: VERIFIED S2 |
-| PWRGD | 10 kΩ pull-up to VAUX → U5 SENSE | Open-drain, high when all VIN > 0.6 V: VERIFIED S2 |
-| SEQ_DONE | Test point only | VERIFIED S2 (function) |
+| VCC | VAUX 3,3 V, 100 nF + 1 µF | VCC de 2,7 a 5,5 V, UVLO de 2,46 V descendo: VERIFICADO S2 |
+| UP, DOWN | Ambos ligados ao RUN (RESET do U3, pull-up de 10 kΩ para VAUX) | UP parte numa borda de subida, DOWN desliga numa borda de descida; limiar de 1,4 V, entradas toleram 5,5 V; UP precisa estar baixo quando o VCC sobe, então nunca ligar UP ao VCC: VERIFICADO S2. O U3 mantém RUN baixo na energização, o que atende a isso (DEDUÇÃO) |
+| DLY_EN_OUT1..4 | 10 nF C0G cada → 1,0 ms (t = 0,01 µF × 0,1 s/µF) | Fórmula e faixa de 10 nF a 2,2 µF: VERIFICADO S2 |
+| BLANK_DLY | 470 nF X7R → 47 ms | Mesma fórmula: VERIFICADO S2. Precisa superar o tempo do trilho mais lento até o seu limiar de UV: 24 V, 19,56 V / 0,571 V/ms = 34 ms, mais o acionamento do fusível eletrônico (DEDUÇÃO) |
+| VIN1..4 | Divisores de UV (seção 3.5) + 1 nF para GND cada | Referência de 0,6 V, sem histerese, filtro digital de pulsos espúrios (positivo ≈ 26,6 µs, negativo ≈ 4,7 µs com sobrecomando de 50 mV); VIN pode passar de VCC; máx. absoluto 6 V: VERIFICADO S2 |
+| OUT1..4 | Para a matriz de pontes → redes CTRL_x, cada rede CTRL com pull-up de 100 kΩ para VAUX | Dreno aberto ativo alto, VOL ≤ 0,4 V a 2 mA, máx. absoluto 6 V: VERIFICADO S2 |
+| FAULT | Pull-up de 10 kΩ para VAUX; → PRE# da L_PWR; ← BAT54 a partir do Q# da L_OV | Dreno aberto bidirecional; um pull-down externo força uma falha, todas as OUT desligam: VERIFICADO S2 |
+| PWRGD | Pull-up de 10 kΩ para VAUX → SENSE do U5 | Dreno aberto, alto quando todos os VIN > 0,6 V: VERIFICADO S2 |
+| SEQ_DONE | Só ponto de teste | VERIFICADO S2 (função) |
 
-### 3.5 UV thresholds (ADM1186 VINx), R_top / R_bottom with R_bottom = 10.0 kΩ, 0.1 %
+### 3.5 Limiares de UV (VINx do ADM1186), R_top / R_bottom com R_bottom = 10,0 kΩ, 0,1 %
 
-V_UV = 0.6 V × (1 + R_top / R_bottom). Targets = lower edge of a window 5 % wider than the static window (R-PG-02), except 24 V (see note).
+V_UV = 0,6 V × (1 + R_top / R_bottom). Metas = borda inferior de uma janela 5 % mais larga que a janela estática (R-PG-02), exceto o 24 V (ver nota).
 
-| Rail | Target | R_top | Result | Spread (0.8 % ref + 0.2 % resistors) |
+| Trilho | Meta | R_top | Resultado | Dispersão (referência de 0,8 % + resistores de 0,2 %) |
 |---|---|---|---|---|
-| 3.3 V | 3.04 V (0.95 × 3.20) | 41.2 kΩ | 0.6 × 5.12 = **3.072 V** | 3.04-3.10 V |
-| 5.3 V | 4.85 V (0.95 × 5.10) | 71.5 kΩ | 0.6 × 8.15 = **4.890 V** | 4.84-4.94 V |
-| 12 V | 11.4 V (0.95 × 12.0) | 180 kΩ | 0.6 × 19.0 = **11.40 V** | 11.29-11.51 V |
-| 24 V | ≤ bus-UV − margin | 316 kΩ | 0.6 × 32.6 = **19.56 V** | 19.36-19.76 V |
+| 3,3 V | 3,04 V (0,95 × 3,20) | 41,2 kΩ | 0,6 × 5,12 = **3,072 V** | 3,04 a 3,10 V |
+| 5,3 V | 4,85 V (0,95 × 5,10) | 71,5 kΩ | 0,6 × 8,15 = **4,890 V** | 4,84 a 4,94 V |
+| 12 V | 11,4 V (0,95 × 12,0) | 180 kΩ | 0,6 × 19,0 = **11,40 V** | 11,29 a 11,51 V |
+| 24 V | ≤ UV do barramento − margem | 316 kΩ | 0,6 × 32,6 = **19,56 V** | 19,36 a 19,76 V |
 
-Note (INFERENCE): 24 V is the bus minus two eFuse drops. If its UV threshold sat at 22.5 V, the 24 V rail would cross it **before** the bus monitor (20.5-20.8 V) acts. That would turn every brown-out into a hard sequencer fault with a latched PWR LED. Hence 19.56 V, below the bus-UV threshold. The 24 V static window (23.5-24.5 V) is therefore enforced by the bus monitor plus the AC-DC regulation, not by PWRGD. This is a deviation from R-PG-01, flagged in section 10.
+Nota (DEDUÇÃO): o 24 V é o barramento menos duas quedas de fusível eletrônico. Se o seu limiar de UV ficasse em 22,5 V, o trilho de 24 V o cruzaria **antes** de o monitor do barramento (20,5 a 20,8 V) agir. Isso transformaria todo brown-out numa falha dura do sequenciador, com o LED PWR travado. Daí 19,56 V, abaixo do limiar de UV do barramento. A janela estática do 24 V (23,5 a 24,5 V) é, portanto, garantida pelo monitor do barramento mais a regulação da AC-DC, não pelo PWRGD. Isso é um desvio do R-PG-01, sinalizado na seção 10.
 
-Divider abs-max check: at the OV trip of each rail, VIN = 3.80 × 10/51.2 = 0.74 V; 6.00 × 10/81.5 = 0.74 V; 14.0 × 10/190 = 0.74 V; 27.64 × 10/326 = 0.85 V, all < 6 V. ✓
+Conferência do máximo absoluto nos divisores: no disparo de OV de cada trilho, VIN = 3,80 × 10/51,2 = 0,74 V; 6,00 × 10/81,5 = 0,74 V; 14,0 × 10/190 = 0,74 V; 27,64 × 10/326 = 0,85 V, todos < 6 V. ✓
 
-### 3.6 eFuse ramps and enable nodes
+### 3.6 Rampas dos fusíveis eletrônicos e nós de enable
 
-| Rail | eFuse (VERIFIED source) | dVdt formula | Value | Ramp | Inrush into placeholder C_load (R-RAMP-05) |
+| Trilho | Fusível eletrônico (fonte VERIFICADA) | Fórmula do dVdt | Valor | Rampa | Inrush na C_load de referência (R-RAMP-05) |
 |---|---|---|---|---|---|
-| 3.3 V | TPS259822LNRGER, 2.7-24 V, 15 A, 2.7 mΩ typ, fixed OVP 3.7 V (1.5 µs) — S9 | C(pF) = 4600 / SR(V/ms) | 6.8 nF | SR 0.676 V/ms → 4.88 ms | 4.7 mF × 676 V/s = 3.2 A |
-| 5.3 V | TPS259823LNRGER, same family, fixed OVP 7.6 V (5 µs) — S9 | same | 4.7 nF | SR 0.979 V/ms → 5.42 ms | 4.7 mF × 979 V/s = 4.6 A |
-| 12 V | TPS259474 (A or L), 2.7-23 V, 28 V abs — S11 | C(pF) = 2000 / SR(V/ms) | 820 pF | SR 2.44 V/ms → 5.2 ms to 12.6 V | 1 mF × 2440 V/s = 2.4 A |
-| 24 V | TPS26600PWPR, 4.2-60 V, −60 V reverse — S10 | t = 8×10³ × VIN × C | 220 nF | 8000 × 24 × 220 nF = 42 ms; SR 0.571 V/ms | (0.94 mF doc 05 + 0.47 mF) × 571 V/s = 0.81 A, below the 1.2 A limit of doc 05 |
+| 3,3 V | TPS259822LNRGER, 2,7 a 24 V, 15 A, 2,7 mΩ típ., OVP fixo de 3,7 V (1,5 µs) — S9 | C(pF) = 4600 / SR(V/ms) | 6,8 nF | SR 0,676 V/ms → 4,88 ms | 4,7 mF × 676 V/s = 3,2 A |
+| 5,3 V | TPS259823LNRGER, mesma família, OVP fixo de 7,6 V (5 µs) — S9 | igual | 4,7 nF | SR 0,979 V/ms → 5,42 ms | 4,7 mF × 979 V/s = 4,6 A |
+| 12 V | TPS259474 (A ou L), 2,7 a 23 V, 28 V absoluto — S11 | C(pF) = 2000 / SR(V/ms) | 820 pF | SR 2,44 V/ms → 5,2 ms até 12,6 V | 1 mF × 2440 V/s = 2,4 A |
+| 24 V | TPS26600PWPR, 4,2 a 60 V, −60 V reverso — S10 | t = 8×10³ × VIN × C | 220 nF | 8000 × 24 × 220 nF = 42 ms; SR 0,571 V/ms | (0,94 mF do doc 05 + 0,47 mF) × 571 V/s = 0,81 A, abaixo do limite de 1,2 A do doc 05 |
 
-EN nodes (each eFuse turns on only when all its inputs allow it; INFERENCE design, thresholds VERIFIED):
-- **3.3 V / 5.3 V (TPS25982, EN/UVLO 1.2 V rising / 1.1 V falling, S9)**: divider from the eFuse input (converter output). 3.3 V: 15.0 kΩ / 10.0 kΩ → 1.2 × 2.5 = 3.0 V on, 2.75 V off. 5.3 V: 30.1 kΩ / 10.0 kΩ → 1.2 × 4.01 = 4.81 V on, 4.41 V off. Pulled low by BAT54 (cathode toward the puller) from: converter PGOOD, CTRL_3V3 or CTRL_5V3. Latch-off mode: RETRY_DLY to GND (S9). Driving EN/UVLO low turns the FET off (tD,OFF 151-262 µs in the datasheet test set-up) and clears a latched fault (S9).
-- **12 V (TPS259474)**: keep doc 05's divider (80.6 kΩ / 10.0 kΩ from 12V_CONV) and its PGOOD connection; add a BAT54 from CTRL_12. Pulling EN/UVLO below 0.74 V gives full shutdown and clears the L-version latch (S11). Node current ≈ 12.6 V / 80.6 kΩ = 156 µA, so the node sits at ≈ 0.25-0.32 V when pulled (BAT54 VF ≤ 320 mV at 1 mA, S23). That is below 0.74 V ✓. I recommend the **L** (latch) version, because the sequencer decides about restarts. Doc 05's A version also works, because CTRL_12 holds it off.
-- **24 V (TPS26600)**: SHDN via BAT54 from CTRL_24. SHDN falling threshold is 0.55-0.94 V; the pull-down must sink 10 µA at 0.4 V; the pin has about 400 kΩ to an internal rail of 2-3.4 V (S10). Node when pulled ≈ 0.2 V ✓. Cycling SHDN resets a latched TPS26600 (S10). Keep doc 05's MODE choice; with CTRL_24 low after any fault, its auto-retry cannot re-energise the motor on its own.
+Nós EN (cada fusível eletrônico só liga quando todas as suas entradas permitem; projeto por DEDUÇÃO, limiares VERIFICADOS):
+- **3,3 V / 5,3 V (TPS25982, EN/UVLO 1,2 V subindo / 1,1 V descendo, S9)**: divisor a partir da entrada do fusível eletrônico (saída do conversor). 3,3 V: 15,0 kΩ / 10,0 kΩ → 1,2 × 2,5 = 3,0 V para ligar, 2,75 V para desligar. 5,3 V: 30,1 kΩ / 10,0 kΩ → 1,2 × 4,01 = 4,81 V para ligar, 4,41 V para desligar. Puxado para baixo por BAT54 (catodo voltado para quem puxa) a partir de: PGOOD do conversor, CTRL_3V3 ou CTRL_5V3. Modo de desligamento com trava: RETRY_DLY para GND (S9). Levar o EN/UVLO a nível baixo desliga o FET (tD,OFF de 151 a 262 µs na configuração de teste do datasheet) e limpa uma falha travada (S9).
+- **12 V (TPS259474)**: manter o divisor do doc 05 (80,6 kΩ / 10,0 kΩ a partir do 12V_CONV) e a sua ligação de PGOOD; acrescentar um BAT54 a partir do CTRL_12. Puxar o EN/UVLO abaixo de 0,74 V dá o desligamento completo e limpa a trava da versão L (S11). Corrente do nó ≈ 12,6 V / 80,6 kΩ = 156 µA, então o nó fica em ≈ 0,25 a 0,32 V quando puxado (VF do BAT54 ≤ 320 mV a 1 mA, S23). Isso fica abaixo de 0,74 V ✓. Recomendo a versão **L** (trava), porque é o sequenciador que decide sobre os religamentos. A versão A do doc 05 também funciona, porque o CTRL_12 a mantém desligada.
+- **24 V (TPS26600)**: SHDN via BAT54 a partir do CTRL_24. O limiar descendente do SHDN é de 0,55 a 0,94 V; o pull-down precisa absorver 10 µA em 0,4 V; o pino tem cerca de 400 kΩ para um trilho interno de 2 a 3,4 V (S10). Nó quando puxado ≈ 0,2 V ✓. Alternar o SHDN rearma um TPS26600 travado (S10). Manter a escolha de MODE do doc 05; com o CTRL_24 baixo depois de qualquer falha, o religamento automático dele não consegue reenergizar o motor por conta própria.
 
-ITIMER of the TPS25982: footprint, default open (fastest response, S9); fit a capacitor only if load steps cause nuisance trips.
+ITIMER do TPS25982: footprint, aberto por padrão (resposta mais rápida, S9); montar um capacitor só se degraus de carga causarem disparos indevidos.
 
-### 3.7 Current limits (to be re-set once real currents are measured, R-PROT-04 asks for 120-140 % of the ceiling)
+### 3.7 Limites de corrente (a reajustar quando as correntes reais forem medidas; o R-PROT-04 pede 120 a 140 % do teto)
 
-| Rail | Formula (VERIFIED source) | Value | Limit | Fast trip |
+| Trilho | Fórmula (fonte VERIFICADA) | Valor | Limite | Disparo rápido |
 |---|---|---|---|---|
-| 3.3 V, 5.3 V | R_ILIM(Ω) = 1460 / (I − 0.11), 82-1650 Ω (S9) | 121 Ω | 1460/121 + 0.11 = **12.2 A** (122 % of 10 A) | 2.1 × 12.2 = 25.6 A, < 400 ns (S9) |
-| 12 V | R(Ω) = 3334 / I (S11) | 1.37 kΩ (doc 05 may use another) | 3334/1370 = **2.43 A** (122 % of 2 A); raise to the measured motor-start peak | ≈ 2 × ILIM (S11) |
-| 24 V | I = 12 / R(kΩ) (S10) | 10.0 kΩ (doc 05 uses 1.2 A) | **1.2 A** | 1.87 × I + 15 mA, 250 ns (S10) |
-| Bus (U1) | I = 18 / R(kΩ), 3-30 kΩ (S8) | 3.0 kΩ | **6.0 A** (TPS26631 allows 2 × 6 A for ≈ 25.5 ms, then 6 A, then the fault response after ≈ 162 ms) | — |
+| 3,3 V, 5,3 V | R_ILIM(Ω) = 1460 / (I − 0,11), 82 a 1650 Ω (S9) | 121 Ω | 1460/121 + 0,11 = **12,2 A** (122 % de 10 A) | 2,1 × 12,2 = 25,6 A, < 400 ns (S9) |
+| 12 V | R(Ω) = 3334 / I (S11) | 1,37 kΩ (o doc 05 pode usar outro) | 3334/1370 = **2,43 A** (122 % de 2 A); subir até o pico medido de partida do motor | ≈ 2 × ILIM (S11) |
+| 24 V | I = 12 / R(kΩ) (S10) | 10,0 kΩ (o doc 05 usa 1,2 A) | **1,2 A** | 1,87 × I + 15 mA, 250 ns (S10) |
+| Barramento (U1) | I = 18 / R(kΩ), 3 a 30 kΩ (S8) | 3,0 kΩ | **6,0 A** (o TPS26631 permite 2 × 6 A por ≈ 25,5 ms, depois 6 A, depois a resposta de falha após ≈ 162 ms) | — |
 
-Bus check (INFERENCE): 117 W ceiling / 0.88 / 24 V = 5.5 A, inside 6 A but tight. The real load is expected to be much lower (doc 02). If it is not, use a 48 V-class hot-swap controller instead (not researched here).
+Conferência do barramento (DEDUÇÃO): teto de 117 W / 0,88 / 24 V = 5,5 A, dentro de 6 A, mas apertado. A carga real deve ser bem menor (doc 02). Se não for, usar em vez disso um controlador hot-swap da classe de 48 V (não pesquisado aqui).
 
 ---
 
-## 4. Power-good and reset assistance
+## 4. Power-good e auxílio de reset
 
-### 4.1 Options evaluated
+### 4.1 Opções avaliadas
 
-| Option | Effect | Pros | Cons | Decision |
+| Opção | Efeito | Prós | Contras | Decisão |
 |---|---|---|---|---|
-| (a) Hold all rails off until the bus is stable, then ramp cleanly | The scanner always sees a fast (≈ 5 ms), monotonic ramp from 0 V, never a 50 ms ramp or a chattering bus | Needs no connection to the scanner; addresses ramp-shape and minimum-load causes [P07 §7] | Cannot help if the board's own reset generator is faulty | **Fitted** (U3 + eFuse ramps) |
-| (b) Delayed global enable | Same as (a), with a fixed delay after bus valid; also a manual RESTART that enforces off ≥ 1.03 s | Gives the board a controlled power cycle on demand instead of re-plugging J18 | Delay ≥ 1 s conflicts slightly with R-RAMP-04 | **Fitted** (U3 CT, S1) |
-| (c) Open-drain PWR_OK / reset output on a spare header | Lets the owner hold the board's reset network until PG + 223 ms | Covers a weak on-board reset generator | Injection point unknown (IC57/IC12/IC73/CPLD candidates [L05 §4]); a wrong connection can stop a working board | **Footprint, not connected by default** (J_RST) |
+| (a) Manter todos os trilhos desligados até o barramento estabilizar e então subir de forma limpa | O scanner sempre vê uma rampa rápida (≈ 5 ms) e monotônica a partir de 0 V, nunca uma rampa de 50 ms nem um barramento oscilante | Não precisa de ligação com o scanner; trata as causas de forma de rampa e de carga mínima [P07 §7] | Não ajuda se o gerador de reset da própria placa estiver com defeito | **Montado** (U3 + rampas dos fusíveis eletrônicos) |
+| (b) Enable global com atraso | Igual a (a), com um atraso fixo após barramento válido; mais um REINICIAR manual que impõe desligado ≥ 1,03 s | Dá à placa um ciclo de energia controlado sob demanda, em vez de reconectar o J18 | Atraso ≥ 1 s conflita um pouco com o R-RAMP-04 | **Montado** (CT do U3, S1) |
+| (c) Saída PWR_OK / reset em dreno aberto num conector reserva | Permite ao dono manter a rede de reset da placa até PG + 223 ms | Cobre um gerador de reset fraco na placa | Ponto de injeção desconhecido (candidatos IC57/IC12/IC73/CPLD [L05 §4]); uma ligação errada pode parar uma placa que funciona | **Footprint, não ligado por padrão** (J_RST) |
 
-### 4.2 U3: bus monitor and restart timer (TPS3808G01DBVR, S7)
+### 4.2 U3: monitor do barramento e temporizador de religamento (TPS3808G01DBVR, S7)
 
-- Supply VAUX. SENSE threshold 0.405 V (±2 % range), internal hysteresis listed as 1.5 % / 3 %. RESET is open-drain, valid down to VDD = 0.8 V. MR# is active low with a 90 kΩ internal pull-up and 150 ns MR-to-RESET delay. Delay t_D = C_T(nF)/175 + 0.5 ms, up to 10 s. Abs max 7 V on SENSE/RESET/MR. All VERIFIED, S7.
-- Divider with added hysteresis (INFERENCE arithmetic): R1 = 536 kΩ (VBUS_P to SENSE), R2 = 10.0 kΩ (SENSE to GND), R_H = 1.18 MΩ (RUN to SENSE), 10 nF on SENSE (≈ 98 µs filter against motor spikes).
-  - RUN low (off state), rising trip: V_r = 0.405 + R1 × (0.405/R2 + 0.405/R_H) = 0.405 + 536k × (40.5 µA + 0.343 µA) = **22.30 V**.
-  - RUN high (3.3 V), falling trip: V_f = 0.405 + R1 × (0.405/R2 − (3.3 − 0.405)/R_H) = 0.405 + 536k × (40.5 − 2.453) µA = **20.80 V**. With the internal 1.5 % hysteresis on V_IT, about **20.5 V**.
-  - SENSE at a 53 V TVS clamp: 53 × 10/546 = 0.97 V < 7 V ✓.
-- C_T = 180 nF X7R → t_D = 180/175 + 0.5 ms = **1.029 s** (the datasheet table gives the same pair). With 10 % X7R and the internal current-source spread, expect roughly 0.85-1.25 s (UNVERIFIED spread of the source).
-- MR# is pulled low (BAT54 wired-OR) by: Q# of L_OV, L_PWR, L_OT; S1 RESTART. Low level ≈ 0.25 V (Q# ≈ 0 V plus BAT54 at about 37 µA) < 0.3 × 3.3 V = 0.99 V ✓.
-- RUN (RESET, 10 kΩ to VAUX) drives ADM1186 UP and DOWN, U5 MR#, R_H, and the gate of the "RUN" LED FET.
+- Alimentação pelo VAUX. Limiar do SENSE de 0,405 V (faixa de ±2 %), histerese interna listada como 1,5 % / 3 %. RESET em dreno aberto, válido até VDD = 0,8 V. MR# ativo baixo, com pull-up interno de 90 kΩ e atraso de 150 ns de MR para RESET. Atraso t_D = C_T(nF)/175 + 0,5 ms, até 10 s. Máx. absoluto de 7 V em SENSE/RESET/MR. Tudo VERIFICADO, S7.
+- Divisor com histerese acrescentada (aritmética por DEDUÇÃO): R1 = 536 kΩ (VBUS_P para SENSE), R2 = 10,0 kΩ (SENSE para GND), R_H = 1,18 MΩ (RUN para SENSE), 10 nF no SENSE (filtro de ≈ 98 µs contra picos do motor).
+  - RUN baixo (estado desligado), disparo subindo: V_r = 0,405 + R1 × (0,405/R2 + 0,405/R_H) = 0,405 + 536k × (40,5 µA + 0,343 µA) = **22,30 V**.
+  - RUN alto (3,3 V), disparo descendo: V_f = 0,405 + R1 × (0,405/R2 − (3,3 − 0,405)/R_H) = 0,405 + 536k × (40,5 − 2,453) µA = **20,80 V**. Com a histerese interna de 1,5 % em V_IT, cerca de **20,5 V**.
+  - SENSE com o barramento no grampo de 53 V do TVS: 53 × 10/546 = 0,97 V < 7 V ✓.
+- C_T = 180 nF X7R → t_D = 180/175 + 0,5 ms = **1,029 s** (a tabela do datasheet dá o mesmo par). Com X7R de 10 % e a dispersão da fonte de corrente interna, esperar algo como 0,85 a 1,25 s (dispersão da fonte NÃO VERIFICADA).
+- O MR# é puxado para baixo (OU por fio com BAT54) por: Q# da L_OV, L_PWR, L_OT; S1 REINICIAR. Nível baixo ≈ 0,25 V (Q# ≈ 0 V mais o BAT54 a cerca de 37 µA) < 0,3 × 3,3 V = 0,99 V ✓.
+- O RUN (RESET, 10 kΩ para VAUX) aciona UP e DOWN do ADM1186, o MR# do U5, o R_H e o portão do FET do LED "RUN".
 
-### 4.3 U5: power-good delay (TPS3808G01DBVR, S7)
+### 4.3 U5: atraso de power-good (TPS3808G01DBVR, S7)
 
-- SENSE ← ADM1186 PWRGD (3.3 V when good, 0 V when not; threshold 0.405 V). MR# ← RUN. C_T = 39 nF → t_D = 39/175 + 0.5 ms = **223 ms** (inside ATX's 100-500 ms and R-PG-01's 200 ms default; BOM 22 nF → 126 ms, 82 nF → 469 ms).
-- nPOK (RESET) asserts low within about 150 ns of RUN falling (MR path, S7). On bus UV it is the first thing to change, 1 ms before the 24 V eFuse opens and 4 ms before the logic rails open (R-ACL-02, R-PG-02). INFERENCE.
-- A rail dropping below its UV threshold reaches PWRGD through the ADM1186 glitch filter (µs) and then U5 SENSE. The total is expected to be tens of µs, within R-PG-02's 50 µs. UNVERIFIED: the TPS3808 SENSE-to-RESET delay was not extracted.
-- nPOK net: 100 kΩ pull-up to VAUX → PWR_OK LED FET; monitor header PG through 1 kΩ (R-MON-04); J_RST options below.
+- SENSE ← PWRGD do ADM1186 (3,3 V quando bom, 0 V quando não; limiar de 0,405 V). MR# ← RUN. C_T = 39 nF → t_D = 39/175 + 0,5 ms = **223 ms** (dentro dos 100 a 500 ms do ATX e do padrão de 200 ms do R-PG-01; no BOM, 22 nF → 126 ms, 82 nF → 469 ms).
+- O nPOK (RESET) vai a nível baixo cerca de 150 ns depois da queda do RUN (caminho do MR, S7). No UV do barramento, é a primeira coisa a mudar, 1 ms antes de o fusível eletrônico do 24 V abrir e 4 ms antes de os trilhos lógicos abrirem (R-ACL-02, R-PG-02). DEDUÇÃO.
+- Um trilho que cai abaixo do seu limiar de UV chega ao PWRGD pelo filtro de pulsos espúrios do ADM1186 (µs) e depois ao SENSE do U5. Espera-se um total de dezenas de µs, dentro dos 50 µs do R-PG-02. NÃO VERIFICADO: o atraso de SENSE para RESET do TPS3808 não foi extraído.
+- Rede nPOK: pull-up de 100 kΩ para VAUX → FET do LED PWR_OK; PG do conector de monitoração por 1 kΩ (R-MON-04); opções do J_RST abaixo.
 
-### 4.4 J_RST: optional reset outputs (default **not connected**: links open, header unpopulated)
+### 4.4 J_RST: saídas de reset opcionais (padrão **não ligado**: pontes abertas, conector não montado)
 
-| Output | Circuit | Polarity | Intended target |
+| Saída | Circuito | Polaridade | Alvo pretendido |
 |---|---|---|---|
-| nPWR_OK_OD | U5 RESET → 0 Ω link → 100 Ω → J_RST-1. Pull-up on the **scanner side** only (≤ 6.5 V; ≥ 2.2 kΩ to 5 V keeps the current ≤ 2.3 mA, under the ±5 mA pin rating, S7) | Low = power not OK, high-Z = OK | MR# input of the board's supervisor if it has one; or an active-low reset-capacitor node of an RC/Schmitt reset |
-| RESET_HOLD_H | AO3400A, gate = nPOK, drain = node with 1 kΩ pull-up to **5V3_OUT**, then 100 Ω → J_RST-3 | High (≈ 5.3 V) = hold in reset, low = run. Rise ≈ 1 kΩ × 100 pF = 0.1 µs; fall through the FET | Only for an active-high reset net that has **no other push-pull driver** (R-PG-03 form a) |
-| GND | J_RST-2 | — | Short, twisted with the signal |
+| nPWR_OK_OD | RESET do U5 → ponte de 0 Ω → 100 Ω → J_RST-1. Pull-up só do **lado do scanner** (≤ 6,5 V; ≥ 2,2 kΩ para 5 V mantém a corrente ≤ 2,3 mA, abaixo da especificação de ±5 mA do pino, S7) | Baixo = alimentação não OK, alta impedância = OK | Entrada MR# do supervisor da placa, se houver; ou um nó de capacitor de reset ativo baixo de um reset RC/Schmitt |
+| RESET_HOLD_H | AO3400A, portão = nPOK, dreno = nó com pull-up de 1 kΩ para **5V3_OUT**, depois 100 Ω → J_RST-3 | Alto (≈ 5,3 V) = manter em reset, baixo = funcionar. Subida ≈ 1 kΩ × 100 pF = 0,1 µs; descida pelo FET | Só para uma rede de reset ativa alta que **não tenha outro driver push-pull** (R-PG-03, forma a) |
+| GND | J_RST-2 | — | Curto, trançado com o sinal |
 
-AO3400A: VGS(th) 0.65-1.45 V, RDS(on) ≤ 48 mΩ at 2.5 V (S24), so a 3.3 V gate drive is enough (INFERENCE). The high level follows the CPU's own 5.3 V rail, so it can never exceed CPU VCC + 0.5 V (INFERENCE).
+AO3400A: VGS(th) de 0,65 a 1,45 V, RDS(on) ≤ 48 mΩ a 2,5 V (S24), então um acionamento de portão de 3,3 V basta (DEDUÇÃO). O nível alto acompanha o próprio trilho de 5,3 V da CPU, então nunca pode passar de VCC da CPU + 0,5 V (DEDUÇÃO).
 
-**Warnings (must be printed on the silkscreen next to J_RST and kept in the manual; INFERENCE from [L05 §2, §4]):**
-1. **Do not wire anything to the 386EX RESET pin 110 directly while the on-board reset driver is fitted.** RESET is active HIGH. Pulling it LOW with nPWR_OK_OD *releases* reset, the opposite of the intent. Driving it HIGH with RESET_HOLD_H fights the on-board push-pull driver: through 1 kΩ + 100 Ω neither side wins cleanly, so the result is an undefined level on a pin without a noise filter.
-2. Identify the reset generator first (continuity from pin 110 to IC57/IC12/IC73/CPLD, [L05 §4]). Then wire nPWR_OK_OD to its MR# (if present) or its active-low sense/timing node.
-3. The CPU pins are on a 0.635 mm pitch; a slipped probe can short pin 110 to pin 111 [L05 §4]. Solder to a via or resistor pad on the net, never to the pin.
-4. Common ground only through J_RST-2 and the main harness; keep the lead ≤ 30 cm and twisted.
-5. Test the output on the bench into a 4.7 kΩ / 100 pF dummy before it ever touches the scanner (doc 09).
-6. Expectation: with clean ramps (option a) the board's own reset may be enough, and J_RST may never be used (R-PG-05).
+**Avisos (devem ser impressos na serigrafia ao lado do J_RST e mantidos no manual; DEDUÇÃO a partir de [L05 §2, §4]):**
+1. **Não ligar nada diretamente ao pino 110 (RESET) do 386EX enquanto o driver de reset da placa estiver montado.** O RESET é ativo ALTO. Puxá-lo para BAIXO com o nPWR_OK_OD *solta* o reset, o contrário da intenção. Acioná-lo em nível ALTO com o RESET_HOLD_H briga com o driver push-pull da placa: através de 1 kΩ + 100 Ω nenhum lado vence de forma limpa, e o resultado é um nível indefinido num pino sem filtro de ruído.
+2. Identificar primeiro o gerador de reset (continuidade do pino 110 até IC57/IC12/IC73/CPLD, [L05 §4]). Depois ligar o nPWR_OK_OD ao MR# dele (se houver) ou ao seu nó de sensoriamento/temporização ativo baixo.
+3. Os pinos da CPU têm passo de 0,635 mm; uma ponta de prova que escorrega pode curto-circuitar o pino 110 com o pino 111 [L05 §4]. Soldar numa via ou num pad de resistor da rede, nunca no pino.
+4. Terra comum só pelo J_RST-2 e pelo chicote principal; manter o cabo ≤ 30 cm e trançado.
+5. Testar a saída na bancada numa carga de teste de 4,7 kΩ / 100 pF antes que ela toque o scanner (doc 09).
+6. Expectativa: com rampas limpas (opção a), o reset da própria placa pode bastar, e o J_RST pode nunca ser usado (R-PG-05).
 
 ---
 
-## 5. Brown-out, AC loss and the power-cycle timer
+## 5. Brown-out, perda de rede e o temporizador de ciclo de energia
 
-### 5.1 Sequence on bus droop (default links; INFERENCE)
+### 5.1 Sequência na queda do barramento (pontes padrão; DEDUÇÃO)
 
-| t | Event |
+| t | Evento |
 |---|---|
-| 0 | VBUS_P falls through 20.5-20.8 V → U3 RUN low → nPOK low (≤ 150 ns) → ADM1186 DOWN falling edge |
-| 1 ms | DLY4 → 24 V eFuse off (motor load shed); 24 V discharge FET on |
-| 2-3 ms | OUT3, OUT2 off (no load in the default set-up) |
-| 4 ms | OUT1 off → 3.3, 5.3, 12 V eFuses open together; discharge FETs on; SS34 keeps V5.3 ≥ V3.3 − VF while they fall |
-| ≈ 11 ms | 5.3 V below 10 % with the 4.7 mF placeholder (section 5.3); 3.3 V below 10 % at ≈ 8 ms |
-| bus back > 22.3 V | U3 timer starts; RUN rises 1.03 s later if nothing is latched |
+| 0 | VBUS_P cai abaixo de 20,5 a 20,8 V → RUN do U3 baixo → nPOK baixo (≤ 150 ns) → borda de descida no DOWN do ADM1186 |
+| 1 ms | DLY4 → fusível eletrônico do 24 V desliga (retira a carga do motor); FET de descarga do 24 V liga |
+| 2 a 3 ms | OUT3, OUT2 desligam (sem carga na configuração padrão) |
+| 4 ms | OUT1 desliga → os fusíveis eletrônicos de 3,3, 5,3 e 12 V abrem juntos; FETs de descarga ligam; o SS34 mantém V5,3 ≥ V3,3 − VF enquanto eles caem |
+| ≈ 11 ms | 5,3 V abaixo de 10 % com os 4,7 mF de referência (seção 5.3); 3,3 V abaixo de 10 % em ≈ 8 ms |
+| barramento de volta > 22,3 V | O temporizador do U3 começa; o RUN sobe 1,03 s depois, se nada estiver travado |
 
-If the bus collapses faster than this, a rail drops below UV before it was switched off. The ADM1186 then faults and opens all eFuses at once (VERIFIED behaviour, S2): still a defined, fast shutdown. If VAUX survives, the PWR LED is latched (nuisance). If VAUX dies, the power-on clear resets the latches (section 6.5).
+Se o barramento cair mais rápido que isso, um trilho cai abaixo do UV antes de ser desligado. O ADM1186 entra então em falha e abre todos os fusíveis eletrônicos de uma vez (comportamento VERIFICADO, S2): ainda assim, um desligamento definido e rápido. Se o VAUX sobreviver, o LED PWR fica travado (incômodo). Se o VAUX morrer, o apagamento na energização limpa as travas (seção 6.5).
 
-BOM option "all together" (R-ACL-02 literal): fit link JP_DOWNFAULT (RUN-low → FAULT through an AO3400A inverter). Every brown-out then becomes an immediate all-off, but the PWR LED latches each time unless L_PWR's PRE# link is also opened. Default: ordered (24 V first), as asked in the task.
+Opção de BOM "todos juntos" (R-ACL-02 ao pé da letra): montar a ponte JP_DOWNFAULT (RUN baixo → FAULT por um inversor AO3400A). Todo brown-out passa então a ser um desligamento total imediato, mas o LED PWR trava a cada vez, a menos que a ponte do PRE# da L_PWR também seja aberta. Padrão: ordenado (24 V primeiro), como pedido na tarefa.
 
-### 5.2 Hold-up arithmetic (INFERENCE)
+### 5.2 Aritmética de hold-up (DEDUÇÃO)
 
-Energy needed for the 4 ms sequence at the provisional ceiling (117 W out, η = 0.88):
-- 0-1 ms: 117/0.88 = 133 W → 133 mJ
-- 1-4 ms: (117 − 7.2)/0.88 = 124.8 W × 3 ms = 374 mJ
-- Total ≈ 0.507 J.
+Energia necessária para a sequência de 4 ms no teto provisório (117 W na saída, η = 0,88):
+- 0 a 1 ms: 117/0,88 = 133 W → 133 mJ
+- 1 a 4 ms: (117 − 7,2)/0,88 = 124,8 W × 3 ms = 374 mJ
+- Total ≈ 0,507 J.
 
-Usable window on C_BULK from 20.6 V (warning) to 16.0 V (converter UVLO, the requirement from §3.2): ΔE/C = ½ (20.6² − 16.0²) = ½ (424.4 − 256) = 84.2 J/F.
-- C needed at the ceiling: 0.507 / 84.2 = 6.0 mF.
-- Chosen C_BULK = 4 × 1000 µF / 35 V low-ESR, 105 °C (4.0 mF) → 0.337 J → covers up to 0.337 J / 4 ms = 84 W input (≈ 74 W output) during the sequence. The realistic scanner load is expected to be well below that (doc 02). Above it, the ADM1186 all-off fallback applies.
-- Inrush into 4 mF through U1 (dVdT gain 25, 2 µA, S8): SR = 25 × 2 µA / 220 nF = 227 V/s → 24 V in 106 ms, I = 4 mF × 227 V/s = 0.91 A. Check: the datasheet example of 22 nF → 2.3 V/ms (19.2 V in 8.35 ms) matches the formula. U1's FET dissipation during this ramp (≈ 11 W average for 0.1 s) must be checked against the TPS2663 thermal/SOA data (UNVERIFIED).
-- Hold-up for R-ACL-01 (16 ms) comes from the AC-DC unit itself (doc 02). This layer only covers the collapse after it.
+Janela utilizável no C_BULK de 20,6 V (aviso) até 16,0 V (UVLO do conversor, o requisito do §3.2): ΔE/C = ½ (20,6² − 16,0²) = ½ (424,4 − 256) = 84,2 J/F.
+- C necessário no teto: 0,507 / 84,2 = 6,0 mF.
+- C_BULK escolhido = 4 × 1000 µF / 35 V baixa ESR, 105 °C (4,0 mF) → 0,337 J → cobre até 0,337 J / 4 ms = 84 W de entrada (≈ 74 W de saída) durante a sequência. A carga realista do scanner deve ficar bem abaixo disso (doc 02). Acima disso, vale o recurso de desligamento total do ADM1186.
+- Inrush em 4 mF pelo U1 (ganho do dVdT de 25, 2 µA, S8): SR = 25 × 2 µA / 220 nF = 227 V/s → 24 V em 106 ms, I = 4 mF × 227 V/s = 0,91 A. Conferência: o exemplo do datasheet de 22 nF → 2,3 V/ms (19,2 V em 8,35 ms) bate com a fórmula. A dissipação do FET do U1 durante essa rampa (≈ 11 W de média por 0,1 s) precisa ser conferida com os dados térmicos/SOA do TPS2663 (NÃO VERIFICADO).
+- O hold-up do R-ACL-01 (16 ms) vem da própria unidade AC-DC (doc 02). Esta camada só cobre o colapso depois dele.
 
-### 5.3 Active discharge (R-RAMP-06) and the deviation from R-ACL-02's 1 ms
+### 5.3 Descarga ativa (R-RAMP-06) e o desvio em relação ao 1 ms do R-ACL-02
 
-Per rail: inverter AO3400A (gate = CTRL_x, drain pulled up 100 kΩ to VAUX) drives discharge FET Q_DIS (AO3400A for 3.3/5.3/12 V; 2N7002 for 24 V) in series with R_DIS from the rail (load side of the eFuse) to GND. When the rail is enabled, Q_DIS is off. Placeholder load capacitances from R-RAMP-05.
+Por trilho: um inversor AO3400A (portão = CTRL_x, dreno com pull-up de 100 kΩ para VAUX) aciona o FET de descarga Q_DIS (AO3400A para 3,3/5,3/12 V; 2N7002 para 24 V) em série com R_DIS, do trilho (lado da carga do fusível eletrônico) para GND. Com o trilho habilitado, o Q_DIS fica desligado. Capacitâncias de carga de referência do R-RAMP-05.
 
-| Rail | Q_DIS (VERIFIED source) | R_DIS | Peak I | τ = (R + RDS) × C | t to 10 % = τ ln 10 | t to 0.3 V | Energy ½CV² |
+| Trilho | Q_DIS (fonte VERIFICADA) | R_DIS | I de pico | τ = (R + RDS) × C | t até 10 % = τ ln 10 | t até 0,3 V | Energia ½CV² |
 |---|---|---|---|---|---|---|---|
-| 3.3 V | AO3400A, 30 V, 5.7 A, IDM 30 A (S24) | 0.68 Ω, 2512 | 4.5 A | 0.728 × 4.7 mF = 3.4 ms | 7.9 ms | 8.2 ms | 26 mJ |
-| 5.3 V | AO3400A | 1.0 Ω, 2512 | 5.1 A | 1.048 × 4.7 mF = 4.9 ms | 11.3 ms | 14.2 ms | 66 mJ |
-| 12 V | AO3400A | 4.7 Ω, 2512 | 2.5 A | 4.75 × 1 mF = 4.75 ms | 10.9 ms | 17.5 ms (to 0.3 V) | 72 mJ |
-| 24 V | 2N7002, 60 V, 300 mA, IDM 1.2 A, VGS(th) 1-2.5 V (S25); gate pulled up to 12V_CONV (≈ 12.6 V) instead of VAUX, so it is fully on | 100 Ω, 2512 | 0.24 A (< 300 mA) | 100 × 1.41 mF = 0.141 s | 0.325 s | — | 0.41 J |
+| 3,3 V | AO3400A, 30 V, 5,7 A, IDM 30 A (S24) | 0,68 Ω, 2512 | 4,5 A | 0,728 × 4,7 mF = 3,4 ms | 7,9 ms | 8,2 ms | 26 mJ |
+| 5,3 V | AO3400A | 1,0 Ω, 2512 | 5,1 A | 1,048 × 4,7 mF = 4,9 ms | 11,3 ms | 14,2 ms | 66 mJ |
+| 12 V | AO3400A | 4,7 Ω, 2512 | 2,5 A | 4,75 × 1 mF = 4,75 ms | 10,9 ms | 17,5 ms (até 0,3 V) | 72 mJ |
+| 24 V | 2N7002, 60 V, 300 mA, IDM 1,2 A, VGS(th) de 1 a 2,5 V (S25); portão com pull-up para 12V_CONV (≈ 12,6 V) em vez de VAUX, para ficar totalmente ligado | 100 Ω, 2512 | 0,24 A (< 300 mA) | 100 × 1,41 mF = 0,141 s | 0,325 s | — | 0,41 J |
 
-- AO3400A is not used on 24 V because doc 05's SMBJ26A on that rail clamps at up to 42.1 V (S21 table), above its 30 V rating. INFERENCE.
-- Resistor pulse ratings (2512 thick film, 15 W peak decaying over a few ms) are UNVERIFIED: pick a pulse-rated part and check its single-pulse curve.
-- **R-ACL-02 says no rail may spend more than 1 ms between "in window" and "below 10 %".** With 4.7 mF that needs τ ≤ 0.43 ms, i.e. R ≤ 0.09 Ω and ≈ 57 A peak, which is a crowbar rather than a discharge. Proposal (for the owner of doc 01): relax to ≤ 15 ms. Basis: once the eFuses open, the board's own supervisor sees VCC fall through its threshold and asserts reset within tens of µs [P08 §4]. Nothing can re-apply power until the 1.03 s timer has run, so a 10 ms decay cannot produce a partial restart. The scanner's own load current shortens the decay further. INFERENCE.
+- O AO3400A não é usado no 24 V porque o SMBJ26A do doc 05 nesse trilho grampeia em até 42,1 V (tabela do S21), acima dos seus 30 V nominais. DEDUÇÃO.
+- As especificações de pulso dos resistores (filme espesso 2512, pico de 15 W decaindo em poucos ms) são NÃO VERIFICADAS: escolher uma peça especificada para pulsos e conferir a sua curva de pulso único.
+- **O R-ACL-02 diz que nenhum trilho pode passar mais de 1 ms entre "na janela" e "abaixo de 10 %".** Com 4,7 mF, isso exige τ ≤ 0,43 ms, ou seja, R ≤ 0,09 Ω e ≈ 57 A de pico, o que é um crowbar e não uma descarga. Proposta (para o dono do doc 01): relaxar para ≤ 15 ms. Base: assim que os fusíveis eletrônicos abrem, o supervisor da própria placa vê o VCC cair abaixo do seu limiar e ativa o reset em dezenas de µs [P08 §4]. Nada consegue reaplicar energia antes de o temporizador de 1,03 s terminar, então um decaimento de 10 ms não pode produzir um religamento parcial. A própria corrente de carga do scanner encurta ainda mais o decaimento. DEDUÇÃO.
 
-### 5.4 Minimum off time
+### 5.4 Tempo mínimo desligado
 
-- Every shutdown path ends with RUN low. RUN can rise only after U3's 1.03 s timer, and the timer only starts when (a) the bus is back above 22.3 V, (b) no latch is set and (c) S1 is released.
-- Off time ≥ 1.03 s (nominal; ≥ ≈ 0.85 s worst case with X7R) **from the end of the cause**, and all logic rails are below 0.3 V after ≤ 18 ms. So the scanner always gets a full discharge plus ≈ 1 s at 0 V. Ratio of off time to worst discharge time = 1030 / 18 ≈ 57. INFERENCE.
-- R-RAMP-04 (≤ 1.0 s from bus valid) and R-RAMP-06 (off ≥ 1 s) cannot both hold if the timer starts at bus valid. I chose the reset guarantee (180 nF). BOM 150 nF gives 0.857 s if the owner prefers R-RAMP-04.
-- Optional (DNP): a "rails discharged" comparator that holds MR# until all rails are below 0.3 V. It needs gating with RUN and was left out for simplicity, because the time margin above is 57×.
+- Todo caminho de desligamento termina com o RUN baixo. O RUN só pode subir depois do temporizador de 1,03 s do U3, e o temporizador só começa quando (a) o barramento voltou para acima de 22,3 V, (b) nenhuma trava está ativa e (c) o S1 está solto.
+- Tempo desligado ≥ 1,03 s (nominal; ≥ ≈ 0,85 s no pior caso com X7R) **a partir do fim da causa**, e todos os trilhos lógicos ficam abaixo de 0,3 V em ≤ 18 ms. Então o scanner sempre recebe uma descarga completa mais ≈ 1 s em 0 V. Razão entre tempo desligado e pior tempo de descarga = 1030 / 18 ≈ 57. DEDUÇÃO.
+- O R-RAMP-04 (≤ 1,0 s a partir do barramento válido) e o R-RAMP-06 (desligado ≥ 1 s) não podem valer juntos se o temporizador começa com o barramento válido. Escolhi a garantia de reset (180 nF). No BOM, 150 nF dá 0,857 s, se o dono preferir o R-RAMP-04.
+- Opcional (não montado): um comparador de "trilhos descarregados" que mantém o MR# até todos os trilhos estarem abaixo de 0,3 V. Ele precisa ser condicionado ao RUN e ficou de fora por simplicidade, porque a margem de tempo acima é de 57×.
 
 ---
 
-## 6. Protection
+## 6. Proteção
 
-### 6.1 Input: fuse, TVS, reverse polarity, OV/UV, inrush (U1 and companions)
+### 6.1 Entrada: fusível, TVS, polaridade invertida, OV/UV, inrush (U1 e companhia)
 
-| Ref | Part | Function and values | Basis |
+| Ref. | Peça | Função e valores | Base |
 |---|---|---|---|
-| F1 | SMD fuse, 8 A slow-blow, ≥ 32 V DC (generic) | Last resort if U1 fails short | INFERENCE |
-| D1 | SMBJ33CA (Littelfuse), **bidirectional** | VR 33 V, VBR 36.7-40.6 V, VC 53.3 V at 11.3 A. Bidirectional, so a reverse-connected 24 V bus does not forward-bias it and blow F1 | VERIFIED S21; choice INFERENCE |
-| Q1 | CSD18532Q5B, 60 V, 3.2 mΩ max at 10 V, VGS ±20 V | Reverse-polarity / reverse-current block, source to IN_SYS, drain to IN, gate to B_GATE (clamp 8.3-14 V) | Part VERIFIED S26; topology and 60 V rating for −60 V protection VERIFIED S8 |
-| Q2 | BSS138 (the datasheet's own example) | DRV pull-down of Q1's gate | VERIFIED as the example in S8 |
-| U1 | TPS26631PWPR | 4.5-60 V, 67 V abs; adjustable OVP; 2 × I(OL) pulse support; latch or auto-retry by MODE; FLT, PGOOD; ≈ 31 mΩ | VERIFIED S8 |
-| U1 OVP | 221 kΩ / 10.0 kΩ from IN | 1.2 × 23.1 = **27.7 V** off, 1.122 × 23.1 = 25.9 V back on | Thresholds VERIFIED S8; arithmetic INFERENCE |
-| U1 UVLO | 130 kΩ / 10.0 kΩ from IN | 1.2 × 14 = **16.8 V** on, 1.122 × 14 = 15.7 V off; below the 20.5 V warning, so the orderly shutdown always runs first | same |
-| U1 MODE | GND = auto-retry | Input faults recover by themselves; output faults are latched by this layer's logic | VERIFIED S8 |
-| U1 SHDN | ← BAT54 from L_OV Q# | Latched OV also removes the bus from all converters (R-PROT-03: the input element must open). Latch reset by toggling SHDN (S8). SHDN threshold UNVERIFIED | INFERENCE |
-| U2 | TPS7A1633DGNR from node IN (after Q1, before U1's FET) | 3-60 V in, 62 V abs, 100 mA, 3.3 V fixed, PG with DELAY capacitor. Fed ahead of U1 so VAUX and the latches survive when U1 is shut down by L_OV | VERIFIED S15; placement INFERENCE |
+| F1 | Fusível SMD, 8 A retardado, ≥ 32 V DC (genérico) | Último recurso se o U1 falhar em curto | DEDUÇÃO |
+| D1 | SMBJ33CA (Littelfuse), **bidirecional** | VR 33 V, VBR 36,7 a 40,6 V, VC 53,3 V a 11,3 A. Bidirecional, para que um barramento de 24 V ligado ao contrário não o polarize diretamente e queime o F1 | VERIFICADO S21; escolha por DEDUÇÃO |
+| Q1 | CSD18532Q5B, 60 V, 3,2 mΩ máx. a 10 V, VGS ±20 V | Bloqueio de polaridade invertida / corrente reversa, fonte para IN_SYS, dreno para IN, portão para B_GATE (grampo de 8,3 a 14 V) | Peça VERIFICADA S26; topologia e tensão de 60 V para proteção de −60 V VERIFICADAS S8 |
+| Q2 | BSS138 (o próprio exemplo do datasheet) | Pull-down do DRV no portão do Q1 | VERIFICADO como o exemplo do S8 |
+| U1 | TPS26631PWPR | 4,5 a 60 V, 67 V absoluto; OVP ajustável; suporte a pulsos de 2 × I(OL); trava ou religamento automático pelo MODE; FLT, PGOOD; ≈ 31 mΩ | VERIFICADO S8 |
+| OVP do U1 | 221 kΩ / 10,0 kΩ a partir de IN | 1,2 × 23,1 = **27,7 V** desliga, 1,122 × 23,1 = 25,9 V religa | Limiares VERIFICADOS S8; aritmética por DEDUÇÃO |
+| UVLO do U1 | 130 kΩ / 10,0 kΩ a partir de IN | 1,2 × 14 = **16,8 V** liga, 1,122 × 14 = 15,7 V desliga; abaixo do aviso de 20,5 V, então o desligamento ordenado sempre roda primeiro | idem |
+| MODE do U1 | GND = religamento automático | Falhas de entrada se recuperam sozinhas; falhas de saída são travadas pela lógica desta camada | VERIFICADO S8 |
+| SHDN do U1 | ← BAT54 a partir do Q# da L_OV | A OV travada também retira o barramento de todos os conversores (R-PROT-03: o elemento de entrada precisa abrir). A trava é rearmada alternando o SHDN (S8). Limiar do SHDN NÃO VERIFICADO | DEDUÇÃO |
+| U2 | TPS7A1633DGNR a partir do nó IN (depois do Q1, antes do FET do U1) | Entrada de 3 a 60 V, 62 V absoluto, 100 mA, 3,3 V fixo, PG com capacitor de DELAY. Alimentado antes do U1 para que o VAUX e as travas sobrevivam quando o U1 for desligado pela L_OV | VERIFICADO S15; posicionamento por DEDUÇÃO |
 
-### 6.2 Over-voltage per rail, independent of the converters (R-PROT-01/02)
+### 6.2 Sobretensão por trilho, independente dos conversores (R-PROT-01/02)
 
-Comparator: **TPS3700DDCR** per rail, VDD = VAUX. OUTB (OV) goes low when INB− exceeds 400 mV (396-404 mV), accuracy 1 % over temperature, hysteresis 5.5 mV, tPHL 18 µs typ at 10 mV overdrive. Outputs are open-drain, up to 18 V, 40 mA; INB− recommended 0-6.5 V. VERIFIED S6. INA+ tied to VDD (UV half unused). Sensed on the **converter side** of each eFuse, so a converter fault is identified even after the eFuse has cut off its own OVP.
+Comparador: **TPS3700DDCR** por trilho, VDD = VAUX. A OUTB (OV) vai a nível baixo quando INB− passa de 400 mV (396 a 404 mV), precisão de 1 % na faixa de temperatura, histerese de 5,5 mV, tPHL de 18 µs típ. com sobrecomando de 10 mV. Saídas em dreno aberto, até 18 V, 40 mA; INB− recomendado de 0 a 6,5 V. VERIFICADO S6. INA+ ligado ao VDD (metade de UV sem uso). Medido no **lado do conversor** de cada fusível eletrônico, para que uma falha do conversor seja identificada mesmo depois de o fusível eletrônico ter cortado pelo seu próprio OVP.
 
-V_OV = 0.400 × (1 + R_top/10.0 kΩ). Targets from R-PROT-01.
+V_OV = 0,400 × (1 + R_top/10,0 kΩ). Metas do R-PROT-01.
 
-| Rail | R-PROT-01 range | R_top | Nominal | Spread (±1 % ref + 0.2 %) | Below the load limit? |
+| Trilho | Faixa do R-PROT-01 | R_top | Nominal | Dispersão (referência de ±1 % + 0,2 %) | Abaixo do limite da carga? |
 |---|---|---|---|---|---|
-| 3.3 V | 3.70-3.90 V | 84.5 kΩ | 0.4 × 9.45 = **3.78 V** | 3.73-3.83 V | FPGA VCCIO abs max 4.6 V ✓ |
-| 5.3 V | 5.85-6.10 V | 140 kΩ | 0.4 × 15.0 = **6.00 V** | 5.93-6.07 V | 386EX abs max 6.5 V ✓ |
-| 12 V | 13.8-14.4 V | 340 kΩ | 0.4 × 35.0 = **14.00 V** | 13.83-14.17 V | manual max 13.0 V (latched, so brief) |
-| 24 V | 27.0-28.0 V | 681 kΩ | 0.4 × 69.1 = **27.64 V** | 27.31-27.97 V | — |
+| 3,3 V | 3,70 a 3,90 V | 84,5 kΩ | 0,4 × 9,45 = **3,78 V** | 3,73 a 3,83 V | Máx. absoluto do VCCIO do FPGA 4,6 V ✓ |
+| 5,3 V | 5,85 a 6,10 V | 140 kΩ | 0,4 × 15,0 = **6,00 V** | 5,93 a 6,07 V | Máx. absoluto do 386EX 6,5 V ✓ |
+| 12 V | 13,8 a 14,4 V | 340 kΩ | 0,4 × 35,0 = **14,00 V** | 13,83 a 14,17 V | máximo do manual 13,0 V (com trava, então breve) |
+| 24 V | 27,0 a 28,0 V | 681 kΩ | 0,4 × 69,1 = **27,64 V** | 27,31 a 27,97 V | — |
 
-- 1 nF on each INB− (Thevenin ≈ 9-10 kΩ → ≈ 9 µs) plus the 18 µs comparator delay gives the ≥ 20 µs filter of R-PROT-02. INFERENCE.
-- OUTB of all four → net OV_N (10 kΩ to VAUX) → PRE# of L_OV.
-- L_OV set → Q# low → (BAT54 each) ADM1186 FAULT (all eFuses open), U3 MR# (no restart), the RUN/EN node of each converter (converters stop), U1 SHDN (bus removed). L_OV Q high → OV-commanded crowbar trigger (6.3). All rails go off together, as R-PROT-02 requires.
-- Second, built-in level: TPS259822 cuts at 3.7 V in 1.5 µs; TPS259823 at 7.6 V in 5 µs (S9); TPS259474 OVLO per doc 05 (14.4 V, 1.2 µs, S11); TPS26600 adjustable OV cut-off per doc 05 (26.6 V, S10). The 7.6 V level of TPS259823 is above the 386EX's 6.5 V abs max, which is why the TPS3700 and the crowbar are needed on 5.3 V. INFERENCE.
+- 1 nF em cada INB− (Thévenin ≈ 9 a 10 kΩ → ≈ 9 µs) mais o atraso de 18 µs do comparador dá o filtro de ≥ 20 µs do R-PROT-02. DEDUÇÃO.
+- OUTB dos quatro → rede OV_N (10 kΩ para VAUX) → PRE# da L_OV.
+- L_OV ativada → Q# baixo → (um BAT54 cada) FAULT do ADM1186 (todos os fusíveis eletrônicos abrem), MR# do U3 (sem religamento), o nó RUN/EN de cada conversor (os conversores param), SHDN do U1 (barramento retirado). Q da L_OV alto → disparo do crowbar comandado pela OV (6.3). Todos os trilhos desligam juntos, como o R-PROT-02 exige.
+- Segundo nível, embutido: o TPS259822 corta em 3,7 V em 1,5 µs; o TPS259823 em 7,6 V em 5 µs (S9); o TPS259474 tem OVLO conforme o doc 05 (14,4 V, 1,2 µs, S11); o TPS26600 tem corte de OV ajustável conforme o doc 05 (26,6 V, S10). O nível de 7,6 V do TPS259823 fica acima do máximo absoluto de 6,5 V do 386EX, e é por isso que o TPS3700 e o crowbar são necessários no 5,3 V. DEDUÇÃO.
 
-### 6.3 Crowbar on 3.3 V and 5.3 V (R-PROT-03), load side
+### 6.3 Crowbar no 3,3 V e no 5,3 V (R-PROT-03), lado da carga
 
-Per rail: SCR **TS820-600B** (ST, DPAK, 8 A RMS, sensitive gate) from the rail to GND. ST's selection guide lists TS820 at 8 A, ITSM 70 A, IGT 0.2 mA, dV/dt 5 V/µs, Tj 125 °C; the product page confirms TS820-600B as active in DPAK. VERIFIED S19 (selection-guide excerpt and product page; the full datasheet was not opened, so VTM, IH and the RGK condition for dV/dt are UNVERIFIED).
+Por trilho: SCR **TS820-600B** (ST, DPAK, 8 A RMS, portão sensível) do trilho para GND. O guia de seleção da ST lista o TS820 com 8 A, ITSM de 70 A, IGT de 0,2 mA, dV/dt de 5 V/µs, Tj de 125 °C; a página de produto confirma o TS820-600B como ativo em DPAK. VERIFICADO S19 (trecho do guia de seleção e página de produto; o datasheet completo não foi aberto, então VTM, IH e a condição de RGK para o dV/dt são NÃO VERIFICADOS).
 
-Two triggers, diode-ORed into the gate (INFERENCE design):
-1. **Independent analogue trigger** (needs no logic and no VAUX): TL431BIDBZR (Vref 2.495 V, B grade 2.483-2.507 V, VKA ≤ 36 V, IKA 1-100 mA, Iref ≤ 4 µA; S16). The TL431 cathode pulls the base of an MMBT3906LT1G PNP (VCEO 40 V, IC 200 mA, hFE 100-300 at 10 mA; S18) through R_B = 680 Ω; R_BE = 10 kΩ. Collector → 100 Ω → SCR gate; R_GK = 1 kΩ gate to cathode. 10 nF from the TL431 REF pin to GND (≈ 39-60 µs delay against spikes, as the crowbar literature recommends [P14 §4.1]).
-   - 3.3 V: R_top 6.49 kΩ, R_bot 10.0 kΩ → 2.495 × 1.649 = **4.11 V** (4.09-4.13 V): above the 3.83 V OV maximum, below 4.6 V ✓. Base drive at trip: (4.11 − 0.75 − 2.5)/680 = 1.26 mA; gate drive (4.11 − 0.2 − 0.8)/100 ≈ 31 mA ≫ IGT 0.2 mA ✓.
-   - 5.3 V: R_top 15.4 kΩ → 2.495 × 2.54 = **6.34 V** (6.31-6.37 V): above the 6.07 V OV maximum, below 6.5 V ✓. Base drive (6.34 − 0.75 − 2.5)/680 = 4.5 mA ✓.
-   - Iref error: 4 µA × 6.49 kΩ = 26 mV at the rail (worst case), small. TL431 VKA in normal operation = rail voltage ≤ 36 V ✓.
-2. **OV-commanded trigger** (fulfils "clamp within 10 µs of OV detection"): L_OV Q (3.3 V) → BAT54 → 1.0 kΩ → each SCR gate; (3.3 − 0.3 − 0.8)/1 kΩ = 2.2 mA ≫ 0.2 mA. Fitted by default; open the 0 Ω link if crowbar firing on every OV proves a nuisance.
+Dois disparos, em OU por diodo no portão (projeto por DEDUÇÃO):
+1. **Disparo analógico independente** (não precisa de lógica nem de VAUX): TL431BIDBZR (Vref de 2,495 V, grau B de 2,483 a 2,507 V, VKA ≤ 36 V, IKA de 1 a 100 mA, Iref ≤ 4 µA; S16). O catodo do TL431 puxa a base de um PNP MMBT3906LT1G (VCEO 40 V, IC 200 mA, hFE de 100 a 300 a 10 mA; S18) através de R_B = 680 Ω; R_BE = 10 kΩ. Coletor → 100 Ω → portão do SCR; R_GK = 1 kΩ do portão ao catodo. 10 nF do pino REF do TL431 para GND (atraso de ≈ 39 a 60 µs contra picos, como a literatura de crowbar recomenda [P14 §4.1]).
+   - 3,3 V: R_top 6,49 kΩ, R_bot 10,0 kΩ → 2,495 × 1,649 = **4,11 V** (4,09 a 4,13 V): acima do máximo de OV de 3,83 V, abaixo de 4,6 V ✓. Corrente de base no disparo: (4,11 − 0,75 − 2,5)/680 = 1,26 mA; corrente de portão (4,11 − 0,2 − 0,8)/100 ≈ 31 mA ≫ IGT de 0,2 mA ✓.
+   - 5,3 V: R_top 15,4 kΩ → 2,495 × 2,54 = **6,34 V** (6,31 a 6,37 V): acima do máximo de OV de 6,07 V, abaixo de 6,5 V ✓. Corrente de base (6,34 − 0,75 − 2,5)/680 = 4,5 mA ✓.
+   - Erro de Iref: 4 µA × 6,49 kΩ = 26 mV no trilho (pior caso), pequeno. VKA do TL431 em operação normal = tensão do trilho ≤ 36 V ✓.
+2. **Disparo comandado pela OV** (atende a "grampear em até 10 µs após a detecção de OV"): Q da L_OV (3,3 V) → BAT54 → 1,0 kΩ → portão de cada SCR; (3,3 − 0,3 − 0,8)/1 kΩ = 2,2 mA ≫ 0,2 mA. Montado por padrão; abrir a ponte de 0 Ω se o crowbar disparando a cada OV se mostrar um incômodo.
 
-What happens when it fires (INFERENCE): the rail's load-side capacitance dumps into the SCR (energy ½CV² = ½ × 4.7 mF × 4.11² = 40 mJ on 3.3 V). The rail eFuse fast-trips (25.6 A, < 400 ns), current falls below IH, and the SCR turns off. If the eFuse itself has failed short, the converter's current limit feeds the SCR. If the converter's high side has failed short, bus current is limited by U1 (6 A, 12 A for 25 ms) and then removed by U1 SHDN from L_OV. 6 A RMS is within 8 A ✓. The ADM1186 also sees UV and opens everything. Pulse I²t of the TS820 against the capacitor dump: UNVERIFIED.
+O que acontece quando ele dispara (DEDUÇÃO): a capacitância do lado da carga do trilho descarrega no SCR (energia ½CV² = ½ × 4,7 mF × 4,11² = 40 mJ no 3,3 V). O fusível eletrônico do trilho faz o disparo rápido (25,6 A, < 400 ns), a corrente cai abaixo de IH e o SCR desliga. Se o próprio fusível eletrônico tiver falhado em curto, o limite de corrente do conversor alimenta o SCR. Se o lado alto do conversor tiver falhado em curto, a corrente do barramento é limitada pelo U1 (6 A, 12 A por 25 ms) e depois retirada pelo SHDN do U1 vindo da L_OV. 6 A RMS fica dentro de 8 A ✓. O ADM1186 também vê o UV e abre tudo. I²t de pulso do TS820 contra a descarga dos capacitores: NÃO VERIFICADO.
 
-Alternative SCR: TN1215-600B (DPAK, 12 A, IGT 15 mA max, ITSM 140-160 A class), VERIFIED S20. It needs a stronger gate drive; the PNP stage gives ≈ 31-51 mA, so it fits too.
+SCR alternativo: TN1215-600B (DPAK, 12 A, IGT de 15 mA máx., classe de ITSM de 140 a 160 A), VERIFICADO S20. Precisa de um acionamento de portão mais forte; o estágio PNP dá ≈ 31 a 51 mA, então ele também serve.
 
-### 6.4 Over-current / short (R-PROT-04)
+### 6.4 Sobrecorrente / curto (R-PROT-04)
 
-- eFuse limits per §3.7; each eFuse latches off (TPS25982 RETRY_DLY = GND; TPS259474 L; TPS26600 SHDN held by CTRL).
-- The collapsing rail drops below its ADM1186 UV threshold → SEQ fault → all eFuses open → FAULT low → L_PWR set → restart blocked.
-- **Deviation:** R-PROT-04 asks for up to 3 automatic retries 1 s apart. The default here **latches on the first fault**, because the main board is irreplaceable and a short that persists through three 1 s retries has a reason. BOM option JP_RETRY: route FAULT into U3 MR# instead of L_PWR PRE#. That gives unlimited retries at 1.03 s intervals. A bounded 3-count needs two more SN74LVC1G74 as a ripple counter plus a gate: not drawn here, to keep the default simple. INFERENCE.
+- Limites dos fusíveis eletrônicos conforme o §3.7; cada fusível eletrônico desliga com trava (TPS25982 com RETRY_DLY = GND; TPS259474 L; TPS26600 com SHDN mantido pelo CTRL).
+- O trilho que colapsa cai abaixo do seu limiar de UV no ADM1186 → falha de SEQ → todos os fusíveis eletrônicos abrem → FAULT baixo → L_PWR ativada → religamento bloqueado.
+- **Desvio:** o R-PROT-04 pede até 3 religamentos automáticos com 1 s de intervalo. O padrão aqui **trava na primeira falha**, porque a placa principal é insubstituível e um curto que persiste por três religamentos de 1 s tem um motivo. Opção de BOM JP_RETRY: levar o FAULT ao MR# do U3 em vez do PRE# da L_PWR. Isso dá religamentos ilimitados a intervalos de 1,03 s. Uma contagem limitada a 3 exige mais dois SN74LVC1G74 como contador assíncrono, mais uma porta: não desenhado aqui, para manter o padrão simples. DEDUÇÃO.
 
-### 6.5 Fault latches, reset button, power-on clear
+### 6.5 Travas de falha, botão de reset, apagamento na energização
 
-- Three **SN74LVC1G74DCUR** (1.65-5.5 V; PRE#/CLR# active low and override everything; both low → Q = Q# = H, non-stable; 5.5 V-tolerant inputs; Ioff; S14). Wiring per latch: D = GND, CLK = GND, PRE# = fault input, CLR# = nCLR, Q → red LED (680 Ω: (3.3 − 2.0)/680 = 1.9 mA), Q# → BAT54 → U3 MR#.
+- Três **SN74LVC1G74DCUR** (1,65 a 5,5 V; PRE#/CLR# ativos baixos e com prioridade sobre tudo; os dois baixos → Q = Q# = H, não estável; entradas tolerantes a 5,5 V; Ioff; S14). Ligação por trava: D = GND, CLK = GND, PRE# = entrada de falha, CLR# = nCLR, Q → LED vermelho (680 Ω: (3,3 − 2,0)/680 = 1,9 mA), Q# → BAT54 → MR# do U3.
   - L_OV: PRE# ← OV_N.
-  - L_PWR: PRE# ← ADM1186 FAULT (also set when L_OV forces FAULT, so OV lights OV + PWR; PWR alone = UV/OC/sequence fault).
-  - L_OT: PRE# ← TMP302 OUT.
-- **nCLR** net: TPS7A1633 PG (open-drain, 10 kΩ to VAUX, DELAY capacitor sized for ≥ 10 ms; the delay formula was not extracted: UNVERIFIED value) plus S1 to GND. At every VAUX power-up nCLR stays low for the PG delay. That clears the latches and masks the ADM1186's own start-up FAULT pulse (it powers up in SET FAULT, VERIFIED S2) and any TPS3700 output glitch during VDD rise. INFERENCE.
-- **S1 RESTART/CLEAR** (tactile switch, generic): to GND from nCLR directly and from U3 MR# through a BAT54. While held: RUN low → orderly power-down. On release: latches cleared (if the cause has gone), then a 1.03 s off timer, then a normal start. It is also the field procedure for a hung scanner, replacing live re-plugging of J18 [P07 §6].
-- **Thermal**: TMP302CDRLR (1.4-3.6 V; TRIPSET1 = VS, TRIPSET0 = GND → 100 °C; HYSTSET = VS → 10 °C; open-drain active-low; ±2 °C max; S13). Pull-up 47 kΩ to VAUX. Place it on the copper between the 5.3 V and 3.3 V power stages. A second footprint near U1 is optional. L_OT forces an orderly shutdown via MR# (thermal events are slow). The IC-level thermal shutdowns of the eFuses (S8, S10, S11) are a second layer: they collapse a rail, which the ADM1186 catches.
+  - L_PWR: PRE# ← FAULT do ADM1186 (também ativada quando a L_OV força o FAULT, então uma OV acende OV + PWR; PWR sozinho = falha de UV/OC/sequência).
+  - L_OT: PRE# ← OUT do TMP302.
+- Rede **nCLR**: PG do TPS7A1633 (dreno aberto, 10 kΩ para VAUX, capacitor de DELAY dimensionado para ≥ 10 ms; a fórmula do atraso não foi extraída: valor NÃO VERIFICADO) mais o S1 para GND. A cada energização do VAUX, o nCLR fica baixo durante o atraso do PG. Isso limpa as travas e mascara o pulso de FAULT de partida do próprio ADM1186 (ele energiza em SET FAULT, VERIFICADO S2) e qualquer pulso espúrio na saída do TPS3700 durante a subida do VDD. DEDUÇÃO.
+- **S1 REINICIAR/LIMPAR** (chave táctil, genérica): para GND, direto do nCLR e do MR# do U3 através de um BAT54. Enquanto pressionado: RUN baixo → desligamento ordenado. Ao soltar: travas limpas (se a causa tiver sumido), depois um temporizador de 1,03 s desligado, depois uma partida normal. É também o procedimento de campo para um scanner travado, substituindo a reconexão a quente do J18 [P07 §6].
+- **Térmica**: TMP302CDRLR (1,4 a 3,6 V; TRIPSET1 = VS, TRIPSET0 = GND → 100 °C; HYSTSET = VS → 10 °C; dreno aberto ativo baixo; ±2 °C máx.; S13). Pull-up de 47 kΩ para VAUX. Colocá-lo no cobre entre os estágios de potência de 5,3 V e 3,3 V. Um segundo footprint perto do U1 é opcional. A L_OT força um desligamento ordenado via MR# (eventos térmicos são lentos). Os desligamentos térmicos internos dos fusíveis eletrônicos (S8, S10, S11) são uma segunda camada: eles derrubam um trilho, e o ADM1186 pega isso.
 
 ---
 
-## 7. Fault table
+## 7. Tabela de falhas
 
-| # | Fault | Detection | Action | Recovery | Indication |
+| # | Falha | Detecção | Ação | Recuperação | Indicação |
 |---|---|---|---|---|---|
-| 1 | Bus connected reversed | Q1 blocked by U1 (to −60 V); D1 bidirectional does not conduct | Nothing is powered | Correct the wiring | VIN LED off (it sits after Q1) |
-| 2 | Bus transient > 36.7 V | D1 clamps to ≤ 53.3 V at 11.3 A; U1 OVP at 27.7 V | U1 off for the event; VBUS_P sags; if below 20.5 V → orderly shutdown | Automatic (U1 auto-retry; U3 1.03 s) | none latched |
-| 3 | Bus sustained > 27.7 V | U1 OVP | U1 off → VBUS_P decays → orderly shutdown | Automatic when < 25.9 V + 1.03 s | VIN on, RUN off |
-| 4 | Bus brown-out < 20.5-20.8 V | U3 SENSE | nPOK low at once; 24 V off at 1 ms; logic + 12 V off at 4 ms; discharge | Automatic: bus > 22.3 V for 1.03 s | RUN, PWR_OK off |
-| 5 | AC loss | AC-DC hold-up 16 ms (doc 02), then as #4 | As #4; if hold-up is short, ADM1186 all-off fallback | Automatic at next power-up (latches cleared by nCLR) | as #4 |
-| 6 | Bus over-current | U1 6 A (12 A for ≈ 25 ms) | U1 limit, then off; auto-retry | Automatic | VIN on, others off |
-| 7 | Rail OV at converter output | TPS3700 (≈ 20-30 µs incl. filter) | L_OV: all eFuses off, converters off, U1 SHDN, crowbar fired | Find the cause, then S1 | OV + PWR red |
-| 8 | Gross OV at eFuse input | eFuse internal OVP (1.5 µs / 5 µs / 1.2 µs) | That eFuse opens; rail falls → ADM1186 fault (and TPS3700 already latched) | S1 | OV and/or PWR |
-| 9 | Load-side OV (eFuse shorted, rail-to-rail short in the harness) | TL431 crowbar (4.11 V / 6.34 V) | SCR clamps; eFuse fast-trips; ADM1186 all-off | Inspect, then S1 | PWR (and OV if the converter side also rose) |
-| 10 | Short / overload on 3.3 or 5.3 V | TPS25982 12.2 A / 25.6 A fast trip | eFuse latches off → UV → all-off | S1 | PWR |
-| 11 | Short / overload on 12 or 24 V | TPS259474 / TPS26600 | eFuse trips → UV → all-off | S1 | PWR |
-| 12 | Rail does not come up within 47 ms | ADM1186 blanking | All-off | S1 | PWR |
-| 13 | 5.3 V lost while 3.3 V on | ADM1186 VIN2 (≈ 5 µs filter); SS34 meanwhile holds V5.3 ≥ V3.3 − VF | All-off | S1 | PWR |
-| 14 | Bus dip during the power-up window | DOWN edge during power-up = ADM1186 internal fault | All-off | S1 (nuisance case) | PWR |
-| 15 | PCB > 100 °C | TMP302 | Orderly shutdown via MR# | Cool below 90 °C, then S1 | TEMP |
-| 16 | VAUX lost | ADM1186 UVLO; CTRL/EN pull-ups go to 0 V | Everything off (EN nodes need VAUX or the converter rails to be high) | Automatic with VAUX + nCLR | all off |
-| 17 | Scanner hung (no watchdog) | not detectable | — | Press S1: orderly off, ≥ 1.03 s, restart | — |
+| 1 | Barramento ligado invertido | Q1 bloqueado pelo U1 (até −60 V); o D1 bidirecional não conduz | Nada é energizado | Corrigir a ligação | LED VIN apagado (ele fica depois do Q1) |
+| 2 | Transitório no barramento > 36,7 V | D1 grampeia em ≤ 53,3 V a 11,3 A; OVP do U1 em 27,7 V | U1 desliga durante o evento; VBUS_P afunda; se ficar abaixo de 20,5 V → desligamento ordenado | Automática (religamento automático do U1; 1,03 s do U3) | nada travado |
+| 3 | Barramento mantido > 27,7 V | OVP do U1 | U1 desliga → VBUS_P decai → desligamento ordenado | Automática quando < 25,9 V + 1,03 s | VIN aceso, RUN apagado |
+| 4 | Brown-out do barramento < 20,5 a 20,8 V | SENSE do U3 | nPOK baixo na hora; 24 V desliga em 1 ms; lógica + 12 V desligam em 4 ms; descarga | Automática: barramento > 22,3 V por 1,03 s | RUN, PWR_OK apagados |
+| 5 | Perda de rede | Hold-up de 16 ms da AC-DC (doc 02), depois como no #4 | Como no #4; se o hold-up for curto, recurso de desligamento total do ADM1186 | Automática na próxima energização (travas limpas pelo nCLR) | como no #4 |
+| 6 | Sobrecorrente no barramento | U1 6 A (12 A por ≈ 25 ms) | Limite do U1, depois desliga; religamento automático | Automática | VIN aceso, os outros apagados |
+| 7 | OV de trilho na saída do conversor | TPS3700 (≈ 20 a 30 µs, incluindo o filtro) | L_OV: todos os fusíveis eletrônicos desligam, conversores desligam, SHDN do U1, crowbar disparado | Achar a causa, depois S1 | OV + PWR vermelhos |
+| 8 | OV grosseira na entrada do fusível eletrônico | OVP interna do fusível eletrônico (1,5 µs / 5 µs / 1,2 µs) | Esse fusível eletrônico abre; o trilho cai → falha no ADM1186 (e o TPS3700 já travado) | S1 | OV e/ou PWR |
+| 9 | OV do lado da carga (fusível eletrônico em curto, curto entre trilhos no chicote) | Crowbar com TL431 (4,11 V / 6,34 V) | SCR grampeia; fusível eletrônico faz disparo rápido; desligamento total pelo ADM1186 | Inspecionar, depois S1 | PWR (e OV se o lado do conversor também subiu) |
+| 10 | Curto / sobrecarga no 3,3 ou no 5,3 V | TPS25982 12,2 A / disparo rápido em 25,6 A | O fusível eletrônico desliga com trava → UV → desligamento total | S1 | PWR |
+| 11 | Curto / sobrecarga no 12 ou no 24 V | TPS259474 / TPS26600 | O fusível eletrônico dispara → UV → desligamento total | S1 | PWR |
+| 12 | Trilho não sobe em 47 ms | Mascaramento do ADM1186 | Desligamento total | S1 | PWR |
+| 13 | 5,3 V perdido com o 3,3 V ligado | VIN2 do ADM1186 (filtro de ≈ 5 µs); enquanto isso o SS34 mantém V5,3 ≥ V3,3 − VF | Desligamento total | S1 | PWR |
+| 14 | Afundamento do barramento durante a janela de energização | Borda no DOWN durante a energização = falha interna do ADM1186 | Desligamento total | S1 (caso incômodo) | PWR |
+| 15 | PCB > 100 °C | TMP302 | Desligamento ordenado via MR# | Esfriar abaixo de 90 °C, depois S1 | TEMP |
+| 16 | VAUX perdido | UVLO do ADM1186; pull-ups de CTRL/EN vão a 0 V | Tudo desliga (os nós EN precisam do VAUX ou dos trilhos dos conversores em nível alto) | Automática com VAUX + nCLR | tudo apagado |
+| 17 | Scanner travado (sem watchdog) | não detectável | — | Pressionar S1: desligamento ordenado, ≥ 1,03 s, religamento | — |
 
 ---
 
-## 8. Status LEDs and test points
+## 8. LEDs de status e pontos de teste
 
-**LEDs** (green = status, red = latched fault; 0603, generic, ≈ 1-2 mA):
+**LEDs** (verde = status, vermelho = falha travada; 0603, genéricos, ≈ 1 a 2 mA):
 
-| LED | Driven by | Resistor |
+| LED | Acionado por | Resistor |
 |---|---|---|
-| VIN (green) | node IN → R → LED → GND | 10 kΩ: (24 − 2)/10k = 2.2 mA, 48 mW |
-| RUN (green) | AO3400A, gate = RUN | 680 Ω from VAUX |
-| 3V3 / 5V3 / 12V / 24V (green) | each rail (load side) → R → LED | 1.3 kΩ / 3.3 kΩ / 10 kΩ / 22 kΩ ≈ 1 mA each |
-| PWR_OK (green) | AO3400A, gate = nPOK | 680 Ω from VAUX |
-| OV, PWR, TEMP (red) | Q of each latch | 680 Ω |
+| VIN (verde) | nó IN → R → LED → GND | 10 kΩ: (24 − 2)/10k = 2,2 mA, 48 mW |
+| RUN (verde) | AO3400A, portão = RUN | 680 Ω a partir do VAUX |
+| 3V3 / 5V3 / 12V / 24V (verdes) | cada trilho (lado da carga) → R → LED | 1,3 kΩ / 3,3 kΩ / 10 kΩ / 22 kΩ, ≈ 1 mA cada |
+| PWR_OK (verde) | AO3400A, portão = nPOK | 680 Ω a partir do VAUX |
+| OV, PWR, TEMP (vermelhos) | Q de cada trava | 680 Ω |
 
-Monitor header (R-MON-01/04): PG = nPOK through 1 kΩ; FAULT_OD = AO3400A whose gate is the BAT54-OR of the three Q outputs (100 kΩ gate pull-down), drain through 1 kΩ to the header; rail taps per doc 01 §13.
+Conector de monitoração (R-MON-01/04): PG = nPOK por 1 kΩ; FAULT_OD = AO3400A cujo portão é o OU por BAT54 das três saídas Q (pull-down de portão de 100 kΩ), dreno por 1 kΩ até o conector; tomadas dos trilhos conforme o doc 01 §13.
 
-**Test points** (loop type with ground spring pads next to each; INFERENCE list):
+**Pontos de teste** (tipo laço, com pads para mola de terra ao lado de cada um; lista por DEDUÇÃO):
 
-| TP | Net | Purpose |
+| TP | Rede | Finalidade |
 |---|---|---|
-| TP-B1..B5 | IN, VBUS_P, VAUX, U1 FLT, U1 PGOOD | input stage |
-| TP-S1..S6 | RUN, U3 CT, U3 SENSE, MR#, nCLR, S1 node | timer and hysteresis checks |
-| TP-Q1..Q8 | OUT1..OUT4, BLANK_DLY, FAULT, PWRGD, SEQ_DONE | sequencer timing |
-| TP-C1..C4 | CTRL_3V3, CTRL_5V3, CTRL_12, CTRL_24 | link matrix result |
-| TP-E1..E8 | each eFuse EN node and eFuse input (converter side) | enable gating, converter-side OV |
-| TP-R1..R4 | 3V3_OUT, 5V3_OUT, 12V_OUT, 24V_OUT at the header | ramp captures |
-| TP-V1..V4 | each TPS3700 INB− | inject a voltage through 10 kΩ to test OV without raising a rail (doc 09) |
-| TP-X1..X2 | each TL431 REF | inject to test the crowbar on a resistive load only |
-| TP-P1..P2 | nPOK, RESET_HOLD_H node | reset-assist timing |
-| TP-L1..L3 | Q of each latch | latch state |
-| TP-B5 (scanner off) | 3V3_OUT with the 1394 cable plugged into a powered PC | back-feed check (§1.1 item 6) |
+| TP-B1..B5 | IN, VBUS_P, VAUX, FLT do U1, PGOOD do U1 | estágio de entrada |
+| TP-S1..S6 | RUN, CT do U3, SENSE do U3, MR#, nCLR, nó do S1 | conferência do temporizador e da histerese |
+| TP-Q1..Q8 | OUT1..OUT4, BLANK_DLY, FAULT, PWRGD, SEQ_DONE | tempos do sequenciador |
+| TP-C1..C4 | CTRL_3V3, CTRL_5V3, CTRL_12, CTRL_24 | resultado da matriz de pontes |
+| TP-E1..E8 | nó EN e entrada (lado do conversor) de cada fusível eletrônico | condicionamento do enable, OV do lado do conversor |
+| TP-R1..R4 | 3V3_OUT, 5V3_OUT, 12V_OUT, 24V_OUT no conector | captura das rampas |
+| TP-V1..V4 | INB− de cada TPS3700 | injetar uma tensão por 10 kΩ para testar a OV sem subir um trilho (doc 09) |
+| TP-X1..X2 | REF de cada TL431 | injetar para testar o crowbar só com carga resistiva |
+| TP-P1..P2 | nPOK, nó RESET_HOLD_H | tempos do auxílio de reset |
+| TP-L1..L3 | Q de cada trava | estado das travas |
+| TP-B5 (scanner desligado) | 3V3_OUT com o cabo 1394 ligado a um PC energizado | verificação de alimentação reversa (§1.1, item 6) |
 
 ---
 
-## 9. Parts of this layer (one per function, with alternatives)
+## 9. Peças desta camada (uma por função, com alternativas)
 
-| Function | Recommended | Alternatives (opened) | Source |
+| Função | Recomendada | Alternativas (abertas) | Fonte |
 |---|---|---|---|
-| Sequencer / UV monitor | ADM1186-1ARQZ | LM3880MF-1AA/NOPB (open loop, rejected); LTC2937; UCD90120A | S2; S1; S3; S4 |
-| Bus monitor + restart timer, PG delay | TPS3808G01DBVR ×2 | — | S7 |
-| OV comparator ×4 | TPS3700DDCR | — | S6 |
-| Bus eFuse + reverse block | TPS26631PWPR + CSD18532Q5B + BSS138 | TPS16630PWPR (60 V eFuse, adjustable OVP, latch/auto-retry, no reverse FET driver) | S8, S26; S12 |
-| 3.3 V eFuse | TPS259822LNRGER | — | S9 |
-| 5.3 V eFuse | TPS259823LNRGER | — | S9 |
-| 12 V eFuse (doc 05) | TPS259474LRPW (or ARPW) | — | S11 |
-| 24 V eFuse (doc 05) | TPS26600PWPR | TPS16630PWPR | S10; S12 |
-| Housekeeping 3.3 V | TPS7A1633DGNR | — | S15 |
-| Fault latch ×3 | SN74LVC1G74DCUR | — | S14 |
-| Thermal switch | TMP302CDRLR | TMP302BDRLR (80 °C set with VS/GND) | S13 |
-| Crowbar reference ×2 | TL431BIDBZR | TLV431BIDBZR (1.24 V; VKA ≤ 6 V, too low for the 5.3 V crowbar) | S16; S17 |
-| Crowbar driver ×2 | MMBT3906LT1G | — | S18 |
-| Crowbar SCR ×2 | TS820-600B | TN1215-600B | S19; S20 |
-| 3.3 → 5.3 V guard | SS34 (40 V, 3 A, IFSM 100 A, VF 0.5 V at 3 A, SMC) | — | S22 |
-| Diode-OR (≈ 20 pcs) | BAT54 (30 V, 200 mA, VF ≤ 320 mV at 1 mA) | — | S23 |
-| Logic / discharge FETs | AO3400A | 2N7002 for 24 V | S24; S25 |
-| Input TVS | SMBJ33CA | — | S21 |
+| Sequenciador / monitor de UV | ADM1186-1ARQZ | LM3880MF-1AA/NOPB (malha aberta, rejeitado); LTC2937; UCD90120A | S2; S1; S3; S4 |
+| Monitor do barramento + temporizador de religamento, atraso de PG | TPS3808G01DBVR ×2 | — | S7 |
+| Comparador de OV ×4 | TPS3700DDCR | — | S6 |
+| Fusível eletrônico do barramento + bloqueio reverso | TPS26631PWPR + CSD18532Q5B + BSS138 | TPS16630PWPR (fusível eletrônico de 60 V, OVP ajustável, trava/religamento automático, sem driver de FET reverso) | S8, S26; S12 |
+| Fusível eletrônico do 3,3 V | TPS259822LNRGER | — | S9 |
+| Fusível eletrônico do 5,3 V | TPS259823LNRGER | — | S9 |
+| Fusível eletrônico do 12 V (doc 05) | TPS259474LRPW (ou ARPW) | — | S11 |
+| Fusível eletrônico do 24 V (doc 05) | TPS26600PWPR | TPS16630PWPR | S10; S12 |
+| 3,3 V auxiliar | TPS7A1633DGNR | — | S15 |
+| Trava de falha ×3 | SN74LVC1G74DCUR | — | S14 |
+| Chave térmica | TMP302CDRLR | TMP302BDRLR (80 °C ajustado com VS/GND) | S13 |
+| Referência do crowbar ×2 | TL431BIDBZR | TLV431BIDBZR (1,24 V; VKA ≤ 6 V, baixo demais para o crowbar do 5,3 V) | S16; S17 |
+| Driver do crowbar ×2 | MMBT3906LT1G | — | S18 |
+| SCR do crowbar ×2 | TS820-600B | TN1215-600B | S19; S20 |
+| Proteção 3,3 → 5,3 V | SS34 (40 V, 3 A, IFSM 100 A, VF 0,5 V a 3 A, SMC) | — | S22 |
+| OU por diodo (≈ 20 pçs) | BAT54 (30 V, 200 mA, VF ≤ 320 mV a 1 mA) | — | S23 |
+| FETs de lógica / descarga | AO3400A | 2N7002 para 24 V | S24; S25 |
+| TVS de entrada | SMBJ33CA | — | S21 |
 
-48 V bus note (INFERENCE): this layer is drawn for 24 V. On a 48 V bus, D1 SMBJ58CA would clamp at 93.6 V (S21), above U1's 67 V abs max. A 48 V version needs a different input stage and 60 V-rated eFuses on every bus-connected part.
-
----
-
-## 10. Open points and deviations to resolve
-
-1. **Deviations from `01-requirements.md`** (owner to decide): R-ACL-02 1 ms decay → proposed 15 ms (§5.3); R-PROT-04 3 retries → latch on first fault, retry as BOM option (§6.4); R-PG-01 24 V static window → not in PWRGD, because the 24 V UV must sit below bus-UV (§3.5); R-RAMP-04 1.0 s vs R-RAMP-06 1 s off → 1.03 s chosen (§5.4); R-ACL-02 "all together" → 24 V first by 3 ms, BOM link for literal compliance (§5.1).
-2. Requirements passed to docs 03/05 and the 3.3 V document: converter bus-UVLO falling ≤ 16 V; open-drain PGOOD; RUN/EN pull-down by a diode from L_OV; eFuse EN nodes as specified in §3.6 (doc 05's 12 V divider kept; a BAT54 from CTRL_12 added).
-3. Bench checks (add to doc 09): ADM1186 delay reference (§3.3 note); TPS3808 C_T spread; TPS25982 V_SD with the BAT54 drop; TPS26631 SHDN threshold; U1 SOA during 106 ms inrush; resistor pulse ratings for R_DIS; TS820 I²t against the capacitor dump; FireWire back-feed (TP-B5).
-4. Real currents and the board's input capacitance decide ILIM, dVdt values, C_BULK and R_DIS. All values above use the doc 01 placeholders.
-5. J_RST stays unconnected until the reset generator on SUCF01 is identified [L05 §4].
+Nota sobre barramento de 48 V (DEDUÇÃO): esta camada foi desenhada para 24 V. Num barramento de 48 V, o D1 SMBJ58CA grampearia em 93,6 V (S21), acima do máximo absoluto de 67 V do U1. Uma versão de 48 V precisa de outro estágio de entrada e de fusíveis eletrônicos de 60 V em todas as peças ligadas ao barramento.
 
 ---
 
-## 11. Sources opened in this session (part facts)
+## 10. Pontos em aberto e desvios a resolver
 
-| Ref | Document | URL |
+1. **Desvios em relação ao `01-requirements.md`** (o dono decide): decaimento de 1 ms do R-ACL-02 → proposto 15 ms (§5.3); 3 religamentos do R-PROT-04 → trava na primeira falha, religamento como opção de BOM (§6.4); janela estática do 24 V do R-PG-01 → fora do PWRGD, porque o UV do 24 V precisa ficar abaixo do UV do barramento (§3.5); R-RAMP-04 de 1,0 s vs. R-RAMP-06 de 1 s desligado → escolhido 1,03 s (§5.4); "todos juntos" do R-ACL-02 → 24 V primeiro com 3 ms de antecedência, ponte de BOM para cumprimento literal (§5.1).
+2. Requisitos repassados aos docs 03/05 e ao documento do 3,3 V: UVLO de barramento do conversor descendo ≤ 16 V; PGOOD em dreno aberto; pull-down do RUN/EN por um diodo a partir da L_OV; nós EN dos fusíveis eletrônicos conforme especificado no §3.6 (mantido o divisor de 12 V do doc 05; acrescentado um BAT54 a partir do CTRL_12).
+3. Verificações de bancada (acrescentar ao doc 09): referência de atraso do ADM1186 (nota do §3.3); dispersão do C_T do TPS3808; V_SD do TPS25982 com a queda do BAT54; limiar do SHDN do TPS26631; SOA do U1 durante o inrush de 106 ms; especificações de pulso dos resistores R_DIS; I²t do TS820 contra a descarga dos capacitores; alimentação reversa pelo FireWire (TP-B5).
+4. As correntes reais e a capacitância de entrada da placa decidem ILIM, os valores de dVdt, o C_BULK e o R_DIS. Todos os valores acima usam os valores de referência do doc 01.
+5. O J_RST fica desligado até o gerador de reset da SUCF01 ser identificado [L05 §4].
+
+---
+
+## 11. Fontes abertas nesta sessão (fatos sobre peças)
+
+| Ref. | Documento | URL |
 |---|---|---|
-| S1 | TI LM3880 datasheet | https://www.ti.com/lit/gpn/LM3880 |
-| S2 | ADI ADM1186 datasheet | https://www.analog.com/media/en/technical-documentation/data-sheets/adm1186.pdf |
-| S3 | ADI LTC2937 product page | https://www.analog.com/en/products/ltc2937.html |
-| S4 | TI UCD90120A product page | https://www.ti.com/product/UCD90120A |
-| S5 | TPS38700 (search excerpts of datasheet mirrors only) | https://www.alldatasheet.com/datasheet-pdf/pdf/2122823/TI1/TPS38700801NRGER.html |
-| S6 | TI TPS3700 datasheet | https://www.ti.com/lit/ds/symlink/tps3700.pdf |
-| S7 | TI TPS3808 datasheet | https://www.ti.com/lit/ds/symlink/tps3808.pdf |
-| S8 | TI TPS2663x datasheet | https://www.ti.com/lit/ds/symlink/tps2663.pdf |
-| S9 | TI TPS25982 datasheet | https://www.ti.com/lit/ds/symlink/tps25982.pdf |
-| S10 | TI TPS2660x datasheet | https://www.ti.com/lit/ds/symlink/tps2660.pdf |
-| S11 | TI TPS25947 datasheet (TPS259474) | https://www.ti.com/lit/ds/symlink/tps25947.pdf |
-| S12 | TI TPS1663x datasheet | https://www.ti.com/lit/ds/symlink/tps1663.pdf |
-| S13 | TI TMP302 datasheet | https://www.ti.com/lit/ds/symlink/tmp302.pdf |
-| S14 | TI SN74LVC1G74 datasheet | https://www.ti.com/lit/ds/symlink/sn74lvc1g74.pdf |
-| S15 | TI TPS7A16 datasheet | https://www.ti.com/lit/ds/symlink/tps7a16.pdf |
-| S16 | TI TL431 datasheet | https://www.ti.com/lit/ds/symlink/tl431.pdf |
-| S17 | TI TLV431 datasheet | https://www.ti.com/lit/ds/symlink/tlv431.pdf |
-| S18 | onsemi MMBT3906 datasheet | https://www.onsemi.com/pdf/datasheet/mmbt3906lt1-d.pdf |
-| S19 | ST TS820 product page; ST SCR selection guide (excerpt) | https://www.st.com/en/thyristors-scr-and-ac-switches/ts820.html ; https://www.st.com/resource/en/selection_guide/sgthyracs0920_v5.pdf |
-| S20 | ST TN1215 / TYNx12 datasheet (excerpt) | https://www.st.com/resource/en/datasheet/tyn1012.pdf |
-| S21 | Littelfuse SMBJ series datasheet | https://www.littelfuse.com/assetdocs/tvs-diodes-smbj-series-datasheet?assetguid=ba555e99-a12d-4f72-a0b6-86b06c67171e |
-| S22 | Vishay SS32-SS36 datasheet | https://www.vishay.com/docs/88751/ss32.pdf |
-| S23 | Nexperia BAT54 datasheet | https://assets.nexperia.com/documents/data-sheet/BAT54.pdf |
-| S24 | AOS AO3400A datasheet | https://www.aosmd.com/res/datasheets/AO3400A.pdf |
-| S25 | Nexperia 2N7002 datasheet | https://assets.nexperia.com/documents/data-sheet/2N7002.pdf |
-| S26 | TI CSD18532Q5B product page | https://www.ti.com/product/CSD18532Q5B |
+| S1 | Datasheet do TI LM3880 | https://www.ti.com/lit/gpn/LM3880 |
+| S2 | Datasheet do ADI ADM1186 | https://www.analog.com/media/en/technical-documentation/data-sheets/adm1186.pdf |
+| S3 | Página de produto do ADI LTC2937 | https://www.analog.com/en/products/ltc2937.html |
+| S4 | Página de produto do TI UCD90120A | https://www.ti.com/product/UCD90120A |
+| S5 | TPS38700 (só trechos de busca de espelhos de datasheet) | https://www.alldatasheet.com/datasheet-pdf/pdf/2122823/TI1/TPS38700801NRGER.html |
+| S6 | Datasheet do TI TPS3700 | https://www.ti.com/lit/ds/symlink/tps3700.pdf |
+| S7 | Datasheet do TI TPS3808 | https://www.ti.com/lit/ds/symlink/tps3808.pdf |
+| S8 | Datasheet do TI TPS2663x | https://www.ti.com/lit/ds/symlink/tps2663.pdf |
+| S9 | Datasheet do TI TPS25982 | https://www.ti.com/lit/ds/symlink/tps25982.pdf |
+| S10 | Datasheet do TI TPS2660x | https://www.ti.com/lit/ds/symlink/tps2660.pdf |
+| S11 | Datasheet do TI TPS25947 (TPS259474) | https://www.ti.com/lit/ds/symlink/tps25947.pdf |
+| S12 | Datasheet do TI TPS1663x | https://www.ti.com/lit/ds/symlink/tps1663.pdf |
+| S13 | Datasheet do TI TMP302 | https://www.ti.com/lit/ds/symlink/tmp302.pdf |
+| S14 | Datasheet do TI SN74LVC1G74 | https://www.ti.com/lit/ds/symlink/sn74lvc1g74.pdf |
+| S15 | Datasheet do TI TPS7A16 | https://www.ti.com/lit/ds/symlink/tps7a16.pdf |
+| S16 | Datasheet do TI TL431 | https://www.ti.com/lit/ds/symlink/tl431.pdf |
+| S17 | Datasheet do TI TLV431 | https://www.ti.com/lit/ds/symlink/tlv431.pdf |
+| S18 | Datasheet do onsemi MMBT3906 | https://www.onsemi.com/pdf/datasheet/mmbt3906lt1-d.pdf |
+| S19 | Página de produto do ST TS820; guia de seleção de SCR da ST (trecho) | https://www.st.com/en/thyristors-scr-and-ac-switches/ts820.html ; https://www.st.com/resource/en/selection_guide/sgthyracs0920_v5.pdf |
+| S20 | Datasheet do ST TN1215 / TYNx12 (trecho) | https://www.st.com/resource/en/datasheet/tyn1012.pdf |
+| S21 | Datasheet da série SMBJ da Littelfuse | https://www.littelfuse.com/assetdocs/tvs-diodes-smbj-series-datasheet?assetguid=ba555e99-a12d-4f72-a0b6-86b06c67171e |
+| S22 | Datasheet do Vishay SS32-SS36 | https://www.vishay.com/docs/88751/ss32.pdf |
+| S23 | Datasheet do Nexperia BAT54 | https://assets.nexperia.com/documents/data-sheet/BAT54.pdf |
+| S24 | Datasheet do AOS AO3400A | https://www.aosmd.com/res/datasheets/AO3400A.pdf |
+| S25 | Datasheet do Nexperia 2N7002 | https://assets.nexperia.com/documents/data-sheet/2N7002.pdf |
+| S26 | Página de produto do TI CSD18532Q5B | https://www.ti.com/product/CSD18532Q5B |
 
-Project sources: `research/psu/README.md`, `07-startup-minload-protections.md`, `08-load-requirements-and-ripple-measurement.md`, `14-magamp-minload-ovp-deep-dive.md`, `04-contex-scanner-psu-reports.md`; `analysis/links/01-cpu-pins-chip-selects.md`, `05-boot-flash-reset-serial.md`; `design/psu-v2/01`, `02`, `03`, `05`.
+Fontes do projeto: `research/psu/README.md`, `07-startup-minload-protections.md`, `08-load-requirements-and-ripple-measurement.md`, `14-magamp-minload-ovp-deep-dive.md`, `04-contex-scanner-psu-reports.md`; `analysis/links/01-cpu-pins-chip-selects.md`, `05-boot-flash-reset-serial.md`; `design/psu-v2/01`, `02`, `03`, `05`.
