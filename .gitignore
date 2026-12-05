@@ -1,0 +1,30 @@
+# Vendor/proprietary files: never commit (see NOTICE.md)
+*.fir
+*.fpg
+*.img
+*.pmb
+*.cab
+*.hdr
+*.ibt
+*.inx
+*.isn
+fw60*.exe
+ScannerMaintenance*.exe
+CtxPrgm.exe
+6G_*.bin
+sm_carve.bin
+*.rom
+*.hex
+cougar_36.pdf
+FSGTSG*.pdf
+
+# Private scanner data (serial number, factory calibration)
+backups/*
+!backups/README.md
+!backups/.gitkeep
+
+# Python / OS
+__pycache__/
+*.pyc
+*.pkl
+.DS_Store

@@ -1,1 +1,61 @@
-# contex-scanner-reverse-engineering
+# Contex / HP wide-format scanners: reverse engineering and repair notes
+
+Open notes, measurements and tools from repairing and reverse engineering Contex-built wide-format scanners, starting with the **HP Designjet 815mfp scanner** (the Contex Cougar/Chameleon family, board `SUCF01`, firmware `6G_1094`).
+
+Portuguese version: [README.pt-BR.md](README.pt-BR.md)
+
+## Why this exists
+
+These scanners are 20 years old, the manufacturer has no practical support path for them, and the people who own them (here: a heritage-archive nonprofit digitizing architectural drawings in São Paulo, Brazil) cannot buy a replacement board or a service manual with schematics. When one fails, the only options are scrap, or learn how it works. This repository is the "learn how it works" option, written down so the next owner does not start from zero.
+
+Support status, model family and manufacturing years are collected in [docs/en/models-and-support.md](docs/en/models-and-support.md). Short version: some of it is documented by the vendor, some is reported by the owner and not independently verified, and each statement is labelled.
+
+## How to read the notes
+
+Every claim carries one of these labels, because a repair guide that mixes measurements with guesses is worse than none:
+
+| Label | Meaning |
+|---|---|
+| **FACT** | Read in a photo, in the manual, or in the firmware code, with the source or address given |
+| **MEASURED** | A multimeter or oscilloscope reading on the real unit, with date |
+| **REPORTED** | Said by the owner or a third party; not checked |
+| **DEDUCTION** | An inference. Marked so nobody builds on it by accident |
+| **UNVERIFIED** | A thing we looked for and did not confirm |
+
+## Contents
+
+| Path | What is in it |
+|---|---|
+| [docs/en/models-and-support.md](docs/en/models-and-support.md) | Model family, similar models, years, support situation |
+| [docs/en/hp815mfp-findings.md](docs/en/hp815mfp-findings.md) | What we know about the 815mfp: hardware, power, panel LEDs, FireWire, serial console, firmware |
+| [docs/en/hp815mfp-test-log.md](docs/en/hp815mfp-test-log.md) | Everything tested so far, with results |
+| [docs/en/hp815mfp-bench-checklist.md](docs/en/hp815mfp-bench-checklist.md) | Step-by-step bench plan (oscilloscope, FireWire on macOS and Linux) |
+| [docs/en/open-questions.md](docs/en/open-questions.md) | What is still unknown |
+| [models/](models/) | One folder per scanner model we own; the 815mfp is first |
+| [hardware/maps/](hardware/maps/) | Annotated board photos: test points, connectors, CPU pins |
+| [tools/](tools/) | Firmware analysis scripts, FPGA image parser, an ESP32 power-rail monitor, map generator |
+| [analysis/pt-BR-raw/](analysis/pt-BR-raw/) | Detailed firmware notes (error table, console commands, I/O map, modules, component list). **Portuguese only for now** |
+| [checksums/](checksums/) | SHA-256 of the proprietary files we worked from, so results are reproducible without redistributing them |
+| [backups/](backups/) | Where scanner parameter backups go (kept private, see below) |
+
+## What is deliberately not in this repository
+
+Firmware images, the vendor installers, the FPGA configuration files, the service manual PDFs and anything extracted from them are **copyrighted by their owners** and are not redistributed here. `checksums/SHA256SUMS-proprietary.txt` lists exactly which files we used. Scanner parameter backups (`backup.pmb` and similar) contain the serial number and the factory calibration of one specific machine, so they are git-ignored by default. See [NOTICE.md](NOTICE.md).
+
+## Safety
+
+The scanner's power supply has a ~400 V primary side. Measure only the secondary side, and only with an isolation transformer if you ever have to probe the primary. Do not run write, erase or calibration commands on the scanner while the cause of the fault is unknown: some of them erase factory data that cannot be recreated.
+
+## Status
+
+Work in progress. The 815mfp does not start reliably and its FireWire link fails with Windows Code 10; the cause is not yet isolated. The bench plan for the next session is in [docs/en/hp815mfp-bench-checklist.md](docs/en/hp815mfp-bench-checklist.md). Results go into the test log.
+
+## Contributing
+
+If you own a Cougar, Chameleon, Hawk-Eye or HD Ultra scanner, photos of your boards, firmware version strings (`hello`, `show status` on the serial console) and measurements are the most useful contribution. Open an issue and label what you measured and what you guessed.
+
+## License
+
+Code: MIT ([LICENSE-CODE](LICENSE-CODE)). Text, tables and annotated images: CC BY 4.0 ([LICENSE-DOCS](LICENSE-DOCS)). The owner can change this before publishing.
+
+HP, Designjet, Contex and other names are trademarks of their owners. This project is not affiliated with or endorsed by them.

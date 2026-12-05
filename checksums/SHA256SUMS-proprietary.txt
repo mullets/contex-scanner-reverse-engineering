@@ -1,0 +1,17 @@
+# SHA-256 of the proprietary files analysed. NOT included in this repository. Obtain them from legitimate sources.
+# SHA-256 dos arquivos proprietários analisados. NÃO incluídos neste repositório. Obtenha-os de fontes legítimas.
+# 6G_1094.bin is our own flat image rebuilt from 6G_1094.fir by tools/firmware/hex2bin.py
+05b87d13e4cfc982ce9424d3ce0c05cf622e9fbd619fe1ef4479fac5b4467de2  in_fw/fw60060-1094.exe
+8b5c915ddc61558afa5d9f1ab7c380c6482b362530774a27a18d2bf05ff34aaa  in_sm/ScannerMaintenance21-3185.exe
+f05b965547fe9218caa7aa636b4dbe0b6e2baf56ba4088ec3955f8374130a63e  x_fw/6G_1094.fir
+e8674c8ec4802262ff5306f4b3f6b5b3ceb1efb23785c7f69015b8b9bb92e91e  x_fw/CtxPrgm.exe
+a9a0966b90a427e8bf9d3cf8c05dc3cc718aed7d08d6d43ec1bdd39235f93152  x_fw/SUCA00_0007.fpg
+dbef3b173ca396c2b49875588a9376c307540fea845c7b937d863c1ca6f1d2b1  x_fw/SUCA00_0026.fpg
+58be499517ae0b470287d0e8f7c1ab20c236404e019137367476f556369b3462  x_fw/SUCA09_0018.fpg
+1f84c33949f6949ca5c74d28a116197b235ea287c76d6af276bde864aabd0a06  x_fw/SUCA0A_0007.fpg
+d9fe2f15a16068f9f10404c3c719df97950534940bdf347b6fcf3978e3da9c24  x_fw/SUCA_05_0014.fpg
+df8da148dfc802cefb6d169def4d68779f5f5b57c47dbb11e2a0f419ef1fa212  x_fw/SUEA0C_0003.fpg
+37941f59a533ed07129f5afe8c40af76beafb2b5f533028ff8adcd3c79327493  x_fw/SUEA0C_0005.fpg
+70869f41d0652a90aeb9345607d50880729bd0fe7926c385363910743d706204  out/6G_1094.bin
+be0002111005c3907f26920d67422389c862a9fda8de08945d1db904202f87a6  cougar_36.pdf (service manual)
+0371ce1290b4f3c8586aa20c604c36e0b220dbf02185cbe2f6bd06930dceeb63  FSGTSG11.3.pdf (TSG, as uploaded)

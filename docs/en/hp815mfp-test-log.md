@@ -1,0 +1,37 @@
+# HP Designjet 815mfp: test log
+
+Append new sessions at the bottom. Record the date, what you did, what you measured and what you only guessed.
+
+## Session 1: 4 Dec 2026 (owner at the bench, analysis in parallel)
+
+| # | Test | Result | Label |
+|---|---|---|---|
+| 1 | Rails on the main board, original PSU, good start | 12V_CAM 12.19, 5V_CAM 5.27, +3 3.23, +5 5.03, APEX_SUP 1.79 V; panel dark vs lit almost identical | MEASURED |
+| 2 | Rails with original PSU on a failed start | +5 = 4.95 V | MEASURED |
+| 3 | Rails with a PC ATX supply | Starts first time. 5V_CAM 4.98, +5 4.65, +3 3.16 V (below the manual) | MEASURED |
+| 4 | PSU trim-pot test | n=1, not conclusive | MEASURED |
+| 5 | J18 reseated several times | Panel starts only after repeated replugging with the PPQ | REPORTED |
+| 6 | Panel LED pattern | Diagnostic red + 2 blinks; Ready vs Wait not recorded | REPORTED / UNVERIFIED |
+| 7 | Interface board removed | Panel shows Ready 4x (class IMB/IMD); back to 2x after reseating | MEASURED |
+| 8 | Disconnect each camera | Blink code does not change | MEASURED (consistent with firmware, see findings) |
+| 9 | Scan-dump from test software | Error 30 (correction, camera B) = 30-141, plus "Lower original guide plate" warning; guide is down but its sensor does not read; then a run-time error | REPORTED |
+| 10 | FireWire on 3 PCs, 2 IM boards, 2 ports, 2 cables | Windows names the device; Code 10; also in boot mode; D4 on the interface blinks | MEASURED |
+| 11 | J12 voltages | 0 V, 0 V, −5.6 V (scanner on) | MEASURED |
+| 12 | Photos of PSU, main board, IM boards | Used for component list and annotated maps | FACT |
+
+Interpretation so far:
+
+- The original PSU is involved in the hard start (the ATX starts it). Mechanism unknown. A simple 5 V threshold is unlikely.
+- 30-141 points at a light-profile problem (glass, lamp, calibration) rather than a dead camera, but the LED class must be confirmed.
+- The FireWire fault is common to every PC and IM board tried, so it is either on the scanner side (main board, J21, state of the firmware) or in the Windows SBP-2 stack. The Mac/Linux test separates the two.
+
+## Session 2: planned for Mon 7 Dec 2026
+
+See [hp815mfp-bench-checklist.md](hp815mfp-bench-checklist.md). Results to be added here.
+
+## Tools built for the tests
+
+| Tool | Purpose |
+|---|---|
+| [`tools/esp32-monitor`](../../tools/esp32-monitor/scanner_monitor.ino) | Records the rise of the 3.3 V and 5 V rails at power-on, watches for dips, and relays a serial tap. Voltage dividers only; never connect the ESP32 3V3/5V pins to the scanner |
+| [`tools/maps`](../../tools/maps/) | Draws annotated pin maps on board photos |

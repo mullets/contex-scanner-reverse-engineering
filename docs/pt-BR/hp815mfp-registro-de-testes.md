@@ -1,0 +1,37 @@
+# HP Designjet 815mfp: registro de testes
+
+Acrescente sessões novas no fim. Anote data, o que fez, o que mediu e o que foi só palpite.
+
+## Sessão 1: 4/dez/2026 (dono na bancada, análise em paralelo)
+
+| # | Teste | Resultado | Rótulo |
+|---|---|---|---|
+| 1 | Trilhos na placa principal, fonte original, partida boa | 12V_CAM 12,19, 5V_CAM 5,27, +3 3,23, +5 5,03, APEX_SUP 1,79 V; painel apagado x aceso quase igual | MEDIDO |
+| 2 | Trilhos com fonte original em partida falha | +5 = 4,95 V | MEDIDO |
+| 3 | Trilhos com fonte ATX de PC | Parte de primeira. 5V_CAM 4,98, +5 4,65, +3 3,16 V (abaixo do manual) | MEDIDO |
+| 4 | Teste do trimpot da fonte | n=1, inconclusivo | MEDIDO |
+| 5 | J18 reencaixado várias vezes | O painel só liga após replugar várias vezes com a PPQ | RELATO |
+| 6 | Padrão de LEDs | Diagnostic vermelho + 2 piscadas; Ready ou Wait não anotado | RELATO / NÃO VERIFICADO |
+| 7 | Placa de interface removida | Painel mostra Ready 4x (classe IMB/IMD); volta a 2x ao reencaixar | MEDIDO |
+| 8 | Desligar cada câmera | O piscar não muda | MEDIDO (consistente com o firmware) |
+| 9 | Scan-dump do programa de teste | Erro 30 (correção, câmera B) = 30-141, mais aviso "Lower original guide plate"; guia baixada mas o sensor não lê; depois erro de execução | RELATO |
+| 10 | FireWire em 3 PCs, 2 placas IM, 2 portas, 2 cabos | Windows dá o nome; Código 10; também em modo boot; D4 da interface pisca | MEDIDO |
+| 11 | Tensões no J12 | 0 V, 0 V, −5,6 V (scanner ligado) | MEDIDO |
+| 12 | Fotos da fonte, placa principal, placas IM | Usadas na lista de componentes e nos mapas | FATO |
+
+Interpretação até agora:
+
+- A fonte original participa da partida difícil (a ATX faz partir). Mecanismo desconhecido. Um simples limiar de 5 V é improvável.
+- 30-141 aponta para perfil de luz (vidro, lâmpada, calibração) mais que câmera morta, mas a classe do LED precisa ser confirmada.
+- A falha de FireWire é comum a todos os PCs e placas IM, então está no lado do scanner (placa principal, J21, estado do firmware) ou na pilha SBP-2 do Windows. O teste Mac/Linux separa os dois.
+
+## Sessão 2: prevista para seg. 7/dez/2026
+
+Veja [hp815mfp-roteiro-de-bancada.md](hp815mfp-roteiro-de-bancada.md). Resultados entram aqui.
+
+## Ferramentas feitas para os testes
+
+| Ferramenta | Para quê |
+|---|---|
+| [`tools/esp32-monitor`](../../tools/esp32-monitor/scanner_monitor.ino) | Grava a subida dos trilhos de 3,3 V e 5 V na partida, avisa quedas e repassa uma escuta serial. Só divisores de tensão; nunca ligue os pinos 3V3/5V do ESP32 ao scanner |
+| [`tools/maps`](../../tools/maps/) | Desenha mapas de pinos sobre fotos das placas |
