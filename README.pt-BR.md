@@ -30,6 +30,7 @@ Situação de suporte, família de modelos e anos de fabricação estão em [doc
 | [docs/pt-BR/hp815mfp-roteiro-de-bancada.md](docs/pt-BR/hp815mfp-roteiro-de-bancada.md) | Passo a passo de bancada (osciloscópio, FireWire no macOS e Linux) |
 | [docs/pt-BR/hp815mfp-atualizacoes-2026-12-05.md](docs/pt-BR/hp815mfp-atualizacoes-2026-12-05.md) | Mais recente: etiqueta, nomes dos LEDs, chave de configuração, ligação firmware ↔ componentes |
 | [docs/pt-BR/perguntas-em-aberto.md](docs/pt-BR/perguntas-em-aberto.md) | O que ainda não sabemos |
+| [research/psu/](research/psu/) | Pesquisa sobre a fonte PPQ-1003D: folhas de dados, relatos de reparo, plano de teste, compra no Brasil |
 | [models/](models/) | Uma pasta por modelo que possuímos; o 815mfp é o primeiro |
 | [hardware/maps/](hardware/maps/) | Fotos anotadas: pontos de teste, conectores, pinos da CPU |
 | [tools/](tools/) | Scripts de análise de firmware, leitor de FPGA, monitor de trilhos com ESP32, gerador de mapas |
