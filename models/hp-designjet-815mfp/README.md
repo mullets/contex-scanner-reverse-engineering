@@ -1,16 +1,19 @@
-# Scanner HP Designjet 815mfp / HP Designjet 815mfp scanner
+# Scanner HP Designjet 815mfp
 
-| Field | Value | Label |
+| Campo | Valor | Rótulo |
 |---|---|---|
-| Model | HP Designjet 815mfp (scanner part), nameplate **Contex GB67M, Made in Denmark**; same scanner engine as the HP Designjet Scanner 4200 | FACT |
-| Family | Contex Cougar / Chameleon, 36", 2 cameras | FACT |
-| Main board | `SUCF01` | FACT |
-| Firmware analysed | `6G_1094` (scanner ID `1B`) | FACT |
-| Interface board | IMDB01 (FireWire only), TSB43AA82 | FACT |
-| Power supply | Mean Well PPQ-1003D | FACT |
-| Year of manufacture of this unit | **fill in from the nameplate: ____** | not recorded |
-| Nameplate serial | **private, do not publish** | |
-| Support status | Vendor support declined (REPORTED by owner); see [docs/en/models-and-support.md](../../docs/en/models-and-support.md) | REPORTED |
-| Faults | Hard start with original PSU; camera/profile error (30-141, camera B, Ready/Wait unconfirmed); FireWire Code 10 on Windows | MEASURED / REPORTED |
+| Modelo | HP Designjet 815mfp (parte scanner), etiqueta **Contex GB67M, Made in Denmark**; mesmo motor do HP Designjet Scanner 4200 | FATO |
+| Equivalentes | Contex Cougar 36 (GB67D) = Vidar Atlas 36; veja [equivalentes e erros](../../docs/pt-BR/equivalentes-e-erros.md) | FATO |
+| Família | Contex Cougar / Chameleon, 36", 2 câmeras | FATO |
+| Placa principal | `SUCF01` | FATO |
+| Firmware analisado | `6G_1094` (ID do scanner `1B`) | FATO |
+| Placa de interface | IMDB01 (só FireWire), TSB43AA82 | FATO |
+| Fonte | Mean Well PPQ-1003D | FATO |
+| Ano de fabricação desta unidade | **preencher pela etiqueta: ____** | não registrado |
+| Número de série | **privado, não publicar** | |
+| Situação de suporte | Fabricante recusou suporte (RELATO do dono); veja [modelos e suporte](../../docs/pt-BR/modelos-e-suporte.md) | RELATO |
+| Defeitos | Partida difícil com a fonte original; erro de câmera/perfil (30-141, câmera B, Ready/Wait não confirmado); FireWire Código 10 no Windows | MEDIDO / RELATO |
 
-Documents: [findings EN](../../docs/en/hp815mfp-findings.md) · [achados PT](../../docs/pt-BR/hp815mfp-achados.md) · [test log](../../docs/en/hp815mfp-test-log.md) · [bench plan](../../docs/en/hp815mfp-bench-checklist.md).
+Documentos: [achados](../../docs/pt-BR/hp815mfp-achados.md) · [registro de testes](../../docs/pt-BR/hp815mfp-registro-de-testes.md) · [roteiro de bancada](../../docs/pt-BR/hp815mfp-roteiro-de-bancada.md) · [solução barata da fonte](../../docs/pt-BR/solucao-barata-fonte.md).
+
+*English: [findings](../../docs/en/hp815mfp-findings.md) · [test log](../../docs/en/hp815mfp-test-log.md) · [bench plan](../../docs/en/hp815mfp-bench-checklist.md) · [low-cost PSU](../../docs/en/cheap-psu-solution.md).*

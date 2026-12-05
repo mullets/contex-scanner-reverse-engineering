@@ -1,55 +1,60 @@
-# Fonte nova (psu-v2) / New power supply: estudo de projeto, 5 dez 2026
-
-Status: **design study, paused at gate 0.** Nothing here has been built, simulated or ordered. The critical review (report 10) recommends running cheap experiments first; the custom board is only worth building if they show the scanner needs what it adds.
+# Fonte nova (psu-v2): estudo de projeto, 5/dez/2026
 
 Situação: **estudo de projeto, pausado no portão 0.** Nada foi montado, simulado ou encomendado. A revisão crítica (relatório 10) recomenda fazer primeiro os testes baratos; a placa própria só vale se eles mostrarem que o scanner precisa do que ela acrescenta.
 
-| # | Report | Subject |
-|---|---|---|
-| 01 | [requirements](01-requirements.md) | ~80 numbered requirements, open data OD-1..OD-10 |
-| 02 | [acdc-front-end](02-acdc-front-end.md) | 24 V bus; Mean Well HRP-150-24 (alt. UHP-200-24) |
-| 03 | [rail-5v3](03-rail-5v3.md) | LTC3833 controller, 5.25 V / 10 A, remote sense |
-| 04 | [rail-3v3](04-rail-3v3.md) | LT8648S, 3.3 V / 10 A, two-stage OVP, protected output for the FireWire board |
-| 05 | [rails-12v-24v](05-rails-12v-24v.md) | 24 V through TPS26600 eFuse; 12 V from LM76003 + eFuse |
-| 06 | [sequencing-reset-protection](06-sequencing-reset-protection.md) | ADM1186-1 sequencer, brown-out, OVP/crowbars, fault latches, RESTART |
-| 07 | [connectors-harness-mechanical](07-connectors-harness-mechanical.md) | Harness from the manual, JST VH, board 177.8 x 107.95 mm, meter procedure |
-| 08 | [pcbway-layout-cost](08-pcbway-layout-cost.md) | PCBWay rules, ~US$ 1,200 delivered for 5 boards (estimate) |
-| 09 | [test-and-bring-up-plan](09-test-and-bring-up-plan.md) | Bring-up, load tests, staged connection to the scanner |
-| 10 | [alternatives-and-critical-review](10-alternatives-and-critical-review.md) | Verdict: not now; experiments first; risk register |
-| 11 | [open-projects-and-reference-designs](11-open-projects-and-reference-designs.md) | Vintage-computer PSU replacements, TI TIDA designs, PN Labs Power Pal |
+**Caminho atual (05/12): a solução barata** em [docs/pt-BR/solucao-barata-fonte.md](../../docs/pt-BR/solucao-barata-fonte.md), ATX só no 12 V + módulos redutores ajustáveis (~R$ 120). Esta placa fica em pausa.
 
-## Resumo (pt-BR)
+## Resumo
 
-- **Caminho atual (05/12): a solução barata** em [docs/pt-BR/solucao-barata-fonte.md](../../docs/pt-BR/solucao-barata-fonte.md), ATX só no 12 V + módulos redutores ajustáveis (~R$ 120). Esta placa fica em pausa.
 - Arquitetura estudada: fonte certificada Mean Well de 24 V (HRP-150-24, R$ 539,78 em estoque na Mean Well Brasil) + placa própria com 5,3 V/10 A (LTC3833), 3,3 V/10 A (LT8648S), 12 V (LM76003) e 24 V direto do barramento por fusível eletrônico; sequenciador ADM1186-1, proteção de sobretensão por trilho com crowbar, travas de defeito e botão de reinício.
 - Custo estimado da placa: ~US$ 1.200 entregue para 5 unidades, mais equipamento de teste. Muito acima das alternativas prontas (R$ 496 a 2.200).
 - A revisão crítica recomenda não fazer a placa agora: primeiro medir correntes, contar falhas, testar carga mínima e rodar o scanner com fontes prontas. Projetos de computadores antigos já usam "Mean Well + adaptador" com sucesso.
 - Antes de qualquer esquema há 14 contradições entre relatórios para resolver (listadas abaixo).
 
-**Current path (5 Dec): the low-cost solution** in [docs/en/cheap-psu-solution.md](../../docs/en/cheap-psu-solution.md). This board stays paused.
+## Relatórios
 
-## Plano em etapas / Staged plan with decision gates
+| # | Relatório | Assunto |
+|---|---|---|
+| 01 | [requisitos](01-requirements.md) | ~80 requisitos numerados, dados em aberto OD-1 a OD-10 |
+| 02 | [entrada CA/CC](02-acdc-front-end.md) | Barramento de 24 V; Mean Well HRP-150-24 (alt. UHP-200-24) |
+| 03 | [trilho 5,3 V](03-rail-5v3.md) | Controlador LTC3833, 5,25 V / 10 A, sensor remoto |
+| 04 | [trilho 3,3 V](04-rail-3v3.md) | LT8648S, 3,3 V / 10 A, sobretensão em dois estágios, saída protegida para a placa FireWire |
+| 05 | [trilhos 12 V e 24 V](05-rails-12v-24v.md) | 24 V por fusível eletrônico TPS26600; 12 V por LM76003 + fusível eletrônico |
+| 06 | [sequência, reset e proteção](06-sequencing-reset-protection.md) | Sequenciador ADM1186-1, subtensão, sobretensão/crowbar, travas de defeito, RESTART |
+| 07 | [conectores, chicote e mecânica](07-connectors-harness-mechanical.md) | Chicote pelo manual, JST VH, placa 177,8 x 107,95 mm, procedimento de medição |
+| 08 | [layout e custo PCBWay](08-pcbway-layout-cost.md) | Regras da PCBWay, ~US$ 1.200 entregue para 5 placas (estimativa) |
+| 09 | [plano de testes e partida](09-test-and-bring-up-plan.md) | Primeira energização, testes de carga, ligação em etapas ao scanner |
+| 10 | [alternativas e revisão crítica](10-alternatives-and-critical-review.md) | Veredito: agora não; testes primeiro; registro de riscos |
+| 11 | [projetos abertos e referências](11-open-projects-and-reference-designs.md) | Substitutos de fontes de computadores antigos, projetos TI TIDA, PN Labs Power Pal |
 
-| Gate | Experiment | Cost | Decision |
+## Plano em etapas, com portões de decisão
+
+| Portão | Teste | Custo | Decisão |
 |---|---|---|---|
-| 0 | Measure current per rail; 20 cold starts on the original PSU; 20 on a properly wired ATX (crimped terminals, not jumpers) | ~R$ 0 | Baseline failure rate |
-| 1 | Dummy load on the original PSU: 2.5 Ω/25 W on 5.3 V, 56 Ω/5 W on 12 V; 20 starts | ~R$ 65 | If it always starts: minimum load is the cause; a fixed preload or a supply without minimum load fixes it |
-| 2 | Temporary harness with four Mean Well single supplies (or HRP-150-24 + ready modules / Power Pal); 30 cold starts | R$ 496-2,200 | If the scanner always starts, the fault is the PPQ; if not, look at the main board's reset, not at supplies |
-| 3 | Custom board (this study) | ~R$ 6,850 + test gear | Only if gate 2 shows a need for sequencing/PG/OVP or a drop-in fit that ready units cannot give |
+| 0 | Medir corrente por trilho; 20 partidas a frio na fonte original; 20 numa ATX bem ligada (terminais crimpados, não jumpers) | ~R$ 0 | Taxa de falha de referência |
+| 1 | Carga de teste na fonte original: 2,5 Ω/25 W no 5,3 V, 56 Ω/5 W no 12 V; 20 partidas | ~R$ 65 | Se sempre partir: a causa é carga mínima; uma pré-carga fixa ou fonte sem carga mínima resolve |
+| 2 | Chicote provisório com fontes prontas (solução barata, quatro Mean Well simples, ou HRP-150-24 + módulos / Power Pal); 30 partidas a frio | R$ 120 a 2.200 | Se o scanner sempre partir, o defeito é a PPQ; se não, olhar o reset da placa principal, não as fontes |
+| 3 | Placa própria (este estudo) | ~R$ 6.850 + equipamento de teste | Só se o portão 2 mostrar necessidade de sequência/PG/sobretensão ou encaixe direto que fontes prontas não dão |
 
-## Conflicts between reports, to resolve before any schematic
+## Contradições entre relatórios, a resolver antes de qualquer esquema
 
-- Output ground to chassis: 02 bonds it, 01 forbids it. Proposed: follow 01 (no bond on the custom board; the certified unit's own earthing stays as designed).
-- 5.3 V maximum: 07 lets it exceed 5.3 V for cable-drop compensation; the manual's maximum is 5.3 V at the board. Proposed: regulate at the load with remote sense (03), never above 5.3 V at J18.
-- 3.3 V OVP: 01 asks 3.70-3.90 V, the brief and 04 use below 3.6 V. Proposed: 3.51-3.58 V slow stage, ~3.60 V crowbar (04), and correct 01.
-- 5.3 V OVP worst case 5.78 V (03) vs 5.75 V limit: needs a tighter divider or a separate comparator (06 already adds one per rail).
-- Trim range vs OVP margin: 3.3 V trim limited to 3.15-3.39 V (04); same logic needed for 5.3 V.
-- Current limit 12-14 A asked by 01 is not achievable with LT8648S (04): limit via eFuse/sense or relax 01.
-- One converter family: LT8648S could cover both 3.3 V and 5.3 V (04), but LCSC price/stock is poor; LTC3833 (03) is cheaper. Decide on price and availability at Digi-Key/Mouser.
-- Front-end start-up time 3 s (HRP-150-24) vs 2 s target (01, 09): relax the target or choose another unit.
-- Board outline: 08 used 127 x 76 mm (wrong, that is the PPT-125); correct size 177.8 x 107.95 mm (07).
-- 08 planned a 12-to-24 V converter that 01, 02 and 05 removed (24 V comes straight from the bus).
-- 06 vs 01: discharge ~11 ms (not 1 ms); latch on first over-current (not 3 retries); 24 V undervoltage below the bus threshold; 1.03 s minimum off-time.
-- Reset output (06): optional and unconnected by default; never wire it to CPU pin 110 (RESET is active high).
-- Lamp/motor board type (LME vs LMF) unknown: on LMF models the main board's 3.3 V comes from the LMF board (01). Read the board marking before layout.
-- 12 V tolerance: manual table +1/-0 V, Fig. 3-1 ±0.5 V; design targets ~12.5 V at the load (05).
+- Terra da saída no chassi: 02 liga, 01 proíbe. Proposta: seguir 01 (sem ligação na placa própria; o aterramento da fonte certificada fica como projetado).
+- Máximo do 5,3 V: 07 deixa passar de 5,3 V para compensar a queda no cabo; o máximo do manual é 5,3 V na placa. Proposta: regular na carga com sensor remoto (03), nunca acima de 5,3 V no J18.
+- Sobretensão do 3,3 V: 01 pede 3,70-3,90 V; o briefing e 04 usam abaixo de 3,6 V. Proposta: estágio lento 3,51-3,58 V, crowbar em ~3,60 V (04), e corrigir 01.
+- Pior caso da sobretensão do 5,3 V em 5,78 V (03) contra limite de 5,75 V: precisa de divisor mais apertado ou comparador separado (06 já põe um por trilho).
+- Faixa de ajuste contra margem da sobretensão: ajuste do 3,3 V limitado a 3,15-3,39 V (04); a mesma lógica é necessária no 5,3 V.
+- Limite de corrente de 12-14 A pedido por 01 não é possível com o LT8648S (04): limitar por fusível eletrônico/resistor de medição ou relaxar 01.
+- Uma família de conversor: o LT8648S cobriria 3,3 V e 5,3 V (04), mas preço e estoque na LCSC são ruins; o LTC3833 (03) é mais barato. Decidir por preço e disponibilidade na Digi-Key/Mouser.
+- Tempo de partida da entrada 3 s (HRP-150-24) contra meta de 2 s (01, 09): relaxar a meta ou escolher outra fonte.
+- Contorno da placa: 08 usou 127 x 76 mm (errado, é a PPT-125); o tamanho certo é 177,8 x 107,95 mm (07).
+- 08 previa um conversor de 12 para 24 V que 01, 02 e 05 retiraram (o 24 V vem direto do barramento).
+- 06 contra 01: descarga de ~11 ms (não 1 ms); trava na primeira sobrecorrente (não 3 tentativas); subtensão do 24 V abaixo do limiar do barramento; tempo mínimo desligado de 1,03 s.
+- Saída de reset (06): opcional e desligada por padrão; nunca ligar ao pino 110 da CPU (o RESET é ativo em nível alto).
+- Tipo da placa de lâmpada/motor (LME ou LMF) desconhecido: nos modelos LMF o 3,3 V da placa principal vem da LMF (01). Ler a marcação da placa antes do layout.
+- Tolerância do 12 V: tabela do manual +1/-0 V, Fig. 3-1 ±0,5 V; o projeto mira ~12,5 V na carga (05).
+
+---
+
+## English summary
+
+Design study, paused at gate 0; nothing built, simulated or ordered. Current path is the low-cost solution ([docs/en/cheap-psu-solution.md](../../docs/en/cheap-psu-solution.md)). Studied architecture: certified Mean Well 24 V front end (HRP-150-24) plus a custom board with 5.3 V/10 A (LTC3833), 3.3 V/10 A (LT8648S), 12 V (LM76003) and 24 V through an eFuse; ADM1186-1 sequencer, per-rail OVP crowbars, fault latches. Estimated ~US$ 1,200 delivered for 5 boards. The critical review recommends cheap experiments first (gates 0-2 above). Fourteen inter-report conflicts are listed above and must be resolved before any schematic. Reports 01-11 are linked in the table above; the files are in English, each with a Portuguese summary.

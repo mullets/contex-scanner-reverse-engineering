@@ -1,14 +1,17 @@
-# Modelos / Models
+# Modelos
 
-One folder per scanner we own and reverse engineer. Copy `_template.md` for a new one.
-Uma pasta por scanner que possuímos e estudamos. Copie `_template.md` para um novo.
+Uma pasta por scanner que possuímos e estudamos. Para um modelo novo, copie `_template.md`.
 
-| Model | Status | Folder |
+| Modelo | Situação | Pasta |
 |---|---|---|
-| HP Designjet 815mfp scanner (Contex Cougar/Chameleon family, `SUCF01`) | Active: faulty, under analysis | [hp-designjet-815mfp](hp-designjet-815mfp/) |
-| Contex HD Ultra i3650 (RA67G) | Owned, in use; not yet analysed | to be added |
-| Contex SD One Plus 36 | Owned; not yet analysed | to be added |
-| Contex Flex A2 (desktop) | Owned; not yet analysed | to be added |
-| Contex Hawk-Eye G36 (HC68A) | Owned; used only as measurement reference | to be added |
+| Scanner HP Designjet 815mfp (família Contex Cougar/Chameleon, `SUCF01`) | Em andamento: com defeito, em análise | [hp-designjet-815mfp](hp-designjet-815mfp/) |
+| Contex HD Ultra i3650 (RA67G) | Temos, em uso; ainda não analisado | a criar |
+| Contex SD One Plus 36 | Temos; ainda não analisado | a criar |
+| Contex Flex A2 (de mesa) | Temos; ainda não analisado | a criar |
+| Contex Hawk-Eye G36 (HC68A) | Temos; usado só como referência de medida | a criar |
 
-Model list as stated by the owner; verify on the nameplate before filing.
+Lista de modelos conforme informada pelo dono; confira na etiqueta antes de registrar.
+
+---
+
+**English.** One folder per scanner we own and study; copy `_template.md` for a new one. Models: HP Designjet 815mfp scanner (active, faulty, under analysis), Contex HD Ultra i3650 (RA67G), SD One Plus 36, Flex A2, Hawk-Eye G36 (HC68A, measurement reference only). Check the nameplate before filing.

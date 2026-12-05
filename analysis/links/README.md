@@ -1,12 +1,15 @@
-# Ligação firmware ↔ hardware / Firmware-to-hardware links
+# Ligação firmware ↔ hardware
 
-Static analysis of firmware 6G_1094 linked to the SUCF01 board (5 Dec 2026). Each file starts with a pt-BR summary. Labels: FACT, DEDUCTION, UNVERIFIED. Nothing was run on the scanner.
-Análise estática do firmware 6G_1094 ligada à placa SUCF01 (5/dez/2026). Cada arquivo começa com um resumo em pt-BR. Nada foi executado no scanner.
+Análise estática do firmware 6G_1094 ligada à placa SUCF01 (5/dez/2026). Rótulos: FATO, DEDUÇÃO, NÃO VERIFICADO. Nada foi executado no scanner.
 
-1. [CPU pins, chip-selects, GPIO](01-cpu-pins-chip-selects.md)
-2. [FPGA/CPLD registers and peripherals](02-fpga-registers-peripherals.md)
+1. [Pinos da CPU, chip-selects, GPIO](01-cpu-pins-chip-selects.md)
+2. [Registradores do FPGA/CPLD e periféricos](02-fpga-registers-peripherals.md)
 3. [FireWire IMDB / SBP-2](03-firewire-imdb-sbp2.md)
-4. [Cameras and image path](04-cameras-image-path.md)
+4. [Câmeras e caminho da imagem](04-cameras-image-path.md)
 5. [Boot, flash, reset, serial](05-boot-flash-reset-serial.md)
 
-Scripts: ../../tools/links/ (several were written concurrently; prefixes l02_, l04_, ex_ mark the report they belong to).
+Scripts: ../../tools/links/ (vários foram escritos em paralelo; os prefixos l02_, l04_, ex_ indicam o relatório a que pertencem).
+
+---
+
+**English.** Static analysis of firmware 6G_1094 linked to the SUCF01 board. Nothing was run on the scanner. Reports: CPU pins and chip-selects; FPGA/CPLD registers; FireWire IMDB/SBP-2; cameras and image path; boot, flash, reset and serial.

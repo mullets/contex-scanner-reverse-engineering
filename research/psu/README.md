@@ -4,18 +4,18 @@ Dez relatórios de pesquisa sobre a fonte do scanner. Cada um começa com resumo
 
 Ten web-research reports on the scanner's power supply. Each starts with a pt-BR summary and gives a source URL per claim, labelled VERIFIED (read on the page), REPORTED (forum anecdote) or UNVERIFIED. Nothing here was measured on our unit; the causes below are candidates, not conclusions.
 
-| # | Report | Subject |
+| # | Relatório | Assunto |
 |---|---|---|
-| 01 | [ppq-1003d-datasheet-family](01-ppq-1003d-datasheet-family.md) | Datasheet revisions, pinouts, protections, EOL |
-| 02 | [fan4803-controller](02-fan4803-controller.md) | Controller IC: UVLO, start-up, -1 vs -2 |
-| 03 | [repair-reports-meanwell](03-repair-reports-meanwell.md) | Forum repair cases |
-| 04 | [contex-scanner-psu-reports](04-contex-scanner-psu-reports.md) | Reports on Contex/HP scanners, service manual section 3.3 |
-| 05 | [capacitors-and-brazil-sources](05-capacitors-and-brazil-sources.md) | What the photos show, capacitor series, where to buy in Brazil |
-| 06 | [optocoupler-tl431-feedback](06-optocoupler-tl431-feedback.md) | Feedback loop ageing and replacement |
-| 07 | [startup-minload-protections](07-startup-minload-protections.md) | Start-up mechanisms and oscilloscope test plan |
-| 08 | [load-requirements-and-ripple-measurement](08-load-requirements-and-ripple-measurement.md) | What the board needs; how to measure ripple; pass/fail table |
-| 09 | [replacement-options-brazil](09-replacement-options-brazil.md) | Fallback supplies available in Brazil |
-| 10 | [firewire-and-supply-noise](10-firewire-and-supply-noise.md) | Evidence for and against "PSU noise breaks FireWire" |
+| 01 | [ppq-1003d-datasheet-family](01-ppq-1003d-datasheet-family.md) | Revisões do datasheet, pinagens, proteções, fim de linha |
+| 02 | [fan4803-controller](02-fan4803-controller.md) | CI controlador: UVLO, partida, -1 x -2 |
+| 03 | [repair-reports-meanwell](03-repair-reports-meanwell.md) | Casos de reparo em fóruns |
+| 04 | [contex-scanner-psu-reports](04-contex-scanner-psu-reports.md) | Relatos em scanners Contex/HP, seção 3.3 do manual de serviço |
+| 05 | [capacitors-and-brazil-sources](05-capacitors-and-brazil-sources.md) | O que as fotos mostram, séries de capacitores, onde comprar no Brasil |
+| 06 | [optocoupler-tl431-feedback](06-optocoupler-tl431-feedback.md) | Envelhecimento e troca da malha de realimentação |
+| 07 | [startup-minload-protections](07-startup-minload-protections.md) | Mecanismos de partida e plano de testes com osciloscópio |
+| 08 | [load-requirements-and-ripple-measurement](08-load-requirements-and-ripple-measurement.md) | O que a placa precisa; como medir ripple; tabela de aprovação |
+| 09 | [replacement-options-brazil](09-replacement-options-brazil.md) | Fontes substitutas disponíveis no Brasil |
+| 10 | [firewire-and-supply-noise](10-firewire-and-supply-noise.md) | Evidências a favor e contra "ruído da fonte derruba o FireWire" |
 
 ## Síntese (pt-BR)
 
@@ -93,13 +93,13 @@ Ten web-research reports on the scanner's power supply. Each starts with a pt-BR
 
 # Segunda rodada / Round 2 (5 dez 2026, tarde)
 
-| # | Report | Subject |
+| # | Relatório | Assunto |
 |---|---|---|
-| 11 | [threads-read-in-full](11-threads-read-in-full.md) | Every page of the known threads, plus new ones |
-| 12 | [schematic-hunt-and-siblings](12-schematic-hunt-and-siblings.md) | Search for schematics; a forum description of the start circuit |
-| 13 | [controller-startup-deep-dive](13-controller-startup-deep-dive.md) | Start-up failures in the whole combo-controller family |
-| 14 | [magamp-minload-ovp-deep-dive](14-magamp-minload-ovp-deep-dive.md) | Mag-amp on 3.3 V, minimum load, OVP; dummy-load experiment |
-| 15 | [photo-inventory-and-part-datasheets](15-photo-inventory-and-part-datasheets.md) | What our photos show; part datasheets; 13 photos still needed |
+| 11 | [threads-read-in-full](11-threads-read-in-full.md) | Todas as páginas dos tópicos conhecidos, mais novos |
+| 12 | [schematic-hunt-and-siblings](12-schematic-hunt-and-siblings.md) | Busca de esquemas; descrição do circuito de partida num fórum |
+| 13 | [controller-startup-deep-dive](13-controller-startup-deep-dive.md) | Falhas de partida em toda a família de controladores combinados |
+| 14 | [magamp-minload-ovp-deep-dive](14-magamp-minload-ovp-deep-dive.md) | Mag-amp no 3,3 V, carga mínima, sobretensão; teste com carga |
+| 15 | [photo-inventory-and-part-datasheets](15-photo-inventory-and-part-datasheets.md) | O que nossas fotos mostram; datasheets das peças; 13 fotos ainda faltam |
 
 ## O que a segunda rodada muda (pt-BR)
 

@@ -1,15 +1,19 @@
-# Tools / Ferramentas
+# Ferramentas
 
-Scripts written during the analysis of firmware `6G_1094`. They were run in a scratch workspace and still contain **hard-coded paths** (`/home/claude/fw/...`); edit the paths at the top before use. The firmware itself is not included (see ../NOTICE.md).
-Scripts escritos na análise do firmware `6G_1094`. Rodaram num ambiente de trabalho e ainda têm **caminhos fixos** (`/home/claude/fw/...`); ajuste no topo antes de usar. O firmware não está incluído.
+Scripts escritos na análise do firmware `6G_1094`. Rodaram num ambiente de trabalho e ainda têm **caminhos fixos** (`/home/claude/fw/...`); ajuste no topo antes de usar. O firmware não está incluído (veja ../NOTICE.md).
 
-| Folder | Content |
+| Pasta | Conteúdo |
 |---|---|
-| `firmware/` | Disassembly helpers (capstone, 32/16-bit), hex-to-bin for the Intel-hex style `.fir`, cross-references, I/O port scan, string and RAM-map tools, generators for the notes in `analysis/` |
-| `ctxprgm/` | Helpers for `CtxPrgm.exe` (the Windows programming tool) and RAM-load record parsing |
-| `fpga/` | Parser and carver for the Altera `.fpg` images (build, carve, I/O scan) |
-| `esp32-monitor/` | `scanner_monitor.ino`: ESP32 rail recorder (3.3 V / 5 V via dividers) and serial tap. Read-only measurement |
-| `maps/` | `gen_map.py`: draws pin labels on a board photo (used for the CPU map) |
+| `firmware/` | Desmontagem (capstone, 32/16 bits), conversão hex→bin do `.fir` (estilo Intel hex), referências cruzadas, varredura de portas de E/S, strings e mapa de RAM, geradores das notas em `analysis/` |
+| `ctxprgm/` | Apoio ao `CtxPrgm.exe` (programador Windows) e leitura dos registros de carga em RAM |
+| `fpga/` | Leitura e extração das imagens Altera `.fpg` (montagem, extração, varredura de E/S) |
+| `esp32-monitor/` | `scanner_monitor.ino`: registrador de trilhos com ESP32 (3,3 V / 5 V por divisores) e escuta da serial. Só medição |
+| `maps/` | `gen_map.py`: desenha rótulos de pinos sobre foto da placa (usado no mapa da CPU) |
+| `links/` | Scripts dos relatórios de ligação firmware ↔ hardware |
 
-Requirements: Python 3, `capstone`, `pefile`, `Pillow`.
-Address convention used in the notes: `HEX` = file-map address, `offset = HEX - 0x20000`, `VA = 0x400000 + HEX`.
+Requisitos: Python 3, `capstone`, `pefile`, `Pillow`.
+Convenção de endereço nas notas: `HEX` = endereço no mapa do arquivo, `offset = HEX - 0x20000`, `VA = 0x400000 + HEX`.
+
+---
+
+**English.** Scripts from the `6G_1094` firmware analysis; they contain hard-coded paths (`/home/claude/fw/...`) to edit before use. Firmware not included. Folders: firmware (disassembly, hex→bin, xrefs, I/O scan), ctxprgm, fpga (Altera `.fpg` parser/carver), esp32-monitor (read-only rail logger), maps, links. Requires Python 3, capstone, pefile, Pillow.
