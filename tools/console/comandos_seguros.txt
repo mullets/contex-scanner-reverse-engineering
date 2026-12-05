@@ -1,0 +1,65 @@
+# comandos_seguros.txt - lista branca do j12_console.py (modo --interativo)
+#
+# Um comando por linha, exatamente como será enviado. Tudo depois de '#' é comentário.
+# Só entram comandos que, pela leitura do firmware 6G_1094, apenas leem e imprimem.
+# Na dúvida, o comando fica de fora. Argumentos extras NUNCA são aceitos:
+# "show status" passa, "show status 1" é recusado.
+#
+# O programa recusa esta lista inteira se alguém acrescentar um comando proibido
+# (escrita, apagamento, calibração, movimento, reinício) ou uma linha que não comece com letra.
+#
+# Fontes:
+#   [C]  analysis/pt-BR-raw/console.md (tabela principal; conf A = string/código do tratador lido)
+#   [04] analysis/links/04-cameras-image-path.md seção 7, grupo "Só leitura"
+#   [V]  conferido em 05/dez/2026 na desmontagem do tratador (HEX início-fim): nenhuma escrita
+#        direta em memória global nem em porta de E/S fora do console (F8F8h/F8FDh).
+#        As funções chamadas mais fundo NÃO foram todas rastreadas.
+#
+# Rótulos: FATO / DEDUÇÃO / NÃO VERIFICADO, como no resto do repositório.
+
+# --- identificação e ajuda
+hello               # FATO [V] 0x4F6DC-0x4F7AC: imprime "Hello! My vocabulary is:" e a lista de nomes da tabela a partir do item 3. É a "ajuda". (Corrige [C], que o chamava de easter egg com laço.)
+who are you         # [C] #3 conf A; [04]; [V] 0x463EC-0x464AC: modelo, número de série, data do firmware
+show sn             # [C] #107 conf A; [V] 0x4C57C-0x4C5FC: número de série
+
+# --- erros e estado
+show errors         # [C] #7 conf A; [04]; [V] 0x46CDC-0x46D2C: lista os erros ATIVOS
+show error list     # [C] #8 conf A; [04]; [V] 0x46D2C-0x46D7C: catálogo dos 246 textos de erro
+show status         # [C] #5 conf A; [04]; [V] 0x469DC-0x46CDC: modo, original, ajuste, sensores, perfis
+show stacks         # [C] #4 conf A; [V] 0x4695C-0x469DC: uso de pilha de cada tarefa
+show saferam        # [C] #80 conf A; [04]; [V] 0x4A8AC-0x4A8FC: estatísticas da SafeRam (só imprime; o APAGAR é outro comando)
+show adjust         # [C] #36 conf A; [04]; [V] 0x48A5C-0x48AAC: flags "suspend adjust"
+show trace levels   # [C] #9 conf A; [V] 0x4702C-0x470AC: nível de trace por módulo
+show trace          # [C] #10 conf B; [V] 0x46D7C-0x46DCC chama 0x21488, que só copia o contador [0x33440] para [0x3343c]. DEDUÇÃO: o anel de saída de 64 KB (o log desde o boot) é reenviado. Pode durar ~6 s.
+
+# --- parâmetros (leitura)
+show pmb            # [C] #6 conf A; [04]; [V] 0x46DCC-0x46E3C: despejo do Parameter Memory Block (sem argumento)
+show csc            # [C] #79 conf A; [V] 0x4A7DC-0x4A8AC: coeficientes de conversão de cor
+show lpdisp         # [C] #113 conf A; [04]; [V] 0x4CACC-0x4CB4C: deslocamento do light profile
+show stitchwires    # [C] #114 conf A; [04]; [V] 0x4CB4C-0x4CCDC: valores de stitch por câmera
+show gm             # [C] #128 conf A; [V] 0x4D2CC-0x4D3AC: pontos de gray match
+show lostpixels     # [C] #104 conf A; [V] 0x4C33C-0x4C44C: lostpixels por modo
+show max move speed # [C] #86 conf A; [V] 0x4AA7C-0x4AADC: velocidade máxima gravada
+show setresolution  # [C] #89 conf B; [V] 0x4AF7C-0x4B09C chama 0x79E8C, que só lê um byte (mov al,[0x1a2f4])
+show scsi ids       # [C] #14 conf B; [V] 0x474EC-0x475EC: só imprime [0x48690] e [0x48691], sem chamadas
+show scsi status    # [C] #73; [02] seção 2.1 e 3.2; [V] 0x4A48C -> 0x54FEC -> pfi +0x10 (0xB1E0C): só printf do estado do FireWire (agente, login, Bus ID, node ID, EUI-64, contadores). Rodar 3 vezes: sem cabo, com cabo, depois do Código 10
+show keys           # [C] #127 conf A; [V] 0x4D26C-0x4D2CC: teclas do painel ("Real keys")
+lines               # [C] #137 conf A; [V] 0x4E1FC-0x4E25C: "Lines in scan %d"
+
+# ---------------------------------------------------------------------------------------------
+# FORA DA LISTA de propósito (comentados; não descomente sem revisar o tratador):
+# show jam              lê a porta de hardware 0x8080 (leitura de registrador pode ter efeito)
+# show paper jam timeout lê a porta de hardware 0x250
+# pcd status            lê as portas de hardware 0x220, 0x230, 0x2F0
+# show lm               manda um pedido pelo enlace serial da placa LM [04]
+# show hol              chama o leitor de argumentos e 0x5004C, não rastreado
+# show readjust         chama 0xA699C, não rastreado
+# show dummy            0xA9B1C escreve em porta e em RAM (0x572C4) [04: captura linhas]
+# (show scsi status foi incluído acima: rastreado no relatório 02, só printf do objeto pfi)
+# adjmethod             o tratador grava [0x5DCCD]: muda o método de ajuste
+# cam param             grava tabelas de RAM [04]: é comando de ajuste
+# in reg / inw reg / in cam / mr   endereço arbitrário; "in cam" reescreve o latch 0x8002 [04]
+# read lin ram / read gamma ram    escrevem nas portas de índice 0x2E0/0x8016.. [04]
+# read scanner type     laço de leitura do smart card até apertar tecla
+# guide                 conversa com o PIC e o I2C do guia; não rastreado
+# show dist             liga o motor do papel [C]

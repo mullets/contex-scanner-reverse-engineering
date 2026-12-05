@@ -14,7 +14,7 @@ FATOS:
 |---|---|---|---|---|---|---|
 | 0 | `hej` | 0x4C1EC | 0x44C1EC |  | A | handler vazio (so o prologo de eco); easter egg |
 | 1 | `who is odin` | 0x464AC | 0x4464AC |  | A | easter egg: animacao com delays e banner "/    MR  PLH  AC  STJ  THW    /" |
-| 2 | `hello` | 0x4F6DC | 0x44F6DC |  | B | easter egg: loop de eco/delay imprimindo "\n%d" |
+| 2 | `hello` | 0x4F6DC | 0x44F6DC |  | A | AJUDA: imprime "Hello! My vocabulary is:" e a lista de comandos (corrigido em 5/dez, relatório j12-console/02) |
 | 3 | `who are you` | 0x463EC | 0x4463EC | * | A | modelo/geracao/SU, numero de serie (%.12s) e firmware (data/hora de programacao, 0x374A8) |
 | 4 | `show stacks` | 0x4695C | 0x44695C | * | A | uso de pilha de TODAS as tarefas: mml, err, ini, pbl, pio, pop, psn, pto, pts, ppw, pkb |
 | 5 | `show status` | 0x469DC | 0x4469DC | * | A | status geral: Scanner mode, Original status (pio/sense), posicao, Adjust status/errors, Stitch errors, tempos desde adjust/boot, warm-up, teclado, Sensor status, perfis validos, carimbo de calibracao |
