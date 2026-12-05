@@ -1,3 +1,7 @@
+# Varredura em alemão (DE / AT / CH): Contex GB67M / HP Designjet 815mfp
+
+English version: [03-alemao.en.md](03-alemao.en.md)
+
 ## Resumo (pt-BR)
 
 - **Pouco material em alemão.** Não existe tópico em alemão sobre PPQ-1003D, Q1278-60072, Q1278-60015, a fonte do 815mfp/4200/cc800ps ou Código 10 em scanner Contex. mikrocontroller.net, Plotterforum, HP Druckerforum, Reparatur-Café, Computerbase e Hardwareluxx não deram nada específico.
@@ -11,58 +15,56 @@
 
 ---
 
-# German-language sweep (DE / AT / CH): Contex GB67M / HP Designjet 815mfp
+Escopo: fóruns, lojas e serviços de conserto em alemão. Rótulos: **FATO** = lido na página; **RELATO** = caso de fórum lido na página; **NÃO VERIFICADO** = só trecho de busca / cartão de busca do eBay, ou dedução minha (marcada "dedução").
 
-Scope: German-language forums, shops and repair services. Labels: **FACT** = read on the page; **REPORT** = forum anecdote read on the page; **UNVERIFIED** = search snippet / eBay search card only, or my own deduction (marked "deduction").
+Resultado geral: a cobertura em alemão desta família de scanners e da PPQ-1003 é muito pequena. O único tópico em alemão sobre a mesma família trata da detecção FireWire (Defeito 2). Nada em alemão trata diretamente do defeito de partida da fonte.
 
-Overall result: German-language coverage of this scanner family and of the PPQ-1003 is very thin. The only same-family German thread is about FireWire detection (Fault 2). Nothing in German addresses the PSU start fault directly.
+## Defeito 1: partida da fonte
 
-## Fault 1: PSU start
+1. **FATO**: Anúncio no eBay.de "Mean Well PPQ-1003-R4 100W AC-DC Switching Power Supply PCB for DesignJet 820mfp". As especificações do item dão o MPN "PPQ-1003-R4 (also designated Q1277-60090)". A placa foi "Removed from an HP DesignJet 820mfp that was working before disassembly". Estado: usada, "light oxidation on some solder joints". Preço C$63 (cerca de €40,89), frete C$14,95 de Saint-Georges, Canadá. O anúncio tem 8 fotos, última atualização em 27 nov. 2026. https://www.ebay.de/itm/117440058035
+   - Relevância (dedução): o repo já conhece a equivalência com Q1277-60090 (research/psu/11). O que é novo é uma unidade usada barata, à venda agora, com fotos da placa. Antes de comprar, confirme pelas fotos ou pela etiqueta qual é a variante de saída (12 V/24 V).
+2. **NÃO VERIFICADO** (só cartão de busca do eBay.de, anúncio não aberto): "MEAN WELL PPQ-1003N-R1", nova (outra), vendedor particular na Polônia, €45,00. O "N" marca o redesenho pós-2012 (research/psu/01). A variante de saída é desconhecida. Consulta "PPQ-1003" no eBay.de pela busca estruturada ebay-de; não há URL estável além do item 307273258817.
+3. **FATO**: Anúncio no eBay.de "5 PCS NEW Power management chip FAN4803CP2 FAN4803-CP2 [DIP-8]", cerca de €13,90 (£11,59), frete grátis de Shenzhen, mais de 10 disponíveis. https://www.ebay.de/itm/197349927281
+   - Dedução: uma fonte para o CI controlador, se um dia for preciso trocar o controlador. O risco de falsificação é alto para peças Fairchild obsoletas vendidas por esse tipo de vendedor.
+4. **RELATO** (já no repo, relido para completar): electronicwerkstatt.de "Mean Well SNT – keine Ausgangsspannung" (fonte chaveada Mean Well – sem tensão de saída). O moderador acrescenta que unidades novas desse tipo (não nomeado) custam "gerade mal 25€" (apenas 25 €). O autor diz que também recebeu dicas "im Mik-Forum" (no Mik-Forum, mikrocontroller.net). Não achei esse tópico do mikrocontroller.net. As três miniaturas (mw1/mw2/mw3) não puderam ser baixadas (proxy 403), então o modelo continua não identificado. https://forum.electronicwerkstatt.de/phpBB/topic134860_f23_bxtopic_timexDESC_by1_bz0_bs0.html
+5. **RELATO** (genérico, fraco): num tópico do mikrocontroller.net sobre carga mínima de fontes industriais, um usuário diz "Die Meanwell gehen bei Überlast in den Hiccup" (as Mean Well entram em hiccup na sobrecarga) e que muitas não precisam de carga mínima. É genérico e não cobre o mínimo especificado de 2 A no 5 V da PPQ-1003. https://www.mikrocontroller.net/topic/418018
+6. **RELATO** (genérico, não Mean Well): uma fonte chaveada num minifrigobar "schwingt nur manchmal an" (só às vezes parte) depois de muitos ciclos de liga/desliga. As sugestões foram corrente de partida fraca ou eletrolíticos envelhecidos pelo calor, e trocar os eletrolíticos não resolveu. Lido por meio de um resumo da página. https://www.mikrocontroller.net/topic/300894
 
-1. **FACT**: eBay.de listing "Mean Well PPQ-1003-R4 100W AC-DC Switching Power Supply PCB for DesignJet 820mfp". The item specifics give MPN "PPQ-1003-R4 (also designated Q1277-60090)". The board was "Removed from an HP DesignJet 820mfp that was working before disassembly". Condition: used, "light oxidation on some solder joints". Price C$63 (about €40.89), shipping C$14.95 from Saint-Georges, Canada. The listing has 8 photos, last updated 27 Nov 2026. https://www.ebay.de/itm/117440058035
-   - Relevance (deduction): the repo already knows the Q1277-60090 cross-reference (research/psu/11). What is new is a cheap, live used unit with board photos. Before buying, confirm from the photos or the label which output variant (12 V/24 V) it is.
-2. **UNVERIFIED** (eBay.de search card only, listing not opened): "MEAN WELL PPQ-1003N-R1", new (other), private seller in Poland, €45.00. The "N" marks the post-2012 redesign (research/psu/01). Its output variant is unknown. Search query "PPQ-1003" on eBay.de via the ebay-de structured search; no stable URL other than item 307273258817.
-3. **FACT**: eBay.de listing "5 PCS NEW Power management chip FAN4803CP2 FAN4803-CP2 [DIP-8]", about €13.90 (£11.59), free shipping from Shenzhen, more than 10 available. https://www.ebay.de/itm/197349927281
-   - Deduction: a source for the controller IC if U-controller replacement is ever needed. Counterfeit risk is high for obsolete Fairchild parts from such sellers.
-4. **REPORT** (already in repo, re-read for completeness): electronicwerkstatt.de "Mean Well SNT – keine Ausgangsspannung". The moderator adds that new units of that (unnamed) type cost "gerade mal 25€". The OP says he also got tips "im Mik-Forum" (mikrocontroller.net). I could not find that mikrocontroller.net thread. The three thumbnails (mw1/mw2/mw3) could not be downloaded (proxy 403), so the model is still unidentified. https://forum.electronicwerkstatt.de/phpBB/topic134860_f23_bxtopic_timexDESC_by1_bz0_bs0.html
-5. **REPORT** (generic, weak): in a mikrocontroller.net thread on base load of industrial supplies, a user says "Die Meanwell gehen bei Überlast in den Hiccup" (Mean Well units go into hiccup on overload) and that many do not need base load. This is generic and does not cover the PPQ-1003's specified 2 A minimum on 5 V. https://www.mikrocontroller.net/topic/418018
-6. **REPORT** (generic, not Mean Well): an SMPS in a mini-fridge "schwingt nur manchmal an" (only sometimes starts) after many on/off cycles. The suggestions were weak start current or heat-aged electrolytics, and replacing the electrolytics did not cure it. Read through a page summary. https://www.mikrocontroller.net/topic/300894
+Nada encontrado em alemão sobre: o sintoma de reconectar o J18, o 3,3 V do mag-amp baixo, o comportamento da trava de OVP com BT169/TL431, ou qualquer conserto da fonte do 815mfp/4200/cc800ps.
 
-Nothing found in German on: the J18-replug symptom, mag-amp 3.3 V low, BT169/TL431 OVP latch behaviour, or any 815mfp/4200/cc800ps PSU repair.
+## Defeito 2: FireWire Código 10
 
-## Fault 2: FireWire Code 10
+1. **RELATO** (mesma família de scanners, o principal achado em alemão): administrator.de, 2020-01-29, "Win XP, SP3, Firewire wird nicht bereitgestellt" (Win XP, SP3, FireWire não é disponibilizado). https://administrator.de/forum/win-xp-sp3-firewire-wird-nicht-bereitgestellt-540725.html
+   - Configuração: Contex Chameleon TX36 com FireWire, comprado usado (funcionava no vendedor, no PC do vendedor, que não foi vendido junto). O comprador usou WinXP 32 bits SP3 com uma placa PCI IEEE 1394 Digitus. O autor diz que o software Contex mais novo não funciona mais com o firmware do scanner antigo.
+   - Sintoma: a placa 1394 aparece no Gerenciador de Dispositivos sem erro. Driver do scanner e WIDEsystem foram instalados. O WIDEsystem só oferece "SCSI/USB-Bus(se) durchsuchen" (procurar barramentos SCSI/USB), embora o manual mostre "SCSI/USB/Firewire-Bus(se) durchsuchen" (procurar barramentos SCSI/USB/FireWire). "Scanner und Kameras hinzufügen" (adicionar scanners e câmeras) só oferece portas LPT/COM.
+   - Tentativas: o patch FireWire do XP SP2 (não instalou no SP3); drivers 1394 alternativos como o "ubCore32"; troca do cabo FW; as duas portas FW do scanner e as duas da placa. Sem resultado.
+   - Respostas: um usuário sugere que o software pode exigir uma placa 1394 específica. Outro passa o link de uma "Firewire (IEEE 1394) Controller Board" na thelargeformatstore. O autor diz que a documentação não cita nenhuma placa específica. Nenhuma solução foi postada.
+   - Complemento de 2021-11-26 por outro usuário: o scanner "wird kurzzeitig erkannt und dann wieder nicht und das wechselt ständig" (é reconhecido por um instante, depois não, alternando sem parar).
+   - Relevância (dedução): é um segundo caso, independente, em que o lado do PC parece saudável mas o dispositivo 1394 da Contex nunca sobe direito. O detalhe "falta a opção FireWire no WIDEsystem" sugere conferir se a versão instalada do WIDEsystem inclui suporte 1394 para esta geração de firmware. O caso intermitente combina com um nó 1394 marginal no lado do scanner (placa IMDB01, conector ou trilho de alimentação), o que é coerente com os relatos de conector frágil e de fonte ruim que já estão no repo.
+2. **NÃO VERIFICADO** (não se diz em que scanner serve): a placa do link naquele tópico é "IEEE 1394 Controller Board (Fire Wire)", Paradigm Imaging Group / The Large Format Store, US$874,95, "should be installed by a trained technician". Esse texto aponta para uma placa interna do scanner, não para uma placa de PC (dedução). https://www.thelargeformatstore.com/ieee-1394-controller-board-fire-wire/
+3. **FATO** (correção genérica de Windows, em alemão): Deskmodder Wiki "Code 10 Fehlermeldung Dieses Gerät kann nicht gestartet werden" (mensagem de erro Código 10: este dispositivo não pode ser iniciado). Em HKLM\SYSTEM\CurrentControlSet\Control\Class\{GUID}, apagar UpperFilters e LowerFilters e reiniciar. A página lista "IEEE 1394-Host-Controller: 6BDD1FC1-810F-11D0-BEC7-08002BE2092F" e "Kamera und Scanner: 6BDD1FC6-810F-11D0-BEC7-08002BE2092F". https://www.deskmodder.de/wiki/index.php/Code_10_Fehlermeldung_Dieses_Ger%C3%A4t_kann_nicht_gestartet_werden
+   - Dedução: a máquina tem o HP Scanner Software 3.0.1 e o Contex WIDEsystem instalados juntos. Um driver de filtro registrado por um deles na classe Imagem ("Kamera und Scanner") poderia fazer o dispositivo do outro falhar com Código 10. Exporte a chave e examine-a primeiro. Apague um filtro só se ele citar um driver do pacote que você não está usando.
+4. **FATO**: Guia do operador Contex para os scanners de 6ª geração (tipo G600), GU67D/GV67D 36". O nome do arquivo termina em "-Ge", mas o texto está em inglês. Ele diz "A FireWire card is supplied with the scanner." Em "Unknown device is found": verificar se a porta FireWire está habilitada e se o WIDEsystem foi instalado **antes** de conectar. Se o dispositivo ainda não for detectado: "disconnect the FireWire cable, unplug the power to your scanner and turn off the computer. Wait a few minutes, reconnect the scanner, restart the PC and turn on the scanner." https://contex.com/wp-content/uploads/2018/06/Opguide_WFS_600-Ge-28feb_2007.pdf
+   - Coincide em grande parte com as orientações da Contex que já estão no repo. A ordem específica de desligar e reconectar é o detalhe a mais.
+5. **FATO**: A página alemã de scanners suportados do VueScan lista 42 fabricantes, e a Contex não está entre eles. https://www.hamrick.com/de/vuescan/supported-scanners.html. A lista de drivers HP do VueScan não tem nenhum scanner DesignJet. https://www.hamrick.com/de/vuescan/hp.html
+   - Dedução: não há caminho por driver de terceiros que contorne a pilha de drivers 1394 da Contex/HP.
 
-1. **REPORT** (same scanner family, the main German find): administrator.de, 2020-01-29, "Win XP, SP3, Firewire wird nicht bereitgestellt". https://administrator.de/forum/win-xp-sp3-firewire-wird-nicht-bereitgestellt-540725.html
-   - Setup: Contex Chameleon TX36 with FireWire, bought used (it worked at the seller's on the seller's PC, which was not sold with it). The buyer used WinXP 32-bit SP3 with a Digitus IEEE 1394 PCI card. The OP says newer Contex software no longer works with the old scanner's firmware.
-   - Symptom: the 1394 card shows in Device Manager with no error. Scanner driver plus WIDEsystem were installed. WIDEsystem only offers "SCSI/USB-Bus(se) durchsuchen", although the manual shows "SCSI/USB/Firewire-Bus(se) durchsuchen". "Scanner und Kameras hinzufügen" offers only LPT/COM ports.
-   - Tried: the XP SP2 FireWire patch (would not install on SP3); alternative 1394 drivers such as "ubCore32"; swapping the FW cable; both FW sockets on the scanner and both on the card. No result.
-   - Replies: one user suggests the software may want one specific 1394 card. Another links a "Firewire (IEEE 1394) Controller Board" at thelargeformatstore. The OP says the documentation names no specific card. No solution was posted.
-   - 2021-11-26 follow-up by another user: the scanner "wird kurzzeitig erkannt und dann wieder nicht und das wechselt ständig" (is briefly recognised, then not, alternating constantly).
-   - Relevance (deduction): this is a second, independent case where the PC side looks healthy but the Contex 1394 device never comes up properly. The "FireWire option missing in WIDEsystem" detail suggests checking whether the installed WIDEsystem build includes 1394 support for this firmware generation. The intermittent case fits a marginal scanner-side 1394 node (IMDB01 board, connector, or supply rail), which is consistent with the fragile-connector and bad-PSU reports already in the repo.
-2. **UNVERIFIED** (which scanner it fits is not stated): the board linked in that thread is "IEEE 1394 Controller Board (Fire Wire)", Paradigm Imaging Group / The Large Format Store, US$874.95, "should be installed by a trained technician". That wording points to a scanner-internal board, not a PC card (deduction). https://www.thelargeformatstore.com/ieee-1394-controller-board-fire-wire/
-3. **FACT** (generic Windows fix, German): Deskmodder Wiki "Code 10 Fehlermeldung Dieses Gerät kann nicht gestartet werden". Under HKLM\SYSTEM\CurrentControlSet\Control\Class\{GUID}, delete UpperFilters and LowerFilters, then reboot. The page lists "IEEE 1394-Host-Controller: 6BDD1FC1-810F-11D0-BEC7-08002BE2092F" and "Kamera und Scanner: 6BDD1FC6-810F-11D0-BEC7-08002BE2092F". https://www.deskmodder.de/wiki/index.php/Code_10_Fehlermeldung_Dieses_Ger%C3%A4t_kann_nicht_gestartet_werden
-   - Deduction: the machine has both HP Scanner Software 3.0.1 and Contex WIDEsystem installed. A filter driver registered by one of them in the Image ("Kamera und Scanner") class could make the other's device fail with Code 10. Export the key and inspect it first. Delete a filter only if it names a driver from the package you are not using.
-4. **FACT**: Contex Operator's Guide for the 6th-generation (G600-type) scanners, GU67D/GV67D 36". The file name ends in "-Ge" but the text is English. It says "A FireWire card is supplied with the scanner." Under "Unknown device is found": make sure the FireWire port is enabled and that WIDEsystem was installed **before** connecting. If the device is still not detected: "disconnect the FireWire cable, unplug the power to your scanner and turn off the computer. Wait a few minutes, reconnect the scanner, restart the PC and turn on the scanner." https://contex.com/wp-content/uploads/2018/06/Opguide_WFS_600-Ge-28feb_2007.pdf
-   - Mostly overlaps with the Contex guidance already in the repo. The specific power-down and reconnect order is the extra detail.
-5. **FACT**: VueScan's German supported-scanner page lists 42 manufacturers, and Contex is not among them. https://www.hamrick.com/de/vuescan/supported-scanners.html. VueScan's HP driver list has no DesignJet scanner entries. https://www.hamrick.com/de/vuescan/hp.html
-   - Deduction: there is no third-party driver route around the Contex/HP 1394 driver stack.
+## Outros (câmera/perfil, equivalentes, fornecedores de peças)
 
-## Other (camera/profile, equivalents, parts sources)
+- Erro 30/40 de câmera/perfil de luz: nada encontrado em alemão ("Lichtprofil", "Kamerafehler", "Fehler 40" mais Contex só retornaram manuais em inglês).
+- Equivalentes: nenhuma página em alemão sobre Vidar Atlas/Select ou Cougar/Chameleon além do tópico do administrator.de acima.
+- **NÃO VERIFICADO** (cartões de busca do eBay.de, anúncios não abertos; preços como apareciam em 2026-12-05):
+  - "HP Main Logic PC Board für DesignJet 815MFP, Q1278-60002", nova (outra), vendedor comercial, €325,00 (item 358086366448).
+  - Vendedor comercial do Reino Unido com peças de 815mfp/cc800ps/4200: Camera Assembly Q1261-60034 €71,38 (293762577733); Driver Board "SV Camera Drive" Q1261-60011 €570,99 (231871630460); Stepper Motor Q1261-60018 €71,38 (293762973585); Fan Q1261-60020 €49,96 (303711513237); Glass Plate Q1261-60010 €64,24 (303711511154); Guide Plate Q1278-60010 €214,13 (303711287282); White Background Plate Q1278-60018 €128,48 (293763006418).
+  - "Contex Scanning Tech 6845A003R01 IMKC Interface Module (usb 2.0 Only)", novo, €174,26 (127684393786). É uma interface Contex de geração posterior. Não se sabe se serve num GB67M, e provavelmente não serve (dedução).
+- As buscas no eBay.de por "Q1278-60072" e "Q1278-60015" deram **0 resultados exatos** (só ruído de números de peça sem relação). A busca por "PPQ-1003D" foi bloqueada (403) pela proteção anti-robô do eBay.
+- Serviços de conserto de scanners de grande formato em alemão: não achei nenhum que cite Contex Cougar/Chameleon ou HP 4200/815mfp. Os resultados foram páginas de suporte DesignJet da própria HP e lojas genéricas.
 
-- Camera/light-profile error 30/40: nothing found in German ("Lichtprofil", "Kamerafehler", "Fehler 40" plus Contex returned only English manuals).
-- Equivalents: no German-language page on Vidar Atlas/Select or Cougar/Chameleon beyond the administrator.de thread above.
-- **UNVERIFIED** (eBay.de search cards, listings not opened; prices as shown on 2026-12-05):
-  - "HP Main Logic PC Board für DesignJet 815MFP, Q1278-60002", new (other), commercial seller, €325.00 (item 358086366448).
-  - UK commercial seller with 815mfp/cc800ps/4200 parts: Camera Assembly Q1261-60034 €71.38 (293762577733); Driver Board "SV Camera Drive" Q1261-60011 €570.99 (231871630460); Stepper Motor Q1261-60018 €71.38 (293762973585); Fan Q1261-60020 €49.96 (303711513237); Glass Plate Q1261-60010 €64.24 (303711511154); Guide Plate Q1278-60010 €214.13 (303711287282); White Background Plate Q1278-60018 €128.48 (293763006418).
-  - "Contex Scanning Tech 6845A003R01 IMKC Interface Module (usb 2.0 Only)", new, €174.26 (127684393786). This is a later-generation Contex interface. Whether it fits a GB67M is unknown, and probably it does not (deduction).
-- eBay.de searches for "Q1278-60072" and "Q1278-60015" returned **0 exact results** (only unrelated part-number fuzz). The search for "PPQ-1003D" was blocked (403) by eBay's bot protection.
-- German repair services for large-format scanners: none found that names Contex Cougar/Chameleon or HP 4200/815mfp. Results were HP's own DesignJet support pages and generic shops.
+## Buscas feitas
 
-## Searches run
+Ferramentas: busca Firecrawl (web), WebSearch, Firecrawl scrape e Alexandria `ebay-de/listings/search`.
 
-Tools: Firecrawl search (web), WebSearch, Firecrawl scrape, and Alexandria `ebay-de/listings/search`.
-
-| # | Query | Language |
+| # | Consulta | Idioma |
 |---|---|---|
 | 1 | "PPQ-1003D" Netzteil | DE |
 | 2 | Contex Scanner Netzteil defekt (+ Forum) | DE |
@@ -73,7 +75,7 @@ Tools: Firecrawl search (web), WebSearch, Firecrawl scrape, and Alexandria `ebay
 | 7 | site:plotterforum.de Contex | DE |
 | 8 | Contex Scanner FireWire Treiber Code 10 "Gerät kann nicht gestartet werden" | DE |
 | 9 | "Vidar Atlas" Scanner | DE/EN |
-| 10 | "Q1278-60072" | any |
+| 10 | "Q1278-60072" | qualquer |
 | 11 | "Contex" "Cougar" Scanner Reparatur Netzteil | DE |
 | 12 | "Designjet 4200" OR "815mfp" OR "cc800ps" Scanner Forum Netzteil OR FireWire | DE |
 | 13 | site:hp-drucker-forum.de Designjet Scanner | DE |
@@ -84,7 +86,7 @@ Tools: Firecrawl search (web), WebSearch, Firecrawl scrape, and Alexandria `ebay
 | 18 | "Contex" Großformatscanner Reparatur Service Deutschland | DE |
 | 19 | ebay.de PPQ-1003D Netzteil | DE |
 | 20 | "Contex" Scanner Firewire Windows 7 Treiber Forum Chameleon Cougar | DE |
-| 21 | eBay.de structured search: PPQ-1003D, Q1278-60072, PPQ-1003, Contex Scanner Netzteil, Designjet 815mfp, Q1278-60015, Contex Cougar, Designjet 4200 Scanner | DE |
+| 21 | Busca estruturada no eBay.de: PPQ-1003D, Q1278-60072, PPQ-1003, Contex Scanner Netzteil, Designjet 815mfp, Q1278-60015, Contex Cougar, Designjet 4200 Scanner | DE |
 | 22 | Schaltnetzteil startet nur nach Abziehen Stecker Last Mindestlast Überspannungsschutz verriegelt | DE |
 | 23 | "FAN4803" Netzteil | DE |
 | 24 | Großformatscanner Reparatur Werkstatt Contex HP Designjet Scanner Netzteil Reparatur | DE |
@@ -105,16 +107,16 @@ Tools: Firecrawl search (web), WebSearch, Firecrawl scrape, and Alexandria `ebay
 | 39 | "PPQ-1003" Reparatur OR defekt OR Schaltplan | DE |
 | 40 | "Contex" Scanner "startet nicht" OR "schaltet nicht ein" OR "keine LED" Großformat | DE |
 | 41 | Schaltnetzteil startet nur ohne Last, mit Last nicht, Hiccup, Thyristor Überspannungsschutz Mean Well Forum | DE |
-| 42 | electronicwerkstatt.de internal search "NETZTEIL MEANWELL" (titles scanned) | DE |
+| 42 | busca interna do electronicwerkstatt.de "NETZTEIL MEANWELL" (títulos examinados) | DE |
 
-## Not found
+## Não encontrado
 
-- Any German, Austrian or Swiss forum thread on Mean Well PPQ-1003 / PPQ-1003D / PPQ-1003-R4 failure or repair.
-- Any German thread on the HP Designjet 815mfp / Scanner 4200 / cc800ps power supply, or on Q1278-60072 / Q1278-60015.
-- Any German thread on Code 10 with a Contex/HP wide-format scanner. The closest is the administrator.de Chameleon Tx36 case, which has no Code 10 and no solution.
-- Plotterforum, HP Druckerforum, Reparatur-Café, Computerbase and Hardwareluxx: no relevant hits. Elektronik-Kompendium was not searched directly; no hits surfaced in the broader queries.
-- Vidar Atlas / Cougar 36 in German: nothing.
-- A German-speaking repair service that names these scanners.
-- The mikrocontroller.net ("Mik-Forum") thread referenced by the electronicwerkstatt "Mean Well SNT" OP.
-- Viewing the electronicwerkstatt thumbnails: blocked (HTTP 403 via proxy), so that board is still unidentified.
-- eBay.de "PPQ-1003D" search: blocked by eBay bot protection. Several older eBay.de items surfaced by web search (125629484992, 157154788695, 177079158975, 256863159084) were ended or unrelated (404).
+- Nenhum tópico de fórum alemão, austríaco ou suíço sobre falha ou conserto da Mean Well PPQ-1003 / PPQ-1003D / PPQ-1003-R4.
+- Nenhum tópico em alemão sobre a fonte do HP Designjet 815mfp / Scanner 4200 / cc800ps, nem sobre Q1278-60072 / Q1278-60015.
+- Nenhum tópico em alemão sobre Código 10 com scanner de grande formato Contex/HP. O mais próximo é o caso do Chameleon Tx36 no administrator.de, que não tem Código 10 nem solução.
+- Plotterforum, HP Druckerforum, Reparatur-Café, Computerbase e Hardwareluxx: nenhum resultado relevante. O Elektronik-Kompendium não foi pesquisado diretamente; nenhum resultado dele apareceu nas buscas mais amplas.
+- Vidar Atlas / Cougar 36 em alemão: nada.
+- Um serviço de conserto de língua alemã que cite estes scanners.
+- O tópico do mikrocontroller.net ("Mik-Forum") citado pelo autor do "Mean Well SNT" no electronicwerkstatt.
+- Ver as miniaturas do electronicwerkstatt: bloqueado (HTTP 403 pelo proxy), então essa placa continua não identificada.
+- Busca "PPQ-1003D" no eBay.de: bloqueada pela proteção anti-robô do eBay. Vários itens antigos do eBay.de que apareceram na busca web (125629484992, 157154788695, 177079158975, 256863159084) estavam encerrados ou sem relação (404).

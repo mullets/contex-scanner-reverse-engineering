@@ -1,3 +1,5 @@
+English version: [01-portugues.en.md](01-portugues.en.md)
+
 ## Resumo (pt-BR)
 
 - **Não achei nenhum relato em português** (Brasil ou Portugal) sobre nenhum dos dois defeitos (fonte que não parte; FireWire Código 10 / "scanner não encontrado") em nenhum dos nomes (815mfp, Scanner 4200, cc800ps, Contex Cougar/Chameleon, Vidar Atlas). Clube do Hardware, Adrenaline, Zwame, Reclame Aqui e as buscas no YouTube não trouxeram nada específico.
@@ -12,79 +14,79 @@
 
 ---
 
-## Fault 1: PSU start
+## Defeito 1: partida da fonte
 
-Nothing in Portuguese adds to the circuit-level knowledge in the brief.
+Nada em português acrescenta ao conhecimento sobre o circuito que já está no brief.
 
-- **NOT FOUND:** no Portuguese-language (BR/PT) forum, video or listing that discusses the PPQ-1003D / PPQ-1003-R4, the FAN4803 in this supply, or a 815mfp/4200/cc800ps scanner that won't power up. The searches are listed below.
-- **FATO.** Mean Well PPQ-1003D is no longer sold. An authorized Mean Well distributor (JDC, Slovakia) says: "Tento produkt sa už nepredáva" ("this product is no longer sold"); specs 3.3 V 0–15 A, 5 V 2–15 A, 12 V 0.2–3 A, 24 V 0–1 A, 178×108×38 mm. https://www.meanwell.sk/napajacie-zdroje/open-frame/open-frame-standard/ppq-100/show/ppq-1003d-open-frame
-- **NÃO VERIFICADO (search snippet only).** Mean Well Australia lists the PPQ-1003 series as "Discontinued". https://www.meanwellaustralia.com.au/products/PPQ-1003
-- **NÃO VERIFICADO (search snippet only).** A US seller lists "Mean Well PPQ-1003-R4 / PPQ-1003A" as new stock. The snippet pairs the R4 board marking with the **A** variant (−5 V output), not the D variant (24 V). Check the output set before buying anything sold as "PPQ-1003-R4". https://www.thebestpartinc.com/ppq-1003-r4.html
-- **FATO.** LRI's Brazilian Mean Well FAQ (a translation of the official Mean Well FAQ) says that in Brazil the original sales channel for RMA is usually LRI, the official distributor, or the Mean Well Brasil store. It does not mention PPQ. https://meanwell.lri.com.br/faq
-- **FATO / inconclusive.** The meanwellbrasil.com.br site search for "PPQ-1003" returned "não encontramos o produto". A control search for "RQ-125" returned the same page, so the search URL may not work and this proves nothing. https://meanwellbrasil.com.br/search?q=PPQ-1003
+- **NÃO ENCONTRADO:** nenhum fórum, vídeo ou anúncio em português (BR/PT) que trate da PPQ-1003D / PPQ-1003-R4, do FAN4803 desta fonte, ou de um scanner 815mfp/4200/cc800ps que não liga. As buscas estão listadas abaixo.
+- **FATO.** A Mean Well PPQ-1003D não é mais vendida. Um distribuidor autorizado Mean Well (JDC, Eslováquia) diz: "Tento produkt sa už nepredáva" ("este produto não é mais vendido"); especificações 3,3 V 0–15 A, 5 V 2–15 A, 12 V 0,2–3 A, 24 V 0–1 A, 178×108×38 mm. https://www.meanwell.sk/napajacie-zdroje/open-frame/open-frame-standard/ppq-100/show/ppq-1003d-open-frame
+- **NÃO VERIFICADO (só trecho de busca).** A Mean Well Austrália lista a série PPQ-1003 como "Discontinued". https://www.meanwellaustralia.com.au/products/PPQ-1003
+- **NÃO VERIFICADO (só trecho de busca).** Um vendedor dos EUA anuncia "Mean Well PPQ-1003-R4 / PPQ-1003A" como estoque novo. O trecho junta a marcação de placa R4 com a variante **A** (saída de −5 V), não com a variante D (24 V). Confira o conjunto de saídas antes de comprar qualquer coisa vendida como "PPQ-1003-R4". https://www.thebestpartinc.com/ppq-1003-r4.html
+- **FATO.** O FAQ Mean Well da LRI no Brasil (tradução do FAQ oficial da Mean Well) diz que, no Brasil, o canal de venda original para RMA costuma ser a LRI, distribuidora oficial, ou a loja Mean Well Brasil. Não cita a PPQ. https://meanwell.lri.com.br/faq
+- **FATO / inconclusivo.** A busca do site meanwellbrasil.com.br por "PPQ-1003" retornou "não encontramos o produto". Uma busca de controle por "RQ-125" retornou a mesma página, então a URL de busca pode não funcionar e isso não prova nada. https://meanwellbrasil.com.br/search?q=PPQ-1003
 
-## Fault 2: FireWire Code 10
+## Defeito 2: FireWire Código 10
 
-No Portuguese report of Code 10 on this scanner. The most useful items are HP documents in English, one of them served from HP's Brazilian site. They are new relative to the brief.
+Nenhum relato em português de Código 10 neste scanner. Os itens mais úteis são documentos HP em inglês, um deles servido pelo site da HP Brasil. Eles são novos em relação ao brief.
 
-- **FATO.** HP doc c00264132, "HP Designjet cc800ps, 815mfp and 4200 Scanner – Scanner not Found Message":
-  - The message appears after long idle periods (especially overnight) and "only occurs on systems running version 3.0.1 Software".
-  - Cause: the JetImage software is open when the scheduled lamp shut-off happens.
-  - Workaround: exit JetImage before leaving the unit unattended. If that fails, the only options are a recovery CD older than 3.0.1 or rebooting the touchscreen.
-  - The same text is on the br-pt site, flagged "não está disponível no idioma local".
-  - Relevant because the owner runs HP software 3.0.1. The doc is about the HP touch-screen PC, not a third-party Windows 2000 PC with WIDEsystem, so how far it applies here is a deduction.
+- **FATO.** Documento HP c00264132, "HP Designjet cc800ps, 815mfp and 4200 Scanner – Scanner not Found Message":
+  - A mensagem aparece depois de longos períodos parado (principalmente de um dia para o outro) e "only occurs on systems running version 3.0.1 Software".
+  - Causa: o software JetImage está aberto quando acontece o desligamento agendado da lâmpada.
+  - Contorno: sair do JetImage antes de deixar a máquina sozinha. Se isso falhar, as únicas opções são um CD de recuperação anterior ao 3.0.1 ou reiniciar a tela de toque.
+  - O mesmo texto está no site br-pt, com o aviso "não está disponível no idioma local".
+  - É relevante porque o dono roda o software HP 3.0.1. O documento trata do PC de tela de toque da HP, não de um PC Windows 2000 de terceiros com WIDEsystem, então até onde ele vale aqui é dedução.
   - https://support.hp.com/br-pt/document/c00264132
-- **FATO.** HP "Color Reproduction for the HP Large Format Color Copiers family: cc800ps, 815mfp, 5500mfp and 4200 scanner" (DesignJet Scan software 2.6.4 or later):
+- **FATO.** HP "Color Reproduction for the HP Large Format Color Copiers family: cc800ps, 815mfp, 5500mfp and 4200 scanner" (software DesignJet Scan 2.6.4 ou posterior):
   - "When you power back on the scanner after the maintenance process, or when the message 'No scanner was found' appears, it is not necessary to restart the Touch Screen. Just disconnect the FireWire cable of your Touch Screen, connect it again and then press the Rescan button."
-  - Detection can be checked under Setup → Scan Options → Scanner → Rescan Bus.
+  - A detecção pode ser conferida em Setup → Scan Options → Scanner → Rescan Bus.
   - http://h10032.www1.hp.com/ctg/Manual/c00218057.pdf
-- **FATO.** Portuguese HP cc800ps on-line manual (2003, "djcc-30.htm", mirrored by ManualsLib):
-  - Section "O problema é que nenhum scanner foi encontrado".
-  - Steps: 1. check the scanner is on; 2. "Verifique se está inserido corretamente o cabo USB entre o scanner e a tela de toque"; 3. press "Redigitalizar" (Rescan).
-  - It says **USB**, while the English 815mfp error-message doc says FireWire. Whether that is a translation error or the original cc800ps used a different link is a **dedução**, not checked.
+- **FATO.** Manual on-line da HP cc800ps em português (2003, "djcc-30.htm", espelhado pelo ManualsLib):
+  - Seção "O problema é que nenhum scanner foi encontrado".
+  - Passos: 1. verificar se o scanner está ligado; 2. "Verifique se está inserido corretamente o cabo USB entre o scanner e a tela de toque"; 3. apertar "Redigitalizar" (Rescan).
+  - Ele diz **USB**, enquanto o documento de mensagens de erro da 815mfp em inglês diz FireWire. Se isso é erro de tradução ou se a cc800ps original usava outra ligação é **dedução**, não conferido.
   - https://www.manualslib.de/manual/1181874/Hp-Designjet-Copier-Cc800Ps.html?page=1058
-- **NÃO VERIFICADO (search snippet only).** HP doc c00014039 (815mfp/4200 error messages) says: "No scanner was found. Check that the scanner is powered on, and that the FireWire cable between the scanner and the touch screen is correctly connected at both ends. Then, press the Rescan button." The page body came back empty when fetched. https://support.hp.com/lt-en/document/c00014039
-- **NÃO VERIFICADO (search snippet only).** Wide Image Solutions' 815mfp error-code page lists "03008 JetImage Software RIP – Device not available. Scanner not found." https://wideimageprinters.com/pages/error-codes-designjet-815-mfp-42-a0-printer-q1279a
-- **FATO (newer Contex models, background).** In the WIDEsystem driver package, the low-level driver is `ctx_scan_2000.dll` / `ScanWing.dll`. Known scanners are stored in `C:\ProgramData\Contex\WIDEsystem\Settings.ini`, which can be edited by hand, and the DLL will not initialise without that file. Written about the IQ FLEX, so for the old FireWire line this is a dedução. Possibly useful when HP 3.0.1 and WIDEsystem are both installed. https://github.com/MerlijnWajer/contex-scanning
-- **NÃO VERIFICADO.** Clube do Hardware threads where an on-board IEEE 1394 **host controller** shows Code 10 (Asus A8N-SLI, nForce 630M). This is generic PC FireWire trouble, not the scanner node, and the thread bodies did not load. https://www.clubedohardware.com.br/forums/topic/336396-problemadefeito-asus-a8n-sli/
+- **NÃO VERIFICADO (só trecho de busca).** O documento HP c00014039 (mensagens de erro da 815mfp/4200) diz: "No scanner was found. Check that the scanner is powered on, and that the FireWire cable between the scanner and the touch screen is correctly connected at both ends. Then, press the Rescan button." O corpo da página veio vazio ao ser baixado. https://support.hp.com/lt-en/document/c00014039
+- **NÃO VERIFICADO (só trecho de busca).** A página de códigos de erro da 815mfp da Wide Image Solutions lista "03008 JetImage Software RIP – Device not available. Scanner not found." https://wideimageprinters.com/pages/error-codes-designjet-815-mfp-42-a0-printer-q1279a
+- **FATO (modelos Contex mais novos, contexto).** No pacote de drivers WIDEsystem, o driver de baixo nível é `ctx_scan_2000.dll` / `ScanWing.dll`. Os scanners conhecidos ficam gravados em `C:\ProgramData\Contex\WIDEsystem\Settings.ini`, que pode ser editado à mão, e a DLL não inicializa sem esse arquivo. Foi escrito sobre o IQ FLEX, então para a linha FireWire antiga isso é dedução. Pode ser útil quando o HP 3.0.1 e o WIDEsystem estão instalados juntos. https://github.com/MerlijnWajer/contex-scanning
+- **NÃO VERIFICADO.** Tópicos do Clube do Hardware em que uma **controladora** IEEE 1394 on-board mostra Código 10 (Asus A8N-SLI, nForce 630M). É problema genérico de FireWire em PC, não do nó do scanner, e o corpo dos tópicos não carregou. https://www.clubedohardware.com.br/forums/topic/336396-problemadefeito-asus-a8n-sli/
 
-## Other (camera/profile, equivalents, parts sources)
+## Outros (câmera/perfil, equivalentes, fornecedores de peças)
 
-**Camera/profile error 30/40:** nothing found in Portuguese.
+**Erro de câmera/perfil 30/40:** nada encontrado em português.
 
-**Equivalents:** no Portuguese source adds model names beyond the brief.
+**Equivalentes:** nenhuma fonte em português acrescenta nomes de modelo além dos do brief.
 
-**Contex channel in Brazil and Portugal**
-- **FATO.** AKAD (Brazil) won Contex's 2010–2011 award for the highest sales growth among BRIC distributors. Contex Americas' president called AKAD "representantes dos produtos e soluções Contex no Brasil". (Archived copy, 10/10/2011.) https://web.archive.org/web/20251008105829/https://akad.com.br/blog/akad-recebe-premio-da-contex
-- **Dedução.** AKAD's current homepage lists printers, cutters and lasers but no Contex scanners, and its old Contex blog URLs return 404. https://akad.com.br/
-- **FATO.** Scansystem (Brazil) lists current Contex models (SD One+, IQ Quattro X, HD Ultra X, IQ Flex, Nextimage), with no mention of service for legacy models. https://www.scansystem.com.br/app.smart_equipamentos%26s=Scanner%26t=Grande%2BFormato%26m=CONTEX
-- **FATO.** InterMédia Informática (Portugal) sells current Contex HD Ultra X 4250/4290 (price table dated 30/03/2026). https://intermedia.pt/scannerscontex.htm
-- **FATO.** Fast Scan (SP) lists maintenance only for Kodak, Fujitsu, Avision, Panasonic, Microtek, Epson and microfilm scanners, not Contex or HP wide-format. https://fastscan.com.br/manutencao-em-scanners-profissionais/
+**Canal Contex no Brasil e em Portugal**
+- **FATO.** A AKAD (Brasil) ganhou o prêmio da Contex de 2010–2011 pelo maior crescimento de vendas entre os distribuidores dos BRIC. O presidente da Contex Americas chamou a AKAD de "representantes dos produtos e soluções Contex no Brasil". (Cópia arquivada, 10/10/2011.) https://web.archive.org/web/20251008105829/https://akad.com.br/blog/akad-recebe-premio-da-contex
+- **Dedução.** A página inicial atual da AKAD lista impressoras, plotters de recorte e lasers, mas nenhum scanner Contex, e as URLs antigas do blog sobre Contex dão 404. https://akad.com.br/
+- **FATO.** A Scansystem (Brasil) lista modelos Contex atuais (SD One+, IQ Quattro X, HD Ultra X, IQ Flex, Nextimage), sem citar serviço para modelos antigos. https://www.scansystem.com.br/app.smart_equipamentos%26s=Scanner%26t=Grande%2BFormato%26m=CONTEX
+- **FATO.** A InterMédia Informática (Portugal) vende os Contex HD Ultra X 4250/4290 atuais (tabela de preços datada de 30/03/2026). https://intermedia.pt/scannerscontex.htm
+- **FATO.** A Fast Scan (SP) lista manutenção só para scanners Kodak, Fujitsu, Avision, Panasonic, Microtek, Epson e de microfilme, não para Contex nem para grande formato HP. https://fastscan.com.br/manutencao-em-scanners-profissionais/
 
-**HP side in Brazil**
-- **FATO.** Loja do Plotter (BR) gives these dates for the 815mfp (Q1279A): introduced May 2003, discontinued May 2006, HP support ended May 2011. https://www.lojadoplotter.com.br/blog/2018/01/plotter-linha-hp-designjet-815mfp-descontinuado.html
-- **NÃO VERIFICADO (search snippet only, page now 404).** Intercompnet (Campo Belo, São Paulo, "desde 1996") had an "Assistência Técnica de Scanner HP" page listing "Recuperação de fonte interna", and a plotter page for out-of-warranty HP. Neither names the 815mfp or 4200. https://intercompnet.com.br/assistencia-tecnica-de-scanner-hp
-- **NÃO VERIFICADO (search snippets; Mercado Livre blocked automated reading with reCAPTCHA / bot_blocked).** Only printer-side 815/800 parts appear:
+**Lado HP no Brasil**
+- **FATO.** A Loja do Plotter (BR) dá estas datas para a 815mfp (Q1279A): lançada em maio de 2003, descontinuada em maio de 2006, suporte HP encerrado em maio de 2011. https://www.lojadoplotter.com.br/blog/2018/01/plotter-linha-hp-designjet-815mfp-descontinuado.html
+- **NÃO VERIFICADO (só trecho de busca, página hoje dá 404).** A Intercompnet (Campo Belo, São Paulo, "desde 1996") tinha uma página "Assistência Técnica de Scanner HP" que listava "Recuperação de fonte interna", e uma página de plotter para HP fora de garantia. Nenhuma das duas cita a 815mfp ou a 4200. https://intercompnet.com.br/assistencia-tecnica-de-scanner-hp
+- **NÃO VERIFICADO (trechos de busca; o Mercado Livre bloqueou a leitura automática com reCAPTCHA / bot_blocked).** Só aparecem peças do lado da impressora 815/800:
   - "Painel Para Dsj 500 / 800 /815 / 4200 * Usado*" https://www.mercadolivre.com.br/painel-para-dsj-500--800-815--4200---usado/up/MLBU1976651353
   - "Fonte Hp Dsj 500 / 800" https://www.mercadolivre.com.br/fonte-hp-dsj-500--800/up/MLBU1470331283
-  - "Scanner Lâmpada Cis Hp T2300 T2500 T3500 815mfp T1200 (Usado)". The 815mfp scanner is CCD with a fluorescent lamp, so the 815mfp in this title is probably wrong (dedução). https://www.mercadolivre.com.br/scanner-lampada-cis-hp-t2300-t2500-t3500-815mfp-t1200/up/MLBU3188366809
-  - No hit for Q1278-60072, Q1278-60015, PPQ-1003D or "fonte de scanner" Designjet.
+  - "Scanner Lâmpada Cis Hp T2300 T2500 T3500 815mfp T1200 (Usado)". O scanner da 815mfp é CCD com lâmpada fluorescente, então a 815mfp neste título provavelmente está errada (dedução). https://www.mercadolivre.com.br/scanner-lampada-cis-hp-t2300-t2500-t3500-815mfp-t1200/up/MLBU3188366809
+  - Nenhum resultado para Q1278-60072, Q1278-60015, PPQ-1003D ou "fonte de scanner" Designjet.
 
-**International parts sources (only for context, not Portuguese)**
-- **NÃO VERIFICADO (search snippets).** LPS Computer sells a refurbished Q1278-60072 PSU with no core return, and a refurbished Q1278-60015 FireWire board. https://www.lpscomputer.com/products/q1278-60001-designjet-815mfp-scanner-power-supply · https://www.lpscomputer.com/products/q1278-60015-designjet-815mfp-scanner-interface-board
+**Fornecedores internacionais de peças (só para contexto, não em português)**
+- **NÃO VERIFICADO (trechos de busca).** A LPS Computer vende uma fonte Q1278-60072 recondicionada sem exigir devolução da peça antiga, e uma placa FireWire Q1278-60015 recondicionada. https://www.lpscomputer.com/products/q1278-60001-designjet-815mfp-scanner-power-supply · https://www.lpscomputer.com/products/q1278-60015-designjet-815mfp-scanner-interface-board
 
-## Searches run
+## Buscas feitas
 
-Language: pt = Portuguese (BR unless noted), en = English. Tools: Firecrawl search, TinyFish search, WebSearch, Reclame Aqui via Alexandria.
+Idioma: pt = português (BR, salvo indicação), en = inglês. Ferramentas: busca Firecrawl, busca TinyFish, WebSearch, Reclame Aqui via Alexandria.
 
 1. pt: `"PPQ-1003D" fonte`
-2. en/any: `"Q1278-60072"` (0 results)
+2. en/qualquer: `"Q1278-60072"` (0 resultados)
 3. pt: `"815mfp" scanner fórum`
 4. pt: `scanner HP 815mfp não liga fonte` (WebSearch)
 5. pt: `HP Designjet 815mfp scanner "código 10" firewire` (WebSearch)
 6. pt: `scanner HP 4200 Designjet mercado livre` (WebSearch)
 7. pt: `Contex Chameleon 36 scanner assistência técnica Brasil` (WebSearch)
-8. pt: Mercado Livre direct listing pages `hp-815mfp`, `scanner-hp-designjet-4200`, `scanner-contex`, `fonte-scanner-hp-designjet` (blocked by reCAPTCHA / bot_blocked)
+8. pt: páginas de anúncios do Mercado Livre acessadas direto: `hp-815mfp`, `scanner-hp-designjet-4200`, `scanner-contex`, `fonte-scanner-hp-designjet` (bloqueadas por reCAPTCHA / bot_blocked)
 9. pt: `site:mercadolivre.com.br scanner hp 815mfp OR "designjet 4200" OR "cc800ps"`
 10. pt: `site:mercadolivre.com.br scanner contex`
 11. en: `"Q1278A" OR "Q1278-60015" OR "Q1278-60072" scanner`
@@ -102,11 +104,11 @@ Language: pt = Portuguese (BR unless noted), en = English. Tools: Firecrawl sear
 23. pt: `fonte Mean Well não liga sozinha só liga desconectando conector carga mínima fórum eletrônica`
 24. pt: `HP Designjet 815mfp scanner youtube`
 25. pt: `site:clubedohardware.com.br scanner plotter HP 815 OR "designjet 4200" OR contex`
-26. pt: `site:asterisco.com.br OR site:labdegaragem.com OR site:forum.eletronicatotal.com.br fonte "PPQ" OR "Mean Well" não liga` (0 results)
-27. any: `"PPQ-1003"` (language pt; no Portuguese hits)
+26. pt: `site:asterisco.com.br OR site:labdegaragem.com OR site:forum.eletronicatotal.com.br fonte "PPQ" OR "Mean Well" não liga` (0 resultados)
+27. qualquer: `"PPQ-1003"` (idioma pt; nenhum resultado em português)
 28. pt: `PPQ-1003D Mean Well Brasil comprar`
 29. en: `Mean Well PPQ-1003 discontinued EOL replacement quad output`
-30. pt: Reclame Aqui `815mfp`, `scanner contex`, `scanner firewire` (0 complaints each)
+30. pt: Reclame Aqui `815mfp`, `scanner contex`, `scanner firewire` (0 reclamações em cada)
 31. pt: `manutenção scanner de plotter HP Designjet scanner grande formato conserto placa fonte São Paulo`
 32. pt: `assistência técnica plotter HP Designjet Rio de Janeiro scanner`
 33. pt: `"Contex" scanner A0 usado vendo "Chameleon" OR "Cougar" OR "Magnum" OR "Crystal"`
@@ -114,18 +116,18 @@ Language: pt = Portuguese (BR unless noted), en = English. Tools: Firecrawl sear
 35. pt/en: `"cc800ps" OR "designjet 815" scanner erro "scanner não encontrado" OR "scanner not found"`
 36. pt-PT: `site:zwame.pt OR site:forumpc.pt OR site:forum.zwame.pt scanner firewire contex OR plotter HP 815`
 37. pt: `site:mercadolivre.com.br "4200" scanner designjet OR "815mfp" placa OR fonte`
-38. pt: `scanner contex youtube conserto OR reparo OR manutenção "contex"` (youtube.com only)
-39. pt: `site:mercadolivre.com.br "fonte de scanner" hp designjet` (0 results)
+38. pt: `scanner contex youtube conserto OR reparo OR manutenção "contex"` (só youtube.com)
+39. pt: `site:mercadolivre.com.br "fonte de scanner" hp designjet` (0 resultados)
 40. pt: `site:mercadolivre.com.br OR site:olx.com.br "q1278" OR "q1279a" OR "q1280a" OR "q1261a"`
 41. pt: `"nenhum scanner foi encontrado" designjet OR firewire OR "tela sensível ao toque"`
 42. pt: `HP Designjet 815mfp guia de referência do usuário scanner português pdf`
-43. any: `"TSB43AA82" OR "IMDB01" OR "SUCF01" OR "GB67M" scanner` (no Portuguese hits)
+43. qualquer: `"TSB43AA82" OR "IMDB01" OR "SUCF01" OR "GB67M" scanner` (nenhum resultado em português)
 
-## Not found
+## Não encontrado
 
-- Any Portuguese-language (BR or PT) forum thread, video, Reclame Aqui complaint or classified ad about the **PSU not starting** on the 815mfp / 4200 / cc800ps / Contex Cougar or Chameleon / Vidar Atlas, or about the PPQ-1003D / PPQ-1003-R4 / FAN4803 in this supply.
-- Any Portuguese-language report of **FireWire Code 10** or "scanner não encontrado" on these scanners. The only Portuguese text is the HP cc800ps manual page quoted above.
-- Any Portuguese source on the **camera/light-profile error 30/40**.
-- Any Brazilian or Portuguese seller of **Q1278-60072**, **Q1278-60015** or **PPQ-1003D**. Mercado Livre could not be read directly (bot wall), so listings visible only to a logged-in human browser may have been missed.
-- Any Brazilian or Portuguese repair shop that names the 815mfp, Scanner 4200, cc800ps or legacy Contex FireWire scanners as a serviced model.
-- Nothing found on Hardware.com.br, Adrenaline, Tecmundo, Asterisco, Laboratório de Garagem or Eletrônica Total for these terms.
+- Nenhum tópico de fórum, vídeo, reclamação no Reclame Aqui ou classificado em português (BR ou PT) sobre a **fonte que não parte** na 815mfp / 4200 / cc800ps / Contex Cougar ou Chameleon / Vidar Atlas, nem sobre a PPQ-1003D / PPQ-1003-R4 / FAN4803 desta fonte.
+- Nenhum relato em português de **FireWire Código 10** ou "scanner não encontrado" nestes scanners. O único texto em português é a página do manual da HP cc800ps citada acima.
+- Nenhuma fonte em português sobre o **erro 30/40 de câmera/perfil de luz**.
+- Nenhum vendedor brasileiro ou português de **Q1278-60072**, **Q1278-60015** ou **PPQ-1003D**. O Mercado Livre não pôde ser lido diretamente (bloqueio anti-robô), então anúncios visíveis só para um humano logado num navegador podem ter ficado de fora.
+- Nenhuma assistência técnica brasileira ou portuguesa que cite a 815mfp, o Scanner 4200, a cc800ps ou os scanners FireWire Contex antigos como modelo atendido.
+- Nada encontrado no Hardware.com.br, Adrenaline, Tecmundo, Asterisco, Laboratório de Garagem ou Eletrônica Total para estes termos.
