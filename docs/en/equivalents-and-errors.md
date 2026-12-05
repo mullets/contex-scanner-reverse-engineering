@@ -4,6 +4,8 @@ Portuguese (main): [equivalentes-e-erros.md](../pt-BR/equivalentes-e-erros.md)
 
 Summary of reports [research/psu/04](../../research/psu/04-contex-scanner-psu-reports.md) and [research/psu/10](../../research/psu/10-firewire-and-supply-noise.md), plus the 5 Dec round searching other brand names.
 
+> **Correction (5 Dec, afternoon):** the 2.9 V reading on 3.3 V is old (2024 Copytechnet thread, before trimming). On 4 Dec, with the original PSU on a good start, the main board read **+3 = 3.23 V, 5V_CAM = 5.27 V, +5 = 5.03 V, 12V_CAM = 12.19 V**, all within the manual's limits ([test log](../../docs/en/hp815mfp-test-log.md)). So the DC level does **not** explain Code 10 or the camera error. Still open: ripple and fast dips (scope only), drop to the camera boards (not measured), and the ATX supply, which gave +3 = 3.16 V and 5V_CAM = 4.98 V (below limits).
+
 ## Relatives of the scanner (corrected 5 Dec, report [09](../../research/equivalentes-erros/09-ingles-rebrands.md))
 
 - **Correction:** the Contex Cougar 36 / Vidar Atlas 36 (GB67D) is **not** our scanner: it has only USB 1.1 and SCSI, no FireWire. "GB" in GB67M does not prove equivalence. The HP 4200 is GC67M, and GC67D is the Chameleon 25.

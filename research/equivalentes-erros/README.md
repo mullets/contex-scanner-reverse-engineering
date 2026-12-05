@@ -15,6 +15,8 @@ Dez buscas em paralelo, uma por grupo de idiomas. Rótulos: FATO (lido na págin
 | 09 | [Inglês e outras marcas](09-ingles-rebrands.md) | Cougar 36 não tem FireWire; parentes são os Tx; chave de ID do 815mfp `00011011` |
 | 10 | [FireWire Código 10](10-firewire-codigo10.md) | Chip FireWire precisa de 3,0 V no mínimo; KBs da Microsoft; Linux funciona sem driver |
 
+> **Correção (05/12, à tarde):** os 2,9 V no 3,3 V são uma medida antiga (tópico do Copytechnet de 2024, antes do ajuste). Em 4/dez, com a fonte original numa partida boa, a placa principal mediu **+3 = 3,23 V, 5V_CAM = 5,27 V, +5 = 5,03 V, 12V_CAM = 12,19 V**, todos dentro da faixa do manual ([registro de testes](../../docs/pt-BR/hp815mfp-registro-de-testes.md)). Então a tensão média **não** explica o Código 10 nem o erro de câmera. Continuam em aberto: ripple e quedas rápidas (só o osciloscópio mostra), a queda até as placas de câmera (não medida) e a fonte ATX, que deu +3 = 3,16 V e 5V_CAM = 4,98 V (abaixo da faixa).
+
 ## O que a busca mostrou (conferido nas fontes)
 
 **Erro 1, fonte**

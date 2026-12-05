@@ -4,6 +4,8 @@ English version: [equivalents-and-errors.md](../en/equivalents-and-errors.md)
 
 Resumo do que já estava nos relatórios [research/psu/04](../../research/psu/04-contex-scanner-psu-reports.md) e [research/psu/10](../../research/psu/10-firewire-and-supply-noise.md), mais a rodada de 05/12 com os nomes de outras marcas.
 
+> **Correção (05/12, à tarde):** os 2,9 V no 3,3 V são uma medida antiga (tópico do Copytechnet de 2024, antes do ajuste). Em 4/dez, com a fonte original numa partida boa, a placa principal mediu **+3 = 3,23 V, 5V_CAM = 5,27 V, +5 = 5,03 V, 12V_CAM = 12,19 V**, todos dentro da faixa do manual ([registro de testes](../../docs/pt-BR/hp815mfp-registro-de-testes.md)). Então a tensão média **não** explica o Código 10 nem o erro de câmera. Continuam em aberto: ripple e quedas rápidas (só o osciloscópio mostra), a queda até as placas de câmera (não medida) e a fonte ATX, que deu +3 = 3,16 V e 5V_CAM = 4,98 V (abaixo da faixa).
+
 ## Parentes do scanner (corrigido em 05/12, relatório [09](../../research/equivalentes-erros/09-ingles-rebrands.md))
 
 - **Correção:** o Contex Cougar 36 / Vidar Atlas 36 (GB67D) **não** é o nosso scanner: ele só tem USB 1.1 e SCSI, sem FireWire. A letra "GB" de GB67M não prova equivalência. O HP 4200 é GC67M, e GC67D é o Chameleon 25.
