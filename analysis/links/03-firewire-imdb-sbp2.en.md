@@ -1,5 +1,7 @@
 # 03 - FireWire interface (IMDB01 / TSB43AA82) and the SBP-2 path in firmware 6G_1094
 
+Versão em português (principal): [03-firewire-imdb-sbp2.md](03-firewire-imdb-sbp2.md)
+
 ## Resumo (pt-BR)
 
 - O firmware acessa o TSB43AA82 em E/S 0x1000-0x11FF (registro `A` do chip = porta `0x1000 + 2*A`, palavra baixa; `+4` = palavra alta) e o CPLD da IMDB em 0x17FC (ID da placa, 0x402) e 0x17FE (registro de controle; bit 5 = pulso de reset do chip).

@@ -1,5 +1,7 @@
 # 01 - 386EX CPU pins, chip-selects and GPIO bits vs. board components (SUCF01, firmware 6G_1094)
 
+Versão em português (principal): [01-cpu-pins-chip-selects.md](01-cpu-pins-chip-selects.md)
+
 ## Resumo (pt-BR)
 
 - O firmware programa CS0 (E/S 0x1000-0x17FF, placa IM via J21), CS1 (E/S 0x200-0x2FF, registros de controle), CS2 (E/S 0x600, porta de dados do buffer duplo), CS3 (E/S 0x300-0x33F, sem uso encontrado) e CS6 (E/S 0x8000-0xBFFF, registros dentro dos FPGAs). CS5 é desligado (o pino 128 fica como DACK0#). UCS e CS4 só são escritos na rotina de reboot (flash com A19=1; RAM em 0-0x7FFFF).

@@ -1,5 +1,7 @@
 # 05 - Boot chain, flash map, reset/watchdog and serial console linked to the SUCF01 hardware
 
+Versão em português (principal): [05-boot-flash-reset-serial.md](05-boot-flash-reset-serial.md)
+
 Scope: HP Designjet 815mfp (Contex Cougar/Chameleon family), main board SUCF01, firmware package `6G_1094.fir` (application revision 1094, "Min. boot code revision=0030"). Static analysis only. Nothing here was verified on the real board unless it says MEASURED.
 
 ## Resumo (pt-BR)

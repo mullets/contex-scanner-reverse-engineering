@@ -1,5 +1,7 @@
 # 04 - Cameras and image path: firmware <-> hardware links
 
+Versão em português (principal): [04-cameras-image-path.md](04-cameras-image-path.md)
+
 Scope: firmware `6G_1094` (flat image, "HEX" = file-map address, file offset = HEX - 0x20000, VA = 0x400000 + HEX), main board SUCF01, camera boards CBE on two of the four camera headers.
 Method: static disassembly only. Nothing here was run on the scanner.
 

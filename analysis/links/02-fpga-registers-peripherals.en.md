@@ -1,5 +1,7 @@
 # 02 - FPGA / CPLD registers and peripherals (SUCF01, firmware 6G_1094)
 
+Versão em português (principal): [02-fpga-registers-peripherals.md](02-fpga-registers-peripherals.md)
+
 ## Resumo (pt-BR)
 
 - Os registradores 0x240-0x2F0 (CS1) são testados e usados ANTES de carregar os FPGAs, e dois deles (0x2C0 e 0x2E0) são justamente os pinos de configuração dos FPGAs. Logo, não ficam no FLEX nem no APEX: ficam em lógica não volátil (CPLD IC4/IC36 e/ou registradores discretos LCX16374/LCX16245). Qual chip exato: não verificado.
