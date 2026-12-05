@@ -1,5 +1,7 @@
 # HP Designjet 815mfp: achados
 
+
+> Atualizado por [hp815mfp-atualizacoes-2026-12-05.md](hp815mfp-atualizacoes-2026-12-05.md): o J12 passou a principal candidato a console, a SafeRam é EEPROM I2C, o modelo de fábrica é Contex GB67M, os LEDs do painel se chamam L1-L4.
 Rótulos: FATO, MEDIDO, RELATO, DEDUÇÃO, NÃO VERIFICADO (veja o README). Fotos anotadas em [hardware/maps](../../hardware/maps/).
 
 ## 1. Hardware
@@ -8,7 +10,7 @@ Rótulos: FATO, MEDIDO, RELATO, DEDUÇÃO, NÃO VERIFICADO (veja o README). Foto
 |---|---|---|
 | Placa principal | Adesivo `SUCF01` sobre o APEX: variante F, revisão 01 | FATO (foto) |
 | CPU | IC2, Intel 386EX, versão de 25 MHz, oscilador X1 de 50 MHz (CLK2) | FATO |
-| FPGAs | IC47 Altera FLEX EPF6010A; IC69 Altera APEX EP20K200E. Ambas recarregadas a cada partida. IC4 e IC36 são outras lógicas Altera | FATO |
+| FPGAs | IC47 Altera FLEX EPF6016ATC100-3; IC69 Altera APEX EP20K200E. Ambas recarregadas a cada partida. IC4 e IC36 são outras lógicas Altera | FATO |
 | Flash / RAM | IC5 flash AMD (firmware, parâmetros, bloco de boot); IC6 e IC7 RAM ST M68AW511A | FATO |
 | Câmeras | 2 placas CBE em J13/J14 (J15/J16 vazios). Qual conector é câmera A ou B não está documentado | FATO / mapa NÃO VERIFICADO |
 | Placa de interface | IMDB01 no J21: controlador FireWire TI TSB43AA82, 3,3 V da fonte via J2 | FATO |

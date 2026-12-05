@@ -2,7 +2,7 @@
 
 | Field | Value | Label |
 |---|---|---|
-| Model | HP Designjet 815mfp (scanner part), built by Contex; same scanner engine as the HP Designjet Scanner 4200 | FACT |
+| Model | HP Designjet 815mfp (scanner part), nameplate **Contex GB67M, Made in Denmark**; same scanner engine as the HP Designjet Scanner 4200 | FACT |
 | Family | Contex Cougar / Chameleon, 36", 2 cameras | FACT |
 | Main board | `SUCF01` | FACT |
 | Firmware analysed | `6G_1094` (scanner ID `1B`) | FACT |

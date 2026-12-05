@@ -1,5 +1,7 @@
 # HP Designjet 815mfp scanner: findings
 
+
+> Updated by [hp815mfp-updates-2026-12-05.md](hp815mfp-updates-2026-12-05.md): J12 is now the main console candidate, SafeRam is an I2C EEPROM, the factory model is Contex GB67M, panel LEDs are named L1-L4.
 Labels: FACT, MEASURED, REPORTED, DEDUCTION, UNVERIFIED (see the README). Annotated photos are in [hardware/maps](../../hardware/maps/).
 
 ## 1. Hardware
@@ -8,7 +10,7 @@ Labels: FACT, MEASURED, REPORTED, DEDUCTION, UNVERIFIED (see the README). Annota
 |---|---|---|
 | Main board | `SUCF01` sticker on the APEX: variant F, revision 01 | FACT (photo) |
 | CPU | IC2, Intel 386EX, 25 MHz part, X1 oscillator 50 MHz (CLK2) | FACT (photo, datasheet) |
-| FPGAs | IC47 Altera FLEX EPF6010A; IC69 Altera APEX EP20K200E. Both are reloaded at every boot. IC4, IC36 are other Altera logic | FACT |
+| FPGAs | IC47 Altera FLEX EPF6016ATC100-3; IC69 Altera APEX EP20K200E. Both are reloaded at every boot. IC4, IC36 are other Altera logic | FACT |
 | Flash / RAM | IC5 AMD flash (firmware, parameters, boot block); IC6, IC7 ST M68AW511A RAM | FACT |
 | Cameras | 2 CBE camera boards on J13/J14 (J15/J16 empty). Which header is camera A or B is not documented | FACT / UNVERIFIED mapping |
 | Interface board | IMDB01 on J21: TI TSB43AA82 FireWire controller, 3.3 V from the PSU via J2 | FACT |

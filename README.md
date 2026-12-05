@@ -30,6 +30,7 @@ Every claim carries one of these labels, because a repair guide that mixes measu
 | [docs/en/hp815mfp-findings.md](docs/en/hp815mfp-findings.md) | What we know about the 815mfp: hardware, power, panel LEDs, FireWire, serial console, firmware |
 | [docs/en/hp815mfp-test-log.md](docs/en/hp815mfp-test-log.md) | Everything tested so far, with results |
 | [docs/en/hp815mfp-bench-checklist.md](docs/en/hp815mfp-bench-checklist.md) | Step-by-step bench plan (oscilloscope, FireWire on macOS and Linux) |
+| [docs/en/hp815mfp-updates-2026-12-05.md](docs/en/hp815mfp-updates-2026-12-05.md) | Latest: nameplate, panel LED names, DIP switch, firmware-to-component links |
 | [docs/en/open-questions.md](docs/en/open-questions.md) | What is still unknown |
 | [models/](models/) | One folder per scanner model we own; the 815mfp is first |
 | [hardware/maps/](hardware/maps/) | Annotated board photos: test points, connectors, CPU pins |
