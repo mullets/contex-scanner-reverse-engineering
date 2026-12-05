@@ -18,12 +18,14 @@ Append new sessions at the bottom. Record the date, what you did, what you measu
 | 10 | FireWire on 3 PCs, 2 IM boards, 2 ports, 2 cables | Windows names the device; Code 10; also in boot mode; D4 on the interface blinks | MEASURED |
 | 11 | J12 voltages | 0 V, 0 V, −5.6 V (scanner on) | MEASURED |
 | 12 | Photos of PSU, main board, IM boards | Used for component list and annotated maps | FACT |
+| 13 | Camera error and Code 10 with each supply | Both errors occur **with the original PSU and with the ATX** (reported 5 Dec) | REPORTED |
 
 Interpretation so far:
 
 - The original PSU is involved in the hard start (the ATX starts it). Mechanism unknown. A simple 5 V threshold is unlikely.
 - 30-141 points at a light-profile problem (glass, lamp, calibration) rather than a dead camera, but the LED class must be confirmed.
 - The FireWire fault is common to every PC and IM board tried, so it is either on the scanner side (main board, J21, state of the firmware) or in the Windows SBP-2 stack. The Mac/Linux test separates the two.
+- (5 Dec) Both errors occur with two different supplies, one within and one outside the limits, so the supply (level or ripple) is an unlikely cause of them. The hard start remains a separate PPQ problem.
 
 ## Session 2: planned for Mon 7 Dec 2026
 

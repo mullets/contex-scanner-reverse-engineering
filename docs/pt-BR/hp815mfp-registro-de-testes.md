@@ -18,12 +18,14 @@ Acrescente sessões novas no fim. Anote data, o que fez, o que mediu e o que foi
 | 10 | FireWire em 3 PCs, 2 placas IM, 2 portas, 2 cabos | Windows dá o nome; Código 10; também em modo boot; D4 da interface pisca | MEDIDO |
 | 11 | Tensões no J12 | 0 V, 0 V, −5,6 V (scanner ligado) | MEDIDO |
 | 12 | Fotos da fonte, placa principal, placas IM | Usadas na lista de componentes e nos mapas | FATO |
+| 13 | Erro de câmera e Código 10 com cada fonte | Os dois erros aparecem **com a fonte original e com a ATX** (informado em 5/dez) | RELATO |
 
 Interpretação até agora:
 
 - A fonte original participa da partida difícil (a ATX faz partir). Mecanismo desconhecido. Um simples limiar de 5 V é improvável.
 - 30-141 aponta para perfil de luz (vidro, lâmpada, calibração) mais que câmera morta, mas a classe do LED precisa ser confirmada.
 - A falha de FireWire é comum a todos os PCs e placas IM, então está no lado do scanner (placa principal, J21, estado do firmware) ou na pilha SBP-2 do Windows. O teste Mac/Linux separa os dois.
+- (5/dez) Como os dois erros aparecem com duas fontes diferentes, uma dentro e outra fora da faixa, a fonte (nível ou ripple) fica improvável como causa deles. A partida difícil continua sendo um problema separado, da PPQ.
 
 ## Sessão 2: prevista para seg. 7/dez/2026
 
