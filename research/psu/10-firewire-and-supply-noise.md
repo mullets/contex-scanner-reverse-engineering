@@ -1,249 +1,251 @@
-# 10 - FireWire (IEEE 1394a) trouble vs. supply noise: evidence for and against
+# 10 - Problemas no FireWire (IEEE 1394a) versus ruído da fonte: evidências a favor e contra
+
+English version: [10-firewire-and-supply-noise.en.md](10-firewire-and-supply-noise.en.md)
 
 ## Resumo (pt-BR)
 
-- A hipótese "ruído ou tensão baixa da fonte atrapalha o FireWire" **não fica provada nem refutada** pela literatura; ela é plausível em princípio, mas o sintoma observado (o Windows lê o nome do aparelho e depois dá Código 10) não é o sintoma típico de PHY/relógio/alimentação ruim descrito pela TI.
+- A hipótese "ruído ou tensão baixa da fonte atrapalha o FireWire" **não fica provada nem refutada** pela literatura. Ela é plausível em princípio, mas o sintoma observado (o Windows lê o nome do aparelho e depois dá Código 10) não é o sintoma típico de PHY/relógio/alimentação ruim descrito pela TI.
 - Documentos da TI exigem relógio de 24,576 MHz dentro de ±100 ppm, alimentação do PLL filtrada (ferrite + capacitores) e reset de pelo menos 2 ms após a alimentação estabilizar. Falha de relógio aparece como CRC errado em pacotes **longos**; pacotes curtos (leitura da config ROM) podem passar.
-- Como a config ROM é lida corretamente em 3 PCs, o PHY, o TPBIAS, o cabo e a porta estão funcionando pelo menos para pacotes curtos. Porta queimada por hot-plug ("late Vg") normalmente não enumera nada.
+- Como a config ROM é lida corretamente em 3 PCs, o PHY, o TPBIAS, o cabo e a porta estão funcionando, pelo menos para pacotes curtos. Porta queimada por hot-plug ("late Vg") normalmente não enumera nada.
 - Código 10 significa só que um driver da pilha recusou o IRP de partida. O motivo real precisa ser lido: "Problem status" (Windows 8+), trace do 1394ohci (Windows 7) ou, melhor, o dmesg do Linux com `firewire_ohci debug=3`.
-- Há relato independente de um 815mfp **sadio** que só funcionava no PC original com Windows 2000 e travava com sbp2port em XP/Vista/7; ou seja, driver/pilha do Windows é uma causa concorrente forte.
-- A folha de dados pública do TSB43AA82A (SLLA205) tem só 7 páginas, sem tabela elétrica; os limites numéricos abaixo vêm de PHYs 1394a irmãos da TI e estão marcados como tal.
+- Há relato independente de um 815mfp **sadio** que só funcionava no PC original com Windows 2000 e travava com sbp2port em XP/Vista/7. Ou seja, driver/pilha do Windows é uma causa concorrente forte.
+- A datasheet pública do TSB43AA82A (SLLA205) tem só 7 páginas, sem tabela elétrica. Os limites numéricos abaixo vêm de PHYs 1394a irmãos da TI e estão marcados como tal.
 - Teste decisivo: alimentar o scanner (ou só a placa FireWire, 3,3 V) com fonte limpa e repetir a captura no Linux. Se o login SBP-2 continuar falhando igual, a hipótese da fonte perde força; se passar, ganha.
 - No fim há duas listas: observações que apoiariam e que refutariam a hipótese.
 
-## Labels
+## Rótulos
 
-- **VERIFIED** - read on the fetched page/document (through a fetch tool that returns the page content; PDF figures were not viewed).
-- **REPORTED** - anecdote from a forum/user post, read on the fetched page.
-- **UNVERIFIED** - not confirmed on a fetched primary document; includes my own inferences, which are marked "inference".
+- **VERIFICADO** - lido na página/documento obtido (por uma ferramenta de busca que devolve o conteúdo da página; as figuras dos PDFs não foram vistas).
+- **RELATO** - caso contado em post de fórum/usuário, lido na página obtida.
+- **NÃO VERIFICADO** - não confirmado em documento primário obtido; inclui deduções minhas, marcadas como "dedução".
 
-## Method and limits
+## Método e limites
 
-22 distinct web searches, about 35 page fetches. Limits that matter:
+22 buscas distintas na web, cerca de 35 páginas obtidas. Limites que importam:
 
-1. The only public TI document for the TSB43AA82A is a 7-page short-form data sheet (SLLA205, May 2006) with features and package data. It has no recommended-operating-conditions table, no crystal spec, no reset timing. TI's page directs readers to request the full version. All chip-specific numeric limits for the TSB43AA82(A) are therefore **UNVERIFIED**; I used the sibling 1394a PHY TSB41AB1 (SLLS423I) and TI application reports as proxies.
-2. Contex troubleshooting manual pages on manualslib were blocked; the Nikon Coolscan sevenforums thread and the Apple "no valid selfIDs" thread could not be fetched. They are listed only as search hits.
-3. No document found describes the Contex/HP interface board itself.
-
----
-
-## 1. The chip and TI design requirements
-
-### 1.1 TSB43AA82A short-form data sheet
-
-Source: TI, "TSB43AA82A (iSphynx II) 1394 Integrated PHY and Link-Layer Controller for SBP-2 Products and DPP Products", SLLA205, May 2006 - https://www.ti.com/lit/gpn/tsb43aa82a (same text mirrored at https://static.datasheets.com/doc/9775427-texas-instruments-tsb43aa82pge-ds.pdf and https://html.alldatasheet.com/html-pdf/617093/TI1/TSB43AA82A/57/1/TSB43AA82A.html)
-
-- VERIFIED: single 3.3 V supply with an internal 1.8 V circuit and internal regulator; integrated two-port 400 Mbps 1394a-2000 PHY.
-- VERIFIED: the feature list includes automated config-ROM read response, automated management-ORB fetch, automated command-ORB and page-table fetch, automated status-block transmit, and a single-retry (ack_busy_X) protocol.
-- VERIFIED: the short form does not say that login itself is completed without the microcontroller. This agrees with the project's firmware finding (config ROM answered by the chip, login needs the CPU), but the data sheet neither confirms nor contradicts the interrupt detail.
-- UNVERIFIED: supply range, crystal spec, TPBIAS, CPS threshold, reset timing for this exact part (not in the public document).
-
-### 1.2 Proxy values from a TI 1394a PHY of the same generation
-
-Source: TI TSB41AB1 data sheet, SLLS423I (June 2000, rev. March 2005) - https://www.ti.com/lit/gpn/TSB41AB1
-
-- VERIFIED: VDD 3.0 / 3.3 / 3.6 V (min/typ/max) for a node that sources cable power; 2.7 V minimum for a node that does not.
-- VERIFIED: 24.576 MHz parallel-resonant fundamental crystal; total error within ±100 ppm; ±30 ppm crystal recommended; SYSCLK (49.152 MHz) can be measured to check accuracy.
-- VERIFIED: TPBIAS 1.665 to 2.015 V at rated current (1.86 V nominal), stabilised by 1 uF.
-- VERIFIED: CPS threshold 4.7 to 7.5 V sensed through 400 kOhm; if unused, CPS goes to ground through 1 kOhm. A low CPS only sets a status bit / interrupt.
-- VERIFIED: RESET must stay low at least 2 ms after VDD reaches minimum; reset capacitor sized from VDD ramp time (Cmin = 0.0077 x T + 0.085 uF, T in ms).
-- VERIFIED: PLLVDD wants 0.1 uF // 0.001 uF close to the pin plus 10 uF bulk; the data sheet says PLLVDD is kept apart inside the chip "to provide noise isolation".
-- UNVERIFIED (inference): the TSB43AA82A's embedded PHY very probably has the same class of limits (3.0-3.6 V, ±100 ppm, 2 ms reset). Measure rather than assume.
-
-### 1.3 Crystal accuracy and what a marginal clock does
-
-Source: TI application report SLLA051, "Selection and Specification of Crystals for Texas Instruments IEEE 1394 Physical Layers" (B. Henehan, 2000) - https://www.ti.com/lit/pdf/slla051
-
-- VERIFIED: each node clock must be within ±100 ppm. When two neighbouring nodes are more than 200 ppm apart, the tail of long packets can be lost and the CRC fails.
-- VERIFIED: crystal load should be 10-15 pF and never above 20 pF; ESR 30 Ohm or less (never above 50 Ohm); noise in the crystal loop can reach the PLL, so the loop must be compact.
-- UNVERIFIED (inference): this failure signature is length-dependent. Quadlet/short block reads of the config ROM could succeed while longer packets fail. An SBP-2 login ORB is 32 bytes and the login response 16 bytes - still short. So a clock error large enough to break login but not the ROM read is possible but not the expected pattern; it would more naturally show up later, in image data transfer.
-- UNVERIFIED: no TI document found states that a noisy PLL supply produces bus resets or speed fallback. SLLA117 only says to check jitter before changing the filter (below).
-
-### 1.4 Supply filtering, decoupling, layout
-
-Source: TI application report SLLA117, "IEEE 1394 EMI Board Design and Layout Guidelines", rev. 1.1.3, July 2002 - https://www.ti.com/lit/pdf/slla117
-
-- VERIFIED: PLLVDD gets a ferrite bead plus 10 uF, 1 uF, 0.01 uF and 0.001 uF close to the pin; DVDD pins tie to one low-impedance point with a similar network; jitter and EMI are to be checked before changing this.
-- VERIFIED: PHY should be kept away from switching power supplies; analog, digital and PLL grounds join the solid board ground plane.
-- VERIFIED: /RESET capacitor 0.33 uF recommended (ESD robustness); TPBIAS 1 uF placed at the termination midpoint with wide traces.
-- VERIFIED: without galvanic isolation, connector shells go to a chassis ground strap; cable power V+ gets a ferrite and 0.01 uF to chassis.
-
-Source: TI reference schematic SLLA090A (Jan. 2001) - https://www.ti.com/lit/pdf/slla090
-
-- VERIFIED: cable ground pin ties directly to PHY ground, because all PHYs on a bus need the same ground potential for common-mode (speed/arbitration) signalling.
-- VERIFIED: cable shield goes to chassis through 1 MOhm // capacitors, to stop shield current when chassis grounds differ.
-- VERIFIED: with a 6-pin connector CPS must be wired through 400 kOhm; only 4-pin ports or power class 000 may ground it.
-
-Source: 1394 Trade Association, "FireWire Design Guide", FWDG 1.0TA, 2 March 2010 - https://e2echina.ti.com/cfs-file/__key/communityserver-discussions-components-files/59/Firewire-designguide.pdf
-
-- VERIFIED: TI link reset must be low at least 2 ms with a rise time under 4.3 ms, and should come from a power-good signal instead of an RC network (item 4.22).
-- VERIFIED: TI PHYs need 1.0 uF on TPBIAS (item 3.2).
-- VERIFIED: repeated trips of a cable-power current limiter can produce bus resets and a toggling cable-power-status bit (item 5.2).
-- VERIFIED: ESD can cause soft failures (data corruption, erratic operation, latch-up) or latent damage (section 9.4.2).
-
-**Bearing on the hypothesis.** The interface board takes 3.3 V directly from the scanner supply, so (inference, UNVERIFIED) there is no local regulator to reject ripple; the on-board ferrite/capacitor network is the only filter, and its electrolytics are as old as the PSU. A slow or non-monotonic 3.3 V ramp against an RC reset is a documented design risk (FWDG item 4.22). These are reasons the hypothesis is credible enough to test, not evidence that it is the cause.
+1. O único documento público da TI para o TSB43AA82A é uma datasheet resumida de 7 páginas (SLLA205, maio de 2006), com características e dados de encapsulamento. Não tem tabela de condições de operação recomendadas, nem especificação do cristal, nem temporização de reset. A página da TI orienta o leitor a solicitar a versão completa. Por isso, todos os limites numéricos específicos do TSB43AA82(A) são **NÃO VERIFICADOS**. Usei como substitutos o PHY 1394a irmão TSB41AB1 (SLLS423I) e notas de aplicação da TI.
+2. As páginas do manual de diagnóstico da Contex no manualslib estavam bloqueadas. O tópico do Nikon Coolscan no sevenforums e o tópico da Apple sobre "no valid selfIDs" não puderam ser obtidos. Estão listados só como resultados de busca.
+3. Nenhum documento encontrado descreve a placa de interface da Contex/HP em si.
 
 ---
 
-## 2. Hot-plug / electrical overstress and a partly damaged PHY
+## 1. O chip e os requisitos de projeto da TI
 
-Source: TI application report SLEA072A, "Electrical Overstress Damage of TI 1394 PHY Devices", June 2008 rev. July 2008 - https://www.ti.com/lit/pdf/slea072
+### 1.1 Datasheet resumida do TSB43AA82A
 
-- VERIFIED: a "late Vg" event is cable power and a data pair mating before cable ground, so the data pair carries the return current. PHY pins are rated about -0.5 V to VDD+0.5 V; cable power is 8-30 V.
-- VERIFIED: typical result is one dead port with TPA open or shorted (TPB in about one case in four, TPBIAS sometimes); other ports of the same PHY usually keep working.
-- VERIFIED: bus-powered nodes are most at risk; self-powered nodes are typically not damaged; 4-pin ports cannot suffer it; 6-pin connectors are the susceptible type.
-- VERIFIED: protection is shield-to-ground return, BAV99-type clamps plus Zener on TPx, ferrite on Vp.
+Fonte: TI, "TSB43AA82A (iSphynx II) 1394 Integrated PHY and Link-Layer Controller for SBP-2 Products and DPP Products", SLLA205, maio de 2006 - https://www.ti.com/lit/gpn/tsb43aa82a (mesmo texto espelhado em https://static.datasheets.com/doc/9775427-texas-instruments-tsb43aa82pge-ds.pdf e https://html.alldatasheet.com/html-pdf/617093/TI1/TSB43AA82A/57/1/TSB43AA82A.html)
 
-Source: TI E2E thread "tsb41a damage on self powered node" - https://e2e.ti.com/support/interface-group/interface/f/interface-forum/383133/tsb41a-damage-on-self-powered-node
+- VERIFICADO: alimentação única de 3,3 V, com circuito interno de 1,8 V e regulador interno; PHY 1394a-2000 integrado de duas portas, 400 Mbps.
+- VERIFICADO: a lista de características inclui resposta automática à leitura da config ROM, busca automática de ORB de gerenciamento, busca automática de ORB de comando e de tabela de páginas, envio automático de bloco de status e um protocolo de nova tentativa única (ack_busy_X).
+- VERIFICADO: a versão resumida não diz que o login em si é concluído sem o microcontrolador. Isso concorda com o achado de firmware do projeto (a config ROM é respondida pelo chip, o login precisa da CPU), mas a datasheet nem confirma nem contradiz o detalhe da interrupção.
+- NÃO VERIFICADO: faixa de alimentação, especificação do cristal, TPBIAS, limiar do CPS e temporização de reset desta peça exata (não estão no documento público).
 
-- REPORTED: several self-powered TSB41AB2 boards lost one port in the field; cause never confirmed, bad or reversed cables suspected.
+### 1.2 Valores substitutos de um PHY 1394a da TI da mesma geração
 
-Source: J. Wiebe (WiebeTech) white paper, 2003, reposted at https://forums.tomshardware.com/threads/here-is-how-firewire-ports-fail.62802/
+Fonte: datasheet do TI TSB41AB1, SLLS423I (junho de 2000, rev. março de 2005) - https://www.ti.com/lit/gpn/TSB41AB1
 
-- REPORTED: port failures are usually PHY failures from reversed/bad cables or supply transients; the symptom is that no device mounts on that port at all, while the port may still supply power.
+- VERIFICADO: VDD 3,0 / 3,3 / 3,6 V (mín./típ./máx.) para um nó que fornece alimentação pelo cabo; mínimo de 2,7 V para um nó que não fornece.
+- VERIFICADO: cristal fundamental de ressonância paralela de 24,576 MHz; erro total dentro de ±100 ppm; cristal de ±30 ppm recomendado; o SYSCLK (49,152 MHz) pode ser medido para conferir a precisão.
+- VERIFICADO: TPBIAS de 1,665 a 2,015 V na corrente nominal (1,86 V nominal), estabilizado por 1 uF.
+- VERIFICADO: limiar do CPS de 4,7 a 7,5 V, medido através de 400 kOhm; se não for usado, o CPS vai ao terra por 1 kOhm. Um CPS baixo só liga um bit de status / interrupção.
+- VERIFICADO: o RESET precisa ficar baixo por pelo menos 2 ms depois que o VDD atinge o mínimo; o capacitor de reset é dimensionado pelo tempo de subida do VDD (Cmin = 0.0077 x T + 0.085 uF, T em ms).
+- VERIFICADO: o PLLVDD pede 0,1 uF // 0,001 uF perto do pino, mais 10 uF de reserva; a datasheet diz que o PLLVDD é mantido separado dentro do chip "to provide noise isolation".
+- NÃO VERIFICADO (dedução): o PHY embutido do TSB43AA82A muito provavelmente tem limites da mesma classe (3,0-3,6 V, ±100 ppm, reset de 2 ms). Medir em vez de supor.
 
-**Bearing on this case (inference, UNVERIFIED).** A late-Vg-damaged port normally does not enumerate. Here the device name is read on three PCs with two boards, so both scanner PHYs and all host ports pass config-ROM traffic. Catastrophic port damage is therefore unlikely; subtle latent ESD damage on two separate boards giving the identical symptom is also unlikely. The second port of the two-port PHY, if fitted, is a free cross-check.
+### 1.3 Precisão do cristal e o efeito de um relógio marginal
 
-Ground potential: SLLA090A (above) shows FireWire has no galvanic isolation by default. A mains-powered scanner and a mains-powered PC share ground through the cable. No fetched document quantifies ground-loop noise as a cause of failed login. UNVERIFIED either way; a laptop on battery is the cheap test.
+Fonte: nota de aplicação TI SLLA051, "Selection and Specification of Crystals for Texas Instruments IEEE 1394 Physical Layers" (B. Henehan, 2000) - https://www.ti.com/lit/pdf/slla051
+
+- VERIFICADO: o relógio de cada nó precisa estar dentro de ±100 ppm. Quando dois nós vizinhos diferem em mais de 200 ppm, o final de pacotes longos pode se perder e o CRC falha.
+- VERIFICADO: a carga do cristal deve ser de 10-15 pF e nunca acima de 20 pF; ESR de 30 Ohm ou menos (nunca acima de 50 Ohm); ruído no laço do cristal pode chegar ao PLL, por isso o laço deve ser compacto.
+- NÃO VERIFICADO (dedução): essa assinatura de falha depende do comprimento. Leituras de quadlet ou de blocos curtos da config ROM podem dar certo enquanto pacotes mais longos falham. Um ORB de login SBP-2 tem 32 bytes e a resposta de login 16 bytes, ainda curtos. Então um erro de relógio grande o bastante para quebrar o login, mas não a leitura da ROM, é possível, mas não é o padrão esperado; ele apareceria com mais naturalidade depois, na transferência dos dados da imagem.
+- NÃO VERIFICADO: nenhum documento da TI encontrado afirma que uma alimentação de PLL ruidosa produz resets de barramento ou queda de velocidade. A SLLA117 só diz para verificar o jitter antes de mudar o filtro (abaixo).
+
+### 1.4 Filtragem da alimentação, desacoplamento, layout
+
+Fonte: nota de aplicação TI SLLA117, "IEEE 1394 EMI Board Design and Layout Guidelines", rev. 1.1.3, julho de 2002 - https://www.ti.com/lit/pdf/slla117
+
+- VERIFICADO: o PLLVDD recebe uma ferrite mais 10 uF, 1 uF, 0,01 uF e 0,001 uF perto do pino; os pinos DVDD se ligam a um único ponto de baixa impedância com uma rede semelhante; jitter e EMI devem ser verificados antes de mudar isso.
+- VERIFICADO: o PHY deve ficar longe de fontes chaveadas; os terras analógico, digital e do PLL se juntam ao plano de terra sólido da placa.
+- VERIFICADO: capacitor de /RESET de 0,33 uF recomendado (robustez contra ESD); TPBIAS de 1 uF colocado no ponto médio da terminação, com trilhas largas.
+- VERIFICADO: sem isolação galvânica, as carcaças dos conectores vão a uma cinta de terra do chassi; a alimentação do cabo V+ recebe uma ferrite e 0,01 uF para o chassi.
+
+Fonte: esquema de referência TI SLLA090A (jan. de 2001) - https://www.ti.com/lit/pdf/slla090
+
+- VERIFICADO: o pino de terra do cabo liga direto ao terra do PHY, porque todos os PHYs de um barramento precisam do mesmo potencial de terra para a sinalização em modo comum (velocidade/arbitragem).
+- VERIFICADO: a malha do cabo vai ao chassi através de 1 MOhm // capacitores, para impedir corrente na malha quando os terras dos chassis diferem.
+- VERIFICADO: com conector de 6 pinos, o CPS precisa ser ligado através de 400 kOhm; só portas de 4 pinos ou classe de potência 000 podem aterrá-lo.
+
+Fonte: 1394 Trade Association, "FireWire Design Guide", FWDG 1.0TA, 2 de março de 2010 - https://e2echina.ti.com/cfs-file/__key/communityserver-discussions-components-files/59/Firewire-designguide.pdf
+
+- VERIFICADO: o reset do link TI precisa ficar baixo por pelo menos 2 ms, com tempo de subida abaixo de 4,3 ms, e deve vir de um sinal de power-good em vez de uma rede RC (item 4.22).
+- VERIFICADO: PHYs da TI precisam de 1,0 uF no TPBIAS (item 3.2).
+- VERIFICADO: disparos repetidos de um limitador de corrente da alimentação do cabo podem produzir resets de barramento e um bit de status de alimentação do cabo que fica alternando (item 5.2).
+- VERIFICADO: ESD pode causar falhas leves (corrupção de dados, funcionamento errático, latch-up) ou dano latente (seção 9.4.2).
+
+**Relação com a hipótese.** A placa de interface recebe 3,3 V direto da fonte do scanner. Então (dedução, NÃO VERIFICADO) não há regulador local para rejeitar o ripple; a rede de ferrite/capacitores da placa é o único filtro, e seus eletrolíticos têm a mesma idade da fonte. Uma subida de 3,3 V lenta ou não monotônica contra um reset RC é um risco de projeto documentado (FWDG item 4.22). Estas são razões para a hipótese ser crível o suficiente para ser testada, não evidência de que ela é a causa.
 
 ---
 
-## 3. Windows side
+## 2. Hot-plug / sobrecarga elétrica e um PHY parcialmente danificado
 
-### 3.1 What Code 10 actually says
+Fonte: nota de aplicação TI SLEA072A, "Electrical Overstress Damage of TI 1394 PHY Devices", junho de 2008, rev. julho de 2008 - https://www.ti.com/lit/pdf/slea072
 
-Source: Microsoft Learn, "Code 10 - CM_PROB_FAILED_START" - https://learn.microsoft.com/en-us/windows-hardware/drivers/install/cm-prob-failed-start
+- VERIFICADO: um evento "late Vg" é quando a alimentação do cabo e um par de dados fazem contato antes do terra do cabo, e o par de dados conduz a corrente de retorno. Os pinos do PHY suportam cerca de -0,5 V a VDD+0,5 V; a alimentação do cabo é de 8-30 V.
+- VERIFICADO: o resultado típico é uma porta morta com TPA aberto ou em curto (TPB em cerca de um caso em quatro, às vezes TPBIAS); as outras portas do mesmo PHY normalmente continuam funcionando.
+- VERIFICADO: nós alimentados pelo barramento correm mais risco; nós com alimentação própria tipicamente não são danificados; portas de 4 pinos não sofrem isso; conectores de 6 pinos são o tipo suscetível.
+- VERIFICADO: a proteção é retorno pela malha ao terra, grampos tipo BAV99 mais zener nos TPx, ferrite no Vp.
 
-- VERIFIED: Code 10 is raised when some driver in the device stack fails IRP_MN_START_DEVICE. The text can be replaced by a driver-supplied FailReasonString in the hardware key; the real failure code is in DEVPKEY_Device_ProblemStatus.
+Fonte: tópico TI E2E "tsb41a damage on self powered node" - https://e2e.ti.com/support/interface-group/interface/f/interface-forum/383133/tsb41a-damage-on-self-powered-node
 
-Source: Microsoft Learn, "Retrieving the Status and Problem Code for a Device Instance" - https://learn.microsoft.com/en-us/windows-hardware/drivers/install/retrieving-the-status-and-problem-code-for-a-device-instance
+- RELATO: várias placas TSB41AB2 com alimentação própria perderam uma porta em campo; a causa nunca foi confirmada; suspeitou-se de cabos ruins ou invertidos.
 
-- VERIFIED: the NTSTATUS "Problem status" exists only on Windows 8 and later (Device Manager > Details tab > Property list; or `!devnode` in a kernel debugger). Windows 2000/XP/7 expose only the problem number.
-- Practical consequence: testing once on a Windows 8/8.1/10 machine with a 1394 card yields the NTSTATUS (for example a timeout versus an invalid-device status), which Windows 7 hides.
-- UNVERIFIED: which NTSTATUS sbp2port returns for a failed login versus a failed INQUIRY; no Microsoft page found documents this. That sbp2port performs the SBP-2 login during start is general knowledge, not read on a fetched Microsoft page.
+Fonte: J. Wiebe (WiebeTech), artigo técnico de 2003, republicado em https://forums.tomshardware.com/threads/here-is-how-firewire-ports-fail.62802/
 
-### 3.2 Windows 7 new bus driver versus Legacy
+- RELATO: falhas de porta normalmente são falhas do PHY por cabos invertidos/ruins ou transientes da alimentação; o sintoma é que nenhum aparelho monta naquela porta, enquanto a porta ainda pode fornecer alimentação.
 
-Source: Microsoft TechNet wiki, "Windows 7 1394 Bus Driver" (2009) - https://learn.microsoft.com/en-us/archive/technet-wiki/2118.windows-7-1394-bus-driver ; Microsoft Learn, "The IEEE 1394 Driver Stack" - https://learn.microsoft.com/en-us/windows-hardware/drivers/ieee/the-ieee-1394-driver-stack
+**Relação com este caso (dedução, NÃO VERIFICADO).** Uma porta danificada por late Vg normalmente não enumera. Aqui o nome do aparelho é lido em três PCs com duas placas, então os dois PHYs do scanner e todas as portas dos computadores passam o tráfego da config ROM. Dano catastrófico na porta é, portanto, improvável. Dano latente sutil por ESD em duas placas separadas, dando o mesmo sintoma idêntico, também é improvável. A segunda porta do PHY de duas portas, se estiver montada, é uma verificação cruzada gratuita.
 
-- VERIFIED: 1394ohci.sys (KMDF, single driver) replaced 1394bus.sys + ohci1394.sys.
-- VERIFIED: the new driver fetches the config ROM with block reads at higher speed instead of S100 quadlet reads; registry value UseQuadletReadsForEnumeration=1 under `HKLM\SYSTEM\CurrentControlSet\Services\1394ohci\Parameters` restores quadlet reads.
-- VERIFIED: gap-count optimisation is on when all other nodes are 1394a; EnableGapCountOptimization=0 turns it off. All requests now complete asynchronously, which can break old client drivers.
+Potencial de terra: a SLLA090A (acima) mostra que o FireWire não tem isolação galvânica por padrão. Um scanner ligado à rede elétrica e um PC ligado à rede elétrica compartilham o terra pelo cabo. Nenhum documento obtido quantifica ruído de laço de terra como causa de login falho. NÃO VERIFICADO em nenhum dos sentidos; um notebook na bateria é o teste barato.
 
-Source: Microsoft blog (C. Green), "Windows 7 1394 Firewire devices not working?" - https://learn.microsoft.com/en-us/archive/blogs/chris.green/windows-7-1394-firewire-devices-not-working
+---
 
-- VERIFIED: procedure to pick "1394 OHCI Compliant Host Controller (Legacy)" through Update Driver > Let me pick.
-- REPORTED: mixed results in comments; some old drives came back, others did not.
+## 3. Lado do Windows
 
-Source: Kodak Alaris, "Required Firewire (IEEE 1394) Card Driver changes" for i600/i700/i1800 scanners - https://kodakalaris.com/es/document/8706
+### 3.1 O que o Código 10 realmente diz
 
-- VERIFIED: a scanner vendor documents that with the default Windows 7 driver its FireWire scanners stop communicating with TWAIN/ISIS while still listed as working, and prescribes the Legacy driver per card.
+Fonte: Microsoft Learn, "Code 10 - CM_PROB_FAILED_START" - https://learn.microsoft.com/en-us/windows-hardware/drivers/install/cm-prob-failed-start
 
-### 3.3 Tracing
+- VERIFICADO: o Código 10 é gerado quando algum driver da pilha do dispositivo falha no IRP_MN_START_DEVICE. O texto pode ser substituído por um FailReasonString fornecido pelo driver na chave de hardware; o código de falha real está em DEVPKEY_Device_ProblemStatus.
 
-Source: Microsoft USB blog, "How to generate and view a 1394 debug log" - https://techcommunity.microsoft.com/blog/microsoftusbblog/how-to-generate-and-view-a-1394-debug-log/270699
+Fonte: Microsoft Learn, "Retrieving the Status and Problem Code for a Device Instance" - https://learn.microsoft.com/en-us/windows-hardware/drivers/install/retrieving-the-status-and-problem-code-for-a-device-instance
 
-- VERIFIED: 1394ohci.sys has WPP tracing; the post supplies a script (`1394ohcitrace start|stop|view`) plus a .tmf file and needs tracelog/tracefmt from the Windows 7 WDK. The legacy stack only has debug prints (KB 259855, KB 314743 referenced). sbp2port is not covered.
-- UNVERIFIED: whether the attachment is still downloadable.
+- VERIFICADO: o NTSTATUS "Problem status" só existe no Windows 8 e posteriores (Gerenciador de Dispositivos > aba Detalhes > lista Propriedade; ou `!devnode` num depurador de kernel). Windows 2000/XP/7 mostram só o número do problema.
+- Consequência prática: testar uma vez numa máquina com Windows 8/8.1/10 e placa 1394 fornece o NTSTATUS (por exemplo, um timeout versus um status de dispositivo inválido), que o Windows 7 esconde.
+- NÃO VERIFICADO: qual NTSTATUS o sbp2port devolve para um login falho versus um INQUIRY falho; nenhuma página da Microsoft encontrada documenta isso. Que o sbp2port faz o login SBP-2 durante a partida é conhecimento geral, não lido numa página da Microsoft obtida.
 
-### 3.4 Older Windows issues that produce similar symptoms
+### 3.2 Novo driver de barramento do Windows 7 versus Legacy
 
-- VERIFIED: KB 904412 (XP SP2) - SBP-2 devices stop responding or vanish from Device Manager; hotfix. Source: https://mcpmag.com/Articles/2005/10/07/Windows-XP-SP2-Hotfix-Posted-for-SBP2-Problem.aspx (trade press summary of the KB).
-- VERIFIED: XP SP2/SP3 wrongly drop S400/S800 nodes to S100; hotfix KB 885222 addresses S400. Source: https://www.teledynevisionsolutions.com/support/support-center/troubleshooting/iis/performance-of-1394-devices-may-decrease-after-installing-windows-vista-or-windows-xp-sp2-or-sp3/ . This is a speed problem, not a start failure.
-- VERIFIED: KB 2173749 (Windows 7) - firmware download to a 1394 device times out at 60 s. Source: https://support.microsoft.com/kb/2173749 . Not relevant to start failure.
+Fonte: wiki do Microsoft TechNet, "Windows 7 1394 Bus Driver" (2009) - https://learn.microsoft.com/en-us/archive/technet-wiki/2118.windows-7-1394-bus-driver ; Microsoft Learn, "The IEEE 1394 Driver Stack" - https://learn.microsoft.com/en-us/windows-hardware/drivers/ieee/the-ieee-1394-driver-stack
+
+- VERIFICADO: o 1394ohci.sys (KMDF, driver único) substituiu 1394bus.sys + ohci1394.sys.
+- VERIFICADO: o novo driver busca a config ROM com leituras de bloco em velocidade maior, em vez de leituras de quadlet em S100; o valor de registro UseQuadletReadsForEnumeration=1 em `HKLM\SYSTEM\CurrentControlSet\Services\1394ohci\Parameters` restaura as leituras de quadlet.
+- VERIFICADO: a otimização do gap count fica ativa quando todos os outros nós são 1394a; EnableGapCountOptimization=0 a desliga. Todas as requisições agora são concluídas de forma assíncrona, o que pode quebrar drivers clientes antigos.
+
+Fonte: blog da Microsoft (C. Green), "Windows 7 1394 Firewire devices not working?" - https://learn.microsoft.com/en-us/archive/blogs/chris.green/windows-7-1394-firewire-devices-not-working
+
+- VERIFICADO: procedimento para escolher "1394 OHCI Compliant Host Controller (Legacy)" em Atualizar Driver > Permitir que eu escolha.
+- RELATO: resultados variados nos comentários; alguns discos antigos voltaram, outros não.
+
+Fonte: Kodak Alaris, "Required Firewire (IEEE 1394) Card Driver changes" para os scanners i600/i700/i1800 - https://kodakalaris.com/es/document/8706
+
+- VERIFICADO: um fabricante de scanners documenta que, com o driver padrão do Windows 7, seus scanners FireWire param de se comunicar com TWAIN/ISIS enquanto continuam listados como funcionando, e prescreve o driver Legacy para cada placa.
+
+### 3.3 Rastreamento (tracing)
+
+Fonte: blog USB da Microsoft, "How to generate and view a 1394 debug log" - https://techcommunity.microsoft.com/blog/microsoftusbblog/how-to-generate-and-view-a-1394-debug-log/270699
+
+- VERIFICADO: o 1394ohci.sys tem tracing WPP; o post fornece um script (`1394ohcitrace start|stop|view`) mais um arquivo .tmf e precisa do tracelog/tracefmt do WDK do Windows 7. A pilha legada só tem mensagens de depuração (KB 259855, KB 314743 citados). O sbp2port não é coberto.
+- NÃO VERIFICADO: se o anexo ainda pode ser baixado.
+
+### 3.4 Problemas de Windows mais antigos que produzem sintomas parecidos
+
+- VERIFICADO: KB 904412 (XP SP2) - dispositivos SBP-2 param de responder ou somem do Gerenciador de Dispositivos; hotfix. Fonte: https://mcpmag.com/Articles/2005/10/07/Windows-XP-SP2-Hotfix-Posted-for-SBP2-Problem.aspx (resumo da KB pela imprensa especializada).
+- VERIFICADO: XP SP2/SP3 rebaixam por engano nós S400/S800 para S100; o hotfix KB 885222 trata do S400. Fonte: https://www.teledynevisionsolutions.com/support/support-center/troubleshooting/iis/performance-of-1394-devices-may-decrease-after-installing-windows-vista-or-windows-xp-sp2-or-sp3/ . É um problema de velocidade, não uma falha de partida.
+- VERIFICADO: KB 2173749 (Windows 7) - o download de firmware para um dispositivo 1394 expira em 60 s. Fonte: https://support.microsoft.com/kb/2173749 . Não é relevante para falha de partida.
 
 ### 3.5 VIA VT6306
 
-- VERIFIED: Linux kernel docs record a VT6306-specific defect (DV capture) fixed in kernel 3.10. Source: https://ieee1394.docs.kernel.org/en/latest/migration.html
-- VERIFIED: a camera vendor's comparison lists VT6306 with 4 DMA contexts and 2K FIFOs and reports good experience with TI and Agere/LSI; it names no VIA defect. Source: https://flir.com/support-center/iis/machine-vision/knowledge-base/differences-to-consider-when-selecting-an-ieee-1394-firewire-host-adapter-card
-- UNVERIFIED: any documented VT6306 problem with SBP-2 login. Since the same Code 10 appears on two non-VIA hosts too, the VIA card is not a sufficient explanation (inference).
+- VERIFICADO: a documentação do kernel Linux registra um defeito específico do VT6306 (captura de DV), corrigido no kernel 3.10. Fonte: https://ieee1394.docs.kernel.org/en/latest/migration.html
+- VERIFICADO: uma comparação de um fabricante de câmeras lista o VT6306 com 4 contextos de DMA e FIFOs de 2K e relata boa experiência com TI e Agere/LSI; não cita nenhum defeito da VIA. Fonte: https://flir.com/support-center/iis/machine-vision/knowledge-base/differences-to-consider-when-selecting-an-ieee-1394-firewire-host-adapter-card
+- NÃO VERIFICADO: qualquer problema documentado do VT6306 com login SBP-2. Como o mesmo Código 10 aparece também em dois computadores sem VIA, a placa VIA não é explicação suficiente (dedução).
 
 ---
 
-## 4. Linux and macOS diagnostics
+## 4. Diagnóstico no Linux e no macOS
 
-Source: Linux `drivers/firewire/sbp2.c` - https://android.googlesource.com/kernel/common/+/3ec022196c4e/drivers/firewire/sbp2.c
+Fonte: Linux `drivers/firewire/sbp2.c` - https://android.googlesource.com/kernel/common/+/3ec022196c4e/drivers/firewire/sbp2.c
 
-- VERIFIED: messages and meaning:
-  - "management write failed, rcode ..." - the write of the ORB pointer to the management agent got a bad bus response (transport/ack level).
-  - "ORB reply timed out, rcode ..." - the write was accepted but the target never sent a status block. For this scanner (inference) that is the signature of "chip acknowledged, CPU never serviced the login", i.e. the interrupt/firmware path.
-  - "error status: r:s" - the target answered and refused (SBP-2 response/status codes).
-  - "failed to login to LUN ..." after 5 retries; "logged in to LUN ..." on success.
-- VERIFIED: login timeout comes from the unit-characteristics entry of the config ROM, clamped to 5-40 s; other management ORBs use 2 s. `workarounds` bits include 0x2 (36-byte INQUIRY) and 0x10 (delay INQUIRY 12 s after login).
-- Relevance (inference): the firmware's roughly 20 s "no command, reset the bus" timer would appear in Linux as periodic bus resets about every 20 s with reconnect/login attempts between them.
+- VERIFICADO: mensagens e significado:
+  - "management write failed, rcode ..." - a escrita do ponteiro de ORB no agente de gerenciamento recebeu uma resposta ruim do barramento (nível de transporte/ack).
+  - "ORB reply timed out, rcode ..." - a escrita foi aceita, mas o alvo nunca mandou um bloco de status. Para este scanner (dedução), é a assinatura de "o chip confirmou, a CPU nunca atendeu o login", ou seja, o caminho de interrupção/firmware.
+  - "error status: r:s" - o alvo respondeu e recusou (códigos de resposta/status SBP-2).
+  - "failed to login to LUN ..." após 5 tentativas; "logged in to LUN ..." em caso de sucesso.
+- VERIFICADO: o timeout do login vem da entrada unit-characteristics da config ROM, limitado a 5-40 s; os outros ORBs de gerenciamento usam 2 s. Os bits de `workarounds` incluem 0x2 (INQUIRY de 36 bytes) e 0x10 (atrasar o INQUIRY 12 s após o login).
+- Relevância (dedução): o temporizador de cerca de 20 s do firmware ("sem comando, resetar o barramento") apareceria no Linux como resets de barramento periódicos a cada cerca de 20 s, com tentativas de reconexão/login entre eles.
 
-Source: LKML patch "firewire: debug AT, AR, and selfID-complete events" - https://lkml.iu.edu/hypermail/linux/kernel/0803.1/0741.html
+Fonte: patch na LKML "firewire: debug AT, AR, and selfID-complete events" - https://lkml.iu.edu/hypermail/linux/kernel/0803.1/0741.html
 
-- VERIFIED: `firewire_ohci` parameter `debug` (1 = self-IDs, 2 = AT/AR packets; settable at load or in `/sys/module/firewire_ohci/parameters/debug`) logs every async packet with speed, ack/event code (ack_complete, evt_timeout ...) and decodes self-IDs (port state, speed, gap count, power class) after each reset.
-- UNVERIFIED: recent kernels are moving this to tracepoints (search hit https://lkml.iu.edu/hypermail/linux/kernel/2409.0/02614.html, not fetched).
+- VERIFICADO: o parâmetro `debug` do `firewire_ohci` (1 = self-IDs, 2 = pacotes AT/AR; ajustável no carregamento ou em `/sys/module/firewire_ohci/parameters/debug`) registra cada pacote assíncrono com velocidade e código de ack/evento (ack_complete, evt_timeout ...) e decodifica os self-IDs (estado da porta, velocidade, gap count, classe de potência) após cada reset.
+- NÃO VERIFICADO: kernels recentes estão migrando isso para tracepoints (resultado de busca https://lkml.iu.edu/hypermail/linux/kernel/2409.0/02614.html, não obtido).
 
-Source: Red Hat Bugzilla 492718 - https://bugzilla.redhat.com/show_bug.cgi?id=492718
+Fonte: Red Hat Bugzilla 492718 - https://bugzilla.redhat.com/show_bug.cgi?id=492718
 
-- VERIFIED: "giving up on config rom for node id ..." means the ROM could not be read or parsed. The maintainer listed an under-powered device and bridge firmware as candidate causes; never resolved. This is the one place found where a kernel developer names device power as a suspect for a FireWire fault - and the symptom there is a failed ROM read, which this scanner does not show.
+- VERIFICADO: "giving up on config rom for node id ..." significa que a ROM não pôde ser lida ou interpretada. O mantenedor listou um dispositivo com alimentação insuficiente e o firmware da ponte como causas candidatas; nunca foi resolvido. É o único lugar encontrado em que um desenvolvedor do kernel aponta a alimentação do dispositivo como suspeita de uma falha de FireWire, e o sintoma ali é uma leitura de ROM falha, que este scanner não apresenta.
 
-macOS: UNVERIFIED. Search found Apple Community threads about "no valid selfIDs" and bus-reset storms (https://discussions.apple.com/thread/1872178) but the page could not be fetched. System Information > FireWire and `ioreg -p IOFireWire -l` list nodes and unit directories (general knowledge, not fetched).
+macOS: NÃO VERIFICADO. A busca encontrou tópicos da Apple Community sobre "no valid selfIDs" e tempestades de resets de barramento (https://discussions.apple.com/thread/1872178), mas a página não pôde ser obtida. Informações do Sistema > FireWire e `ioreg -p IOFireWire -l` listam nós e diretórios de unidade (conhecimento geral, não obtido).
 
-What the Linux capture separates:
+O que a captura no Linux separa:
 
-| Observation in dmesg (debug=3) | Points to |
+| Observação no dmesg (debug=3) | Aponta para |
 |---|---|
-| Self-ID errors, resets at irregular short intervals, evt_timeout/ack errors on ROM reads, speed varies | physical layer: cable, PHY, clock, supply |
-| Clean self-IDs, ROM read ack_complete, login write ack_complete/pending, then "ORB reply timed out"; resets at regular ~20 s | target CPU/firmware/interrupt not servicing login |
-| "error status" on login | target firmware refuses login (state, already logged in, etc.) |
-| "logged in", then INQUIRY fails | SCSI command layer; host driver expectations |
-| "logged in" and INQUIRY data returned | scanner is healthy; Windows Code 10 is a host driver problem |
+| Erros de self-ID, resets em intervalos curtos irregulares, erros evt_timeout/ack nas leituras da ROM, velocidade variando | camada física: cabo, PHY, relógio, alimentação |
+| Self-IDs limpos, leitura da ROM com ack_complete, escrita do login com ack_complete/pending, depois "ORB reply timed out"; resets regulares a cada ~20 s | CPU/firmware/interrupção do alvo não atendendo o login |
+| "error status" no login | firmware do alvo recusa o login (estado, já logado etc.) |
+| "logged in", depois o INQUIRY falha | camada de comandos SCSI; expectativas do driver do computador |
+| "logged in" e dados do INQUIRY devolvidos | o scanner está sadio; o Código 10 do Windows é problema do driver do computador |
 
 ---
 
-## 5. Field reports on FireWire scanners
+## 5. Relatos de campo sobre scanners FireWire
 
-- REPORTED: an HP Community post of 19 Nov 2024 describes an 815mfp / Scanner 4200 that enumerates by name and shows Code 10 on the **original HP Windows 2000 panel PC**, after a cable change, with PSU outputs measured in spec; no replies. It appears to be this same unit. Source: https://h30434.www3.hp.com/t5/DesignJet-Large-Format-Printers-Digital-Press/Problem-with-DesignJet-815MFD-Scanner-4200-Device-Recognized/m-p/9241764 . Relevance: the fault predates the Windows 7 tests and occurs with the matched driver set, which weakens "wrong 1394 stack" as the sole cause for this unit.
-- REPORTED: a copytechnet post (undated) about another 815mfp: scanner works on its original Windows 2000 PC; on XP/Vista/7 the poster says sbp2port.sys crashed the system, the Contex WIDEsystem package had no working driver, and it worked once on an old Vista disk. No fix. Source: https://www.copytechnet.com/forum/technical-forums/fax-printer-technical-discussion/hp/99935-hp-815mfp . Relevance: a healthy scanner of this model is still troublesome off its original PC, so host driver problems are a live competing cause.
-- VERIFIED: Kodak i600/i700/i1800 FireWire scanners need the Legacy 1394 driver on Windows 7 (section 3.2).
-- UNVERIFIED: Nikon Coolscan on Windows 7 x64 (https://www.sevenforums.com/threads/getting-your-nikon-coolscan-to-work-on-w7-x64.44994/ - fetch failed); Contex HD5450 / GX67D troubleshooting chapters (https://www.manualslib.com/manual/698694/Contex-Hd5450.html?page=58 - blocked).
-- Not found: any report of a Contex, Colortrac, Vidar or Imacon FireWire scanner whose Code 10 was cured by replacing the power supply.
+- RELATO: um post da HP Community de 19 de nov. de 2024 descreve um 815mfp / Scanner 4200 que enumera pelo nome e mostra Código 10 no **PC de painel original da HP com Windows 2000**, depois de uma troca de cabo, com as saídas da fonte medidas dentro da especificação; sem respostas. Parece ser esta mesma unidade. Fonte: https://h30434.www3.hp.com/t5/DesignJet-Large-Format-Printers-Digital-Press/Problem-with-DesignJet-815MFD-Scanner-4200-Device-Recognized/m-p/9241764 . Relevância: a falha é anterior aos testes com Windows 7 e ocorre com o conjunto de drivers correspondente, o que enfraquece "pilha 1394 errada" como causa única para esta unidade.
+- RELATO: um post do copytechnet (sem data) sobre outro 815mfp: o scanner funciona no seu PC original com Windows 2000; em XP/Vista/7 o autor diz que o sbp2port.sys travava o sistema, o pacote Contex WIDEsystem não tinha driver funcional, e funcionou uma vez num disco antigo com Vista. Sem solução. Fonte: https://www.copytechnet.com/forum/technical-forums/fax-printer-technical-discussion/hp/99935-hp-815mfp . Relevância: um scanner sadio deste modelo ainda dá trabalho fora do seu PC original, então problemas de driver do computador são uma causa concorrente real.
+- VERIFICADO: os scanners FireWire Kodak i600/i700/i1800 precisam do driver 1394 Legacy no Windows 7 (seção 3.2).
+- NÃO VERIFICADO: Nikon Coolscan no Windows 7 x64 (https://www.sevenforums.com/threads/getting-your-nikon-coolscan-to-work-on-w7-x64.44994/ - falha ao obter); capítulos de diagnóstico do Contex HD5450 / GX67D (https://www.manualslib.com/manual/698694/Contex-Hd5450.html?page=58 - bloqueado).
+- Não encontrado: nenhum relato de scanner FireWire Contex, Colortrac, Vidar ou Imacon cujo Código 10 tenha sido curado com a troca da fonte.
 
 ---
 
-## 6. Assessment (hypothesis left open)
+## 6. Avaliação (hipótese deixada em aberto)
 
-Facts that any explanation must fit: same symptom on 3 PCs, 2 interface boards, 2 cables, including the original Windows 2000 PC; config ROM read succeeds; the interface board is fed 3.3 V straight from the scanner PSU.
+Fatos que qualquer explicação precisa acomodar: mesmo sintoma em 3 PCs, 2 placas de interface, 2 cabos, incluindo o PC original com Windows 2000; a leitura da config ROM dá certo; a placa de interface é alimentada com 3,3 V direto da fonte do scanner.
 
-Candidate causes, none proven:
+Causas candidatas, nenhuma provada:
 
-1. Supply-related (the owner's hypothesis): low or noisy 3.3 V, bad ramp/reset, affecting the board or the scanner CPU that must service the login interrupt. Fits "common to both boards". Does not need the FireWire physical layer to be disturbed at all - a supply fault could equally stop the CPU-side login handling.
-2. Scanner controller/firmware state: login interrupt not reaching or not handled by the CPU (connector, main board, firmware waiting on another subsystem). Fits everything, independent of supply.
-3. Host driver: fits the copytechnet report, but is weakened by the failure on the original PC.
-4. Physical-layer damage or cable: weakened by successful enumeration on all combinations.
+1. Ligada à fonte (a hipótese do dono): 3,3 V baixo ou ruidoso, subida/reset ruins, afetando a placa ou a CPU do scanner que precisa atender a interrupção do login. Combina com "comum às duas placas". Não exige que a camada física do FireWire seja perturbada: uma falha de fonte poderia igualmente parar o tratamento do login do lado da CPU.
+2. Estado do controlador/firmware do scanner: interrupção do login não chegando à CPU ou não tratada por ela (conector, placa principal, firmware esperando outro subsistema). Combina com tudo, independentemente da fonte.
+3. Driver do computador: combina com o relato do copytechnet, mas é enfraquecida pela falha no PC original.
+4. Dano na camada física ou cabo: enfraquecida pela enumeração bem-sucedida em todas as combinações.
 
-### Observations that would SUPPORT the power-noise hypothesis
+### Observações que APOIARIAM a hipótese de ruído da fonte
 
-- 3.3 V at the interface-board connector, under load, below 3.0 V, or ripple/spikes of hundreds of mV on a scope (20 MHz limit and full bandwidth), especially correlated with lamp or motor activity.
-- 3.3 V ramp that is slow or non-monotonic with the chip's reset released before the rail is stable (reset low less than 2 ms after rail valid).
-- SYSCLK/crystal frequency outside ±100 ppm of 49.152 / 24.576 MHz, or visible jitter that improves with a clean supply.
-- Linux `debug=3` showing physical-layer symptoms: self-ID errors, irregular bus resets (not the regular ~20 s firmware timer), evt_timeout or missing acks on short reads, changing negotiated speed.
-- TPBIAS outside 1.665-2.015 V or noisy while connected.
-- Fault disappears, with nothing else changed, when the interface board (or the whole scanner) runs from a clean bench/ATX supply; and returns when the old PSU is restored (A-B-A).
-- Fault is intermittent or temperature/warm-up dependent; occasional successful starts.
-- Adding local bulk/ceramic decoupling at the board's 3.3 V input changes the behaviour.
+- 3,3 V no conector da placa de interface, sob carga, abaixo de 3,0 V, ou ripple/picos de centenas de mV no osciloscópio (limite de 20 MHz e banda completa), principalmente se correlacionados com a atividade da lâmpada ou do motor.
+- Subida dos 3,3 V lenta ou não monotônica, com o reset do chip liberado antes de o trilho estabilizar (reset baixo por menos de 2 ms após o trilho válido).
+- Frequência do SYSCLK/cristal fora de ±100 ppm de 49,152 / 24,576 MHz, ou jitter visível que melhora com uma fonte limpa.
+- Linux com `debug=3` mostrando sintomas de camada física: erros de self-ID, resets de barramento irregulares (não o temporizador regular de ~20 s do firmware), evt_timeout ou acks ausentes em leituras curtas, velocidade negociada mudando.
+- TPBIAS fora de 1,665-2,015 V ou ruidoso enquanto conectado.
+- A falha some, sem mais nenhuma mudança, quando a placa de interface (ou o scanner inteiro) roda com uma fonte de bancada/ATX limpa; e volta quando a fonte antiga é recolocada (A-B-A).
+- A falha é intermitente ou depende de temperatura/aquecimento; partidas bem-sucedidas ocasionais.
+- Acrescentar desacoplamento local (eletrolítico/cerâmico) na entrada de 3,3 V da placa muda o comportamento.
 
-### Observations that would REFUTE (or strongly weaken) it
+### Observações que a REFUTARIAM (ou enfraqueceriam muito)
 
-- Identical failure with the scanner, or at least the interface board, powered from a known-clean supply with rails verified on a scope at the board.
-- Rails within 3.0-3.6 V with low ripple, clean reset timing, and clock within tolerance, yet login still fails.
-- Linux trace with clean self-IDs, stable speed, all short transactions ack_complete, and a deterministic failure at the same step every time (for example "ORB reply timed out" on each login, resets at regular ~20 s). Deterministic, step-specific failure indicates logic/firmware/interrupt path, not noise.
-- Linux "error status" on login (target answers coherently and refuses) - the link is fine.
-- Linux logs in and gets INQUIRY data: the scanner is healthy and Code 10 is a Windows driver matter.
-- Same result on a battery-powered laptop (rules out mains ground-loop contribution, not PSU ripple).
-- Windows 8+ "Problem status" giving a non-timeout NTSTATUS such as an unsupported/invalid-request code, pointing at driver logic.
+- Falha idêntica com o scanner, ou pelo menos a placa de interface, alimentado por uma fonte sabidamente limpa, com os trilhos verificados no osciloscópio na placa.
+- Trilhos dentro de 3,0-3,6 V com ripple baixo, temporização de reset limpa e relógio dentro da tolerância, e mesmo assim o login falha.
+- Trace do Linux com self-IDs limpos, velocidade estável, todas as transações curtas com ack_complete e uma falha determinística sempre no mesmo passo (por exemplo, "ORB reply timed out" em cada login, resets regulares a cada ~20 s). Falha determinística e específica de um passo indica caminho de lógica/firmware/interrupção, não ruído.
+- "error status" no login no Linux (o alvo responde de forma coerente e recusa): o link está bom.
+- O Linux faz o login e recebe os dados do INQUIRY: o scanner está sadio e o Código 10 é assunto de driver do Windows.
+- Mesmo resultado num notebook na bateria (descarta contribuição de laço de terra da rede elétrica, não o ripple da fonte).
+- "Problem status" do Windows 8+ dando um NTSTATUS que não é de timeout, como um código de requisição não suportada/inválida, apontando para a lógica do driver.
 
-### Suggested order of cheap tests
+### Ordem sugerida de testes baratos
 
-1. Linux live system, `modprobe firewire_ohci debug=3`, connect, capture dmesg for 2 minutes. This alone sorts the case into one row of the table in section 4.
-2. Scope the 3.3 V rail and reset at the interface board during power-up and during the login attempt; measure SYSCLK if accessible.
-3. A-B-A test with a clean 3.3 V source for the interface board (common ground), then with a clean supply for the whole scanner.
-4. On Windows: Legacy 1394 driver, UseQuadletReadsForEnumeration=1, and one run on Windows 8+ to read "Problem status".
+1. Sistema Linux live, `modprobe firewire_ohci debug=3`, conectar, capturar o dmesg por 2 minutos. Só isso já encaixa o caso numa linha da tabela da seção 4.
+2. Medir com osciloscópio o trilho de 3,3 V e o reset na placa de interface durante a energização e durante a tentativa de login; medir o SYSCLK se estiver acessível.
+3. Teste A-B-A com uma fonte de 3,3 V limpa para a placa de interface (terra comum), depois com uma fonte limpa para o scanner inteiro.
+4. No Windows: driver 1394 Legacy, UseQuadletReadsForEnumeration=1, e uma execução no Windows 8+ para ler o "Problem status".
 
-## Sources consulted (all cited above)
+## Fontes consultadas (todas citadas acima)
 
-TI: SLLA205, SLLS423I, SLLA051, SLLA117, SLLA090A, SLEA072A, E2E threads 383133 and 731845 (the latter: TI states no bus-reset erratum on TSB81BA3E; not relevant to this chip). 1394 TA: FWDG 1.0TA. Microsoft: Code 10 page, problem-status page, 1394 driver stack, TechNet wiki 2118, C. Green blog, USB blog 1394 debug log, KB 2173749. Linux: sbp2.c, LKML debug patch, kernel migration notes, Red Hat bug 492718. Field: HP Community 9241764, copytechnet 99935, Kodak Alaris document 8706, WiebeTech white paper repost, FLIR host-adapter note, Teledyne XP SP2 note, MCPmag KB 904412 note.
+TI: SLLA205, SLLS423I, SLLA051, SLLA117, SLLA090A, SLEA072A, tópicos E2E 383133 e 731845 (no segundo, a TI afirma que não há errata de reset de barramento no TSB81BA3E; não relevante para este chip). 1394 TA: FWDG 1.0TA. Microsoft: página do Código 10, página de problem status, pilha de drivers 1394, wiki TechNet 2118, blog de C. Green, blog USB sobre log de depuração 1394, KB 2173749. Linux: sbp2.c, patch de depuração na LKML, notas de migração do kernel, bug Red Hat 492718. Campo: HP Community 9241764, copytechnet 99935, documento Kodak Alaris 8706, republicação do artigo da WiebeTech, nota da FLIR sobre adaptadores, nota da Teledyne sobre XP SP2, nota da MCPmag sobre KB 904412.
