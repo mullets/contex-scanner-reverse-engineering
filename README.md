@@ -33,6 +33,7 @@ Situação de suporte, família de modelos e anos de fabricação estão em [doc
 | [docs/pt-BR/equivalentes-e-erros.md](docs/pt-BR/equivalentes-e-erros.md) | Parentes do scanner (família Tx com FireWire; o Cougar 36 não é equivalente) e tudo que se sabe sobre os dois erros: fonte e FireWire Código 10 |
 | [research/equivalentes-erros/](research/equivalentes-erros/README.md) | Busca em dez idiomas sobre os dois erros: síntese e plano de bancada |
 | [research/j12-console/](research/j12-console/README.md) | Console serial pelo J12: ligação, adaptador, comandos seguros e programa de log |
+| [research/projetos-abertos/hackaday.md](research/projetos-abertos/hackaday.md) | Projetos parecidos no hackaday.io: FireWire no Raspberry Pi, placas com fontes Mean Well |
 | [docs/pt-BR/perguntas-em-aberto.md](docs/pt-BR/perguntas-em-aberto.md) | O que ainda não sabemos |
 | [design/psu-v2/](design/psu-v2/) | Estudo de uma fonte nova (fonte certificada de 24 V + placa própria), pausado até os testes baratos |
 | [research/psu/](research/psu/) | Pesquisa sobre a fonte PPQ-1003D: folhas de dados, relatos de reparo, plano de teste, compra no Brasil |
