@@ -1,5 +1,7 @@
 # 07 — Europa do Leste e Turquia (romeno, tcheco, eslovaco, húngaro, búlgaro, sérvio/croata, grego, turco)
 
+English version: [07-europa-leste-turco.en.md](07-europa-leste-turco.en.md)
+
 ## Resumo (pt-BR)
 
 - **O tópico romeno do elforum foi lido inteiro (3 páginas, 2010–2013).** O esquema que o usuário "Cat6" desenhou da PPQ-1003-R4 foi postado só como imagem. O texto, porém, descreve quase toda a placa: Q3 2SK2850 (PWM), Q5 2SK1940 (PFC), 2SC4242 de partida, 2x SBL3040PT (3,3/5 V), BYQ28X200 (12 V), **AN7924 montado "invertido" para gerar os 24 V**, 2SA1020 + TL431 no 3,3 V, LM358 ("6358"), dois PC123S, BT169D e resistores de carga mínima interna (27 Ω / 51 Ω / 270 Ω). **FATO/RELATO**
@@ -14,140 +16,140 @@
 
 ---
 
-## Fault 1: PSU start
+## Defeito 1: partida da fonte
 
-### 1.1 elforum.info — topic "FAN4803 (ML4803)", read in full (pages 1–3)
+### 1.1 elforum.info — tópico "FAN4803 (ML4803)", lido inteiro (páginas 1–3)
 
-Thread: https://www.elforum.info/topic/33851-fan4803-ml4803/ (35 replies, 2010-04 to 2013-12). The board is identified as **PPQ-1003-R4** ("scrie de 3 ori… pe condensatorul C1") and then as **PPQ-1003D**. Outputs as posted: 3.3 V/10 A, 5 V/10 A, 12 V/2 A, 24 V/0.3 A.
+Tópico: https://www.elforum.info/topic/33851-fan4803-ml4803/ (35 respostas, de 2010-04 a 2013-12). A placa é identificada como **PPQ-1003-R4** ("scrie de 3 ori… pe condensatorul C1", isto é, está escrito 3 vezes no capacitor C1) e depois como **PPQ-1003D**. Saídas conforme postado: 3,3 V/10 A, 5 V/10 A, 12 V/2 A, 24 V/0,3 A.
 
-The poster ("Cat6") drew the schematic and attached it, but **only as images** ("I-am facut si schema de pe placa", 2011-05-03; the start-up circuit photo was posted 2011-04-08). The images are not reachable as text. Everything below is what the posts say **in text**.
+O autor ("Cat6") desenhou o esquema e anexou, mas **só como imagens** ("I-am facut si schema de pe placa", fiz também o esquema da placa, 2011-05-03; a foto do circuito de partida foi postada em 2011-04-08). As imagens não são acessíveis como texto. Tudo o que vem abaixo é o que os posts dizem **em texto**.
 
-**Primary / start-up (RELATO, page 1, post of 2011-03-28 with comment id 456327 and post id 456507):**
-- The start-up does not use the datasheet's R26/R27. A single **15 kΩ resistor**, fed from the 100 Hz rectified pulsating voltage *before diode CR1*, drives a transistor (**2SC4242**) whose base sits on a **13.6 V zener**. The emitter output goes to **C11** (the VCC capacitor). https://www.elforum.info/topic/33851-fan4803-ml4803/?do=findComment&comment=456327
-- "2SC4242 … which feeds the FAN4803 at first, mounted in common-base connection" (as written by the poster). **Q3 = 2SK2850** is the PWM MOSFET driving the main transformer, single-ended. **Q5 = 2SK1940** is the PFC MOSFET driving inductor **L2**, "which from its secondary feeds the FAN4803". https://www.elforum.info/topic/33851-fan4803-ml4803/?do=findComment&comment=456507
-- After start, the IC runs from an auxiliary winding on the **PFC inductor**. Moderator "danb1974" called this an "interesting way, usually a dedicated winding of the main transformer is used". https://www.elforum.info/topic/33851-fan4803-ml4803/?do=findComment&comment=461279 — **Contradiction (FATO):** the FAN4803 datasheet says "VCC is typically produced by an additional winding off the boost inductor or PFC Choke, providing a voltage that is proportional to the PFC output voltage". So this is the reference design, not an oddity. https://www.mouser.com/ds/2/308/FAN4803-1-1191942.pdf
+**Primário / partida (RELATO, página 1, post de 2011-03-28 com comment id 456327 e post id 456507):**
+- A partida não usa os R26/R27 do datasheet. Um único **resistor de 15 kΩ**, alimentado pela tensão retificada pulsante de 100 Hz *antes do diodo CR1*, aciona um transistor (**2SC4242**) cuja base fica num **zener de 13,6 V**. A saída do emissor vai para o **C11** (o capacitor do VCC). https://www.elforum.info/topic/33851-fan4803-ml4803/?do=findComment&comment=456327
+- "2SC4242 … que alimenta o FAN4803 no início, montado em base comum" (como escrito pelo autor). **Q3 = 2SK2850** é o MOSFET de PWM que aciona o transformador principal, em single-ended. **Q5 = 2SK1940** é o MOSFET do PFC que aciona o indutor **L2**, "que pelo seu secundário alimenta o FAN4803". https://www.elforum.info/topic/33851-fan4803-ml4803/?do=findComment&comment=456507
+- Depois da partida, o CI passa a ser alimentado por um enrolamento auxiliar no **indutor PFC**. O moderador "danb1974" chamou isso de "forma interessante, normalmente se usa um enrolamento dedicado do transformador principal". https://www.elforum.info/topic/33851-fan4803-ml4803/?do=findComment&comment=461279 — **Contradição (FATO):** o datasheet do FAN4803 diz "VCC is typically produced by an additional winding off the boost inductor or PFC Choke, providing a voltage that is proportional to the PFC output voltage" (o VCC normalmente vem de um enrolamento adicional no indutor boost ou choke do PFC, com tensão proporcional à saída do PFC). Então esse é o projeto de referência, não uma esquisitice. https://www.mouser.com/ds/2/308/FAN4803-1-1191942.pdf
 
-**Secondary / feedback (RELATO, post id 456507):**
-- 2x **SBL3040PT** Schottky (30 A/40 V) for 3.3 V and 5 V; **BYQ28X200** (10 A/200 V) for 12 V. All on the heatsink.
-- **24 V comes from an AN7924** (a negative regulator) wired with its output to ground and its ground pin to +24 V.
-- **3.3 V is derived from the same winding as 5 V**, using a **2SA1020 PNP + TL431**. Dedução: that pair is the classic mag-amp reset driver, so this agrees with the "mag-amp post-regulator" already in our notes. **NÃO VERIFICADO (dedução)**
-- A dual op-amp marked "**6358**" (LM358 pinout) drives the LED of a **PC123S** (U3), the regulation optocoupler.
-- A **second optocoupler** is fed from the 3.3 V and 5 V rails through two zeners (**3.6 V** and **5.4 V**). It conducts only when the rails rise above those values, so it is an OVP sense. https://www.elforum.info/topic/33851-fan4803-ml4803/?do=findComment&comment=456507
-- On the primary side, that second optocoupler's transistor fires a **BT169D thyristor**, i.e. a latching shutdown. https://www.elforum.info/topic/33851-fan4803-ml4803/?do=findComment&comment=459322
-- **Built-in dummy loads:** 27 Ω on 3.3 V, 51 Ω on 5 V, 270 Ω on 12 V, all 2–3 W. https://www.elforum.info/topic/33851-fan4803-ml4803/?do=findComment&comment=456507 — Dedução: about 0.12 A, 0.1 A and 0.044 A. That is far below the datasheet's 2 A minimum on 5 V, so the PSU relies on the scanner's main board for most of its minimum load. **NÃO VERIFICADO (dedução)**
+**Secundário / realimentação (RELATO, post id 456507):**
+- 2x Schottky **SBL3040PT** (30 A/40 V) para 3,3 V e 5 V; **BYQ28X200** (10 A/200 V) para 12 V. Todos no dissipador.
+- **Os 24 V vêm de um AN7924** (um regulador negativo) ligado com a saída no terra e o pino de terra no +24 V.
+- **O 3,3 V sai do mesmo enrolamento do 5 V**, com um **PNP 2SA1020 + TL431**. Dedução: esse par é o driver clássico de reset de mag-amp, então isso confirma o "pós-regulador mag-amp" que já está nas nossas notas. **NÃO VERIFICADO (dedução)**
+- Um amplificador operacional duplo marcado "**6358**" (pinagem de LM358) aciona o LED de um **PC123S** (U3), o optoacoplador de regulação.
+- Um **segundo optoacoplador** é alimentado pelos trilhos de 3,3 V e 5 V através de dois zeners (**3,6 V** e **5,4 V**). Ele só conduz quando os trilhos sobem acima desses valores, então é um sensor de OVP. https://www.elforum.info/topic/33851-fan4803-ml4803/?do=findComment&comment=456507
+- No primário, o transistor desse segundo optoacoplador dispara um **tiristor BT169D**, ou seja, um desligamento com trava. https://www.elforum.info/topic/33851-fan4803-ml4803/?do=findComment&comment=459322
+- **Cargas de teste embutidas:** 27 Ω no 3,3 V, 51 Ω no 5 V, 270 Ω no 12 V, todos de 2–3 W. https://www.elforum.info/topic/33851-fan4803-ml4803/?do=findComment&comment=456507 — Dedução: cerca de 0,12 A, 0,1 A e 0,044 A. Isso fica muito abaixo do mínimo de 2 A no 5 V do datasheet, então a fonte depende da placa principal do scanner para a maior parte da sua carga mínima. **NÃO VERIFICADO (dedução)**
 
-**Measurements reported on that (defective) unit (RELATO):**
-- VCC (pin 7) **14.6 V, stable but very noisy**. No voltage on pin 6 (ILIMIT). Outputs stable, low and noisy. https://www.elforum.info/topic/33851-fan4803-ml4803/?do=findComment&comment=459322
-- PWM frequency measured at **33 kHz**. The poster noted the CP-2 should run PWM at 134 kHz. https://www.elforum.info/topic/33851-fan4803-ml4803/page/2/
-- Transformer: primary 0.6 Ω, 36 turns, copper-strip secondaries. The poster unwound it and declared it good. https://www.elforum.info/topic/33851-fan4803-ml4803/?do=findComment&comment=462709
+**Medições relatadas nessa unidade (com defeito) (RELATO):**
+- VCC (pino 7) **14,6 V, estável mas com muito ruído**. Nenhuma tensão no pino 6 (ILIMIT). Saídas estáveis, baixas e com ruído. https://www.elforum.info/topic/33851-fan4803-ml4803/?do=findComment&comment=459322
+- Frequência do PWM medida em **33 kHz**. O autor observou que o CP-2 deveria rodar o PWM a 134 kHz. https://www.elforum.info/topic/33851-fan4803-ml4803/page/2/
+- Transformador: primário com 0,6 Ω, 36 espiras, secundários em fita de cobre. O autor desenrolou e declarou que estava bom. https://www.elforum.info/topic/33851-fan4803-ml4803/?do=findComment&comment=462709
 
-**Advice given (RELATO):**
-- danb1974: without an ESR meter, replace every small electrolytic except C1. Scope pin 7 to see whether it oscillates between the IC's on/off thresholds. Check pin 6 for spikes that trip protection, check the primary snubber, then the feedback. https://www.elforum.info/topic/33851-fan4803-ml4803/?do=findComment&comment=458445
-- danb1974: suspects the IC filter capacitor and the chip "running in bursts". https://www.elforum.info/topic/33851-fan4803-ml4803/?do=findComment&comment=460450
-- danb1974: "I would change **the two 1 µ/50 V and the 4µ7/50 V** before starting to debug such a thing; actually also the **470 µ/25 V**. The two 1 µ are the most suspect if something is wrong on the IC supply." https://www.elforum.info/topic/33851-fan4803-ml4803/?do=findComment&comment=461279
-- danb1974: capacitance readings are meaningless here; replace them regardless, because ESR can be 10x higher with normal capacitance. https://www.elforum.info/topic/33851-fan4803-ml4803/?do=findComment&comment=463245
-- nostrom: check the output capacitors, the optocouplers and the OVP circuit. https://www.elforum.info/topic/33851-fan4803-ml4803/?do=findComment&comment=457025
+**Conselhos dados (RELATO):**
+- danb1974: sem medidor de ESR, trocar todos os eletrolíticos pequenos, menos o C1. Olhar o pino 7 no osciloscópio para ver se ele oscila entre os limiares de liga/desliga do CI. Verificar se há picos no pino 6 que disparem a proteção, verificar o snubber do primário e depois a realimentação. https://www.elforum.info/topic/33851-fan4803-ml4803/?do=findComment&comment=458445
+- danb1974: suspeita do capacitor de filtro do CI e do chip "funcionando em rajadas". https://www.elforum.info/topic/33851-fan4803-ml4803/?do=findComment&comment=460450
+- danb1974: "Eu trocaria **os dois 1 µ/50 V e o 4µ7/50 V** antes de começar a depurar uma coisa dessas; aliás também o **470 µ/25 V**. Os dois 1 µ são os mais suspeitos se houver algo errado na alimentação do CI." https://www.elforum.info/topic/33851-fan4803-ml4803/?do=findComment&comment=461279
+- danb1974: leituras de capacitância não significam nada aqui; trocar de qualquer jeito, porque o ESR pode estar 10x mais alto com capacitância normal. https://www.elforum.info/topic/33851-fan4803-ml4803/?do=findComment&comment=463245
+- nostrom: verificar os capacitores de saída, os optoacopladores e o circuito de OVP. https://www.elforum.info/topic/33851-fan4803-ml4803/?do=findComment&comment=457025
 
-**Outcome (RELATO):** not repaired. "Incredible, all parts checked… none defective. I made the schematic of the board. I give up." https://www.elforum.info/topic/33851-fan4803-ml4803/page/2/ The poster had ordered a new unit from Thailand (about 2 months, 250 lei). https://www.elforum.info/topic/33851-fan4803-ml4803/?do=findComment&comment=459862 He never replaced the electrolytics; he only measured them with a capacitance meter (comment 462709).
+**Resultado (RELATO):** não consertada. "Incrível, todas as peças verificadas… nenhuma com defeito. Fiz o esquema da placa. Desisto." https://www.elforum.info/topic/33851-fan4803-ml4803/page/2/ O autor tinha encomendado uma unidade nova da Tailândia (cerca de 2 meses, 250 lei). https://www.elforum.info/topic/33851-fan4803-ml4803/?do=findComment&comment=459862 Ele nunca trocou os eletrolíticos; só mediu com um capacímetro (comentário 462709).
 
-**Page 3 (2013) (RELATO):** another user has a PSU with a dead FAN4803. The advice: a dead IC shows very low resistance on its supply pin; FAN4803 is available on eBay (about US$6 from China); replace all small electrolytics. The part offered was "FAN4803CP1". **Dedução:** the PPQ uses CP-2; CP-1 runs PWM at 67 kHz instead of 134 kHz and is **not** a drop-in. https://www.elforum.info/topic/33851-fan4803-ml4803/page/3/
+**Página 3 (2013) (RELATO):** outro usuário tem uma fonte com o FAN4803 morto. Conselho: um CI morto mostra resistência muito baixa no pino de alimentação; o FAN4803 se acha no eBay (cerca de US$ 6, da China); trocar todos os eletrolíticos pequenos. A peça oferecida era "FAN4803CP1". **Dedução:** a PPQ usa o CP-2; o CP-1 roda o PWM a 67 kHz em vez de 134 kHz e **não** é substituto direto. https://www.elforum.info/topic/33851-fan4803-ml4803/page/3/
 
-### 1.2 How these facts bear on our symptom
+### 1.2 Como esses fatos se ligam ao nosso sintoma
 
-- **FATO (FAN4803 datasheet):** UVLO enable 11.5–12.5 V (typ. 12 V), disable 9.1 V (hysteresis 2.4–3.4 V). Start-up current 150–400 µA. VCC-OVP 15.5–16.8 V shuts down the PFC. Internal clamp 16.7–18.3 V. Pin 7 = VCC, pin 6 = ILIMIT (1.5 V), pin 5 = VDC (opto feedback). https://www.mouser.com/ds/2/308/FAN4803-1-1191942.pdf
-- **FATO (Mean Well datasheet, PPQ-1003D column):** 3.3 V 0–15 A, **5 V 2–15 A**, 12 V 0.2–3 A, 24 V 0–1 A. Tolerance ±3 % on 3.3 V/5 V. Adjust range 3.14–3.63 V and 4.75–5.5 V. **OVP CH1 3.6–4.3 V, CH2 5.75–6.75 V, "shut down o/p voltage, re-power on to recover"**. Setup time 800 ms. https://www.meanwell.com/Upload/PDF/PPQ-1003/PPQ-1003-SPEC.PDF
-- **NÃO VERIFICADO (dedução) — start margin.** Zener 13.6 V minus Vbe (about 0.6 V) gives about 13.0 V on C11. That is only 0.5–1.5 V above the UVLO enable threshold. A low-drifted zener, a leaky C11, or a weak 2SC4242/15 kΩ path could leave VCC hovering at the threshold. That would give random or "second try" starting, and temperature dependence, which matches the Spanish workshop note already in our list. Measuring pin 7 at power-on (does it reach 12 V? does it saw-tooth between 9 and 12 V?) would test this directly.
-- **NÃO VERIFICADO (dedução) — hand-over.** Once running, VCC comes from the PFC choke aux winding. At light load the PFC duty falls, and the FAN4803 also cuts the PFC on a sudden load drop. If that winding's rectifier capacitors (the 1 µF/4.7 µF named by danb1974) have high ESR, VCC can sag below 9.1 V right after start. Re-plugging J18 changes the load the instant the PSU comes up, and an ATX supply (no PFC-choke VCC, standby rail) would not show this.
-- **NÃO VERIFICADO (dedução) — OVP latch.** The BT169D latch holds until the AC is removed. If the "won't start" state were an OVP latch, re-plugging J18 alone should **not** clear it. So the J18 behaviour points more to a start/hand-over problem than to OVP. The 5.5 V measured is below the 5.75 V minimum trip, and the zener + LED threshold (5.4 V + about 1 V) is also above it.
-- **NÃO VERIFICADO (dedução) — 2.9 V on 3.3 V.** This is out of tolerance (3.2–3.4 V) while 5 V is high. That pattern fits a weak mag-amp/2SA1020/TL431 branch, or a feedback loop that over-drives 5 V to lift 3.3 V. The 2SA1020/TL431 pair and its capacitors are worth checking.
+- **FATO (datasheet do FAN4803):** UVLO liga em 11,5–12,5 V (típ. 12 V) e desliga em 9,1 V (histerese de 2,4–3,4 V). Corrente de partida de 150–400 µA. VCC-OVP de 15,5–16,8 V desliga o PFC. Grampo interno de 16,7–18,3 V. Pino 7 = VCC, pino 6 = ILIMIT (1,5 V), pino 5 = VDC (realimentação pelo opto). https://www.mouser.com/ds/2/308/FAN4803-1-1191942.pdf
+- **FATO (datasheet da Mean Well, coluna PPQ-1003D):** 3,3 V 0–15 A, **5 V 2–15 A**, 12 V 0,2–3 A, 24 V 0–1 A. Tolerância de ±3 % no 3,3 V/5 V. Faixa de ajuste 3,14–3,63 V e 4,75–5,5 V. **OVP CH1 3,6–4,3 V, CH2 5,75–6,75 V, "shut down o/p voltage, re-power on to recover"**. Setup time de 800 ms. https://www.meanwell.com/Upload/PDF/PPQ-1003/PPQ-1003-SPEC.PDF
+- **NÃO VERIFICADO (dedução) — margem de partida.** Zener de 13,6 V menos Vbe (cerca de 0,6 V) dá cerca de 13,0 V no C11. Isso fica só 0,5–1,5 V acima do limiar de liga do UVLO. Um zener que derivou para baixo, um C11 com fuga ou um caminho 2SC4242/15 kΩ fraco podem deixar o VCC rondando o limiar. Isso daria partida aleatória ou "na segunda tentativa", e dependência de temperatura, o que bate com a nota da oficina espanhola que já está na nossa lista. Medir o pino 7 ao ligar (ele chega a 12 V? faz dente de serra entre 9 e 12 V?) testaria isso diretamente.
+- **NÃO VERIFICADO (dedução) — passagem de alimentação.** Depois que a fonte está rodando, o VCC vem do enrolamento auxiliar do indutor PFC. Com carga leve o ciclo de trabalho do PFC cai, e o FAN4803 também corta o PFC numa queda brusca de carga. Se os capacitores do retificador desse enrolamento (os de 1 µF/4,7 µF citados por danb1974) tiverem ESR alto, o VCC pode cair abaixo de 9,1 V logo depois da partida. Replugar o J18 muda a carga no instante em que a fonte sobe, e uma fonte ATX (sem VCC tirado de indutor PFC, com trilho de standby) não mostraria isso.
+- **NÃO VERIFICADO (dedução) — trava da OVP.** A trava do BT169D se mantém até a rede AC ser cortada. Se o estado "não parte" fosse uma trava de OVP, replugar só o J18 **não** deveria liberá-la. Então o comportamento com o J18 aponta mais para um problema de partida/passagem de alimentação do que para a OVP. Os 5,5 V medidos estão abaixo do disparo mínimo de 5,75 V, e o limiar zener + LED (5,4 V + cerca de 1 V) também fica acima disso.
+- **NÃO VERIFICADO (dedução) — 2,9 V no 3,3 V.** Está fora da tolerância (3,2–3,4 V), enquanto o 5 V está alto. Esse padrão combina com um ramo mag-amp/2SA1020/TL431 fraco, ou com uma malha de realimentação que força o 5 V para cima tentando levantar o 3,3 V. Vale verificar o par 2SA1020/TL431 e seus capacitores.
 
-### 1.3 Other regions
-- Hungarian (hobbielektronika.hu internal search): "PPQ-1003", "PPQ" and "815mfp" return no hits. "FAN4803" returns only the general SMPS topic, with an unrelated SP-200 mention. https://www.hobbielektronika.hu/forum/index.php?sf=FAN4803
-- Czech/Slovak, Bulgarian, Serbian/Croatian, Greek, Turkish: no PPQ-1003 or FAN4803 start-up threads found (see "Searches run").
-
----
-
-## Fault 2: FireWire Code 10
-
-- No topic found in Romanian, Czech, Slovak, Hungarian, Bulgarian, Serbian/Croatian, Greek or Turkish about Code 10 ("cod 10", "kód 10", "10-es kód", "kod 10", "κωδικός 10") on a Contex/HP scanner or on TSB43AA82-based devices.
-- **Out of language scope, but not in the "already known" list (FATO):** HP document c00264132, "HP Designjet cc800ps, 815mfp and 4200 Scanner – Scanner not Found Message". It applies **only to version 3.0.1 software**: if JetImage is open when the scheduled lamp-off happens, "scanner not found" appears and the touchscreen must be rebooted. Fix: exit JetImage before leaving the unit, or "use a previous recovery CD version (prior to 3.0.1)". https://support.hp.com/ee-en/document/c00264132 — This is not Code 10, but it is a 3.0.1-specific detection failure on the same system, and HP's fallback (older recovery CD) is relevant.
-- Related equivalent (RELATO): a 2024 Contex Cougar 36 owner reports the scanner "stays in the initialization sequence with errors on the SUC board and camera board" after a long idle period. He had replaced the PSU (LME 6741A-4) capacitors and found voltages OK; no answer was posted. https://www.elforum.info/topic/120185-service-manual-contex-cougar-36/?do=findComment&comment=2207740
+### 1.3 Outras regiões
+- Húngaro (busca interna do hobbielektronika.hu): "PPQ-1003", "PPQ" e "815mfp" não dão resultados. "FAN4803" retorna só o tópico geral de fontes chaveadas, com uma menção sem relação à SP-200. https://www.hobbielektronika.hu/forum/index.php?sf=FAN4803
+- Tcheco/eslovaco, búlgaro, sérvio/croata, grego, turco: nenhum tópico sobre PPQ-1003 ou partida de FAN4803 (ver "Buscas feitas").
 
 ---
 
-## Other (camera/profile, equivalents, parts sources)
+## Defeito 2: Código 10 do FireWire
 
-**Equivalents**
-- **Contex Cougar 36 / Cougar Tx 36 use a different PSU: "LME BOARD 6741A-3"** (2016) and "6741A-4" (2024). The 2016 owner had burnt parts with unreadable markings and solved it by buying another PSU. **RELATO** https://www.elforum.info/topic/120185-service-manual-contex-cougar-36/ — So PPQ-1003 findings may not transfer to Cougar-branded units, and LME 6741A is a second search key for Cougar/Vidar Atlas units. **NÃO VERIFICADO (dedução)**
-
-**Parts sources (Central Europe / Turkey)**
-- Mean Well's Slovak distributor JDC: PPQ-1003D "**Tento produkt sa už nepredáva**" (no longer sold). Its spec line matches the D variant (3.3 V 0–15 A, 5 V 2–15 A, 12 V 0.2–3 A, 24 V). **FATO** https://www.meanwell.sk/napajacie-zdroje/open-frame/open-frame-standard/ppq-100/show/ppq-1003d-open-frame
-- czech-meanwell.cz (MI6 s.r.o.) lists "PPQ-1003D", 919 Kč incl. VAT, availability "Poptat termín" (ask for lead time). **But its description is for PPQ-100D** (5 V/8 A, 24 V/2 A, 12 V/0.6 A, −12 V/0.6 A), a different pinout and output set. Confirm the exact part before ordering. **FATO** https://www.czech-meanwell.cz/meanwell/PPQ-1003D-Mean-Well-Spinany-zdroj-otevreny-ctyrhlad-d4976.htm
-- TME (Slovak site) still has a PPQ-1003D product page; stock was not visible in what I read. **FATO (page exists) / stock NÃO VERIFICADO** https://www.tme.eu/sk/details/ppq-1003d/otvorene-zdroje/mean-well/
-- Mouser Turkey listing for PPQ-1003D shows a lifecycle status of "Geçersiz". **NÃO VERIFICADO (search snippet only)** https://www.mouser.com.tr/tr/ProductDetail/MEAN-WELL/PPQ-1003D?qs=V9a8iPeg90z%2FAhuwNVkZ8A%3D%3D
-- FAN4803CP2 replacement: a TI E2E thread asks for an alternative to FAN4803CP2 (67/134 kHz) and names UCC28516 as a candidate, noting it is at LTB (last-time-buy). **NÃO VERIFICADO (search snippet only)** https://e2e.ti.com/support/power-management-group/power-management/f/power-management-forum/1364547/ucc28516-alternative-to-fan4803cp2
-
-**Camera / profile errors (30/40):** nothing found in my languages.
+- Não achei tópico em romeno, tcheco, eslovaco, húngaro, búlgaro, sérvio/croata, grego ou turco sobre Código 10 ("cod 10", "kód 10", "10-es kód", "kod 10", "κωδικός 10") em scanner Contex/HP ou em dispositivos com TSB43AA82.
+- **Fora do escopo de idioma, mas não está na lista do "já conhecido" (FATO):** documento HP c00264132, "HP Designjet cc800ps, 815mfp and 4200 Scanner – Scanner not Found Message". Vale **só para o software versão 3.0.1**: se o JetImage estiver aberto quando acontece o desligamento agendado da lâmpada, aparece "scanner not found" e é preciso reiniciar a tela sensível ao toque. Correção: sair do JetImage antes de deixar o aparelho, ou "use a previous recovery CD version (prior to 3.0.1)". https://support.hp.com/ee-en/document/c00264132 — Isso não é o Código 10, mas é uma falha de detecção específica da 3.0.1 no mesmo sistema, e a alternativa da HP (CD de recuperação mais antigo) é relevante.
+- Equivalente relacionado (RELATO): em 2024, um dono de Contex Cougar 36 relata que o scanner "fica na sequência de inicialização com erros na placa SUC e na placa de câmera" depois de um longo tempo parado. Ele tinha trocado os capacitores da fonte (LME 6741A-4) e achou as tensões OK; ninguém respondeu. https://www.elforum.info/topic/120185-service-manual-contex-cougar-36/?do=findComment&comment=2207740
 
 ---
 
-## Searches run
+## Outros (câmera/perfil, equivalentes, fontes de peças)
 
-| # | Query | Language / site | Result |
+**Equivalentes**
+- **O Contex Cougar 36 / Cougar Tx 36 usa outra fonte: "LME BOARD 6741A-3"** (2016) e "6741A-4" (2024). O dono de 2016 tinha peças queimadas com marcações ilegíveis e resolveu comprando outra fonte. **RELATO** https://www.elforum.info/topic/120185-service-manual-contex-cougar-36/ — Então o que se descobriu sobre a PPQ-1003 pode não valer para unidades com marca Cougar, e LME 6741A é uma segunda chave de busca para unidades Cougar/Vidar Atlas. **NÃO VERIFICADO (dedução)**
+
+**Fontes de peças (Europa Central / Turquia)**
+- JDC, distribuidora eslovaca da Mean Well: PPQ-1003D "**Tento produkt sa už nepredáva**" (este produto não é mais vendido). A linha de especificação bate com a variante D (3,3 V 0–15 A, 5 V 2–15 A, 12 V 0,2–3 A, 24 V). **FATO** https://www.meanwell.sk/napajacie-zdroje/open-frame/open-frame-standard/ppq-100/show/ppq-1003d-open-frame
+- A czech-meanwell.cz (MI6 s.r.o.) lista "PPQ-1003D", 919 Kč com IVA, disponibilidade "Poptat termín" (consultar prazo). **Mas a descrição é da PPQ-100D** (5 V/8 A, 24 V/2 A, 12 V/0,6 A, −12 V/0,6 A), com pinagem e saídas diferentes. Confirme a peça exata antes de comprar. **FATO** https://www.czech-meanwell.cz/meanwell/PPQ-1003D-Mean-Well-Spinany-zdroj-otevreny-ctyrhlad-d4976.htm
+- A TME (site eslovaco) ainda tem uma página de produto da PPQ-1003D; o estoque não aparecia no que li. **FATO (a página existe) / estoque NÃO VERIFICADO** https://www.tme.eu/sk/details/ppq-1003d/otvorene-zdroje/mean-well/
+- O anúncio da Mouser Turquia para a PPQ-1003D mostra status de ciclo de vida "Geçersiz" (inválido). **NÃO VERIFICADO (só trecho de busca)** https://www.mouser.com.tr/tr/ProductDetail/MEAN-WELL/PPQ-1003D?qs=V9a8iPeg90z%2FAhuwNVkZ8A%3D%3D
+- Substituto do FAN4803CP2: um tópico no TI E2E pede uma alternativa ao FAN4803CP2 (67/134 kHz) e cita o UCC28516 como candidato, observando que ele está em LTB (última compra). **NÃO VERIFICADO (só trecho de busca)** https://e2e.ti.com/support/power-management-group/power-management/f/power-management-forum/1364547/ucc28516-alternative-to-fan4803cp2
+
+**Erros de câmera / perfil (30/40):** nada encontrado nos meus idiomas.
+
+---
+
+## Buscas feitas
+
+| # | Consulta | Idioma / site | Resultado |
 |---|---|---|---|
 | 1 | `site:elforum.info PPQ-1003` | RO | 0 |
-| 2 | `"PPQ-1003" sursa Mean Well` | RO | datasheets only |
-| 3 | `"PPQ-1003D"`, `"PPQ-1003-R4"`, `"PPQ-1003" forum` | any | 0 relevant |
-| 4 | `elforum.info PPQ-1003 sursa` (WebSearch) | RO | 0 relevant |
-| 5 | `elforum mean well PPQ-1003 2SC4242 pornire` | RO | 0 relevant |
-| 6 | `elforum.info sursa Mean Well nu porneste scanner HP Designjet` | RO | generic elforum threads |
-| 7 | elforum internal search `?q=PPQ-1003` | RO | blocked (login required) |
-| 8 | `site:elforum.info "PPQ"` | RO | **topic 33851 (FAN4803)** |
-| 9 | `site:elforum.info "Mean Well" sursa nu porneste` | RO | unrelated |
-| 10 | `site:elforum.info FAN4803` | RO | topic 33851, topic 77118 (generic, read), SMPS build thread |
-| 11 | `site:elforum.info Contex scanner` | RO | **topic 120185 (Cougar 36)** |
+| 2 | `"PPQ-1003" sursa Mean Well` | RO | só datasheets |
+| 3 | `"PPQ-1003D"`, `"PPQ-1003-R4"`, `"PPQ-1003" forum` | qualquer | 0 relevantes |
+| 4 | `elforum.info PPQ-1003 sursa` (WebSearch) | RO | 0 relevantes |
+| 5 | `elforum mean well PPQ-1003 2SC4242 pornire` | RO | 0 relevantes |
+| 6 | `elforum.info sursa Mean Well nu porneste scanner HP Designjet` | RO | tópicos genéricos do elforum |
+| 7 | busca interna do elforum `?q=PPQ-1003` | RO | bloqueada (exige login) |
+| 8 | `site:elforum.info "PPQ"` | RO | **tópico 33851 (FAN4803)** |
+| 9 | `site:elforum.info "Mean Well" sursa nu porneste` | RO | sem relação |
+| 10 | `site:elforum.info FAN4803` | RO | tópico 33851, tópico 77118 (genérico, lido), tópico de montagem de fonte chaveada |
+| 11 | `site:elforum.info Contex scanner` | RO | **tópico 120185 (Cougar 36)** |
 | 12 | `site:elforum.info Designjet sursa plotter`, `… scanner A0 plotter HP sursa` | RO | 0 |
-| 13 | `site:elforum.info "LME" 6741A sursa` | RO | topic 120185 only |
-| 14 | `site:elforum.info firewire cod 10 dispozitiv nu poate porni` | RO | unrelated |
+| 13 | `site:elforum.info "LME" 6741A sursa` | RO | só o tópico 120185 |
+| 14 | `site:elforum.info firewire cod 10 dispozitiv nu poate porni` | RO | sem relação |
 | 15 | `site:forum.softpedia.com Contex scanner OR "Designjet 815"` | RO | 0 |
-| 16 | `Contex skener zdroj nestartuje` | CS | Contex official pages only |
+| 16 | `Contex skener zdroj nestartuje` | CS | só páginas oficiais da Contex |
 | 17 | `site:forum.hw.cz Mean Well zdroj nenaběhne`, `site:forum.hw.cz FAN4803` | CS | 0 |
-| 18 | `forum.hw.cz zdroj Mean Well nenaběhne po zapnutí PFC` (WebSearch) | CS | unrelated |
+| 18 | `forum.hw.cz zdroj Mean Well nenaběhne po zapnutí PFC` (WebSearch) | CS | sem relação |
 | 19 | `site:elweb.cz PPQ zdroj Mean Well` | CS | 0 |
-| 20 | `velkoformátový skener Contex FireWire chyba ovladač` | CS | Contex guides (EN) |
-| 21 | `"Contex" skener "FireWire" ovladač "kód 10"` (WebSearch) | CS | unrelated |
-| 22 | `"Designjet 815" skener`, `"Designjet 815" OR "Designjet 815mfp" fórum oprava skener` | CS/SK | HP/manual pages only |
-| 23 | `"FAN4803" zdroj nestartuje oprava` (WebSearch) | CS/SK | elektroda (PL, out of scope) |
-| 24 | `site:hobbielektronika.hu PPQ-1003` / `FAN4803` / `Contex szkenner` | HU | FAN4803 → generic SMPS/ATX threads |
-| 25 | hobbielektronika internal search: `PPQ-1003`, `PPQ`, `FAN4803`, `Contex`, `Designjet`, `815mfp` | HU | no relevant hits ("Nincs találat" for PPQ-1003, 815mfp) |
+| 20 | `velkoformátový skener Contex FireWire chyba ovladač` | CS | guias da Contex (EN) |
+| 21 | `"Contex" skener "FireWire" ovladač "kód 10"` (WebSearch) | CS | sem relação |
+| 22 | `"Designjet 815" skener`, `"Designjet 815" OR "Designjet 815mfp" fórum oprava skener` | CS/SK | só páginas da HP/manuais |
+| 23 | `"FAN4803" zdroj nestartuje oprava` (WebSearch) | CS/SK | elektroda (PL, fora do escopo) |
+| 24 | `site:hobbielektronika.hu PPQ-1003` / `FAN4803` / `Contex szkenner` | HU | FAN4803 → tópicos genéricos de fonte chaveada/ATX |
+| 25 | busca interna do hobbielektronika: `PPQ-1003`, `PPQ`, `FAN4803`, `Contex`, `Designjet`, `815mfp` | HU | nenhum resultado relevante ("Nincs találat", nenhum resultado, para PPQ-1003, 815mfp) |
 | 26 | `elektrotanya PPQ-1003 OR "Mean Well PPQ" schematic` | HU | 0 |
-| 27 | `Contex tarayıcı arıza güç kaynağı` | TR | generic |
-| 28 | `HP Designjet 815 tarayıcı firewire hata kodu 10` | TR | HP error-code pages (EN) |
-| 29 | `Mean Well PPQ-1003 güç kaynağı çalışmıyor` | TR | Mean Well pages |
-| 30 | `site:donanimhaber.com Contex tarayıcı` | TR | 0 relevant ("context" false hits) |
+| 27 | `Contex tarayıcı arıza güç kaynağı` | TR | genérico |
+| 28 | `HP Designjet 815 tarayıcı firewire hata kodu 10` | TR | páginas de códigos de erro da HP (EN) |
+| 29 | `Mean Well PPQ-1003 güç kaynağı çalışmıyor` | TR | páginas da Mean Well |
+| 30 | `site:donanimhaber.com Contex tarayıcı` | TR | 0 relevantes (falsos positivos com "context") |
 | 31 | `site:elektroniksohbet.com FAN4803` | TR | 0 |
-| 32 | `plotter tarayıcı Designjet 815mfp scanner 4200 forum` (location TR) | TR | **HP c00264132** |
-| 33 | `"FAN4803" besleme arıza forum` (WebSearch) | TR | unrelated |
-| 34 | `geniş format tarayıcı Contex arıza firewire sürücü` | TR | driver sites |
-| 35 | `Contex скенер захранване не тръгва` | BG | Contex pages only |
-| 36 | `FAN4803 захранване не тръгва форум` | BG | generic PC-PSU threads, FAN4803 datasheet |
+| 32 | `plotter tarayıcı Designjet 815mfp scanner 4200 forum` (localização TR) | TR | **HP c00264132** |
+| 33 | `"FAN4803" besleme arıza forum` (WebSearch) | TR | sem relação |
+| 34 | `geniş format tarayıcı Contex arıza firewire sürücü` | TR | sites de drivers |
+| 35 | `Contex скенер захранване не тръгва` | BG | só páginas da Contex |
+| 36 | `FAN4803 захранване не тръгва форум` | BG | tópicos genéricos de fonte de PC, datasheet do FAN4803 |
 | 37 | `site:hardwarebg.com Contex скенер OR плотер Designjet 815` | BG | 0 |
-| 38 | `Contex skener napajanje ne radi Designjet 815` | SR/HR | unrelated |
-| 39 | `"FAN4803" napajanje ne pali forum` (WebSearch) | SR/HR/SL | pcekspert (PC, unrelated, read) |
-| 40 | `site:hlektronika.gr FAN4803 OR "Mean Well" τροφοδοτικό δεν ξεκινάει` | EL | unrelated |
-| 41 | `Contex σαρωτής plotter HP Designjet 815 επισκευή` | EL | HP pages only |
-| 42 | `site:insomnia.gr Contex scanner OR σαρωτής Contex` | EL | price list only |
-| 43 | `"PPQ1003" OR "PPQ-1003D" OR "PPQ-1003-R4"` + regional words for PSU | multi | distributor listings (CZ/SK/TR) |
-| 44 | `Q1278-60072 OR Q1278-60015 OR "Contex GB67M"` | any | 0 |
-| 45 | `WIDEsystem Contex driver FireWire "cod 10" OR "kód 10" OR "kod 10" OR "10-es kód"` | multi | 0 |
+| 38 | `Contex skener napajanje ne radi Designjet 815` | SR/HR | sem relação |
+| 39 | `"FAN4803" napajanje ne pali forum` (WebSearch) | SR/HR/SL | pcekspert (PC, sem relação, lido) |
+| 40 | `site:hlektronika.gr FAN4803 OR "Mean Well" τροφοδοτικό δεν ξεκινάει` | EL | sem relação |
+| 41 | `Contex σαρωτής plotter HP Designjet 815 επισκευή` | EL | só páginas da HP |
+| 42 | `site:insomnia.gr Contex scanner OR σαρωτής Contex` | EL | só lista de preços |
+| 43 | `"PPQ1003" OR "PPQ-1003D" OR "PPQ-1003-R4"` + palavras regionais para fonte | vários | anúncios de distribuidores (CZ/SK/TR) |
+| 44 | `Q1278-60072 OR Q1278-60015 OR "Contex GB67M"` | qualquer | 0 |
+| 45 | `WIDEsystem Contex driver FireWire "cod 10" OR "kód 10" OR "kod 10" OR "10-es kód"` | vários | 0 |
 
-Pages opened: elforum topic 33851 p.1–3, topic 120185, topic 77118; Mean Well PPQ-1003 spec PDF; FAN4803 datasheet (Mouser, pp. 1–4); HP c00264132; meanwell.sk PPQ-1003D; czech-meanwell.cz PPQ-1003D; TME (sk) PPQ-1003D; hobbielektronika internal search (6 queries); pcekspert thread (summary).
+Páginas abertas: elforum tópico 33851 p. 1–3, tópico 120185, tópico 77118; PDF de especificação da Mean Well PPQ-1003; datasheet do FAN4803 (Mouser, pp. 1–4); HP c00264132; meanwell.sk PPQ-1003D; czech-meanwell.cz PPQ-1003D; TME (sk) PPQ-1003D; busca interna do hobbielektronika (6 consultas); tópico do pcekspert (resumo).
 
-## Not found
+## Não encontrado
 
-- **The schematic image** drawn by "Cat6" on elforum (attachments not readable; the forum search needs a login). The text description in 1.1 is all that was available.
-- Any other PPQ-1003 / PPQ-1003D / PPQ-1003-R4 repair thread in RO, CS, SK, HU, BG, SR/HR, EL or TR.
-- Any thread in these languages on HP Designjet 815mfp / cc800ps / Scanner 4200, or on Contex Chameleon/Cougar FireWire Code 10, TSB43AA82, IMDB01 or SUCF01.
-- Any page with the HP part numbers Q1278-60072 / Q1278-60015 in these languages.
-- Anything on camera/light-profile errors 30/40 in these languages.
-- forum.hw.cz and elweb.cz: no hits through external search, and their internal search was not reachable in a usable way.
+- **A imagem do esquema** desenhado por "Cat6" no elforum (anexos ilegíveis; a busca do fórum exige login). A descrição em texto da seção 1.1 é tudo o que estava disponível.
+- Qualquer outro tópico de conserto da PPQ-1003 / PPQ-1003D / PPQ-1003-R4 em RO, CS, SK, HU, BG, SR/HR, EL ou TR.
+- Qualquer tópico nesses idiomas sobre HP Designjet 815mfp / cc800ps / Scanner 4200, ou sobre Código 10 FireWire em Contex Chameleon/Cougar, TSB43AA82, IMDB01 ou SUCF01.
+- Qualquer página com os part numbers HP Q1278-60072 / Q1278-60015 nesses idiomas.
+- Qualquer coisa sobre os erros 30/40 de câmera/perfil de luz nesses idiomas.
+- forum.hw.cz e elweb.cz: nenhum resultado pela busca externa, e a busca interna deles não foi acessível de forma útil.
