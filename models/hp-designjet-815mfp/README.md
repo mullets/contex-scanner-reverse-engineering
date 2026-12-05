@@ -3,7 +3,7 @@
 | Campo | Valor | Rótulo |
 |---|---|---|
 | Modelo | HP Designjet 815mfp (parte scanner), etiqueta **Contex GB67M, Made in Denmark**; mesmo motor do HP Designjet Scanner 4200 | FATO |
-| Equivalentes | Contex Cougar 36 (GB67D) = Vidar Atlas 36; veja [equivalentes e erros](../../docs/pt-BR/equivalentes-e-erros.md) | FATO |
+| Parentes | Família Contex Tx com FireWire (Chroma/Crystal Tx 40, Cougar/Chameleon Tx 36); o Cougar 36 (GB67D) **não** é equivalente; chave de ID `00011011`; veja [equivalentes e erros](../../docs/pt-BR/equivalentes-e-erros.md) | FATO |
 | Família | Contex Cougar / Chameleon, 36", 2 câmeras | FATO |
 | Placa principal | `SUCF01` | FATO |
 | Firmware analisado | `6G_1094` (ID do scanner `1B`) | FATO |

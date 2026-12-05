@@ -1,513 +1,515 @@
-# PSU v2: bring-up and validation plan (test before the scanner ever sees the board)
+# PSU v2: plano de primeira energização e validação (testar antes de o scanner ver a placa)
 
-Version 0.1, 5 Dec 2026. Status: plan only. Nothing here has been built, powered or measured. It is written against the requirement IDs of [`01-requirements.md`](01-requirements.md) (R-V, R-RAMP, R-SEQ, R-PG, R-RIP, R-PROT, R-ACL, R-MON, R-TP). If the schematic changes a value, the schematic and `01-requirements.md` win, and this plan must be updated.
+English version: [09-test-and-bring-up-plan.en.md](09-test-and-bring-up-plan.en.md)
+
+Versão 0.1, 5 dez. 2026. Situação: só plano. Nada aqui foi montado, energizado ou medido. Ele foi escrito contra os IDs de requisito de [`01-requirements.md`](01-requirements.md) (R-V, R-RAMP, R-SEQ, R-PG, R-RIP, R-PROT, R-ACL, R-MON, R-TP). Se o esquemático mudar um valor, valem o esquemático e o `01-requirements.md`, e este plano precisa ser atualizado.
 
 ## Resumo (pt-BR)
 
 - Regra principal: **o scanner só recebe a placa nova depois de ela passar por todas as etapas 1 a 4 com cargas resistivas**. Placa principal insubstituível = nenhum teste "para ver o que acontece" com ela ligada.
 - Etapa 1 (sem energia): inspeção visual, polaridade de capacitores, diodos, LEDs e CIs, e resistência de cada trilho ao GND comparada com o valor calculado do esquema e com uma segunda placa do mesmo lote.
-- Etapa 2 (primeira energização, sem carga): fonte de bancada com limite de corrente (100-200 mA) ou a fonte AC-DC com fusível e lâmpada automotiva em série **no barramento DC**; medir cada trilho, ordem e tempo de subida, PG, LEDs de falha e o disparo da OVP **sem jamais subir um trilho com o scanner ligado** (injeção no nó de detecção por resistor, ou deslocamento do divisor de realimentação com só carga resistiva).
+- Etapa 2 (primeira energização, sem carga): fonte de bancada com limite de corrente (100-200 mA) ou a fonte CA-CC com fusível e lâmpada automotiva em série **no barramento CC**; medir cada trilho, ordem e tempo de subida, PG, LEDs de falha e o disparo da OVP **sem jamais subir um trilho com o scanner ligado** (injeção no nó de detecção por resistor, ou deslocamento do divisor de realimentação com só carga resistiva).
 - Etapa 3 (carga): resistores de alumínio 50 W em dissipador e/ou carga eletrônica de 150 W; degraus de 10/50/100 %, 1-2 h de aquecimento com termopar, eficiência, ripple pelo método Mean Well (20 MHz, 0,1 µF + 47 µF, mola de terra curta), degrau de carga com MOSFET, partida com carga total e sem carga, 100 ciclos automáticos com o ESP32 registrando as rampas, subtensão no barramento e curto em cada trilho.
 - Etapa 4: tabela passa/falha com dois níveis: limite do scanner (manual Contex) = reprovação absoluta; alvo de projeto (`01-requirements.md`) = reprovação de especificação.
 - Etapa 5: ligação ao scanner em degraus (chicote conferido pino a pino com o scanner desconectado, depois só a placa de interface fora do scanner, depois scanner sem a placa de interface, depois tudo), com critérios de aborto escritos antes.
-- Segurança: rede elétrica só dentro da fonte certificada; nunca medir o lado AC; variac não isola; nunca "flutuar" o osciloscópio. No fim: checklist para imprimir e tabela de resultados.
+- Segurança: rede elétrica só dentro da fonte certificada; nunca medir o lado CA; variac não isola; nunca "flutuar" o osciloscópio. No fim: checklist para imprimir e tabela de resultados.
 
-## 0. How to read this document
+## 0. Como ler este documento
 
-- **VERIFIED (URL)**: read on the cited page in this session (5 Dec 2026), or read by an earlier research report of this repository, then marked "VERIFIED in report NN" with the URL that report gives.
-- **INFERENCE**: my engineering reasoning or common bench practice; not taken from a fetched source. Every threshold marked INFERENCE is a proposal to be agreed before testing, not a fact.
-- **REQ**: a value copied from `design/psu-v2/01-requirements.md` (itself a draft, mostly DEDUCTION).
-- Prices: only those seen on the listed page on 5 Dec 2026, in BRL. Marketplace prices change daily; treat them as an order of magnitude.
-- Rails are written 3V3, 5V3, 12V, 24V; "bus" is the 12 V or 24 V intermediate rail from the AC-DC unit. "Ceiling" = provisional current ceiling of REQ section 5 (10 / 10 / 2 / 0.3 A) until the scanner's real currents (OD-1) are measured.
-- Golden rule (INFERENCE): **no step may be skipped, and a failed step is repeated after the fix, never waived.** Every measurement goes into the results table of section 8 with a capture file name.
+- **VERIFICADO (URL)**: lido na página citada nesta sessão (5 dez. 2026), ou lido por um relatório de pesquisa anterior deste repositório, e então marcado "VERIFICADO no relatório NN" com a URL que esse relatório dá.
+- **DEDUÇÃO**: meu raciocínio de engenharia ou prática comum de bancada; não tirado de uma fonte consultada. Todo limiar marcado DEDUÇÃO é uma proposta a ser combinada antes do teste, não um fato.
+- **REQ**: um valor copiado de `design/psu-v2/01-requirements.md` (que por sua vez é um rascunho, em sua maior parte DEDUÇÃO).
+- Preços: só os vistos na página listada em 5 dez. 2026, em BRL. Preços de marketplace mudam todo dia; tratar como ordem de grandeza.
+- Os trilhos são escritos 3V3, 5V3, 12V, 24V; "barramento" é o trilho intermediário de 12 V ou 24 V vindo da unidade CA-CC. "Teto" = teto provisório de corrente da seção 5 do REQ (10 / 10 / 2 / 0,3 A) até as correntes reais do scanner (OD-1) serem medidas.
+- Regra de ouro (DEDUÇÃO): **nenhum passo pode ser pulado, e um passo reprovado é repetido depois da correção, nunca dispensado.** Toda medição vai para a tabela de resultados da seção 8, com o nome do arquivo de captura.
 
-## 1. Equipment and build list
+## 1. Lista de equipamentos e montagens
 
-### 1.1 What the owner already has
+### 1.1 O que o dono já tem
 
-Oscilloscope with 10x probes and ground springs, multimeter, ESP32 rail monitor (`tools/esp32-monitor/scanner_monitor.ino`). Scope channel count and bandwidth are not recorded here; the plan assumes 4 channels and repeats captures in pairs if it has only 2 (INFERENCE).
+Osciloscópio com pontas 10x e molas de terra, multímetro, monitor de trilhos ESP32 (`tools/esp32-monitor/scanner_monitor.ino`). O número de canais e a banda do osciloscópio não estão registrados aqui; o plano supõe 4 canais e repete as capturas em pares se ele tiver só 2 (DEDUÇÃO).
 
-### 1.2 Items to buy (prices seen 5 Dec 2026)
+### 1.2 Itens a comprar (preços vistos em 5 dez. 2026)
 
-| Item | Use | Listing and price seen | Status |
+| Item | Uso | Anúncio e preço visto | Situação |
 |---|---|---|---|
-| Bench supply 0-30 V, 0-10 A | Bus source for first power (current-limited) and for first scanner connection; 300 W covers the 133 W bus estimate of REQ R-BUS-02 at 24 V | Amazon BR, R$ 360,05 - https://www.amazon.com.br/dp/B0DDPVDWPZ | VERIFIED (search listing) |
-| Electronic load 150 W / 20 A, 4 modes (CC/CV/CP/CR) | Sweeps of one rail at a time; efficiency; not for transient tests | Eacam, Amazon BR, R$ 208,33 - https://www.amazon.com.br/dp/B0HJRLD1G6 (delivery shown 30 Dec - 8 Jan) | VERIFIED (search listing; specs from title only) |
-| Alternative: Atorch DL24 150 W / 20 A, 0-150 V, four-wire sensing, needs 12 V 1 A adapter | Same | Mercado Livre, R$ 623,69 - https://www.mercadolivre.com.br/dl24-150w-20a-testador-de-bateria-carga-eletronica-descarga/up/MLBU3072074745 | VERIFIED (listing page; 150 W derated to 60 W above 120 V per listing) |
-| 5 x 1 Ω 50 W aluminium-housed | 3V3 and 5V3 banks | Amazon BR, R$ 64,10 (5 pcs) - https://www.amazon.com.br/dp/B09S8HSKC3 | VERIFIED (search listing) |
-| 5 x 3 Ω 50 W aluminium-housed | 3V3 10 %/55 %, 12V 50/100 % | Amazon BR, R$ 45,13 (5 pcs) - https://www.amazon.com.br/dp/B0GHN3D61W | VERIFIED (search listing) |
-| 2 x 5 Ω 50 W aluminium-housed | 5V3 10 % | Amazon BR, R$ 27,33 (2 pcs) - https://www.amazon.com.br/dp/B0H83XBVTJ | VERIFIED (search listing) |
-| 3 x 47 Ω 50 W aluminium-housed | 12V 10 %, 24V 100 % | Amazon BR, R$ 90,65 (3 pcs) - https://www.amazon.com.br/dp/B0F843D6KT | VERIFIED (search listing) |
-| 100 Ω 50 W aluminium-housed | 24V 50 % | Amazon BR, R$ 92,54 - https://www.amazon.com.br/dp/B0DRD9GYQG | VERIFIED (search listing) |
-| 3 x 0.1 Ω 10 W aluminium-housed | Trim resistor in series to reach exactly 100 % on 5V3; not a precision shunt | Amazon BR, R$ 78,80 (3 pcs) - https://www.amazon.com.br/dp/B0C745N3RT | VERIFIED (search listing) |
-| Local alternative: 1 Ω 50 W, Fenghua, 7 in stock | Same as the 1 Ω pack; housing type not clear on the page ("AC05" style code) | Soldafria, R$ 39,99 - https://www.soldafria.com.br/resistor-de-1r-50w-5 | VERIFIED (product page) |
-| Type-K thermocouple thermometer TM-902C (-50 to 1300 °C) | Thermal soak, contact readings | Amazon BR, R$ 46,54 - https://www.amazon.com.br/dp/B0BXFMG7T5 | VERIFIED (search listing) |
-| MAX6675 type-K module (optional) | Lets the ESP32 log one temperature beside the rails | Amazon BR, R$ 45,59 - https://www.amazon.com.br/dp/B0CZVBLHWD | VERIFIED (search listing) |
-| IR thermometer -50 to 550 °C, 12:1 | Quick scans; only on taped/matte spots (section 3.4) | Amazon BR, R$ 122,29 (sponsored listing) - https://www.amazon.com.br/dp/B0H42QPZ2H | VERIFIED (search listing) |
-| Wi-Fi smart plug 10 A with consumption meter (EKAZA T206M) | AC-side automatic power cycling of the certified AC-DC unit; no mains wiring by the owner | Amazon BR, R$ 44,69 - https://www.amazon.com.br/dp/B0BN4KR5GJ | VERIFIED (search listing) |
-| Not priced (buy locally): large aluminium heatsink or plate plus a 12 V fan; 1.5 mm² and 2.5 mm² silicone wire; ring terminals; JST VHR-5N/VHR-8N housings with SVH-21T-P1.1 terminals (a spare output harness stub); 0.1 µF ceramic (50 V) and 47 µF electrolytic (35 V for 3V3/5V3/12V, 63 V for 24V); logic-level N-MOSFET (IRLZ44N or IRLB8721 class) and a TC4420/TC4427 gate driver; relay module with contacts rated ≥ 10 A at 30 VDC; blade fuse holder with 1 A, 3 A and 10 A fuses; 12 V 21 W or 24 V 21 W automotive bulb with socket; DC clamp meter (optional); 4.7 mF/10 V and 1 mF/25 V capacitors (capacitive load per R-RAMP-05) | | Price not checked |
+| Fonte de bancada 0-30 V, 0-10 A | Fonte do barramento para a primeira energização (com limite de corrente) e para a primeira ligação ao scanner; 300 W cobrem a estimativa de 133 W do barramento do REQ R-BUS-02 em 24 V | Amazon BR, R$ 360,05 - https://www.amazon.com.br/dp/B0DDPVDWPZ | VERIFICADO (anúncio na busca) |
+| Carga eletrônica 150 W / 20 A, 4 modos (CC/CV/CP/CR) | Varreduras de um trilho por vez; eficiência; não serve para testes de transiente | Eacam, Amazon BR, R$ 208,33 - https://www.amazon.com.br/dp/B0HJRLD1G6 (entrega mostrada 30 dez. - 8 jan.) | VERIFICADO (anúncio na busca; especificações só pelo título) |
+| Alternativa: Atorch DL24 150 W / 20 A, 0-150 V, medição a quatro fios, precisa de adaptador 12 V 1 A | Mesmo uso | Mercado Livre, R$ 623,69 - https://www.mercadolivre.com.br/dl24-150w-20a-testador-de-bateria-carga-eletronica-descarga/up/MLBU3072074745 | VERIFICADO (página do anúncio; 150 W reduzidos para 60 W acima de 120 V, segundo o anúncio) |
+| 5 x 1 Ω 50 W em carcaça de alumínio | Bancos de 3V3 e 5V3 | Amazon BR, R$ 64,10 (5 pçs) - https://www.amazon.com.br/dp/B09S8HSKC3 | VERIFICADO (anúncio na busca) |
+| 5 x 3 Ω 50 W em carcaça de alumínio | 3V3 10 %/55 %, 12V 50/100 % | Amazon BR, R$ 45,13 (5 pçs) - https://www.amazon.com.br/dp/B0GHN3D61W | VERIFICADO (anúncio na busca) |
+| 2 x 5 Ω 50 W em carcaça de alumínio | 5V3 10 % | Amazon BR, R$ 27,33 (2 pçs) - https://www.amazon.com.br/dp/B0H83XBVTJ | VERIFICADO (anúncio na busca) |
+| 3 x 47 Ω 50 W em carcaça de alumínio | 12V 10 %, 24V 100 % | Amazon BR, R$ 90,65 (3 pçs) - https://www.amazon.com.br/dp/B0F843D6KT | VERIFICADO (anúncio na busca) |
+| 100 Ω 50 W em carcaça de alumínio | 24V 50 % | Amazon BR, R$ 92,54 - https://www.amazon.com.br/dp/B0DRD9GYQG | VERIFICADO (anúncio na busca) |
+| 3 x 0,1 Ω 10 W em carcaça de alumínio | Resistor de ajuste em série para chegar a exatamente 100 % no 5V3; não é shunt de precisão | Amazon BR, R$ 78,80 (3 pçs) - https://www.amazon.com.br/dp/B0C745N3RT | VERIFICADO (anúncio na busca) |
+| Alternativa local: 1 Ω 50 W, Fenghua, 7 em estoque | Mesmo uso do pacote de 1 Ω; tipo de carcaça não está claro na página (código estilo "AC05") | Soldafria, R$ 39,99 - https://www.soldafria.com.br/resistor-de-1r-50w-5 | VERIFICADO (página do produto) |
+| Termômetro de termopar tipo K TM-902C (-50 a 1300 °C) | Aquecimento prolongado, leituras por contato | Amazon BR, R$ 46,54 - https://www.amazon.com.br/dp/B0BXFMG7T5 | VERIFICADO (anúncio na busca) |
+| Módulo MAX6675 tipo K (opcional) | Permite ao ESP32 registrar uma temperatura junto com os trilhos | Amazon BR, R$ 45,59 - https://www.amazon.com.br/dp/B0CZVBLHWD | VERIFICADO (anúncio na busca) |
+| Termômetro infravermelho -50 a 550 °C, 12:1 | Varreduras rápidas; só em pontos com fita ou foscos (seção 3.4) | Amazon BR, R$ 122,29 (anúncio patrocinado) - https://www.amazon.com.br/dp/B0H42QPZ2H | VERIFICADO (anúncio na busca) |
+| Tomada inteligente Wi-Fi 10 A com medidor de consumo (EKAZA T206M) | Ciclos automáticos de liga/desliga pelo lado CA da unidade CA-CC certificada; sem fiação de rede feita pelo dono | Amazon BR, R$ 44,69 - https://www.amazon.com.br/dp/B0BN4KR5GJ | VERIFICADO (anúncio na busca) |
+| Sem preço (comprar localmente): dissipador ou chapa grande de alumínio mais um ventilador de 12 V; fio de silicone de 1,5 mm² e 2,5 mm²; terminais olhal; carcaças JST VHR-5N/VHR-8N com terminais SVH-21T-P1.1 (um pedaço de chicote de saída de reserva); cerâmico de 0,1 µF (50 V) e eletrolítico de 47 µF (35 V para 3V3/5V3/12V, 63 V para 24V); N-MOSFET de nível lógico (classe IRLZ44N ou IRLB8721) e um driver de portão TC4420/TC4427; módulo de relé com contatos para ≥ 10 A em 30 VCC; porta-fusível de lâmina com fusíveis de 1 A, 3 A e 10 A; lâmpada automotiva 12 V 21 W ou 24 V 21 W com soquete; alicate amperímetro CC (opcional); capacitores de 4,7 mF/10 V e 1 mF/25 V (carga capacitiva conforme R-RAMP-05) | | Preço não conferido |
 
-Notes (INFERENCE):
+Notas (DEDUÇÃO):
 
-- Aluminium-housed resistors give their nameplate power only on the specified heatsink; the TE HS datasheet rates the 50 W size at 20 W without a heatsink (VERIFIED in report 14, https://www.mouser.lt/datasheet/3/80/46/ENG_DS_1773035_F.pdf). Bolt all resistors to one plate with thermal paste and run the fan; keep each part under 20 W if the fan stops.
-- Total full-load heat is about 53 + 33 + 24 + 12 = 122 W. That needs forced air.
-- Cheap 150 W loads are battery testers: their transient behaviour is slow and their low-voltage capability at 10 A is not published. On arrival, check that the load really sinks 10 A at 3.2 V through its own leads (use a known-good source, e.g. the bench supply in CV mode with a 1 Ω resistor in series as protection). Use CR mode, not CC mode, for start-up tests: a CC load demands full current from 0 V and can stop a converter from starting, which is a load artefact, not a board fault.
+- Resistores em carcaça de alumínio só dão a potência nominal no dissipador especificado; o datasheet TE HS especifica o tamanho de 50 W em 20 W sem dissipador (VERIFICADO no relatório 14, https://www.mouser.lt/datasheet/3/80/46/ENG_DS_1773035_F.pdf). Parafuse todos os resistores numa só chapa com pasta térmica e ligue o ventilador; mantenha cada peça abaixo de 20 W se o ventilador parar.
+- O calor total em carga máxima é de cerca de 53 + 33 + 24 + 12 = 122 W. Isso exige ar forçado.
+- Cargas baratas de 150 W são testadores de bateria: o comportamento em transiente é lento e a capacidade em baixa tensão a 10 A não é publicada. Ao receber, confira que a carga realmente drena 10 A a 3,2 V pelos próprios fios (use uma fonte conhecida como boa, por exemplo a fonte de bancada em modo CV com um resistor de 1 Ω em série como proteção). Use o modo CR, não o modo CC, nos testes de partida: uma carga CC exige corrente total desde 0 V e pode impedir um conversor de partir, o que é um artefato da carga, não um defeito da placa.
 
-### 1.3 Resistor banks (values at nominal voltage)
+### 1.3 Bancos de resistores (valores na tensão nominal)
 
-| Rail | 10 % | 50 % | 100 % (ceiling) |
+| Trilho | 10 % | 50 % | 100 % (teto) |
 |---|---|---|---|
-| 5V3 (10 A) | 5 Ω: 1.06 A, 5.6 W | 1 Ω: 5.3 A (53 %), 28 W | 1 Ω ∥ (1 Ω + 0.1 Ω) = 0.524 Ω: 10.1 A, 54 W (28 + 26 W) |
-| 3V3 (10 A) | 3 Ω: 1.1 A (11 %), 3.6 W | 5 x 3 Ω in parallel = 0.6 Ω: 5.5 A (55 %), 18 W | 3 x 1 Ω in parallel = 0.333 Ω: 9.9 A, 33 W |
-| 12V (2 A) | 47 Ω: 0.255 A (13 %), 3.1 W | 4 x 3 Ω in series = 12 Ω: 1.0 A, 12 W | 2 x 3 Ω in series = 6 Ω: 2.0 A, 24 W |
-| 24V (0.3 A ceiling; 0.5 A if the design rates it so) | 470 Ω 5 W (not in list): 0.05 A | 100 Ω: 0.24 A (80 % of 0.3 A) | 47 Ω + 47 Ω = 94 Ω: 0.255 A (85 % of 0.3 A); 47 Ω: 0.51 A (100 % of 0.5 A), 12 W |
+| 5V3 (10 A) | 5 Ω: 1,06 A, 5,6 W | 1 Ω: 5,3 A (53 %), 28 W | 1 Ω ∥ (1 Ω + 0,1 Ω) = 0,524 Ω: 10,1 A, 54 W (28 + 26 W) |
+| 3V3 (10 A) | 3 Ω: 1,1 A (11 %), 3,6 W | 5 x 3 Ω em paralelo = 0,6 Ω: 5,5 A (55 %), 18 W | 3 x 1 Ω em paralelo = 0,333 Ω: 9,9 A, 33 W |
+| 12V (2 A) | 47 Ω: 0,255 A (13 %), 3,1 W | 4 x 3 Ω em série = 12 Ω: 1,0 A, 12 W | 2 x 3 Ω em série = 6 Ω: 2,0 A, 24 W |
+| 24V (teto de 0,3 A; 0,5 A se o projeto o especificar assim) | 470 Ω 5 W (fora da lista): 0,05 A | 100 Ω: 0,24 A (80 % de 0,3 A) | 47 Ω + 47 Ω = 94 Ω: 0,255 A (85 % de 0,3 A); 47 Ω: 0,51 A (100 % de 0,5 A), 12 W |
 
-All values DERIVED (Ohm's law); resistor tolerance ±5 % and lead resistance shift the real current by a few percent. **Always read the real current** (electronic load display, DC clamp meter, or voltage across the resistor divided by its measured hot resistance) and record it. Do not use the multimeter's 10 A range for continuous currents; most meters limit it to tens of seconds (INFERENCE; check your meter's manual).
+Todos os valores são DERIVADOS (lei de Ohm); a tolerância de ±5 % dos resistores e a resistência dos fios deslocam a corrente real em alguns por cento. **Leia sempre a corrente real** (visor da carga eletrônica, alicate amperímetro CC, ou tensão no resistor dividida pela resistência medida a quente) e anote. Não use a escala de 10 A do multímetro para correntes contínuas; a maioria dos multímetros a limita a dezenas de segundos (DEDUÇÃO; confira o manual do seu multímetro).
 
-Wiring rules (INFERENCE): load wires 2.5 mm² for 5V3/3V3, 1.5 mm² for 12V/24V, as short as possible; separate thin Kelvin wires from the output connector pins to the meter; change resistor combinations only with the bus off (no switches carrying 10 A DC unless rated for it).
+Regras de fiação (DEDUÇÃO): fios de carga de 2,5 mm² para 5V3/3V3, 1,5 mm² para 12V/24V, o mais curtos possível; fios Kelvin finos e separados dos pinos do conector de saída até o multímetro; trocar combinações de resistores só com o barramento desligado (nenhuma chave conduzindo 10 A CC, a menos que seja especificada para isso).
 
-## 2. Step 1 - Incoming inspection (no power)
+## 2. Etapa 1 - Inspeção de recebimento (sem energia)
 
-Do this on **every** assembled board received, and keep one board as an untouched reference if PCBWay ships more than one (INFERENCE: two boards from the same lot are the best reference for each other).
+Faça isto em **toda** placa montada recebida, e guarde uma placa intocada como referência se a PCBWay enviar mais de uma (DEDUÇÃO: duas placas do mesmo lote são a melhor referência uma para a outra).
 
-### 2.1 Visual and documents
+### 2.1 Visual e documentos
 
-1. Compare with the PCBWay assembly report/photos and the BOM: every populated position, no extra parts, DNP positions empty (option links for sequencing, R-SEQ-02; GND-chassis link footprint, R-SAFE-05, must be empty by default).
-2. Under a loupe or phone macro: solder bridges on fine-pitch ICs and QFN edges, tombstoned passives, lifted leads, cold joints on the bus and output headers, flux residue, cracks on ceramic capacitors near board edges and mounting holes.
-3. Board flatness; mounting holes free; headers straight; no metal debris.
-4. Photograph both sides at high resolution; file `IN-<board serial>-top/bottom.jpg`.
+1. Compare com o relatório/fotos de montagem da PCBWay e com a BOM: toda posição montada, nenhuma peça a mais, posições DNP vazias (jumpers de opção para sequenciamento, R-SEQ-02; footprint do jumper GND-chassi, R-SAFE-05, deve estar vazio por padrão).
+2. Com lupa ou macro do celular: pontes de solda em CIs de passo fino e nas bordas dos QFN, passivos em pé (tombstone), terminais levantados, soldas frias nos headers do barramento e de saída, resíduo de fluxo, trincas em capacitores cerâmicos perto das bordas da placa e dos furos de fixação.
+3. Planicidade da placa; furos de fixação livres; headers retos; nenhum resíduo metálico.
+4. Fotografe os dois lados em alta resolução; arquivo `IN-<board serial>-top/bottom.jpg`.
 
-### 2.2 Polarity and value checks
+### 2.2 Conferência de polaridade e valores
 
-| Part type | What to check | Typical mistake |
+| Tipo de peça | O que conferir | Erro típico |
 |---|---|---|
-| Aluminium/polymer electrolytics | Stripe (negative) matches silkscreen; voltage rating per BOM (24V rail and bus ≥ 35 V class) | Reversed cap on bus input (vents at first power) |
-| Tantalum (if any) | The **marked band is positive** on tantalums, opposite to aluminium electrolytics | Reversed by analogy with aluminium caps |
-| TVS, Schottky, reverse-polarity MOSFET | Cathode band / orientation vs silkscreen; TVS voltage marking per rail | 24 V TVS fitted on a 3V3 rail (clamps far too high) or 3V3 TVS on 24V (conducts and burns) |
-| LEDs | Polarity (diode test lights them weakly) | Reversed status LED looks like "fault not shown" |
-| ICs | Pin-1 mark; exact marking against BOM (regulators often have pin-compatible variants with different fixed outputs) | Wrong voltage variant |
-| Feedback and OVP divider resistors | Read the markings of each converter's FB divider and each OVP sense divider; compute the set-point and trip point from them (VOUT = VREF x (1 + Rtop/Rbot)) | A swapped 0402/0603 resistor gives a wrong rail before power is ever applied |
-| Fuse, inductors | Fuse rating per BOM; inductor marking/size per BOM | |
-| Output headers | JST B5P-VH and B8P-VH orientation; silkscreen rail names at each pin (R-CON-02) match the measured harness pinout (OD-2) | Header footprint mirrored: the original harness would then put 24 V on 3V3 pins |
+| Eletrolíticos de alumínio/polímero | A faixa (negativo) casa com a serigrafia; tensão nominal conforme a BOM (trilho de 24V e barramento: classe ≥ 35 V) | Capacitor invertido na entrada do barramento (estoura na primeira energização) |
+| Tântalo (se houver) | A **faixa marcada é o positivo** nos tântalos, o contrário dos eletrolíticos de alumínio | Invertido por analogia com os capacitores de alumínio |
+| TVS, Schottky, MOSFET de proteção contra inversão | Faixa do catodo / orientação contra a serigrafia; marcação de tensão do TVS por trilho | TVS de 24 V montado num trilho de 3V3 (grampeia alto demais) ou TVS de 3V3 no 24V (conduz e queima) |
+| LEDs | Polaridade (o teste de diodo os acende fraco) | LED de estado invertido parece "falha não mostrada" |
+| CIs | Marca do pino 1; marcação exata contra a BOM (reguladores costumam ter variantes compatíveis pino a pino com saídas fixas diferentes) | Variante de tensão errada |
+| Resistores dos divisores de realimentação e de OVP | Leia as marcações do divisor de FB de cada conversor e de cada divisor de detecção da OVP; calcule a partir delas o ponto de ajuste e o ponto de disparo (VOUT = VREF x (1 + Rtop/Rbot)) | Um resistor 0402/0603 trocado dá um trilho errado antes mesmo de qualquer energização |
+| Fusível, indutores | Valor do fusível conforme a BOM; marcação/tamanho do indutor conforme a BOM | |
+| Headers de saída | Orientação dos JST B5P-VH e B8P-VH; os nomes de trilho na serigrafia em cada pino (R-CON-02) casam com a pinagem medida do chicote (OD-2) | Footprint do header espelhado: o chicote original então poria 24 V nos pinos de 3V3 |
 
-### 2.3 Resistance to ground per rail (meter, board unpowered, all loads disconnected)
+### 2.3 Resistência ao terra por trilho (multímetro, placa desenergizada, todas as cargas desconectadas)
 
-Method (INFERENCE): black lead on output GND, red on the rail pin at the header; wait for the reading to settle (capacitors charge from the meter's test current, the reading climbs); then reverse the leads and use diode mode as a second reading. Fill the "expected" column **from the schematic before measuring**: expected ≈ (feedback divider Rtop + Rbot) ∥ (OVP sense divider) ∥ (monitor divider of R-MON-02) ∥ (active discharge/bleeder, if not switched) ∥ (LED + resistor, which reads as open below its forward voltage).
+Método (DEDUÇÃO): ponta preta no GND de saída, vermelha no pino do trilho no header; espere a leitura estabilizar (os capacitores carregam com a corrente de teste do multímetro, a leitura sobe); depois inverta as pontas e use o modo diodo como segunda leitura. Preencha a coluna "esperado" **a partir do esquemático, antes de medir**: esperado ≈ (Rtop + Rbot do divisor de realimentação) ∥ (divisor de detecção da OVP) ∥ (divisor de monitoração do R-MON-02) ∥ (descarga ativa/resistor de sangria, se não for chaveado) ∥ (LED + resistor, que aparece como aberto abaixo da tensão direta).
 
-| Node | Expected (from schematic) | Board A | Board B | Rule |
+| Nó | Esperado (pelo esquemático) | Placa A | Placa B | Regra |
 |---|---|---|---|---|
-| Bus input + to GND | climbs to ≥ UVLO/monitor divider value | | | < 100 Ω: stop |
-| 3V3 to GND | | | | |
-| 5V3 to GND | | | | |
-| 12V to GND | | | | |
-| 24V to GND | | | | |
-| 3V3 to 5V3, 5V3 to 12V, 12V to 24V, 24V to bus | high (sum of dividers or open) | | | Any < 1 kΩ between rails: stop |
-| GND to mounting holes / chassis | open (R-SAFE-05) | | | Continuity: check the GND-chassis option link |
-| PG, FAULT, RESET_HOLD to GND | per pull-ups | | | |
+| Entrada + do barramento ao GND | sobe até ≥ valor do divisor de UVLO/monitoração | | | < 100 Ω: parar |
+| 3V3 ao GND | | | | |
+| 5V3 ao GND | | | | |
+| 12V ao GND | | | | |
+| 24V ao GND | | | | |
+| 3V3 a 5V3, 5V3 a 12V, 12V a 24V, 24V ao barramento | alta (soma dos divisores ou aberto) | | | Qualquer < 1 kΩ entre trilhos: parar |
+| GND aos furos de fixação / chassi | aberto (R-SAFE-05) | | | Continuidade: conferir o jumper de opção GND-chassi |
+| PG, FAULT, RESET_HOLD ao GND | conforme os pull-ups | | | |
 
-Pass rule (INFERENCE): within ±20 % of expected, and boards A and B within ±10 % of each other. **Anything below 10 Ω on any rail is a short: do not power the board.** Low but non-zero readings that match between boards are usually real (dividers, discharge resistors).
+Regra de aprovação (DEDUÇÃO): dentro de ±20 % do esperado, e as placas A e B dentro de ±10 % uma da outra. **Qualquer valor abaixo de 10 Ω em qualquer trilho é curto: não energize a placa.** Leituras baixas mas não nulas que coincidem entre as placas costumam ser reais (divisores, resistores de descarga).
 
-### 2.4 Set-up of option links
+### 2.4 Configuração dos jumpers de opção
 
-Record the sequencing option links (R-SEQ-02), PG delay option (R-PG-01), RESET_HOLD form (R-PG-03, default not connected to the scanner), remote-sense links (R-V-06, default local sense) and any current-limit resistor values. Photograph.
+Anote os jumpers de opção de sequenciamento (R-SEQ-02), a opção de atraso do PG (R-PG-01), a forma do RESET_HOLD (R-PG-03, por padrão não ligado ao scanner), os jumpers de sensoriamento remoto (R-V-06, por padrão sensoriamento local) e quaisquer valores de resistor de limite de corrente. Fotografe.
 
-## 3. Step 2 - First power, no load
+## 3. Etapa 2 - Primeira energização, sem carga
 
-### 3.1 Source choices (in order of preference)
+### 3.1 Opções de fonte (em ordem de preferência)
 
-**A. Bench supply (preferred).** Set the bus voltage (12 or 24 V per the design) with the output **off**, set current limit to 100 mA, connect through a 1 A fuse. Turn the voltage knob to 0, switch on, raise slowly to the nominal bus while watching the current (INFERENCE):
+**A. Fonte de bancada (preferida).** Ajuste a tensão do barramento (12 ou 24 V, conforme o projeto) com a saída **desligada**, ajuste o limite de corrente em 100 mA, ligue por um fusível de 1 A. Gire o botão de tensão para 0, ligue, suba devagar até o barramento nominal observando a corrente (DEDUÇÃO):
 
-- Below the board's UVLO the current should be a few mA (dividers, supervisor).
-- At UVLO + the bus-valid delay of R-ACL-03 (≥ 200 ms) the converters start; current jumps briefly (output capacitors charging, limited by the soft start) then settles to the no-load quiescent value. Compute the expected no-load input power from the schematic (converter quiescent currents + LEDs + dividers + monitor dividers); typically well under 2 W (INFERENCE).
-- If the supply sits in current limit and the voltage collapses: switch off at once; go back to section 2.
-- Then raise the limit to 500 mA, cycle the bus a few times, and record the no-load input current at nominal bus.
+- Abaixo do UVLO da placa, a corrente deve ser de alguns mA (divisores, supervisor).
+- No UVLO + o atraso de barramento válido do R-ACL-03 (≥ 200 ms), os conversores partem; a corrente salta por um instante (capacitores de saída carregando, limitados pela partida suave) e depois se acomoda no valor quiescente sem carga. Calcule pelo esquemático a potência de entrada esperada sem carga (correntes quiescentes dos conversores + LEDs + divisores + divisores de monitoração); tipicamente bem abaixo de 2 W (DEDUÇÃO).
+- Se a fonte ficar em limite de corrente e a tensão cair: desligue na hora; volte à seção 2.
+- Depois suba o limite para 500 mA, ligue e desligue o barramento algumas vezes e anote a corrente de entrada sem carga no barramento nominal.
 
-**B. The certified AC-DC unit through a fuse and a series bulb, on the DC side only.** Put a 1 A fuse and an automotive bulb matching the bus (12 V 21 W for a 12 V bus, 24 V 21 W for a 24 V bus) in series with the bus **positive** between the AC-DC unit's output and the board. A board at no load draws little current and the bulb stays dark; a short makes the bulb glow and limits the current (INFERENCE). The bulb lowers the bus during the inrush and may make the board's UVLO chatter: if the board cycles on and off with the bulb, note it as a finding (R-ACL-03 hysteresis should prevent it) and continue with source A. **Never** put a lamp, a "dim-bulb tester" or anything else in the mains wiring: the mains side stays exactly as the certified unit's installation instructions require (section 7).
+**B. A unidade CA-CC certificada através de um fusível e de uma lâmpada em série, só do lado CC.** Coloque um fusível de 1 A e uma lâmpada automotiva compatível com o barramento (12 V 21 W para barramento de 12 V, 24 V 21 W para barramento de 24 V) em série com o **positivo** do barramento, entre a saída da unidade CA-CC e a placa. Uma placa sem carga consome pouca corrente e a lâmpada fica apagada; um curto faz a lâmpada acender e limita a corrente (DEDUÇÃO). A lâmpada abaixa o barramento durante o pico de partida e pode fazer o UVLO da placa oscilar: se a placa ficar ligando e desligando com a lâmpada, anote como achado (a histerese do R-ACL-03 deveria impedir isso) e continue com a fonte A. **Nunca** ponha uma lâmpada, um "testador de lâmpada em série" ou qualquer outra coisa na fiação da rede: o lado da rede fica exatamente como exigem as instruções de instalação da unidade certificada (seção 7).
 
-### 3.2 Static check of every rail and every LED
+### 3.2 Conferência estática de cada trilho e de cada LED
 
-Meter at the output header pins (Kelvin, not at the load end):
+Multímetro nos pinos do header de saída (Kelvin, não na ponta da carga):
 
-| Check | Expected | Basis |
+| Conferência | Esperado | Base |
 |---|---|---|
-| 3V3 / 5V3 / 12V / 24V at no load | Inside REQ static windows: 3.26-3.34 / 5.22-5.30 / 12.20-12.60 / 23.5-24.5 V | REQ R-V-01..04 (no minimum load, R-I-05) |
-| Bus-present LED, rail-in-window LEDs, PG LED | All on after the PG delay; FAULT off | REQ R-SERV-01 |
-| PG at its test point | High (after the delay) | REQ R-PG-01 |
-| RESET_HOLD | Inactive state per the BOM form | REQ R-PG-03 |
-| Monitor header taps (R-MON-02) | Rail divided by the printed factor (2.0, 3.2, 8.0, 16.0), ±1 % | REQ R-MON-02 |
+| 3V3 / 5V3 / 12V / 24V sem carga | Dentro das janelas estáticas do REQ: 3,26-3,34 / 5,22-5,30 / 12,20-12,60 / 23,5-24,5 V | REQ R-V-01..04 (sem carga mínima, R-I-05) |
+| LED de barramento presente, LEDs de trilho dentro da janela, LED de PG | Todos acesos após o atraso do PG; FAULT apagado | REQ R-SERV-01 |
+| PG no seu ponto de teste | Alto (após o atraso) | REQ R-PG-01 |
+| RESET_HOLD | Estado inativo conforme a forma da BOM | REQ R-PG-03 |
+| Derivações do header de monitoração (R-MON-02) | Trilho dividido pelo fator impresso (2,0, 3,2, 8,0, 16,0), ±1 % | REQ R-MON-02 |
 
-### 3.3 Sequencing, ramp and PG timing (scope)
+### 3.3 Sequenciamento, rampa e tempo do PG (osciloscópio)
 
-Set-up (INFERENCE): DC coupling, 10x probes, ground springs on the GND test points next to each rail test point (R-TP-01), single-shot, 10-20 % pre-trigger, 5 ms/div first then 50 ms/div for PG. Channels: CH1 3V3, CH2 5V3, CH3 12V, CH4 24V; second set CH1 3V3, CH2 5V3, CH3 PG, CH4 bus. Trigger on CH1 rising through 0.3 V (or on the bus for the PG run).
+Configuração (DEDUÇÃO): acoplamento CC, pontas 10x, molas de terra nos pontos de teste GND ao lado de cada ponto de teste de trilho (R-TP-01), disparo único, 10-20 % de pré-disparo, primeiro 5 ms/div, depois 50 ms/div para o PG. Canais: CH1 3V3, CH2 5V3, CH3 12V, CH4 24V; segundo conjunto CH1 3V3, CH2 5V3, CH3 PG, CH4 barramento. Disparo no CH1 subindo por 0,3 V (ou no barramento, para a medição do PG).
 
-Read for each capture:
+Leia em cada captura:
 
-1. 10-90 % rise time of each rail: REQ R-RAMP-01 asks 2-20 ms.
-2. Monotonic: no negative slope, plateau-with-reversal or restart. Use cursors; a setback larger than 50 mV between 10 % and 90 % fails (INFERENCE; the bench checklist used about 100 mV as a heuristic, the FPGA datasheets give no number, VERIFIED in report 08 that the FPGA requirement itself is "monotonic").
-3. Order: 3V3, 5V3 and 12V together; 5V3 and 12V never below 3V3 - 0.2 V; all three in window within 20 ms of each other; 24V only after 3V3 and 5V3 are in window (REQ R-SEQ-01).
-4. Turn-on overshoot: ≤ 3 % on 3V3/5V3, ≤ 5 % on 12V/24V (REQ R-RAMP-02).
-5. PG: rises once, 200 ms (BOM 100-500 ms) after the last rail enters its window (REQ R-PG-01); no glitch.
-6. Power-down (trigger on 3V3 falling): all rails switched off together and discharged; 3V3 never more than 0.3 V above 5V3 during decay (REQ R-SEQ-03); PG falls before any rail leaves its window.
-7. Restart lock-out: switch the bus off and on again after 0.3 s: the board must not restart until every rail is below 10 % and 1 s has passed (REQ R-RAMP-06).
+1. Tempo de subida de 10-90 % de cada trilho: o REQ R-RAMP-01 pede 2-20 ms.
+2. Monotônica: sem inclinação negativa, platô com recuo ou reinício. Use cursores; um recuo maior que 50 mV entre 10 % e 90 % reprova (DEDUÇÃO; o checklist de bancada usava cerca de 100 mV como heurística, os datasheets dos FPGAs não dão número, VERIFICADO no relatório 08 que o requisito do próprio FPGA é "monotonic").
+3. Ordem: 3V3, 5V3 e 12V juntos; 5V3 e 12V nunca abaixo de 3V3 - 0,2 V; os três dentro da janela com no máximo 20 ms de diferença entre si; 24V só depois de 3V3 e 5V3 estarem na janela (REQ R-SEQ-01).
+4. Sobressinal na partida: ≤ 3 % em 3V3/5V3, ≤ 5 % em 12V/24V (REQ R-RAMP-02).
+5. PG: sobe uma única vez, 200 ms (BOM 100-500 ms) depois que o último trilho entra na janela (REQ R-PG-01); sem glitch.
+6. Desligamento (disparo no 3V3 descendo): todos os trilhos desligados juntos e descarregados; 3V3 nunca mais que 0,3 V acima do 5V3 durante a queda (REQ R-SEQ-03); o PG cai antes de qualquer trilho sair da janela.
+7. Bloqueio de reinício: desligue o barramento e ligue de novo após 0,3 s: a placa não pode reiniciar até todos os trilhos estarem abaixo de 10 % e 1 s ter passado (REQ R-RAMP-06).
 
-Capture also with the ESP32 (section 3.7) at the same time; its "maior recuo" (largest setback) and "10%->90%" figures are an independent check of points 1 and 2 at low bandwidth.
+Capture também com o ESP32 (seção 3.7) ao mesmo tempo; os valores "maior recuo" e "10%->90%" dele são uma conferência independente dos pontos 1 e 2, com banda baixa.
 
-### 3.4 OVP thresholds, tested without endangering anything
+### 3.4 Limiares da OVP, testados sem pôr nada em risco
 
-The scanner is **never** connected during OVP tests. Do them with the bench supply as bus (current limit about 1-2 A, so a crowbar event cannot draw large current) and the 10 % resistor load on every rail (INFERENCE).
+O scanner **nunca** fica ligado durante os testes de OVP. Faça-os com a fonte de bancada como barramento (limite de corrente de cerca de 1-2 A, para que um disparo do crowbar não puxe corrente alta) e com a carga resistiva de 10 % em cada trilho (DEDUÇÃO).
 
-**Method 1 - inject at the OVP sense node (preferred first; the rail is never raised).** REQ R-PROT-01 requires an OVP comparator independent of the regulation loop, i.e. its own divider from the rail to a comparator input, and R-TP-02 gives test points on the comparator outputs. Procedure (INFERENCE):
+**Método 1 - injetar no nó de detecção da OVP (preferido primeiro; o trilho nunca é elevado).** O REQ R-PROT-01 exige um comparador de OVP independente da malha de regulação, isto é, com seu próprio divisor do trilho até uma entrada do comparador, e o R-TP-02 prevê pontos de teste nas saídas dos comparadores. Procedimento (DEDUÇÃO):
 
-1. From the schematic note the comparator reference VREF and the sense divider ratio k (rail = k x node voltage).
-2. Connect a second adjustable source (or a 10 kΩ potentiometer across a 5 V source) to the sense node **through a 10 kΩ series resistor**; meter on the node itself.
-3. Raise the node slowly until the comparator output flips. Rail-equivalent trip = k x (node voltage at the flip). Compare with REQ: 3V3 3.70-3.90 V, 5V3 5.85-6.10 V, 12V 13.8-14.4 V, 24V 27.0-28.0 V.
-4. Confirm the chain: all rails shut off together, PG drops, FAULT LED latches, crowbar gate test point pulses (REQ R-PROT-02, R-PROT-03); latch clears only by bus removal or the reset button (REQ R-SERV-05).
-5. The 10 kΩ resistor limits the injected current to well under 1 mA, so a wrong node cannot be damaged. Remove the injection lead before the next power-up.
+1. Anote pelo esquemático a referência VREF do comparador e a razão k do divisor de detecção (trilho = k x tensão do nó).
+2. Ligue uma segunda fonte ajustável (ou um potenciômetro de 10 kΩ sobre uma fonte de 5 V) ao nó de detecção **por um resistor série de 10 kΩ**; multímetro no próprio nó.
+3. Suba o nó devagar até a saída do comparador virar. Disparo equivalente no trilho = k x (tensão do nó na virada). Compare com o REQ: 3V3 3,70-3,90 V, 5V3 5,85-6,10 V, 12V 13,8-14,4 V, 24V 27,0-28,0 V.
+4. Confirme a cadeia: todos os trilhos desligam juntos, o PG cai, o LED FAULT trava aceso, o ponto de teste do portão do crowbar pulsa (REQ R-PROT-02, R-PROT-03); a trava só é liberada retirando o barramento ou pelo botão de reset (REQ R-SERV-05).
+5. O resistor de 10 kΩ limita a corrente injetada a bem menos de 1 mA, então um nó errado não pode ser danificado. Retire o fio de injeção antes da próxima energização.
 
-**Method 2 - raise the real rail with a feedback trim offset (proves the whole chain including the 20 µs filter).** Only after Method 1 passed, one rail at a time (INFERENCE):
+**Método 2 - elevar o trilho real com um deslocamento no ajuste de realimentação (prova a cadeia inteira, incluindo o filtro de 20 µs).** Só depois de o Método 1 passar, um trilho por vez (DEDUÇÃO):
 
-1. Bus off. Solder a 1 MΩ trimmer in series with 100 kΩ from that converter's FB node to GND (parallel with the lower feedback resistor). With the trimmer at maximum the rail moves only a few percent; decreasing it raises the rail.
-2. Scope CH1 on the rail, single shot, trigger rising at the REQ minimum trip value (e.g. 3.70 V), 1 ms/div; CH2 on the crowbar gate or FAULT test point.
-3. Bus on; turn the trimmer slowly. Record the rail value at which the board trips (the last stable reading before the event, plus the scope peak). The crowbar fires and the input element opens (REQ R-PROT-03); the bench supply's current limit keeps the event small.
-4. Remove the trimmer and the 100 kΩ, check the set-point is back to normal, and record the event.
-5. Do not use Method 2 if the converter's datasheet allows FB to be pulled hard low (some controllers go to maximum duty with FB at 0 V): then the trimmer must never reach 0 Ω; add a fixed series resistor that limits the shift to about +25 % (INFERENCE).
+1. Barramento desligado. Solde um trimpot de 1 MΩ em série com 100 kΩ do nó FB desse conversor até o GND (em paralelo com o resistor inferior da realimentação). Com o trimpot no máximo, o trilho se move só alguns por cento; diminuindo-o, o trilho sobe.
+2. CH1 do osciloscópio no trilho, disparo único, disparo na subida no valor mínimo de disparo do REQ (ex.: 3,70 V), 1 ms/div; CH2 no portão do crowbar ou no ponto de teste FAULT.
+3. Barramento ligado; gire o trimpot devagar. Anote o valor do trilho em que a placa dispara (a última leitura estável antes do evento, mais o pico no osciloscópio). O crowbar dispara e o elemento de entrada abre (REQ R-PROT-03); o limite de corrente da fonte de bancada mantém o evento pequeno.
+4. Retire o trimpot e o resistor de 100 kΩ, confira que o ponto de ajuste voltou ao normal e anote o evento.
+5. Não use o Método 2 se o datasheet do conversor permitir puxar o FB fortemente para baixo (alguns controladores vão para o ciclo de trabalho máximo com FB em 0 V): nesse caso, o trimpot nunca pode chegar a 0 Ω; acrescente um resistor série fixo que limite o deslocamento a cerca de +25 % (DEDUÇÃO).
 
-**Method 3 - back-driving the output from an external source: avoid.** REQ R-I-06 asks forced-PWM converters; a forced-PWM synchronous buck sinks current when its output is pushed above set-point and pumps it back into the bus (INFERENCE). Only acceptable with that converter disabled, the source current-limited below 0.5 A, through 2.2 Ω, and knowing that the crowbar will short the source.
+**Método 3 - forçar a saída a partir de uma fonte externa: evitar.** O REQ R-I-06 pede conversores em PWM forçado; um buck síncrono em PWM forçado drena corrente quando sua saída é empurrada acima do ponto de ajuste e a devolve para o barramento (DEDUÇÃO). Só é aceitável com esse conversor desabilitado, a fonte limitada abaixo de 0,5 A, através de 2,2 Ω, e sabendo que o crowbar vai curto-circuitar a fonte.
 
-### 3.5 Fault LEDs and indications
+### 3.5 LEDs de falha e indicações
 
-Provoke each fault once and record which LED or blink code shows (REQ R-SERV-01): OVP (3.4), overcurrent/short (4.10), bus undervoltage (4.9), over-temperature if fitted (warm the sensor gently with a hair dryer, never a hot-air rework gun; INFERENCE), and PG low. Check the documented reset of each latched fault.
+Provoque cada falha uma vez e anote qual LED ou código de piscadas aparece (REQ R-SERV-01): OVP (3.4), sobrecorrente/curto (4.10), subtensão no barramento (4.9), sobretemperatura se houver (aqueça o sensor com cuidado com um secador de cabelo, nunca com estação de ar quente de retrabalho; DEDUÇÃO), e PG baixo. Confira o reset documentado de cada falha travada.
 
-### 3.6 Exit criteria of Step 2
+### 3.6 Critérios de saída da Etapa 2
 
-All rails in their static windows at no load; ramps, order, overshoot, PG and power-down per 3.3; OVP trips inside the REQ windows on all four rails with the full shutdown chain; no LED or latch anomaly. Otherwise stop and fix.
+Todos os trilhos nas janelas estáticas sem carga; rampas, ordem, sobressinal, PG e desligamento conforme 3.3; a OVP dispara dentro das janelas do REQ nos quatro trilhos, com a cadeia completa de desligamento; nenhuma anomalia de LED ou trava. Caso contrário, pare e corrija.
 
-### 3.7 ESP32 monitor set-up (used from here on)
+### 3.7 Configuração do monitor ESP32 (usado daqui em diante)
 
-The existing sketch samples two channels (GPIO34 = 3V3 with factor 2.0, GPIO35 = 5V with factor 3.2), triggers when a rail passes 300 mV, captures 4000 sample pairs and prints rise time, peak, largest setback during the rise and dips after the rise; `c` dumps the capture as CSV (VERIFIED in `tools/esp32-monitor/scanner_monitor.ino`). The new board's monitor header already holds 0.1 % dividers with factors 2.0 / 3.2 / 8.0 / 16.0 (REQ R-MON-02), so the ESP32 needs **no external divider** on that header.
+O sketch existente amostra dois canais (GPIO34 = 3V3 com fator 2,0, GPIO35 = 5V com fator 3,2), dispara quando um trilho passa de 300 mV, captura 4000 pares de amostras e imprime tempo de subida, pico, maior recuo durante a subida e quedas depois da subida; `c` despeja a captura como CSV (VERIFICADO em `tools/esp32-monitor/scanner_monitor.ino`). O header de monitoração da placa nova já tem divisores de 0,1 % com fatores 2,0 / 3,2 / 8,0 / 16,0 (REQ R-MON-02), então o ESP32 **não precisa de divisor externo** nesse header.
 
-Changes needed for this plan (INFERENCE; a sketch revision, not done here):
+Mudanças necessárias para este plano (DEDUÇÃO; uma revisão do sketch, não feita aqui):
 
-1. Add 12V on GPIO32 (factor 8.0) and 24V on GPIO33 (factor 16.0); both are ADC1 pins, which stay usable with Wi-Fi on. Four channels halve the per-rail sample rate; the 2-20 ms ramps are still well resolved, sub-millisecond events are not (the sketch header itself says it sees events from a fraction of a millisecond upward).
-2. Read PG and FAULT as digital inputs (open-drain, pull-up to the ESP32's own 3.3 V, REQ R-MON-04); log the PG delay after the last rail reaches 90 %.
-3. Optional relay output (one GPIO through a transistor or a relay module) for DC-side power cycling (4.8), and a cycle counter that prints one CSV line per start: cycle, t10-90 per rail, peak per rail, largest setback per rail, order, PG delay, FAULT state, pass/fail against the section 5 limits.
-4. Optional MAX6675 thermocouple on SPI for the thermal soak.
+1. Acrescentar o 12V no GPIO32 (fator 8,0) e o 24V no GPIO33 (fator 16,0); os dois são pinos do ADC1, que continuam utilizáveis com o Wi-Fi ligado. Quatro canais cortam pela metade a taxa de amostragem por trilho; as rampas de 2-20 ms continuam bem resolvidas, eventos abaixo de um milissegundo não (o próprio cabeçalho do sketch diz que ele vê eventos a partir de uma fração de milissegundo).
+2. Ler PG e FAULT como entradas digitais (dreno aberto, pull-up para o próprio 3,3 V do ESP32, REQ R-MON-04); registrar o atraso do PG depois que o último trilho chega a 90 %.
+3. Saída opcional de relé (um GPIO por um transistor ou um módulo de relé) para ciclos de liga/desliga do lado CC (4.8), e um contador de ciclos que imprime uma linha CSV por partida: ciclo, t10-90 por trilho, pico por trilho, maior recuo por trilho, ordem, atraso do PG, estado do FAULT, passa/falha contra os limites da seção 5.
+4. Termopar MAX6675 opcional no SPI para o aquecimento prolongado.
 
-Grounding (INFERENCE): ESP32 GND only to the header GND pins; never connect the ESP32's 3V3 or 5V/VIN pins to the board (the sketch says the same). If the laptop is on its charger, the USB cable is a second ground path to earth beside the scope's; run ripple measurements with the laptop on battery or the ESP32 disconnected (section 7).
+Aterramento (DEDUÇÃO): GND do ESP32 só nos pinos GND do header; nunca ligue os pinos 3V3 ou 5V/VIN do ESP32 à placa (o sketch diz o mesmo). Se o notebook estiver no carregador, o cabo USB é um segundo caminho de terra até a terra, além do osciloscópio; faça as medições de ripple com o notebook na bateria ou com o ESP32 desconectado (seção 7).
 
-## 4. Step 3 - Load tests
+## 4. Etapa 3 - Testes com carga
 
-Common set-up (INFERENCE): resistor banks on the plate with the fan running; electronic load on the rail under detailed test; bench supply as bus for the first load run of each rail, the certified AC-DC unit for everything from 4.4 onward. Record ambient temperature.
+Configuração comum (DEDUÇÃO): bancos de resistores na chapa com o ventilador ligado; carga eletrônica no trilho em teste detalhado; fonte de bancada como barramento na primeira rodada com carga de cada trilho, a unidade CA-CC certificada para tudo a partir de 4.4. Anote a temperatura ambiente.
 
-### 4.1 Load steps 10 / 50 / 100 % per rail, then all rails together
+### 4.1 Degraus de carga de 10 / 50 / 100 % por trilho, depois todos os trilhos juntos
 
-1. One rail at a time at 10 %, 50 %, 100 % with the others at 10 %; then all rails at 50 %, then all at 100 % (combined ceiling about 117 W, REQ R-BUS-02).
-2. Each point: meter reading of every rail at the header (Kelvin), current of every rail, bus voltage and current, LEDs.
-3. Cross-regulation: any rail must stay in its static window whatever the others do, including 0 A on one rail with 100 % on the others (no minimum load, REQ R-I-05).
-4. Repeat the full-load point at the lowest and highest bus voltage the design accepts.
+1. Um trilho por vez a 10 %, 50 %, 100 % com os outros a 10 %; depois todos os trilhos a 50 %, depois todos a 100 % (teto combinado de cerca de 117 W, REQ R-BUS-02).
+2. Em cada ponto: leitura do multímetro de cada trilho no header (Kelvin), corrente de cada trilho, tensão e corrente do barramento, LEDs.
+3. Regulação cruzada: qualquer trilho precisa ficar na sua janela estática, não importa o que os outros façam, incluindo 0 A num trilho com 100 % nos outros (sem carga mínima, REQ R-I-05).
+4. Repita o ponto de carga total na menor e na maior tensão de barramento que o projeto aceita.
 
-### 4.2 Efficiency
+### 4.2 Eficiência
 
-Pin = Vbus x Ibus measured at the board's bus input terminals (Kelvin), Pout = Σ (Vrail x Irail) at the output header; efficiency = Pout / Pin; loss = Pin - Pout. Points: 10 %, 50 %, 100 % combined, at both bus limits. Use the same instrument for the same quantity in every point; the bench supply's own current display is good enough for trends but typically only ±1-2 % (INFERENCE; check its manual). The loss at 100 % predicts the temperature rise of 4.3. There is no REQ efficiency number; the REQ bus estimate assumed 88 % (R-BUS-02). Proposed acceptance: ≥ 85 % at 50-100 % load (INFERENCE), and loss consistent with the thermal soak.
+Pin = Vbus x Ibus medidos nos terminais de entrada do barramento da placa (Kelvin), Pout = Σ (Vrail x Irail) no header de saída; eficiência = Pout / Pin; perda = Pin - Pout. Pontos: 10 %, 50 %, 100 % combinados, nos dois limites do barramento. Use o mesmo instrumento para a mesma grandeza em todos os pontos; o visor de corrente da própria fonte de bancada serve para tendências, mas tipicamente só tem ±1-2 % (DEDUÇÃO; confira o manual dela). A perda a 100 % prevê a elevação de temperatura do 4.3. Não há número de eficiência no REQ; a estimativa de barramento do REQ supôs 88 % (R-BUS-02). Aceitação proposta: ≥ 85 % com 50-100 % de carga (DEDUÇÃO), e perda coerente com o aquecimento prolongado.
 
-### 4.3 Thermal soak, 1-2 h
+### 4.3 Aquecimento prolongado, 1-2 h
 
-1. All rails at 100 % (or at 1.25 x the measured scanner maximum once OD-1 is known), certified AC-DC unit as source, board in its final orientation, **no fan blowing on the board** (fan only on the resistor plate, shielded from the board), because REQ R-TH-01 asks for natural convection.
-2. Thermocouple (Kapton tape, tip in contact) on: each converter's inductor, each switching MOSFET or regulator IC case, the hottest output capacitor of each rail, the bus input element/fuse, the output headers' pins (on the solder side), and ambient 10 cm from the board. IR thermometer only on spots covered with masking tape or matte black paint: shiny metal reflects and reads wrong, and the usual fix is a matte coating of known emissivity about 0.95 (VERIFIED, Calex, https://www.calex.co.uk/find-correct-emissivity-setting-infrared-temperature-sensor/).
-3. Log every 10 minutes (or continuously with the MAX6675): temperatures, all rail voltages, bus current. Steady state = change below 1 °C in 10 minutes (INFERENCE).
-4. Extrapolate to the REQ 50 °C ambient: T(50 °C ambient) ≈ T measured + (50 - ambient) (INFERENCE; first-order, ignores the rise of loss with temperature).
-5. Acceptance (INFERENCE unless marked): every part inside its datasheet rating at the extrapolated temperature with at least 15 °C margin; electrolytic/polymer capacitors inside the hot-spot that gives ≥ 10 years (REQ R-TH-01); PCB copper rise ≤ 20 °C at the ceiling (REQ section 16); header pins: the Mini-Fit rating criterion is a 30 °C rise (VERIFIED in report 07, https://www.farnell.com/datasheets/328793.pdf), use it as the upper limit for the VH headers too; rails stay inside their static windows during the whole soak.
-6. Optional, after the scanner tests: repeat for 1 h in the scanner's PSU bay with the scanner idle (OD-5).
+1. Todos os trilhos a 100 % (ou a 1,25 x o máximo medido do scanner, quando o OD-1 for conhecido), unidade CA-CC certificada como fonte, placa na orientação final, **nenhum ventilador soprando na placa** (ventilador só na chapa de resistores, com anteparo para a placa), porque o REQ R-TH-01 pede convecção natural.
+2. Termopar (fita Kapton, ponta em contato) em: indutor de cada conversor, encapsulamento de cada MOSFET de chaveamento ou CI regulador, o capacitor de saída mais quente de cada trilho, o elemento/fusível de entrada do barramento, os pinos dos headers de saída (no lado da solda), e o ambiente a 10 cm da placa. Termômetro infravermelho só em pontos cobertos com fita crepe ou tinta preta fosca: metal brilhante reflete e lê errado, e a correção usual é uma cobertura fosca de emissividade conhecida, de cerca de 0,95 (VERIFICADO, Calex, https://www.calex.co.uk/find-correct-emissivity-setting-infrared-temperature-sensor/).
+3. Registre a cada 10 minutos (ou continuamente com o MAX6675): temperaturas, todas as tensões de trilho, corrente do barramento. Regime permanente = variação abaixo de 1 °C em 10 minutos (DEDUÇÃO).
+4. Extrapole para o ambiente de 50 °C do REQ: T(ambiente de 50 °C) ≈ T medida + (50 - ambiente) (DEDUÇÃO; primeira ordem, ignora o aumento da perda com a temperatura).
+5. Aceitação (DEDUÇÃO, salvo indicação): toda peça dentro da especificação do datasheet na temperatura extrapolada, com pelo menos 15 °C de margem; capacitores eletrolíticos/de polímero dentro do ponto quente que dá ≥ 10 anos (REQ R-TH-01); elevação do cobre da PCB ≤ 20 °C no teto (REQ seção 16); pinos dos headers: o critério de especificação do Mini-Fit é uma elevação de 30 °C (VERIFICADO no relatório 07, https://www.farnell.com/datasheets/328793.pdf), use-o também como limite superior para os headers VH; os trilhos ficam dentro das janelas estáticas durante todo o aquecimento.
+6. Opcional, depois dos testes no scanner: repetir por 1 h no compartimento da fonte do scanner, com o scanner em repouso (OD-5).
 
-### 4.4 Ripple and noise, exactly by Mean Well's method
+### 4.4 Ripple e ruído, exatamente pelo método da Mean Well
 
-Mean Well's standing note: measured at 20 MHz bandwidth with a 12" twisted pair terminated by 0.1 µF and 47 µF in parallel (VERIFIED in report 08 on Mean Well sheets, e.g. https://dtsheet.com/model/3045834 and https://docs.rs-online.com/8f01/A700000014454262.pdf).
+Nota padrão da Mean Well: medido com banda de 20 MHz, com um par trançado de 12" terminado por 0,1 µF e 47 µF em paralelo (VERIFICADO no relatório 08 em folhas da Mean Well, ex.: https://dtsheet.com/model/3045834 e https://docs.rs-online.com/8f01/A700000014454262.pdf).
 
-Fixture (INFERENCE where not stated by that note):
+Montagem (DEDUÇÃO onde a nota não especifica):
 
-1. Load connected at the output header by its own heavy wires.
-2. A separate 30 cm (12") twisted pair from the same header pins (rail and its GND) to a small measuring point: 0.1 µF ceramic in parallel with 47 µF electrolytic, voltage rating above the rail (35 V for 3V3/5V3/12V, 63 V for 24V).
-3. Probe across those two capacitors with the hook and ground lead removed: tip on the + pad, ground spring on the - pad, as short as possible. The long ground clip lead is the biggest error source and acts as an antenna (VERIFIED in report 08, sources R1/R3/R8/R9 listed there, e.g. https://www.analog.com/en/resources/app-notes/an-1144.html).
-4. Scope: 20 MHz bandwidth limit on, AC coupling, 10 or 20 mV/div, 2-5 µs/div for switching ripple, then 2 ms/div for low-frequency content, peak-detect off, read Vpp over at least 10 ms of record. Then a DC-coupled shot with offset to see the DC level (AC coupling hides drift; VERIFIED in report 08).
-5. Pickup check: tip and ground spring both on the - pad; what remains is set-up pickup, not rail noise (method from report 08, marked UNVERIFIED standard practice there).
-6. Points: each rail at 10 % and 100 %, at both bus limits, with the AC-DC unit as source (and once with the bench supply to see whether ripple comes from the bus).
-7. Second measurement, not the Mean Well one: the same probe directly across the board's output capacitor test points (R-TP-01) without the 0.1 + 47 µF; this shows what the board itself does (report 08 makes the same distinction).
-8. Line-frequency component: 5 ms/div, trigger source "Line" on the scope (the scope's own mains), 20 MHz limit, averaging on: REQ R-RIP-02 limits 100/120 Hz content to 10 mVp-p on 3V3/5V3 at full load. Run with the AC-DC unit at the lowest mains it will see (90 VAC only with the variac set-up of 4.9; otherwise at local mains and say so).
+1. Carga ligada no header de saída pelos seus próprios fios grossos.
+2. Um par trançado separado de 30 cm (12") dos mesmos pinos do header (trilho e seu GND) até um pequeno ponto de medição: cerâmico de 0,1 µF em paralelo com eletrolítico de 47 µF, com tensão nominal acima da do trilho (35 V para 3V3/5V3/12V, 63 V para 24V).
+3. Ponta de prova sobre esses dois capacitores, com o gancho e o fio de terra retirados: ponta no pad +, mola de terra no pad -, o mais curto possível. O fio longo de garra de terra é a maior fonte de erro e funciona como antena (VERIFICADO no relatório 08, fontes R1/R3/R8/R9 listadas lá, ex.: https://www.analog.com/en/resources/app-notes/an-1144.html).
+4. Osciloscópio: limite de banda de 20 MHz ligado, acoplamento CA, 10 ou 20 mV/div, 2-5 µs/div para o ripple de chaveamento, depois 2 ms/div para o conteúdo de baixa frequência, detecção de pico desligada, ler Vpp em pelo menos 10 ms de registro. Depois uma captura com acoplamento CC e offset, para ver o nível CC (o acoplamento CA esconde deriva; VERIFICADO no relatório 08).
+5. Conferência de captação: ponta e mola de terra as duas no pad -; o que sobra é captação da montagem, não ruído do trilho (método do relatório 08, marcado lá como prática padrão NÃO VERIFICADA).
+6. Pontos: cada trilho a 10 % e 100 %, nos dois limites do barramento, com a unidade CA-CC como fonte (e uma vez com a fonte de bancada, para ver se o ripple vem do barramento).
+7. Segunda medição, não a da Mean Well: a mesma ponta diretamente sobre os pontos de teste do capacitor de saída da placa (R-TP-01), sem o 0,1 + 47 µF; isso mostra o que a própria placa faz (o relatório 08 faz a mesma distinção).
+8. Componente na frequência da rede: 5 ms/div, fonte de disparo "Line" no osciloscópio (a própria rede do osciloscópio), limite de 20 MHz, média ligada: o REQ R-RIP-02 limita o conteúdo de 100/120 Hz a 10 mVp-p em 3V3/5V3 com carga total. Rode com a unidade CA-CC na menor tensão de rede que ela vai ver (90 VCA só com a montagem com variac do 4.9; caso contrário, na rede local, e diga isso).
 
-### 4.5 Load-step transient test with a MOSFET switch
+### 4.5 Teste de transiente de degrau de carga com chave MOSFET
 
-Basis: ADI recommends an n-channel MOSFET placed directly across the output capacitor as the load element, with a low-inductance sense resistor and short gate drive (VERIFIED, https://www.analog.com/en/resources/technical-articles/line-and-load-transient-testing-for-power-supplies.html). TI AN-1733 adds: use the output capacitor's negative terminal as the single ground point, connect the scope directly across the output capacitor, trigger on the transient edge, and measure the current step on a low-value sense resistor rather than a current probe, whose bandwidth rounds the edge; non-inductive (metal-film) load resistors are best (VERIFIED, https://www.ti.com/lit/an/snoa507/snoa507.pdf).
+Base: a ADI recomenda um MOSFET de canal n colocado diretamente sobre o capacitor de saída como elemento de carga, com um resistor de medição de baixa indutância e acionamento de portão curto (VERIFICADO, https://www.analog.com/en/resources/technical-articles/line-and-load-transient-testing-for-power-supplies.html). A TI AN-1733 acrescenta: usar o terminal negativo do capacitor de saída como ponto único de terra, ligar o osciloscópio diretamente sobre o capacitor de saída, disparar na borda do transiente e medir o degrau de corrente num resistor de medição de baixo valor em vez de uma ponta de corrente, cuja banda arredonda a borda; resistores de carga não indutivos (filme metálico) são os melhores (VERIFICADO, https://www.ti.com/lit/an/snoa507/snoa507.pdf).
 
-Circuit (INFERENCE):
+Circuito (DEDUÇÃO):
 
-- Static load (resistor bank) sets the base current I1; a second resistor Rstep in series with the MOSFET drain adds the step (e.g. 5V3: base 25 % = 2.5 A with 2.1 Ω, step to 75 % with Rstep = 1.06 Ω for +5 A; 3V3: base 2.5 A with 1.33 Ω, Rstep 0.66 Ω for +5 A).
-- REQ R-V-05 specifies steps of 50 % of the measured maximum at 1 A/µs on 3V3 and 5V3. Wirewound aluminium resistors are inductive; keep the Rstep loop tiny, or build Rstep from several 2512 metal-film/metal-strip parts in parallel (price not checked).
-- MOSFET (IRLZ44N / IRLB8721 class) source to the output GND pad, drain via Rstep to the rail pad, both at the output capacitors or the R-TP-04 load-test header, leads under 3 cm.
-- Gate drive: ESP32 LEDC output → TC4420/TC4427 powered from 12 V → 10 Ω → gate. Pulse 5 ms on every 100 ms (5 % duty) keeps Rstep dissipation low. A gate RC slows the edge if 1 A/µs must be matched (TI AN-1733 does the same with a gate RC).
-- Current sense: 25-50 mΩ metal-film between source and GND, voltage on CH2 (trigger on its rising edge).
+- A carga estática (banco de resistores) define a corrente de base I1; um segundo resistor Rstep em série com o dreno do MOSFET acrescenta o degrau (ex.: 5V3: base de 25 % = 2,5 A com 2,1 Ω, degrau para 75 % com Rstep = 1,06 Ω para +5 A; 3V3: base de 2,5 A com 1,33 Ω, Rstep 0,66 Ω para +5 A).
+- O REQ R-V-05 especifica degraus de 50 % do máximo medido a 1 A/µs em 3V3 e 5V3. Resistores de fio em carcaça de alumínio são indutivos; mantenha o laço do Rstep minúsculo, ou monte o Rstep com várias peças 2512 de filme metálico/fita metálica em paralelo (preço não conferido).
+- MOSFET (classe IRLZ44N / IRLB8721) com a fonte no pad GND de saída e o dreno, via Rstep, no pad do trilho, os dois nos capacitores de saída ou no header de teste de carga R-TP-04, terminais com menos de 3 cm.
+- Acionamento do portão: saída LEDC do ESP32 → TC4420/TC4427 alimentado em 12 V → 10 Ω → portão. Pulso de 5 ms ligado a cada 100 ms (ciclo de 5 %) mantém baixa a dissipação do Rstep. Um RC no portão torna a borda mais lenta, se for preciso casar com 1 A/µs (a TI AN-1733 faz o mesmo com um RC no portão).
+- Medição de corrente: filme metálico de 25-50 mΩ entre a fonte e o GND, tensão no CH2 (disparo na borda de subida dele).
 
-Reading (TI AN-1733 describes the waveform features; acceptance values are INFERENCE/REQ):
+Leitura (a TI AN-1733 descreve as feições da forma de onda; os valores de aceitação são DEDUÇÃO/REQ):
 
-1. On load increase: a narrow spike (ESL x di/dt), a step (ESR x ΔI), the discharge dip until the loop reacts, then recovery; on load release the mirror image (overshoot).
-2. Measure: peak undershoot, peak overshoot (on release), settling time back into the static window, number of rings. TI's figures show a near-critically-damped response (one clean ring) at about 49° phase margin and growing sine-like ringing as margin falls toward 5° (VERIFIED, AN-1733 section 5).
-3. Acceptance: the whole excursion stays in the REQ dynamic window (3V3 3.20-3.40 V; 5V3 5.10-5.40 V; 12V 12.0-13.0 V; 24V 23-25 V, R-V-05); return into the static window within 1 ms; at most 2 visible rings; no excursion near the OVP minimum; PG never drops (R-PG-02 widens the PG window by 5 %) (INFERENCE for the 1 ms and ring count).
-4. Repeat at both bus limits and with the R-RAMP-05 capacitive load added.
+1. No aumento de carga: um pico estreito (ESL x di/dt), um degrau (ESR x ΔI), o afundamento de descarga até a malha reagir, depois a recuperação; na retirada de carga, a imagem espelhada (sobressinal).
+2. Meça: afundamento de pico, sobressinal de pico (na retirada), tempo de acomodação de volta à janela estática, número de oscilações. As figuras da TI mostram uma resposta quase criticamente amortecida (uma oscilação limpa) com cerca de 49° de margem de fase, e oscilação senoidal crescente à medida que a margem cai para 5° (VERIFICADO, AN-1733 seção 5).
+3. Aceitação: toda a excursão fica na janela dinâmica do REQ (3V3 3,20-3,40 V; 5V3 5,10-5,40 V; 12V 12,0-13,0 V; 24V 23-25 V, R-V-05); volta à janela estática em até 1 ms; no máximo 2 oscilações visíveis; nenhuma excursão perto do mínimo da OVP; o PG nunca cai (o R-PG-02 alarga a janela do PG em 5 %) (DEDUÇÃO para o 1 ms e o número de oscilações).
+4. Repita nos dois limites do barramento e com a carga capacitiva do R-RAMP-05 acrescentada.
 
-### 4.6 Start-up into full load, into no load, into capacitance
+### 4.6 Partida com carga total, sem carga e com capacitância
 
-1. No load (0 A on all rails): 10 starts, scope as in 3.3: overshoot and monotonicity at light load are the classic failure (light-load overshoot is a documented mag-amp problem of the old supply, VERIFIED in report 14, ST AN1007).
-2. Full resistive load on all rails (resistor banks, not CC-mode electronic load): 10 starts; ramp still 2-20 ms and monotonic; no OCP trip during the charge of the output capacitors.
-3. Full load plus the R-RAMP-05 capacitors (4.7 mF on 3V3 and 5V3, 1 mF on 12V, 470 µF on 24V): 10 starts; same criteria (REQ R-RAMP-05).
-4. Pre-bias: charge 3V3 to about 1.5 V through 100 Ω from the bench supply, remove, and start the board within 1 s: the rail must not be pulled down (REQ R-RAMP-03). In practice R-RAMP-06 should block such a start until discharge; record which happens.
+1. Sem carga (0 A em todos os trilhos): 10 partidas, osciloscópio como em 3.3: sobressinal e monotonicidade com carga leve são a falha clássica (sobressinal com carga leve é um problema documentado do mag-amp da fonte antiga, VERIFICADO no relatório 14, ST AN1007).
+2. Carga resistiva total em todos os trilhos (bancos de resistores, não carga eletrônica em modo CC): 10 partidas; rampa ainda de 2-20 ms e monotônica; nenhum disparo de OCP durante a carga dos capacitores de saída.
+3. Carga total mais os capacitores do R-RAMP-05 (4,7 mF em 3V3 e 5V3, 1 mF em 12V, 470 µF em 24V): 10 partidas; mesmos critérios (REQ R-RAMP-05).
+4. Pré-polarização: carregue o 3V3 até cerca de 1,5 V por 100 Ω a partir da fonte de bancada, retire e dê partida na placa em até 1 s: o trilho não pode ser puxado para baixo (REQ R-RAMP-03). Na prática, o R-RAMP-06 deveria bloquear essa partida até a descarga; anote o que acontece.
 
-### 4.7 Start from the AC side
+### 4.7 Partida pelo lado CA
 
-Start the AC-DC unit with the smart plug (AC on) at full load and at no load, 5 times each: the bus ramp of the AC-DC unit plus the board's bus-valid delay must still give clean output ramps; all rails in window within 2 s of AC on (REQ R-RAMP-04).
+Dê partida na unidade CA-CC com a tomada inteligente (CA ligada) com carga total e sem carga, 5 vezes cada: a rampa do barramento da unidade CA-CC mais o atraso de barramento válido da placa ainda precisam dar rampas de saída limpas; todos os trilhos na janela em até 2 s depois de a CA ligar (REQ R-RAMP-04).
 
-### 4.8 50-100 repeated power cycles with logging
+### 4.8 50-100 ciclos repetidos de liga/desliga com registro
 
-Two automated series (INFERENCE):
+Duas séries automáticas (DEDUÇÃO):
 
-| Series | Switch | Load | On / off times | Count |
+| Série | Chave | Carga | Tempos ligado / desligado | Quantidade |
 |---|---|---|---|---|
-| DC-side | ESP32 relay in the bus positive (contacts ≥ 10 A at 30 VDC) | Scanner-like: measured scanner currents (OD-1) or 50 % ceiling, plus R-RAMP-05 capacitance | 15 s on / 15 s off | 100 |
-| AC-side | Smart plug on the AC-DC unit's mains lead (no mains wiring by the owner) | Same | 30 s on / 60 s off (AC-DC bulk capacitors must discharge; record the bus decay time first and set off-time ≥ 3 x that) | 50 |
-| No-load | DC-side relay | 0 A | 15 s / 15 s | 25 |
+| Lado CC | Relé do ESP32 no positivo do barramento (contatos ≥ 10 A em 30 VCC) | Parecida com o scanner: correntes medidas do scanner (OD-1) ou 50 % do teto, mais a capacitância do R-RAMP-05 | 15 s ligado / 15 s desligado | 100 |
+| Lado CA | Tomada inteligente no cabo de rede da unidade CA-CC (sem fiação de rede feita pelo dono) | Mesma | 30 s ligado / 60 s desligado (os capacitores de entrada da CA-CC precisam descarregar; anote primeiro o tempo de queda do barramento e ajuste o tempo desligado em ≥ 3 x esse valor) | 50 |
+| Sem carga | Relé do lado CC | 0 A | 15 s / 15 s | 25 |
 
-- Smart plug scheduling: many Tuya-type plugs offer timers or cycle schedules in the app; whether this model offers a repeating cycle was not checked (INFERENCE). If not, the ESP32 can only switch the DC side; do not build a mains relay box.
-- The ESP32 logs one CSV line per start (3.7); afterwards check every line against section 5: ramp time, setback, peak, order, PG delay, FAULT.
-- The ESP32 cannot see fast overshoot. Leave the scope armed in **Normal** trigger mode for the whole series with the trigger on 3V3 rising above 3.40 V (and on a second run 5V3 above 5.46 V, i.e. +3 %): any capture is an overshoot event (INFERENCE). A second armed run triggers on 3V3 falling below 3.20 V after start (dips).
-- Statistics: 0 failures in 100 starts bounds the failure rate below about 3 % with 95 % confidence (rule of three, the same reasoning report 14 applied to 30 starts).
+- Programação da tomada inteligente: muitas tomadas tipo Tuya oferecem temporizadores ou programações de ciclo no aplicativo; não foi conferido se este modelo oferece ciclo repetitivo (DEDUÇÃO). Se não oferecer, o ESP32 só consegue chavear o lado CC; não monte uma caixa de relé para a rede.
+- O ESP32 registra uma linha CSV por partida (3.7); depois, confira cada linha contra a seção 5: tempo de rampa, recuo, pico, ordem, atraso do PG, FAULT.
+- O ESP32 não vê sobressinal rápido. Deixe o osciloscópio armado em modo de disparo **Normal** durante toda a série, com o disparo no 3V3 subindo acima de 3,40 V (e, numa segunda rodada, no 5V3 acima de 5,46 V, isto é, +3 %): qualquer captura é um evento de sobressinal (DEDUÇÃO). Uma segunda rodada armada dispara no 3V3 caindo abaixo de 3,20 V depois da partida (afundamentos).
+- Estatística: 0 falhas em 100 partidas limita a taxa de falhas abaixo de cerca de 3 % com 95 % de confiança (regra de três, o mesmo raciocínio que o relatório 14 aplicou a 30 partidas).
 
-### 4.9 Brown-out and bus interruptions
+### 4.9 Subtensão e interrupções do barramento
 
-**DC-side, preferred (no mains involvement), with the bench supply as bus, full load (within the supply's 10 A) and then 10 % load (INFERENCE):**
+**Lado CC, preferido (sem envolver a rede), com a fonte de bancada como barramento, carga total (dentro dos 10 A da fonte) e depois carga de 10 % (DEDUÇÃO):**
 
-1. Slow ramp down: lower the bus from nominal to 0 at about 1 V/s. Expected (REQ R-ACL-02): PG deasserts first, then at least 1 ms later and before any rail leaves its window, all rails go off together and discharge; never more than 1 ms between "in window" and "below 10 %"; no chatter, no partial state at any bus voltage.
-2. Slow ramp up from 0 to nominal at about 1 V/s: no output until the bus has been valid for ≥ 200 ms, then one clean start (REQ R-ACL-03). Try also a very slow ramp (0.1 V/s) around the UVLO threshold.
-3. Hold at each voltage between UVLO-falling and UVLO-rising for 10 s: outputs either fully in window or fully off.
-4. Short interruptions with the ESP32 relay: bus off for 1, 5, 10, 20, 50 ms and 0.5 s at full load. Record whether rails stay in window (board hold-up from its bus capacitance) or go cleanly through a full off-discharge-restart cycle. A relay bounces; capture the bus too.
+1. Rampa lenta de descida: baixe o barramento do nominal até 0 a cerca de 1 V/s. Esperado (REQ R-ACL-02): o PG é desativado primeiro, depois, pelo menos 1 ms mais tarde e antes de qualquer trilho sair da janela, todos os trilhos desligam juntos e descarregam; nunca mais de 1 ms entre "dentro da janela" e "abaixo de 10 %"; sem oscilação, sem estado parcial em nenhuma tensão de barramento.
+2. Rampa lenta de subida de 0 até o nominal a cerca de 1 V/s: nenhuma saída até o barramento estar válido por ≥ 200 ms, depois uma partida limpa (REQ R-ACL-03). Tente também uma rampa muito lenta (0,1 V/s) em volta do limiar de UVLO.
+3. Pare em cada tensão entre o UVLO de descida e o UVLO de subida por 10 s: as saídas ficam ou totalmente na janela ou totalmente desligadas.
+4. Interrupções curtas com o relé do ESP32: barramento desligado por 1, 5, 10, 20, 50 ms e 0,5 s com carga total. Anote se os trilhos ficam na janela (sustentação da placa pela capacitância do barramento) ou passam limpos por um ciclo completo de desligar-descarregar-reiniciar. Relé tem repique; capture também o barramento.
 
-**AC-side, optional, variac.** A variac (autotransformer) does not isolate the output from mains; it only changes the voltage (INFERENCE; standard electrical knowledge). If used: variac feeding **only** the certified AC-DC unit through its normal mains lead; nothing on the scope touches the AC side; measure only the bus and the outputs; set 127 V, then lower slowly to 90 V (REQ R-MAINS-02 full performance from 100 VAC, stated derating at 90 VAC), then to the point where the AC-DC unit stops, then up again. Expected: the AC-DC unit either regulates the bus or stops; the board's UVLO converts a sagging bus into a clean shutdown (same criteria as above). If no variac is at hand, rely on the DC-side test plus the AC-DC unit's own datasheet.
+**Lado CA, opcional, variac.** Um variac (autotransformador) não isola a saída da rede; ele só muda a tensão (DEDUÇÃO; conhecimento elétrico padrão). Se usado: variac alimentando **só** a unidade CA-CC certificada pelo seu cabo de rede normal; nada do osciloscópio toca o lado CA; medir só o barramento e as saídas; ajustar 127 V, depois baixar devagar até 90 V (o REQ R-MAINS-02 pede desempenho total a partir de 100 VCA, com derating declarado em 90 VCA), depois até o ponto em que a unidade CA-CC para, depois subir de novo. Esperado: a unidade CA-CC ou regula o barramento ou para; o UVLO da placa transforma um barramento caindo num desligamento limpo (mesmos critérios de acima). Se não houver variac à mão, confie no teste do lado CC mais o datasheet da própria unidade CA-CC.
 
-**AC hold-up (REQ R-ACL-01, 16 ms at full load):** a smart plug cannot make a 16 ms dropout and the AC side is not probed. Accept the AC-DC unit's datasheet hold-up plus the DC-side interruption results. A rough check without touching mains: plug a small USB charger into the same switched socket and use its output collapse as the "AC lost" marker on one scope channel (INFERENCE; the charger's own hold-up adds an unknown few ms, so this only gives a lower bound).
+**Sustentação na falta de CA (REQ R-ACL-01, 16 ms com carga total):** uma tomada inteligente não consegue fazer uma interrupção de 16 ms, e o lado CA não é medido. Aceite a sustentação do datasheet da unidade CA-CC mais os resultados das interrupções do lado CC. Uma conferência grosseira sem tocar na rede: ligue um carregador USB pequeno na mesma tomada chaveada e use o colapso da saída dele como marcador de "CA perdida" num canal do osciloscópio (DEDUÇÃO; a sustentação do próprio carregador acrescenta alguns ms desconhecidos, então isso só dá um limite inferior).
 
-### 4.10 Short-circuit test per rail
+### 4.10 Teste de curto-circuito por trilho
 
-Order: bench supply as bus with limit 3 A first, then the AC-DC unit. One rail at a time, others at 10 % load (INFERENCE):
+Ordem: primeiro a fonte de bancada como barramento com limite de 3 A, depois a unidade CA-CC. Um trilho por vez, os outros com carga de 10 % (DEDUÇÃO):
 
-1. Short at the output header through 2.5 mm² wire and a switch rated for the DC current (or a heavy MOSFET), never by touching wires by hand.
-2. Short applied while running: 1 s, 10 s, 60 s. Expected (REQ R-PROT-04): current limited to 120-140 % of the ceiling; sustained overcurrent (> 200 ms) shuts all rails off; up to 3 automatic retries at ≥ 1 s with full discharge, then latch; FAULT LED; PG low.
-3. Start into short: short applied, then bus on: same behaviour, no fuse blown (input fuse must not be the first line of defence for an output short).
-4. After removing the short and clearing the latch: clean monotonic restart, no overshoot above the static window.
-5. Measure peak short-circuit current on a sense resistor or DC clamp; touch-check (thermocouple) the converter's switch and inductor right after the 60 s short.
-6. Crowbar path (REQ R-PROT-03) is proven by 3.4 Method 2; do not try to provoke a real shorted high-side switch.
+1. Curto no header de saída por fio de 2,5 mm² e uma chave especificada para a corrente CC (ou um MOSFET robusto), nunca encostando fios com a mão.
+2. Curto aplicado com a placa funcionando: 1 s, 10 s, 60 s. Esperado (REQ R-PROT-04): corrente limitada a 120-140 % do teto; sobrecorrente sustentada (> 200 ms) desliga todos os trilhos; até 3 novas tentativas automáticas com intervalo ≥ 1 s e descarga completa, depois trava; LED FAULT; PG baixo.
+3. Partida em curto: curto aplicado, depois barramento ligado: mesmo comportamento, nenhum fusível queimado (o fusível de entrada não pode ser a primeira linha de defesa para um curto na saída).
+4. Depois de retirar o curto e liberar a trava: reinício limpo e monotônico, sem sobressinal acima da janela estática.
+5. Meça a corrente de pico de curto num resistor de medição ou com alicate CC; confira a temperatura (termopar) da chave e do indutor do conversor logo após o curto de 60 s.
+6. O caminho do crowbar (REQ R-PROT-03) é provado pelo Método 2 do 3.4; não tente provocar uma chave do lado alto realmente em curto.
 
-## 5. Step 4 - Pass/fail criteria
+## 5. Etapa 4 - Critérios de aprovação/reprovação
 
-Two levels: **SCANNER LIMIT** = derived from the scanner's documented requirements (manual Contex section 3.3 and load datasheets); violating it means the board must never be connected. **DESIGN TARGET** = REQ value from `01-requirements.md`; violating it means the board is out of its own specification (decide fix or waiver in writing before scanner tests). All measured at the PCB output header unless stated.
+Dois níveis: **LIMITE DO SCANNER** = derivado dos requisitos documentados do scanner (manual Contex seção 3.3 e datasheets das cargas); violá-lo significa que a placa nunca pode ser ligada. **ALVO DE PROJETO** = valor do REQ em `01-requirements.md`; violá-lo significa que a placa está fora da sua própria especificação (decidir por escrito entre correção ou dispensa antes dos testes no scanner). Tudo medido no header de saída da PCB, salvo indicação.
 
-| # | Quantity | SCANNER LIMIT (hard fail) | Basis | DESIGN TARGET | Basis |
+| # | Grandeza | LIMITE DO SCANNER (reprovação absoluta) | Base | ALVO DE PROJETO | Base |
 |---|---|---|---|---|---|
-| 1 | 3V3 static, all loads 0-100 %, bus range, cold and hot | 3.20-3.40 V (3.3 V ±0.1) | Manual 3.3.2, VERIFIED in report 04 | 3.26-3.34 V | REQ R-V-01 |
-| 2 | 5V3 static | 5.20-5.30 V (5.3 V +0/-0.1); at the camera board ≥ 5.1 V | Manual 3.3.2/3.3.3, VERIFIED in report 04 | 5.22-5.30 V | REQ R-V-02 |
-| 3 | 12V static | 12.0-13.0 V (+1/-0; manual figure also prints ±0.5) | Manual 3.3.2, VERIFIED in report 04 | 12.20-12.60 V | REQ R-V-03 |
-| 4 | 24V static | 23.0-25.0 V (±1) | Manual 3.3.2, VERIFIED in report 04 | 23.5-24.5 V | REQ R-V-04 |
-| 5 | Ripple + noise, Mean Well method, 3V3 and 5V3 | ≤ 100 mVp-p (old PPQ spec); ≤ 50 mVp-p is the ATX level the board is known to run on | VERIFIED in report 08 | ≤ 30 mVp-p | REQ R-RIP-01 |
-| 6 | Ripple + noise, 12V | ≤ 150 mVp-p (PPQ); ≤ 120 mVp-p ATX | VERIFIED in report 08 | ≤ 50 mVp-p | REQ R-RIP-01 |
-| 7 | Ripple + noise, 24V | ≤ 150 mVp-p (PPQ) | VERIFIED in report 08 | ≤ 100 mVp-p | REQ R-RIP-01 |
-| 8 | 100/120 Hz component on 3V3, 5V3 | none visible above the switching ripple limit | INFERENCE | ≤ 10 mVp-p | REQ R-RIP-02 |
-| 9 | Ramp shape, 3V3 and 5V3 (and the APEX 1.8 V core it feeds) | Monotonic; no setback > 50 mV between 10 % and 90 % | FPGA datasheets "monotonic", VERIFIED in report 08; 50 mV is INFERENCE | Same, all four rails | REQ R-RAMP-01 |
-| 10 | Ramp time | Every logic rail at its minimum operating level ≤ 100 ms after it starts rising | FPGA datasheets, VERIFIED in report 08 | 10-90 % in 2-20 ms; all rails in window ≤ 1 s from bus valid, ≤ 2 s from AC on | REQ R-RAMP-01, R-RAMP-04 |
-| 11 | Turn-on overshoot | Below the OVP minimum trip of that rail, and 3V3 ≤ 3.60 V (FPGA VCCIO recommended max), 5V3 ≤ 5.5 V (386EX max) | VERIFIED in report 08; combination INFERENCE | ≤ 3 % on 3V3/5V3, ≤ 5 % on 12V/24V, 0 A to ceiling, with R-RAMP-05 capacitance | REQ R-RAMP-02 |
-| 12 | Order during ramp | No rail order that the ATX reference did not show; 5V3 and 12V not below 3V3 by more than 0.2 V | ATX behaviour accepted by the board, VERIFIED in report 08 (ATX guide) and measured n=1 (findings) | REQ R-SEQ-01 timing (all three within 20 ms; 24V after 3V3/5V3 in window) | REQ R-SEQ-01 |
-| 13 | Power-down | No partial state; 3V3 never > 5V3 + 0.3 V | INFERENCE (back-powering, report 07) | Same plus active discharge | REQ R-SEQ-03 |
-| 14 | PG | Never high while any rail is outside its window | INFERENCE | Delay 200 ms (100-500 ms option) after last rail in window; deassert ≤ 50 µs on a 5 %-wider window violation | REQ R-PG-01, R-PG-02 |
-| 15 | OVP trip point | 3V3 ≤ 4.0 V (absolute max of FLEX/APEX VCCIO 4.6 V, with margin); 5V3 ≤ 6.3 V (386EX absolute max 6.5 V, with margin); 12V/24V below the load limits once known | Limits VERIFIED in report 08; margins INFERENCE | 3.70-3.90 / 5.85-6.10 / 13.8-14.4 / 27.0-28.0 V; common shutdown, latch, LED | REQ R-PROT-01, R-PROT-02 |
-| 16 | OVP versus normal operation | No trip in any test of section 4 (starts, steps, cycles, brown-out) | INFERENCE | Same | REQ R-PROT-02 |
-| 17 | Load-step excursion | 3V3 stays 3.00-3.60 V; 5V3 stays ≥ 4.9 V (above the worst-case L-class supervisor threshold 4.75 V plus ripple) | VERIFIED in report 08 (VCCIO window; supervisor 4.50-4.75 V); margin INFERENCE | 3V3 3.20-3.40, 5V3 5.10-5.40, 12V 12.0-13.0, 24V 23-25 V; back in static window ≤ 1 ms, ≤ 2 rings | REQ R-V-05; settle/rings INFERENCE |
-| 18 | Repeated starts | 100/100 clean starts DC-side, 50/50 AC-side, 25/25 no-load; zero overshoot triggers; zero OVP/OCP trips | INFERENCE (rule of three, report 14) | Same | REQ §17 |
-| 19 | Brown-out | Rails never between "in window" and "below 10 %" for more than 1 ms; no chatter; restart only after bus valid ≥ 200 ms | INFERENCE (no watchdog: a half-dead CPU rail hangs the board, report 08 / findings) | Same | REQ R-ACL-02, R-ACL-03 |
-| 20 | Short circuit | No damage; other rails do not exceed their windows; no fuse blown | INFERENCE | Limit 120-140 % ceiling; > 200 ms → all off; 3 retries ≥ 1 s, then latch | REQ R-PROT-04 |
-| 21 | Thermal (extrapolated to 50 °C ambient) | Every part inside its rating | INFERENCE | ≥ 15 °C margin; copper rise ≤ 20 °C; header rise ≤ 30 °C | REQ R-TH-01, §16; Molex criterion VERIFIED in report 07 |
-| 22 | Efficiency | Loss consistent with thermal result | INFERENCE | ≥ 85 % at 50-100 % (proposal) | INFERENCE |
-| 23 | Monitor header | Taps within ±1 % of rail / factor; no supply pin present | REQ R-MON-01 | Same | REQ R-MON-02 |
+| 1 | 3V3 estático, todas as cargas de 0-100 %, faixa do barramento, frio e quente | 3,20-3,40 V (3,3 V ±0,1) | Manual 3.3.2, VERIFICADO no relatório 04 | 3,26-3,34 V | REQ R-V-01 |
+| 2 | 5V3 estático | 5,20-5,30 V (5,3 V +0/-0,1); na placa da câmera ≥ 5,1 V | Manual 3.3.2/3.3.3, VERIFICADO no relatório 04 | 5,22-5,30 V | REQ R-V-02 |
+| 3 | 12V estático | 12,0-13,0 V (+1/-0; a figura do manual também imprime ±0,5) | Manual 3.3.2, VERIFICADO no relatório 04 | 12,20-12,60 V | REQ R-V-03 |
+| 4 | 24V estático | 23,0-25,0 V (±1) | Manual 3.3.2, VERIFICADO no relatório 04 | 23,5-24,5 V | REQ R-V-04 |
+| 5 | Ripple + ruído, método Mean Well, 3V3 e 5V3 | ≤ 100 mVp-p (especificação da PPQ antiga); ≤ 50 mVp-p é o nível ATX com que se sabe que a placa funciona | VERIFICADO no relatório 08 | ≤ 30 mVp-p | REQ R-RIP-01 |
+| 6 | Ripple + ruído, 12V | ≤ 150 mVp-p (PPQ); ≤ 120 mVp-p ATX | VERIFICADO no relatório 08 | ≤ 50 mVp-p | REQ R-RIP-01 |
+| 7 | Ripple + ruído, 24V | ≤ 150 mVp-p (PPQ) | VERIFICADO no relatório 08 | ≤ 100 mVp-p | REQ R-RIP-01 |
+| 8 | Componente de 100/120 Hz em 3V3, 5V3 | nada visível acima do limite de ripple de chaveamento | DEDUÇÃO | ≤ 10 mVp-p | REQ R-RIP-02 |
+| 9 | Forma da rampa, 3V3 e 5V3 (e o núcleo de 1,8 V do APEX que eles alimentam) | Monotônica; nenhum recuo > 50 mV entre 10 % e 90 % | Datasheets dos FPGAs "monotonic", VERIFICADO no relatório 08; 50 mV é DEDUÇÃO | Igual, nos quatro trilhos | REQ R-RAMP-01 |
+| 10 | Tempo de rampa | Todo trilho lógico no seu nível mínimo de operação ≤ 100 ms depois de começar a subir | Datasheets dos FPGAs, VERIFICADO no relatório 08 | 10-90 % em 2-20 ms; todos os trilhos na janela ≤ 1 s após barramento válido, ≤ 2 s após CA ligada | REQ R-RAMP-01, R-RAMP-04 |
+| 11 | Sobressinal na partida | Abaixo do disparo mínimo da OVP daquele trilho, e 3V3 ≤ 3,60 V (máximo recomendado do VCCIO do FPGA), 5V3 ≤ 5,5 V (máximo do 386EX) | VERIFICADO no relatório 08; combinação DEDUÇÃO | ≤ 3 % em 3V3/5V3, ≤ 5 % em 12V/24V, de 0 A ao teto, com a capacitância do R-RAMP-05 | REQ R-RAMP-02 |
+| 12 | Ordem durante a rampa | Nenhuma ordem de trilhos que a referência ATX não tenha mostrado; 5V3 e 12V não abaixo de 3V3 por mais de 0,2 V | Comportamento ATX aceito pela placa, VERIFICADO no relatório 08 (guia ATX) e medido n=1 (achados) | Tempos do REQ R-SEQ-01 (os três em até 20 ms; 24V depois de 3V3/5V3 na janela) | REQ R-SEQ-01 |
+| 13 | Desligamento | Nenhum estado parcial; 3V3 nunca > 5V3 + 0,3 V | DEDUÇÃO (alimentação reversa, relatório 07) | Igual, mais descarga ativa | REQ R-SEQ-03 |
+| 14 | PG | Nunca alto enquanto algum trilho estiver fora da janela | DEDUÇÃO | Atraso de 200 ms (opção de 100-500 ms) depois do último trilho na janela; desativação ≤ 50 µs numa violação de janela 5 % mais larga | REQ R-PG-01, R-PG-02 |
+| 15 | Ponto de disparo da OVP | 3V3 ≤ 4,0 V (máximo absoluto do VCCIO do FLEX/APEX 4,6 V, com margem); 5V3 ≤ 6,3 V (máximo absoluto do 386EX 6,5 V, com margem); 12V/24V abaixo dos limites das cargas, quando conhecidos | Limites VERIFICADOS no relatório 08; margens DEDUÇÃO | 3,70-3,90 / 5,85-6,10 / 13,8-14,4 / 27,0-28,0 V; desligamento comum, trava, LED | REQ R-PROT-01, R-PROT-02 |
+| 16 | OVP frente à operação normal | Nenhum disparo em nenhum teste da seção 4 (partidas, degraus, ciclos, subtensão) | DEDUÇÃO | Igual | REQ R-PROT-02 |
+| 17 | Excursão no degrau de carga | 3V3 fica entre 3,00-3,60 V; 5V3 fica ≥ 4,9 V (acima do limiar do supervisor classe L no pior caso, 4,75 V, mais ripple) | VERIFICADO no relatório 08 (janela do VCCIO; supervisor 4,50-4,75 V); margem DEDUÇÃO | 3V3 3,20-3,40, 5V3 5,10-5,40, 12V 12,0-13,0, 24V 23-25 V; de volta à janela estática ≤ 1 ms, ≤ 2 oscilações | REQ R-V-05; acomodação/oscilações DEDUÇÃO |
+| 18 | Partidas repetidas | 100/100 partidas limpas do lado CC, 50/50 do lado CA, 25/25 sem carga; zero disparos de sobressinal; zero disparos de OVP/OCP | DEDUÇÃO (regra de três, relatório 14) | Igual | REQ §17 |
+| 19 | Subtensão | Trilhos nunca entre "dentro da janela" e "abaixo de 10 %" por mais de 1 ms; sem oscilação; reinício só após barramento válido ≥ 200 ms | DEDUÇÃO (sem watchdog: um trilho de CPU meio morto trava a placa, relatório 08 / achados) | Igual | REQ R-ACL-02, R-ACL-03 |
+| 20 | Curto-circuito | Nenhum dano; os outros trilhos não saem das janelas; nenhum fusível queimado | DEDUÇÃO | Limite de 120-140 % do teto; > 200 ms → tudo desligado; 3 novas tentativas ≥ 1 s, depois trava | REQ R-PROT-04 |
+| 21 | Térmica (extrapolada para 50 °C ambiente) | Toda peça dentro da especificação | DEDUÇÃO | ≥ 15 °C de margem; elevação do cobre ≤ 20 °C; elevação do header ≤ 30 °C | REQ R-TH-01, §16; critério Molex VERIFICADO no relatório 07 |
+| 22 | Eficiência | Perda coerente com o resultado térmico | DEDUÇÃO | ≥ 85 % com 50-100 % (proposta) | DEDUÇÃO |
+| 23 | Header de monitoração | Derivações dentro de ±1 % de trilho / fator; nenhum pino de alimentação presente | REQ R-MON-01 | Igual | REQ R-MON-02 |
 
-A board that meets all SCANNER LIMIT rows but misses a DESIGN TARGET row may go to section 6 only with a written waiver naming the row and the reason (INFERENCE).
+Uma placa que atende a todas as linhas de LIMITE DO SCANNER, mas falha numa linha de ALVO DE PROJETO, só pode ir para a seção 6 com uma dispensa por escrito que cite a linha e o motivo (DEDUÇÃO).
 
-## 6. Step 5 - First connection to the scanner (staged)
+## 6. Etapa 5 - Primeira ligação ao scanner (em degraus)
 
-Pre-conditions: Step 1-4 complete and passed on this board; the harness pinout (REQ OD-2) measured and written down; ATX reference captures of the scanner exist (REQ OD-8), so there is something to compare with; scanner currents (OD-1) measured if possible.
+Pré-condições: Etapas 1-4 completas e aprovadas nesta placa; a pinagem do chicote (REQ OD-2) medida e anotada; existem capturas de referência do scanner com a ATX (REQ OD-8), para haver com o que comparar; correntes do scanner (OD-1) medidas, se possível.
 
-Never hot-plug J18 or any scanner connector: tin contacts must not make or break current, the mating order is random, and the edge rings (VERIFIED in report 07, Tin Commandments and TI SLUAAL8). Every connect/disconnect with the bus off and rails discharged (rail LEDs off, meter < 0.3 V).
+Nunca conecte ou desconecte o J18, nem nenhum conector do scanner, com energia: contatos de estanho não podem fazer ou interromper corrente, a ordem de encaixe é aleatória, e a borda oscila (VERIFICADO no relatório 07, Tin Commandments e TI SLUAAL8). Toda conexão/desconexão com o barramento desligado e os trilhos descarregados (LEDs dos trilhos apagados, multímetro < 0,3 V).
 
-### 6.1 Stage S0 - harness, everything unpowered
+### 6.1 Degrau S0 - chicote, tudo desenergizado
 
-1. Original harness (PSU-end VHR housings to J18 plug, LMx J10 plug, interface lead) on the bench or in place but **unplugged at both ends**.
-2. Continuity pin by pin from each VHR position to each far-end position; fill the harness table (section 8.3). Confirm the physical pin functions; the datasheet and manual number the VH headers from opposite ends (VERIFIED in report 01/04; REQ C-8).
-3. Insulation: each rail wire to every other wire and to chassis: open.
-4. Compare with the new board's silkscreen rail names (R-CON-02). Any mismatch: stop.
+1. Chicote original (carcaças VHR da ponta da fonte até o plugue do J18, o plugue do J10 da LMx e o cabo da interface) na bancada ou no lugar, mas **desconectado nas duas pontas**.
+2. Continuidade pino a pino de cada posição VHR até cada posição da outra ponta; preencha a tabela do chicote (seção 8.3). Confirme as funções físicas dos pinos; o datasheet e o manual numeram os headers VH a partir de pontas opostas (VERIFICADO no relatório 01/04; REQ C-8).
+3. Isolação: cada fio de trilho contra todos os outros fios e contra o chassi: aberto.
+4. Compare com os nomes de trilho na serigrafia da placa nova (R-CON-02). Qualquer divergência: parar.
 
-### 6.2 Stage S1 - harness live on the new board, scanner ends free
+### 6.2 Degrau S1 - chicote energizado na placa nova, pontas do scanner livres
 
-1. Plug the harness into the new board only. Far ends hang free, insulated (no two housings touching).
-2. Add a small load at each far end where practical (e.g. a 10 Ω 5 W from a 5V3 position to a GND position of the J18 plug) so a high-resistance crimp shows as a drop (INFERENCE).
-3. Bus on (bench supply, limit 2 A). Back-probe each far-end position with the meter, black lead on a GND position **of the same housing**: the right voltage at the right pin, GND positions at 0 V, empty positions at 0 V. Record.
-4. Bus off; rails discharged.
+1. Conecte o chicote só na placa nova. As pontas distantes ficam soltas, isoladas (nenhuma carcaça encostando em outra).
+2. Acrescente uma pequena carga em cada ponta distante, onde for prático (ex.: um 10 Ω 5 W de uma posição 5V3 a uma posição GND do plugue do J18), para que uma crimpagem de alta resistência apareça como queda (DEDUÇÃO).
+3. Barramento ligado (fonte de bancada, limite de 2 A). Meça por trás cada posição da ponta distante com o multímetro, ponta preta numa posição GND **da mesma carcaça**: a tensão certa no pino certo, posições GND em 0 V, posições vazias em 0 V. Anote.
+4. Barramento desligado; trilhos descarregados.
 
-### 6.3 Stage S2 - scanner-side input resistances (unpowered)
+### 6.3 Degrau S2 - resistências de entrada do lado do scanner (desenergizado)
 
-As in the bench checklist block 2: resistance of each rail to GND at J18 (+5, +3, 5V_CAM, 12V_CAM side), at LMx J10 and at the interface lead connector, with the scanner unplugged from any supply. Record and compare with earlier readings. A rail that reads near 0 Ω on the scanner side: stop and investigate the scanner, not the supply.
+Como no bloco 2 do checklist de bancada: resistência de cada trilho ao GND no J18 (lado +5, +3, 5V_CAM, 12V_CAM), no J10 da LMx e no conector do cabo da interface, com o scanner desconectado de qualquer fonte. Anote e compare com leituras anteriores. Um trilho que lê perto de 0 Ω do lado do scanner: parar e investigar o scanner, não a fonte.
 
-### 6.4 Stage S3 - interface board alone, out of the scanner
+### 6.4 Degrau S3 - placa de interface sozinha, fora do scanner
 
-Rationale (INFERENCE): the interface board is the only scanner load with an available spare (a refurbished Q1278-60015 was listed at US$ 158.50, VERIFIED in report 04, https://wideimagesolutions.com/products/interface-board-for-the-hp-designjet-815mfp-5500mfp-4200-series-q1278-60015-refurbished), and it has its own supply lead (findings: 3.3 V from the PSU via J2). It must be **removed from J21** for this stage: powering it while it is plugged into an unpowered main board would drive signals into an unpowered board, which can turn on protection structures and push current through other pins (VERIFIED in report 07, ADI "powering ICs on and off").
+Justificativa (DEDUÇÃO): a placa de interface é a única carga do scanner com peça de reposição disponível (uma Q1278-60015 recondicionada estava anunciada a US$ 158,50, VERIFICADO no relatório 04, https://wideimagesolutions.com/products/interface-board-for-the-hp-designjet-815mfp-5500mfp-4200-series-q1278-60015-refurbished), e ela tem seu próprio cabo de alimentação (achados: 3,3 V da fonte via J2). Ela precisa ser **retirada do J21** neste degrau: energizá-la enquanto está encaixada numa placa principal desenergizada levaria sinais para uma placa sem energia, o que pode ligar estruturas de proteção e empurrar corrente por outros pinos (VERIFICADO no relatório 07, ADI "powering ICs on and off").
 
-1. Bus off. ESD precautions. Remove the interface board from J21, place it on an insulating surface, connect only its supply lead from the new board's harness.
-2. Bus on from the bench supply with the current limit at about 1 A (INFERENCE; the board's real current is unknown).
-3. Watch: +3.3V_D1 (3.3 V ±0.1) and R34 top (+5.3 V +0/-0.2) per manual 3.8/3.9 (VERIFIED in report 04); bus current; LED D4; no heat (finger-safe test after 1 min, then thermocouple).
-4. Abort if: any value outside those windows, current limit reached, smell or a part above 60 °C (INFERENCE).
-5. Bus off; refit the interface board on J21 only for Stage S5 (Stage S4 runs without it).
+1. Barramento desligado. Precauções contra ESD. Retire a placa de interface do J21, coloque-a numa superfície isolante, ligue só o cabo de alimentação dela vindo do chicote da placa nova.
+2. Barramento ligado a partir da fonte de bancada, com limite de corrente de cerca de 1 A (DEDUÇÃO; a corrente real da placa é desconhecida).
+3. Observe: +3.3V_D1 (3,3 V ±0,1) e R34 em cima (+5,3 V +0/-0,2) conforme o manual 3.8/3.9 (VERIFICADO no relatório 04); corrente do barramento; LED D4; nenhum aquecimento (teste com o dedo, seguro, após 1 min, depois termopar).
+4. Abortar se: algum valor fora dessas janelas, limite de corrente atingido, cheiro, ou uma peça acima de 60 °C (DEDUÇÃO).
+5. Barramento desligado; recoloque a placa de interface no J21 só para o Degrau S5 (o Degrau S4 roda sem ela).
 
-If removing the interface board is judged too risky for its connector, skip S3 and go to S4 (REQ notes the 4-wire lead pinout is still UNKNOWN).
+Se retirar a placa de interface for considerado arriscado demais para o conector dela, pule o S3 e vá para o S4 (o REQ registra que a pinagem do cabo de 4 fios ainda é DESCONHECIDA).
 
-### 6.5 Stage S4 - scanner without the interface board
+### 6.5 Degrau S4 - scanner sem a placa de interface
 
-Rationale: with the interface board out, the panel is known to show Ready 4x (MEASURED, findings), so there is a known expected state. The main board, cameras and lamp/motor board are powered together: they are wired to each other by signal cables, so splitting them would back-power whichever is left unpowered (INFERENCE from the same ADI source). Do not disturb camera cables or switches (bench checklist rules).
+Justificativa: com a placa de interface fora, sabe-se que o painel mostra Ready 4x (MEDIDO, achados), então há um estado esperado conhecido. A placa principal, as câmeras e a placa de lâmpada/motor são energizadas juntas: elas estão ligadas entre si por cabos de sinal, então separá-las alimentaria pelo caminho reverso a que ficasse sem energia (DEDUÇÃO a partir da mesma fonte da ADI). Não mexa nos cabos nem nas chaves das câmeras (regras do checklist de bancada).
 
-Set-up:
-- Bus from the bench supply (300 W class), current limit at the expected scanner bus current + 50 % (from OD-1 if known; otherwise 5 A at 24 V or 10 A at 12 V, INFERENCE).
-- Scope at the scanner side: CH1 5V_CAM, CH2 +3, CH3 +5, CH4 CPU RESET (pin 110, active high, measured on a via or passive part, never on the pin itself; bench checklist). Single shot on 5V_CAM rising.
-- ESP32 on the new board's monitor header; if the console point (J12 candidate, 115200 8N1) is known, its listening input on GPIO16 to log boot messages (sketch feature; console location per findings/updates).
-- Meter ready for SUC test points: 5V_CAM (5.3 V +0/-0.2), +3 (3.3 V ±0.1), +5 (5.1 V +0.1/-0.2), 12V_CAM, APEX_SUP (1.8 V ±0.1) (VERIFIED in report 04 / findings).
+Configuração:
+- Barramento a partir da fonte de bancada (classe 300 W), limite de corrente na corrente de barramento esperada do scanner + 50 % (pelo OD-1, se conhecido; caso contrário, 5 A em 24 V ou 10 A em 12 V, DEDUÇÃO).
+- Osciloscópio do lado do scanner: CH1 5V_CAM, CH2 +3, CH3 +5, CH4 CPU RESET (pino 110, ativo em alto, medido numa via ou peça passiva, nunca no próprio pino; checklist de bancada). Disparo único no 5V_CAM subindo.
+- ESP32 no header de monitoração da placa nova; se o ponto de console (candidato J12, 115200 8N1) for conhecido, a entrada de escuta dele no GPIO16 para registrar as mensagens de boot (recurso do sketch; localização do console conforme achados/atualizações).
+- Multímetro pronto para os pontos de teste da SUC: 5V_CAM (5,3 V +0/-0,2), +3 (3,3 V ±0,1), +5 (5,1 V +0,1/-0,2), 12V_CAM, APEX_SUP (1,8 V ±0,1) (VERIFICADO no relatório 04 / achados).
 
-Run:
-1. Bus on. Watch the bench supply current during the first second, the scope capture, the panel, the console.
-2. Within 10 s: read all SUC test points and the camera board point (C46/C918 ≥ 5.1 V) (VERIFIED in report 04).
-3. Leave on 5 minutes; check temperatures of the new board and of the J18/J10 housings (thermocouple).
-4. Bus off; 2 minutes; repeat 5 times. Compare each capture with the ATX reference captures (OD-8).
+Execução:
+1. Barramento ligado. Observe a corrente da fonte de bancada durante o primeiro segundo, a captura do osciloscópio, o painel, o console.
+2. Em até 10 s: leia todos os pontos de teste da SUC e o ponto da placa da câmera (C46/C918 ≥ 5,1 V) (VERIFICADO no relatório 04).
+3. Deixe ligado 5 minutos; confira as temperaturas da placa nova e das carcaças do J18/J10 (termopar).
+4. Barramento desligado; 2 minutos; repita 5 vezes. Compare cada captura com as capturas de referência da ATX (OD-8).
 
-### 6.6 Stage S5 - complete scanner
+### 6.6 Degrau S5 - scanner completo
 
-1. Bus off; refit the interface board; reconnect.
-2. Bench supply as bus for 5 starts, then the certified AC-DC unit for the rest.
-3. Expected state: the scanner's current baseline (Ready or Wait 2x camera-class code, see findings); the power supply is not expected to fix the camera or FireWire faults by itself (REQ §17 item 4).
-4. Cold-start series: at least 30 starts with the unit off ≥ 10 minutes between starts (REQ §17 item 2), scope on 5V_CAM, +3, +5, RESET each time; pass = 30 of 30.
-5. Then idle 1 h and one scan (if the scanner allows), reading rails at SUC and at the camera board during the scan.
+1. Barramento desligado; recoloque a placa de interface; reconecte.
+2. Fonte de bancada como barramento por 5 partidas, depois a unidade CA-CC certificada para o restante.
+3. Estado esperado: a linha de base atual do scanner (Ready ou Wait 2x, código da classe câmera, ver achados); não se espera que a fonte corrija sozinha os defeitos de câmera ou de FireWire (REQ §17 item 4).
+4. Série de partidas a frio: pelo menos 30 partidas, com a unidade desligada ≥ 10 minutos entre partidas (REQ §17 item 2), osciloscópio em 5V_CAM, +3, +5, RESET em cada uma; aprovação = 30 de 30.
+5. Depois, 1 h em repouso e um scan (se o scanner permitir), lendo os trilhos na SUC e na placa da câmera durante o scan.
 
-### 6.7 Abort criteria (any stage, act immediately: bus off by its switch, never by pulling J18)
+### 6.7 Critérios de aborto (qualquer degrau, agir na hora: barramento desligado pela chave dele, nunca puxando o J18)
 
-| Observation | Action |
+| Observação | Ação |
 |---|---|
-| Bench supply in current limit, or bus current > expected + 50 % | Off; back to S2 and section 4.10 |
-| Any rail at SUC outside its manual window for more than the ramp | Off; compare with S1 readings (harness drop?) |
-| Any rail ramp non-monotonic or with an order different from the ATX reference | Off; analyse capture before another start |
-| RESET released before +5 and +3 are in window, or more than one RESET edge | Off; this is the original fault class; analyse |
-| New board FAULT LED, OVP or OCP event | Off; do not clear and retry before the cause is known |
-| Panel code never seen before (e.g. Ready 1x = SUC error) or console stopping at a step earlier than the ATX baseline | Off; compare console logs |
-| Smell, smoke, crackle, any part > 60 °C on the scanner side, connector housing > 30 °C above ambient | Off; inspect |
-| PG of the new board low while the scanner runs | Off; rails were out of window |
+| Fonte de bancada em limite de corrente, ou corrente do barramento > esperado + 50 % | Desligar; voltar ao S2 e à seção 4.10 |
+| Algum trilho na SUC fora da janela do manual por mais tempo que a rampa | Desligar; comparar com as leituras do S1 (queda no chicote?) |
+| Alguma rampa de trilho não monotônica ou com ordem diferente da referência ATX | Desligar; analisar a captura antes de outra partida |
+| RESET liberado antes de +5 e +3 estarem na janela, ou mais de uma borda de RESET | Desligar; esta é a classe do defeito original; analisar |
+| LED FAULT da placa nova, evento de OVP ou de OCP | Desligar; não liberar e tentar de novo antes de conhecer a causa |
+| Código de painel nunca visto antes (ex.: Ready 1x = erro da SUC) ou console parando num passo anterior ao da linha de base ATX | Desligar; comparar os registros do console |
+| Cheiro, fumaça, estalo, alguma peça > 60 °C do lado do scanner, carcaça de conector > 30 °C acima do ambiente | Desligar; inspecionar |
+| PG da placa nova baixo enquanto o scanner funciona | Desligar; os trilhos estavam fora da janela |
 
-## 7. Safety
+## 7. Segurança
 
-1. **Mains only inside the certified unit.** The AC-DC unit is wired exactly per its installation manual, with its PE/FG terminal to the scanner chassis (REQ R-SAFE-02, R-SAFE-04), mains lead strain-relieved, covers fitted. The custom board is SELV only (REQ R-SAFE-01). On LME-based models the mains path to the supply passes through the lamp board's J1 (REQ R-CON-06): treat that area as live.
-2. **Never probe the AC side.** No probe, meter lead or clip on the AC-DC unit's input, its primary heatsinks, or the lamp board's mains/±200 V area. No plan step needs it (REQ R-SAFE-03).
-3. **Enclosure and discharge.** Open-frame AC-DC units keep their bulk capacitor charged after unplugging; wait at least 5 minutes before handling it (bench checklist rule), and handle only from the DC side.
-4. **Variac is not isolation.** An autotransformer shares one winding between input and output, so its output stays referenced to mains (INFERENCE, standard knowledge). Use it only to feed the certified unit, never to "isolate" anything for probing.
-5. **Never float the scope.** Floating a ground-referenced oscilloscope by cutting its earth or through an isolation transformer puts its chassis at the probed voltage; Tektronix calls it unsafe and says it should never be done (VERIFIED, https://download.tek.com/document/3AW_19134_2_MR_Letter.pdf). All measurements in this plan are on SELV nodes referenced to the board GND, so the scope stays earthed.
-6. **Ground loops.** Two separate ground paths joined at two points form a loop that picks up varying magnetic fields (VERIFIED, same Tektronix note). In practice (INFERENCE): all probe grounds on the same GND node (the output capacitor negative or the R-TP-01 GND points); never clip a probe ground to a node other than GND (with an earthed scope that shorts the node to earth through the scope); bench supply outputs are usually floating, but check whether the AC-DC unit's DC minus is tied to earth (REQ R-SAFE-05 says the board must not tie GND to chassis; the scanner may); laptop on battery during ripple work; the ESP32's USB is another earth path.
-7. **Battery-powered or isolated-channel scopes** may measure floating nodes within their rated category, but even then never on this plan's mains side (INFERENCE).
-8. **Heat and current.** Resistor plates reach temperatures that burn; keep them on a metal tray away from cables and paper; never leave a soak or a cycle series unattended (report 14 gives the same rule for its dummy loads). 10 A at low voltage does not shock but a shorted wire or ring can burn: remove rings and watches.
-9. **Fuses** in the bus line at every stage (1 A first power, 3 A partial load, then the design fuse value).
+1. **Rede elétrica só dentro da unidade certificada.** A unidade CA-CC é ligada exatamente conforme o manual de instalação dela, com o terminal PE/FG no chassi do scanner (REQ R-SAFE-02, R-SAFE-04), cabo de rede com alívio de tensão mecânica, tampas instaladas. A placa sob medida é só SELV (REQ R-SAFE-01). Nos modelos com LME, o caminho da rede até a fonte passa pelo J1 da placa de lâmpada (REQ R-CON-06): trate essa área como energizada.
+2. **Nunca meça o lado CA.** Nenhuma ponta de prova, ponta de multímetro ou garra na entrada da unidade CA-CC, nos dissipadores do primário dela, ou na área de rede/±200 V da placa de lâmpada. Nenhum passo do plano precisa disso (REQ R-SAFE-03).
+3. **Gabinete e descarga.** Unidades CA-CC abertas mantêm o capacitor de entrada carregado depois de desconectadas; espere pelo menos 5 minutos antes de manuseá-la (regra do checklist de bancada), e manuseie só pelo lado CC.
+4. **Variac não é isolamento.** Um autotransformador compartilha um enrolamento entre entrada e saída, então a saída continua referenciada à rede (DEDUÇÃO, conhecimento padrão). Use-o só para alimentar a unidade certificada, nunca para "isolar" algo para medir.
+5. **Nunca flutue o osciloscópio.** Flutuar um osciloscópio referenciado ao terra cortando o terra dele ou por um transformador isolador põe o chassi dele na tensão medida; a Tektronix diz que isso é inseguro e nunca deve ser feito (VERIFICADO, https://download.tek.com/document/3AW_19134_2_MR_Letter.pdf). Todas as medições deste plano são em nós SELV referenciados ao GND da placa, então o osciloscópio fica aterrado.
+6. **Laços de terra.** Dois caminhos de terra separados unidos em dois pontos formam um laço que capta campos magnéticos variáveis (VERIFICADO, mesma nota da Tektronix). Na prática (DEDUÇÃO): todos os terras das pontas no mesmo nó GND (o negativo do capacitor de saída ou os pontos GND do R-TP-01); nunca prenda o terra de uma ponta num nó que não seja GND (com um osciloscópio aterrado, isso curto-circuita o nó à terra através do osciloscópio); as saídas de fontes de bancada costumam ser flutuantes, mas confira se o negativo CC da unidade CA-CC está ligado à terra (o REQ R-SAFE-05 diz que a placa não pode ligar o GND ao chassi; o scanner pode); notebook na bateria durante o trabalho com ripple; o USB do ESP32 é outro caminho para a terra.
+7. **Osciloscópios a bateria ou com canais isolados** podem medir nós flutuantes dentro da categoria especificada, mas mesmo assim nunca no lado da rede deste plano (DEDUÇÃO).
+8. **Calor e corrente.** As chapas de resistores chegam a temperaturas que queimam; mantenha-as numa bandeja metálica longe de cabos e papel; nunca deixe um aquecimento prolongado ou uma série de ciclos sem supervisão (o relatório 14 dá a mesma regra para as cargas de teste dele). 10 A em baixa tensão não dão choque, mas um fio em curto ou um anel pode queimar: retire anéis e relógios.
+9. **Fusíveis** na linha do barramento em todas as etapas (1 A na primeira energização, 3 A com carga parcial, depois o valor de fusível do projeto).
 
-## 8. Printable checklist and results templates
+## 8. Checklist para imprimir e modelos de resultados
 
 ### 8.1 Checklist
 
 ```
-BOARD SERIAL: ________  DATE: ________  AMBIENT: ____ °C  BUS: 12 / 24 V  OPERATOR: ________
+SÉRIE DA PLACA: ________  DATA: ________  AMBIENTE: ____ °C  BARRAMENTO: 12 / 24 V  OPERADOR: ________
 
-STEP 1 - INCOMING (no power)
-[ ] 1.1 Assembly report and BOM compared, DNP positions empty, photos taken
-[ ] 1.2 Loupe inspection: bridges, tombstones, cracks, cold joints, debris
-[ ] 1.3 Polarity: electrolytics, tantalums (band = +), TVS, Schottky, LEDs, IC pin 1
-[ ] 1.4 FB and OVP divider markings read; computed set-points and trips match design
-[ ] 1.5 Output header orientation and silkscreen match measured harness pinout
-[ ] 1.6 Resistance table filled (bus, 4 rails, rail-to-rail, GND-chassis open)
-[ ] 1.7 Option links recorded (sequencing, PG delay, RESET_HOLD form, sense)
+ETAPA 1 - RECEBIMENTO (sem energia)
+[ ] 1.1 Relatório de montagem e BOM comparados, posições DNP vazias, fotos feitas
+[ ] 1.2 Inspeção com lupa: pontes, peças em pé, trincas, soldas frias, resíduos
+[ ] 1.3 Polaridade: eletrolíticos, tântalos (faixa = +), TVS, Schottky, LEDs, pino 1 dos CIs
+[ ] 1.4 Marcações dos divisores de FB e OVP lidas; pontos de ajuste e disparos calculados casam com o projeto
+[ ] 1.5 Orientação dos headers de saída e serigrafia casam com a pinagem medida do chicote
+[ ] 1.6 Tabela de resistências preenchida (barramento, 4 trilhos, trilho a trilho, GND-chassi aberto)
+[ ] 1.7 Jumpers de opção anotados (sequenciamento, atraso do PG, forma do RESET_HOLD, sensoriamento)
 
-STEP 2 - FIRST POWER, NO LOAD
-[ ] 2.1 Bench supply 100 mA limit, 1 A fuse; slow ramp; no-load current = ____ mA
-    (or AC-DC unit + 1 A fuse + bulb in bus +; bulb dark)
-[ ] 2.2 Rails at header in static windows; LEDs and PG correct; monitor taps OK
-[ ] 2.3 Scope: rise 2-20 ms, monotonic, order, overshoot, PG delay, power-down
-[ ] 2.4 Restart lock-out (off 0.3 s: no restart until <10 % and 1 s)
-[ ] 2.5 OVP Method 1 on 3V3 / 5V3 / 12V / 24V: trips ____ / ____ / ____ / ____ V
-[ ] 2.6 OVP Method 2 (trim offset) per rail; chain: all off, PG low, FAULT, crowbar
-[ ] 2.7 Each fault LED provoked and cleared as documented
-[ ] 2.8 ESP32 sketch extended (4 rails, PG, FAULT, relay, CSV per cycle) and tested
+ETAPA 2 - PRIMEIRA ENERGIZAÇÃO, SEM CARGA
+[ ] 2.1 Fonte de bancada com limite de 100 mA, fusível de 1 A; rampa lenta; corrente sem carga = ____ mA
+    (ou unidade CA-CC + fusível de 1 A + lâmpada no + do barramento; lâmpada apagada)
+[ ] 2.2 Trilhos no header dentro das janelas estáticas; LEDs e PG corretos; derivações de monitoração OK
+[ ] 2.3 Osciloscópio: subida 2-20 ms, monotônica, ordem, sobressinal, atraso do PG, desligamento
+[ ] 2.4 Bloqueio de reinício (desligado 0,3 s: sem reinício até <10 % e 1 s)
+[ ] 2.5 OVP Método 1 em 3V3 / 5V3 / 12V / 24V: disparos ____ / ____ / ____ / ____ V
+[ ] 2.6 OVP Método 2 (deslocamento do ajuste) por trilho; cadeia: tudo desligado, PG baixo, FAULT, crowbar
+[ ] 2.7 Cada LED de falha provocado e liberado conforme documentado
+[ ] 2.8 Sketch do ESP32 ampliado (4 trilhos, PG, FAULT, relé, CSV por ciclo) e testado
 
-STEP 3 - LOAD
-[ ] 3.1 10/50/100 % per rail, then all 50 %, all 100 %, both bus limits
-[ ] 3.2 Cross-regulation incl. 0 A on one rail with others at 100 %
-[ ] 3.3 Efficiency at 10/50/100 %, both bus limits
-[ ] 3.4 Thermal soak ____ h; steady state reached; extrapolated to 50 °C
-[ ] 3.5 Ripple, Mean Well method, each rail 10 % and 100 %, both bus limits
-[ ] 3.6 Ripple at board capacitors; pickup check; line-frequency component
-[ ] 3.7 Load step per rail, both edges, both bus limits, with capacitive load
-[ ] 3.8 Start into no load (10), full load (10), full load + capacitance (10), pre-bias
-[ ] 3.9 AC-side starts 5 at full load, 5 at no load (smart plug)
-[ ] 3.10 Cycles: DC 100 ___ fails, AC 50 ___ fails, no-load 25 ___ fails; scope armed: ___ events
-[ ] 3.11 Brown-out DC ramps down/up, holds, interruptions 1-500 ms; (variac optional)
-[ ] 3.12 Short per rail: 1 s / 10 s / 60 s, start into short, retries then latch
+ETAPA 3 - CARGA
+[ ] 3.1 10/50/100 % por trilho, depois todos a 50 %, todos a 100 %, nos dois limites do barramento
+[ ] 3.2 Regulação cruzada, incl. 0 A num trilho com os outros a 100 %
+[ ] 3.3 Eficiência a 10/50/100 %, nos dois limites do barramento
+[ ] 3.4 Aquecimento prolongado ____ h; regime permanente atingido; extrapolado para 50 °C
+[ ] 3.5 Ripple, método Mean Well, cada trilho a 10 % e 100 %, nos dois limites do barramento
+[ ] 3.6 Ripple nos capacitores da placa; conferência de captação; componente da frequência da rede
+[ ] 3.7 Degrau de carga por trilho, as duas bordas, os dois limites do barramento, com carga capacitiva
+[ ] 3.8 Partida sem carga (10), carga total (10), carga total + capacitância (10), pré-polarização
+[ ] 3.9 Partidas pelo lado CA: 5 com carga total, 5 sem carga (tomada inteligente)
+[ ] 3.10 Ciclos: CC 100 ___ falhas, CA 50 ___ falhas, sem carga 25 ___ falhas; osciloscópio armado: ___ eventos
+[ ] 3.11 Subtensão CC: rampas de descida/subida, paradas, interrupções de 1-500 ms; (variac opcional)
+[ ] 3.12 Curto por trilho: 1 s / 10 s / 60 s, partida em curto, novas tentativas e depois trava
 
-STEP 4 - VERDICT
-[ ] 4.1 All SCANNER LIMIT rows pass
-[ ] 4.2 DESIGN TARGET rows pass, or written waiver: ______________________
+ETAPA 4 - VEREDITO
+[ ] 4.1 Todas as linhas de LIMITE DO SCANNER aprovadas
+[ ] 4.2 Linhas de ALVO DE PROJETO aprovadas, ou dispensa por escrito: ______________________
 
-STEP 5 - SCANNER (never hot-plug)
-[ ] S0 Harness continuity and insulation table complete; matches silkscreen
-[ ] S1 Harness live on board, far ends free: right voltage at right pin
-[ ] S2 Scanner-side resistances recorded, no short
-[ ] S3 Interface board alone (removed from J21): +3.3V_D1 ____ V, R34 ____ V
-[ ] S4 Scanner without interface board: Ready 4x expected; SUC points in window; 5 starts
-[ ] S5 Complete scanner: 30/30 cold starts; idle 1 h; scan; rails at SUC and camera
+ETAPA 5 - SCANNER (nunca conectar com energia)
+[ ] S0 Tabela de continuidade e isolação do chicote completa; casa com a serigrafia
+[ ] S1 Chicote energizado na placa, pontas distantes livres: tensão certa no pino certo
+[ ] S2 Resistências do lado do scanner anotadas, sem curto
+[ ] S3 Placa de interface sozinha (retirada do J21): +3.3V_D1 ____ V, R34 ____ V
+[ ] S4 Scanner sem a placa de interface: Ready 4x esperado; pontos da SUC na janela; 5 partidas
+[ ] S5 Scanner completo: 30/30 partidas a frio; 1 h em repouso; scan; trilhos na SUC e na câmera
 ```
 
-### 8.2 Results table template
+### 8.2 Modelo da tabela de resultados
 
-| Test ID | Condition (bus V, loads per rail, ambient) | Quantity | Measured | Limit (scanner / design) | Pass/Fail | Capture or log file | Notes |
+| ID do teste | Condição (V do barramento, cargas por trilho, ambiente) | Grandeza | Medido | Limite (scanner / projeto) | Passa/Falha | Arquivo de captura ou registro | Notas |
 |---|---|---|---|---|---|---|---|
-| 1.6-3V3 | unpowered | R to GND | | expected ____ | | | |
-| 2.2-5V3 | 24 V, 0 A | DC at header | | 5.20-5.30 / 5.22-5.30 V | | | |
-| 2.3-ramp | 24 V, 0 A | 3V3 10-90 %, setback, overshoot | | ≤100 ms, ≤50 mV / 2-20 ms, ≤3 % | | S2-01.png | |
-| 2.5-OVP-3V3 | Method 1 | trip (rail equiv.) | | ≤4.0 / 3.70-3.90 V | | | |
+| 1.6-3V3 | desenergizada | R ao GND | | esperado ____ | | | |
+| 2.2-5V3 | 24 V, 0 A | CC no header | | 5,20-5,30 / 5,22-5,30 V | | | |
+| 2.3-ramp | 24 V, 0 A | 3V3 10-90 %, recuo, sobressinal | | ≤100 ms, ≤50 mV / 2-20 ms, ≤3 % | | S2-01.png | |
+| 2.5-OVP-3V3 | Método 1 | disparo (equiv. no trilho) | | ≤4,0 / 3,70-3,90 V | | | |
 | 3.5-rip-5V3-100 | 24 V, 10 A | Vpp, Mean Well | | ≤100 / ≤30 mVpp | | | |
-| 3.7-step-3V3 | 2.5→7.5 A | undershoot / overshoot / settle | | 3.00-3.60 V / 3.20-3.40 V, ≤1 ms | | | |
-| 3.10-DC | 100 cycles | fails / overshoot events | | 0 / 0 | | cycles_dc.csv | |
+| 3.7-step-3V3 | 2,5→7,5 A | afundamento / sobressinal / acomodação | | 3,00-3,60 V / 3,20-3,40 V, ≤1 ms | | | |
+| 3.10-DC | 100 ciclos | falhas / eventos de sobressinal | | 0 / 0 | | cycles_dc.csv | |
 | ... | | | | | | | |
 
-### 8.3 Harness table template (Stage S0/S1)
+### 8.3 Modelo da tabela do chicote (Degrau S0/S1)
 
-| Board header pin (silkscreen name) | Wire colour | Far-end housing and position | Continuity (Ω) | Insulation to other wires / chassis | Live voltage at far end (S1) | OK |
+| Pino do header da placa (nome na serigrafia) | Cor do fio | Carcaça e posição na outra ponta | Continuidade (Ω) | Isolação para outros fios / chassi | Tensão na outra ponta energizada (S1) | OK |
 |---|---|---|---|---|---|---|
 | CN2-? (5V3) | | J18-? | | | | |
 | CN2-? (12V) | | J18-? / J10-5 | | | | |
 | CN2-? (24V) | | J10-6 | | | | |
-| CN3-? (3V3) | | J18-? / interface lead-? | | | | |
+| CN3-? (3V3) | | J18-? / cabo da interface-? | | | | |
 | CN3-? (GND) | | | | | | |
 
-### 8.4 Thermal log template
+### 8.4 Modelo do registro térmico
 
-| Time (min) | Ambient | Inductor 3V3 | Inductor 5V3 | Switch/IC 3V3 | Switch/IC 5V3 | 12V conv. | Hottest cap | Bus input element | Header pins | 3V3 | 5V3 | 12V | 24V | Bus I |
+| Tempo (min) | Ambiente | Indutor 3V3 | Indutor 5V3 | Chave/CI 3V3 | Chave/CI 5V3 | Conv. 12V | Capacitor mais quente | Elemento de entrada do barramento | Pinos do header | 3V3 | 5V3 | 12V | 24V | I do barramento |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 0 | | | | | | | | | | | | | | |
 | 10 | | | | | | | | | | | | | | |
 
-## 9. Sources read for this plan
+## 9. Fontes lidas para este plano
 
-Local: `research/psu/07`, `08`, `14`; `docs/en/hp815mfp-bench-checklist.md`; `docs/en/hp815mfp-findings.md`; `research/psu/README.md`, `01`, `04`, `09` (excerpts); `tools/esp32-monitor/scanner_monitor.ino`; `design/psu-v2/01-requirements.md`.
+Locais: `research/psu/07`, `08`, `14`; `docs/en/hp815mfp-bench-checklist.md`; `docs/en/hp815mfp-findings.md`; `research/psu/README.md`, `01`, `04`, `09` (trechos); `tools/esp32-monitor/scanner_monitor.ino`; `design/psu-v2/01-requirements.md`.
 
-Web, read 5 Dec 2026: ADI "Line and Load Transient Testing for Power Supplies"; TI AN-1733 (SNOA507) "Load Transient Testing Simplified"; Tektronix "Fundamentals of Floating Measurements and Isolated Input Oscilloscopes"; Calex emissivity article; product pages Soldafria (1 Ω 50 W) and Mercado Livre (DL24); TMG Eletrônica 1 Ω 50 W aluminium (R$ 195,00, https://www.tmgeletronica.com.br/resistor/resistor-de-aluminio-50w/resistor-de-aluminio-1r-50watts-5-gold-dourado-resistors-aluminium-2-terminais; not chosen, price only); Amazon BR search result listings for the other items (title, price and delivery text only, product pages not opened).
+Web, lidas em 5 dez. 2026: ADI "Line and Load Transient Testing for Power Supplies"; TI AN-1733 (SNOA507) "Load Transient Testing Simplified"; Tektronix "Fundamentals of Floating Measurements and Isolated Input Oscilloscopes"; artigo da Calex sobre emissividade; páginas de produto da Soldafria (1 Ω 50 W) e do Mercado Livre (DL24); TMG Eletrônica, 1 Ω 50 W em alumínio (R$ 195,00, https://www.tmgeletronica.com.br/resistor/resistor-de-aluminio-50w/resistor-de-aluminio-1r-50watts-5-gold-dourado-resistors-aluminium-2-terminais; não escolhido, só preço); anúncios em resultados de busca da Amazon BR para os outros itens (só título, preço e texto de entrega, páginas de produto não abertas).
 
-Not verified / gaps: specifications of the cheap electronic loads beyond their titles (minimum voltage at full current, transient behaviour); whether the chosen smart plug supports repeating cycle schedules; the AC-DC unit model and its hold-up, capacitive-load limit and DC-minus earthing (not yet selected); the board schematic (all "expected" values in sections 2 and 3 must be filled from it); a primary source stating that a variac gives no isolation was seen only in search snippets and is therefore given as INFERENCE.
+Não verificado / lacunas: especificações das cargas eletrônicas baratas além dos títulos (tensão mínima na corrente total, comportamento em transiente); se a tomada inteligente escolhida aceita programações de ciclo repetitivo; o modelo da unidade CA-CC e sua sustentação, limite de carga capacitiva e aterramento do negativo CC (ainda não escolhida); o esquemático da placa (todos os valores "esperados" das seções 2 e 3 precisam ser preenchidos a partir dele); uma fonte primária afirmando que um variac não dá isolamento foi vista só em trechos de busca e, por isso, aparece como DEDUÇÃO.

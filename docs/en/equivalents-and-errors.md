@@ -4,20 +4,29 @@ Portuguese (main): [equivalentes-e-erros.md](../pt-BR/equivalentes-e-erros.md)
 
 Summary of reports [research/psu/04](../../research/psu/04-contex-scanner-psu-reports.md) and [research/psu/10](../../research/psu/10-firewire-and-supply-noise.md), plus the 5 Dec round searching other brand names.
 
-## Same scanner, other names
+## Relatives of the scanner (corrected 5 Dec, report [09](../../research/equivalentes-erros/09-ingles-rebrands.md))
 
-| Name | Contex code | Source |
+- **Correction:** the Contex Cougar 36 / Vidar Atlas 36 (GB67D) is **not** our scanner: it has only USB 1.1 and SCSI, no FireWire. "GB" in GB67M does not prove equivalence. The HP 4200 is GC67M, and GC67D is the Chameleon 25.
+- FACT: only "Tx" and "XL" models use the FireWire board (IMDA): Cougar/Chameleon/Premier Tx 36, Chroma/Crystal Tx 40, Magnum XL 54.
+- DEDUCTION: the 815mfp's closest relative is the Tx family (technicians name Chroma Tx 40 or Crystal Tx 40). SUCF01 and IMDB01 are not in Contex tables, so they are probably HP-only. A Vidar/Contex IMDA board may not fit directly.
+- FACT: Contex sold under HP, Vidar, Ideal, Océ and GTCO/CalComp. KIP used Graphtec scanners.
+
+| HP name | Code | Note |
 |---|---|---|
-| HP Designjet 815mfp / Scanner 4200 / cc800ps | nameplate GB67M | unit nameplate; shared HP articles |
-| Contex Cougar 36 | GB67D | Contex service list |
-| **Vidar Atlas 36** | GB67D | Contex service list ("COUGAR 36 / Atlas 36") |
-| Contex Chameleon 36 / Vidar Select 36 | GD67D | Contex service list |
-| Contex Cougar Tx 36 / Vidar Atlas P36 | GK67D | Contex service list |
-| Contex Chameleon Tx 36 / Vidar Select P36 | GL67D | Contex service list |
-| Contex Cougar G600 / Vidar Atlas 600e | GU67D | G600 support page (discontinued, unsupported) |
+| HP Designjet 815mfp | GB67M | ours; ID switch `00011011` |
+| HP cc800ps | — | ID switch `00011000` |
+| HP Scanner 4200 | GC67M | ID switch `00100101` |
 
-- FACT: Contex's service area (service guides, bulletins) is password-protected. Access can be requested through the "Restricted support" page or a distributor.
-- FACT: searches for "Vidar Atlas" found no PSU or FireWire fault reports.
+| Contex / Vidar relative with FireWire | Code |
+|---|---|
+| Cougar Tx 36 / Vidar Atlas P36 | GK67D |
+| Chameleon Tx 36 / Vidar Select P36 | GL67D |
+| Premier Tx 36 / Vidar Select MP36 | GM67D |
+| Chroma Tx 40 / Vidar Atlas 40 | GE67D |
+| Crystal Tx 40 / Vidar Select 40 | GF67D |
+
+- **Mind the ID switch** (FACT, HP and Contex manuals): the ID DIP switch on the operator panel tells the scanner which model it is. If it changes, stitching and calibrations are wiped at the next start. An undefined value gives "Invalid Scanner ID" (Ready blinks 3 times). Photograph it before panel or board work and do not change it.
+- FACT: the Contex service area is password-protected; access can be requested via "Restricted support" or a distributor. Known bulletins for this family (TSB/001-004) cover camera, lamp and ATAC; none is about the PSU or FireWire.
 
 ## Fault 1: the PSU does not start reliably
 

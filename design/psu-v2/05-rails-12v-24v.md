@@ -1,152 +1,154 @@
-# PSU v2 - 05: the 12 V and 24 V rails (24 V bus vs 12 V bus)
+# Fonte v2 - 05: os trilhos de 12 V e 24 V (barramento de 24 V vs. barramento de 12 V)
 
-Date: 5 Dec 2026. Scope: only the +12 V and +24 V rails of the custom low-voltage PCB (fabricated and assembled by PCBWay) that replaces the failed Mean Well PPQ-1003D. The 3.3 V and 5.3 V rails, connectors and the AC-DC choice are covered in other documents of this series.
+English version: [05-rails-12v-24v.en.md](05-rails-12v-24v.en.md)
+
+Data: 5 dez. 2026. Escopo: só os trilhos de +12 V e +24 V da PCB de baixa tensão sob medida (fabricada e montada pela PCBWay) que substitui a Mean Well PPQ-1003D com defeito. Os trilhos de 3,3 V e 5,3 V, os conectores e a escolha da fonte AC-DC são tratados em outros documentos desta série.
 
 ## Resumo (pt-BR)
 
-- **Recomendação: barramento de 24 V (Caso A).** O 24 V do motor sai do barramento por um eFuse (TPS26600) e o 12 V é gerado na placa por um buck síncrono (LM76003, 60 V/3,5 A) ajustado em ~12,6 V, seguido de um eFuse de 12 V (TPS259474A) com limite de corrente e corte por sobretensão.
+- **Recomendação: barramento de 24 V (Caso A).** O 24 V do motor sai do barramento por um fusível eletrônico (TPS26600) e o 12 V é gerado na placa por um buck síncrono (LM76003, 60 V/3,5 A) ajustado em ~12,6 V, seguido de um fusível eletrônico de 12 V (TPS259474A) com limite de corrente e corte por sobretensão.
 - No Caso A o 12 V das câmeras fica regulado localmente e não "sente" os pulsos do motor nem a queda nos cabos; a corrente do barramento cai pela metade (cerca de 2,1 A de pico contra 4,2 A no Caso B).
-- **Caso B (barramento de 12 V)** funciona, mas o 12V_CAM passa a depender do ajuste da fonte AC-DC (LRS-150-12 ajusta de 10,2 a 13,8 V, então é possível ficar em 12,0-13,0 V) e das quedas nos cabos; e a sobretensão da própria fonte (13,8-16,2 V) passa do limite das câmeras, por isso o eFuse com corte de sobretensão vira obrigatório.
-- No Caso B o 24 V vem de um boost (LM51571). Um boost comum desligado entrega Vin - Vd (~12 V) na saída e não limita curto-circuito; a solução adotada é o mesmo eFuse TPS26600 na saída, que desconecta, limita corrente e bloqueia corrente reversa.
-- Proteção contra motor travado ou ventilador em curto: disjuntor eletrônico de 1,2 A no 24 V e de 3,3 A no 12 V, com religamento automático; 2 x 470 µF + TVS SMBJ26A seguram a energia devolvida pelo motor.
-- Todos os números de peças estão marcados VERIFIED / UNVERIFIED / INFERENCE; sufixos de encomenda (rolo) e alguns valores (Isat do indutor, limite de corrente do LM76003) ainda precisam ser conferidos antes do pedido à PCBWay.
-- Atenção: o manual tem uma discrepância no 12 V (tabela diz +1/-0 V, a figura 3-1 diz ±0,5 V); o projeto mira ~12,5 V na carga, o que atende às duas leituras no caso típico.
+- **Caso B (barramento de 12 V)** funciona, mas o 12V_CAM passa a depender do ajuste da fonte AC-DC (a LRS-150-12 ajusta de 10,2 a 13,8 V, então é possível ficar em 12,0 a 13,0 V) e das quedas nos cabos; e a sobretensão da própria fonte (13,8 a 16,2 V) passa do limite das câmeras, por isso o fusível eletrônico com corte de sobretensão vira obrigatório.
+- No Caso B o 24 V vem de um boost (LM51571). Um boost comum desligado entrega Vin − Vd (~12 V) na saída e não limita curto-circuito; a solução adotada é o mesmo fusível eletrônico TPS26600 na saída, que desconecta, limita corrente e bloqueia corrente reversa.
+- Proteção contra motor travado ou ventilador em curto: disjuntor eletrônico de 1,2 A no 24 V e de 3,3 A no 12 V, com religamento automático; 2 × 470 µF + TVS SMBJ26A seguram a energia devolvida pelo motor.
+- Todos os números de peças estão marcados VERIFICADO / NÃO VERIFICADO / DEDUÇÃO; sufixos de encomenda (rolo) e alguns valores (Isat do indutor, limite de corrente do LM76003) ainda precisam ser conferidos antes do pedido à PCBWay.
+- Atenção: o manual tem uma discrepância no 12 V (a tabela diz +1/−0 V, a figura 3-1 diz ±0,5 V); o projeto mira ~12,5 V na carga, o que atende às duas leituras no caso típico.
 
 ---
 
-## 0. Labels, sources and conventions
+## 0. Rótulos, fontes e convenções
 
-- **VERIFIED**: read by me on the cited page in this session.
-- **UNVERIFIED**: not read on a primary page (or read only in a search snippet); must be checked before ordering.
-- **INFERENCE**: my engineering reasoning or arithmetic from verified figures.
-- Orderable suffixes (tape-and-reel codes such as `...R`, `-13`, `-E3/52`) are **UNVERIFIED** unless stated: the base device names below were seen on the pages cited; confirm the exact orderable code in each manufacturer's ordering addendum and in PCBWay's parts quote.
-- Resistors are given as values only (generic 0603 thick film, tolerance stated); they are not MPNs.
+- **VERIFICADO**: lido por mim na página citada, nesta sessão.
+- **NÃO VERIFICADO**: não lido numa página primária (ou lido só num trecho de resultado de busca); precisa ser conferido antes da compra.
+- **DEDUÇÃO**: raciocínio de engenharia ou aritmética minha a partir de números verificados.
+- Sufixos de encomenda (códigos de fita e rolo como `...R`, `-13`, `-E3/52`) são **NÃO VERIFICADOS**, salvo indicação: os nomes-base dos dispositivos abaixo foram vistos nas páginas citadas; confirmar o código exato de encomenda no adendo de pedido de cada fabricante e no orçamento de peças da PCBWay.
+- Os resistores são dados só por valor (filme espesso 0603 genérico, tolerância indicada); não são MPNs.
 
-Source list (all opened in this session):
+Lista de fontes (todas abertas nesta sessão):
 
-| Id | Source | URL |
+| Id | Fonte | URL |
 |---|---|---|
-| M | Service manual text (local) | `/home/claude/agents/placa/man.txt`, sections 3.3, 3.4, 3.7 |
-| R8, R9 | Earlier research in this repo | `/home/claude/repo/research/psu/08-load-requirements-and-ripple-measurement.md`, `09-replacement-options-brazil.md` |
-| D1 | TI TPS2660x datasheet | https://www.ti.com/lit/ds/symlink/tps2660.pdf |
-| D2 | TI TPS2663x datasheet | https://www.ti.com/lit/ds/symlink/tps2663.pdf |
-| D3 | TI TPS25947 datasheet | https://www.ti.com/lit/ds/symlink/tps25947.pdf |
-| D4 | ADI LTC4368 datasheet | https://www.analog.com/media/en/technical-documentation/data-sheets/LTC4368.pdf |
-| D5 | MPS MP5921 datasheet (Mouser copy) | https://www.mouser.com/datasheet/2/277/MP5921-1839334.pdf |
-| D6 | TI LM76002/LM76003 datasheet | https://www.ti.com/lit/ds/symlink/lm76003.pdf |
-| D7 | TI LMR33630 datasheet | https://www.ti.com/lit/ds/symlink/lmr33630.pdf |
-| D8 | ADI MAX17503 datasheet | https://www.analog.com/media/en/technical-documentation/data-sheets/MAX17503.pdf |
-| D9 | Diodes AP64350 datasheet | https://www.diodes.com/assets/Datasheets/AP64350.pdf |
-| D10 | MPS MP4572 product page (datasheet linked there) | https://www.monolithicpower.com/en/mp4572.html |
-| D11 | TI LM5157/LM51571 datasheet | https://www.ti.com/lit/ds/symlink/lm5157.pdf |
-| D12 | TI TPS55340 datasheet | https://www.ti.com/lit/ds/symlink/tps55340.pdf |
-| D13 | ADI LT8362 datasheet | https://www.analog.com/media/en/technical-documentation/data-sheets/lt8362.pdf |
-| D14 | TI TPS61378-Q1 datasheet | https://www.ti.com/lit/ds/symlink/tps61378-q1.pdf |
-| D15 | Mean Well LRS-150 spec | https://www.meanwell.com/Upload/PDF/LRS-150/LRS-150-SPEC.PDF |
-| D16 | Vishay SMBJ5.0A-SMBJ188A datasheet | https://www.vishay.com/docs/88392/smbj.pdf |
-| D17 | Diodes PDS360 datasheet | https://www.diodes.com/datasheet/download/PDS360.pdf |
-| D18 | Coilcraft XAL7070 datasheet (Mouser copy) and XAL7070-153 product page | https://www.mouser.com/datasheet/2/597/xal7070-270690.pdf ; https://www.coilcraft.com/en-us/products/power/shielded-inductors/molded-inductor/xal/xal7070/xal7070-153/ |
-| D19 | DigiKey GRM32ER71H106KA12L page | https://www.digikey.com/en/products/detail/murata-electronics/GRM32ER71H106KA12L/2548481 |
-| D20 | DigiKey GRM32ER71E226KE15L page | https://www.digikey.com/en/products/detail/murata-electronics/GRM32ER71E226KE15L/2039040 |
-| D21 | Mouser EEU-FC1V471 page | https://www.mouser.com/en/ProductDetail/Panasonic-Industry/EEU-FC1V471?qs=3olo1ghYtVTOKrCOZHCM7w%3D%3D |
+| M | Texto do manual de serviço (local) | `/home/claude/agents/placa/man.txt`, seções 3.3, 3.4, 3.7 |
+| R8, R9 | Pesquisa anterior neste repositório | `/home/claude/repo/research/psu/08-load-requirements-and-ripple-measurement.md`, `09-replacement-options-brazil.md` |
+| D1 | Datasheet do TI TPS2660x | https://www.ti.com/lit/ds/symlink/tps2660.pdf |
+| D2 | Datasheet do TI TPS2663x | https://www.ti.com/lit/ds/symlink/tps2663.pdf |
+| D3 | Datasheet do TI TPS25947 | https://www.ti.com/lit/ds/symlink/tps25947.pdf |
+| D4 | Datasheet do ADI LTC4368 | https://www.analog.com/media/en/technical-documentation/data-sheets/LTC4368.pdf |
+| D5 | Datasheet do MPS MP5921 (cópia da Mouser) | https://www.mouser.com/datasheet/2/277/MP5921-1839334.pdf |
+| D6 | Datasheet do TI LM76002/LM76003 | https://www.ti.com/lit/ds/symlink/lm76003.pdf |
+| D7 | Datasheet do TI LMR33630 | https://www.ti.com/lit/ds/symlink/lmr33630.pdf |
+| D8 | Datasheet do ADI MAX17503 | https://www.analog.com/media/en/technical-documentation/data-sheets/MAX17503.pdf |
+| D9 | Datasheet do Diodes AP64350 | https://www.diodes.com/assets/Datasheets/AP64350.pdf |
+| D10 | Página de produto do MPS MP4572 (datasheet com link lá) | https://www.monolithicpower.com/en/mp4572.html |
+| D11 | Datasheet do TI LM5157/LM51571 | https://www.ti.com/lit/ds/symlink/lm5157.pdf |
+| D12 | Datasheet do TI TPS55340 | https://www.ti.com/lit/ds/symlink/tps55340.pdf |
+| D13 | Datasheet do ADI LT8362 | https://www.analog.com/media/en/technical-documentation/data-sheets/lt8362.pdf |
+| D14 | Datasheet do TI TPS61378-Q1 | https://www.ti.com/lit/ds/symlink/tps61378-q1.pdf |
+| D15 | Especificação da Mean Well LRS-150 | https://www.meanwell.com/Upload/PDF/LRS-150/LRS-150-SPEC.PDF |
+| D16 | Datasheet Vishay SMBJ5.0A-SMBJ188A | https://www.vishay.com/docs/88392/smbj.pdf |
+| D17 | Datasheet do Diodes PDS360 | https://www.diodes.com/datasheet/download/PDS360.pdf |
+| D18 | Datasheet do Coilcraft XAL7070 (cópia da Mouser) e página de produto do XAL7070-153 | https://www.mouser.com/datasheet/2/597/xal7070-270690.pdf ; https://www.coilcraft.com/en-us/products/power/shielded-inductors/molded-inductor/xal/xal7070/xal7070-153/ |
+| D19 | Página da DigiKey do GRM32ER71H106KA12L | https://www.digikey.com/en/products/detail/murata-electronics/GRM32ER71H106KA12L/2548481 |
+| D20 | Página da DigiKey do GRM32ER71E226KE15L | https://www.digikey.com/en/products/detail/murata-electronics/GRM32ER71E226KE15L/2039040 |
+| D21 | Página da Mouser do EEU-FC1V471 | https://www.mouser.com/en/ProductDetail/Panasonic-Industry/EEU-FC1V471?qs=3olo1ghYtVTOKrCOZHCM7w%3D%3D |
 
-Pages I tried and could not read: Littelfuse SMBJ asset link (404), Coilcraft and Murata guessed PDF links (404), direct `curl` downloads (blocked by the proxy). No fuse MPN was verified (see 6.4).
+Páginas que tentei e não consegui ler: link de arquivo do SMBJ da Littelfuse (404), links de PDF adivinhados da Coilcraft e da Murata (404), downloads diretos com `curl` (bloqueados pelo proxy). Nenhum MPN de fusível foi verificado (ver 6.4).
 
 ---
 
-## 1. What the loads need
+## 1. O que as cargas precisam
 
-| Item | Value | Source / label |
+| Item | Valor | Fonte / rótulo |
 |---|---|---|
-| +12 V at SMPS CN2 pin 2 | +12 V +1/-0 V | M, section 3.3.2 table - VERIFIED |
-| Same rail, label on Fig. 3-1 (SMPS test points) | "+12V±0.5" | M, Fig. 3-1 - VERIFIED (discrepancy with the table) |
-| 12V_CAM on SUC board | +12 V +1/-0 V; feeds camera board and ATAC elevation motor | M, section 3.7.1 - VERIFIED |
-| +12 V on LME J10 pin 5 | +12V+1/-0V | M, Fig. 3-2 - VERIFIED |
-| +12 V users | LME and CBE/CBF boards, camera motor, fan, elevation motor via MDA | M, section 3.3.7 - VERIFIED |
-| +24 V at CN2 pin 1 | +24 V ± 1 V; used only by the LME stepper motor driver | M, sections 3.3.2, 3.3.7 - VERIFIED |
-| Fan | on LME J7, speed set by the LME from an NTC | M, section 3.4.9 - VERIFIED |
-| LME board fuse | F1 T2.0AH/250V (which rail it protects is not stated) | M, section 3.4.6 - VERIFIED |
-| PPQ-1003D ratings | CH3 12 V: 2 A rated, 0.2-3 A range; CH4 24 V: 0.3 A rated, 0-1 A range | R8 (Mean Well spec) - VERIFIED there, with that report's channel-mapping caveat |
+| +12 V no pino 2 do CN2 da fonte chaveada | +12 V +1/−0 V | M, tabela da seção 3.3.2 - VERIFICADO |
+| Mesmo trilho, rótulo na Fig. 3-1 (pontos de teste da fonte chaveada) | "+12V±0.5" | M, Fig. 3-1 - VERIFICADO (discrepância com a tabela) |
+| 12V_CAM na placa SUC | +12 V +1/−0 V; alimenta a placa da câmera e o motor de elevação ATAC | M, seção 3.7.1 - VERIFICADO |
+| +12 V no pino 5 do J10 da LME | +12V+1/-0V | M, Fig. 3-2 - VERIFICADO |
+| Usuários do +12 V | Placas LME e CBE/CBF, motor da câmera, ventilador, motor de elevação via MDA | M, seção 3.3.7 - VERIFICADO |
+| +24 V no pino 1 do CN2 | +24 V ± 1 V; usado só pelo driver do motor de passo da LME | M, seções 3.3.2, 3.3.7 - VERIFICADO |
+| Ventilador | no J7 da LME, velocidade definida pela LME a partir de um NTC | M, seção 3.4.9 - VERIFICADO |
+| Fusível da placa LME | F1 T2.0AH/250V (qual trilho ele protege não é informado) | M, seção 3.4.6 - VERIFICADO |
+| Especificações da PPQ-1003D | CH3 12 V: 2 A nominal, faixa de 0,2 a 3 A; CH4 24 V: 0,3 A nominal, faixa de 0 a 1 A | R8 (especificação Mean Well) - VERIFICADO lá, com a ressalva daquele relatório sobre o mapeamento dos canais |
 
-Design targets used below (INFERENCE):
+Metas de projeto usadas abaixo (DEDUÇÃO):
 
-- **12 V rail**: 12.0-13.0 V at the load, 2 A continuous, 3 A peak. To also satisfy the stricter "±0.5 V" reading of Fig. 3-1 in the typical case, aim for about 12.4-12.5 V at the load. Worst-case window computed in each case below.
-- **24 V rail**: 23.0-25.0 V at the load, 0.3 A continuous, 1 A peak; pulsed current and back-EMF from the stepper.
-- The scanner's real per-rail current has not been measured yet (R8 lists it as an open test). All sizing below uses the PPQ-1003D ratings, which is conservative.
+- **Trilho de 12 V**: 12,0 a 13,0 V na carga, 2 A contínuos, 3 A de pico. Para atender também à leitura mais rígida "±0,5 V" da Fig. 3-1 no caso típico, mirar cerca de 12,4 a 12,5 V na carga. A janela de pior caso é calculada em cada caso abaixo.
+- **Trilho de 24 V**: 23,0 a 25,0 V na carga, 0,3 A contínuos, 1 A de pico; corrente pulsada e força contraeletromotriz do motor de passo.
+- A corrente real do scanner por trilho ainda não foi medida (o R8 a lista como teste pendente). Todo o dimensionamento abaixo usa as especificações da PPQ-1003D, o que é conservador.
 
 ---
 
-## 2. Bus candidates (the certified AC-DC unit)
+## 2. Candidatos para o barramento (a unidade AC-DC certificada)
 
-Mean Well LRS-150 is used as the reference unit because its datasheet was opened; the same reasoning applies to other certified units with a trimmer.
+A Mean Well LRS-150 é usada como unidade de referência porque seu datasheet foi aberto; o mesmo raciocínio vale para outras unidades certificadas com trimpot.
 
-| Item | LRS-150-12 | LRS-150-24 | Label |
+| Item | LRS-150-12 | LRS-150-24 | Rótulo |
 |---|---|---|---|
-| Adjust range | 10.2-13.8 V | 21.6-28.8 V | D15 - VERIFIED |
-| Tolerance (incl. setup, line, load) | ±1.0 % | ±1.0 % | D15 - VERIFIED |
-| Temperature coefficient | ±0.03 %/°C (0-50 °C) | same | D15 - VERIFIED |
-| Over-voltage protection | 13.8-16.2 V, shuts down, re-power to recover | 28.8-33.6 V | D15 - VERIFIED |
-| Overload | 110-140 % rated power, hiccup | same | D15 - VERIFIED |
-| Ripple | 150 mVp-p | 200 mVp-p | D15 - VERIFIED |
+| Faixa de ajuste | 10,2 a 13,8 V | 21,6 a 28,8 V | D15 - VERIFICADO |
+| Tolerância (inclui ajuste, linha, carga) | ±1,0 % | ±1,0 % | D15 - VERIFICADO |
+| Coeficiente de temperatura | ±0,03 %/°C (0 a 50 °C) | igual | D15 - VERIFICADO |
+| Proteção de sobretensão | 13,8 a 16,2 V, desliga, religar para recuperar | 28,8 a 33,6 V | D15 - VERIFICADO |
+| Sobrecarga | 110 a 140 % da potência nominal, hiccup | igual | D15 - VERIFICADO |
+| Ripple | 150 mVp-p | 200 mVp-p | D15 - VERIFICADO |
 
-**Can a typical 12 V unit be trimmed into 12.0-13.0 V at the load?** Yes: 12.0-13.0 V is inside the 10.2-13.8 V adjust range (VERIFIED range; INFERENCE conclusion). Budget for a 12.6 V setting:
+**Uma unidade típica de 12 V pode ser ajustada para 12,0 a 13,0 V na carga?** Sim: 12,0 a 13,0 V está dentro da faixa de ajuste de 10,2 a 13,8 V (faixa VERIFICADA; conclusão por DEDUÇÃO). Orçamento para um ajuste de 12,6 V:
 
-- ±1 % tolerance: 12.6 × 0.01 = ±0.126 V
-- temperature, 25 °C swing: 12.6 × 0.0003 × 25 = ±0.095 V
-- bus at the board: 12.6 ± 0.22 V = 12.38-12.82 V (INFERENCE)
+- tolerância de ±1 %: 12,6 × 0,01 = ±0,126 V
+- temperatura, variação de 25 °C: 12,6 × 0,0003 × 25 = ±0,095 V
+- barramento na placa: 12,6 ± 0,22 V = 12,38 a 12,82 V (DEDUÇÃO)
 
-But the **OVP window of the 12 V unit (13.8-16.2 V) is above the camera rail's 13.0 V ceiling**, so a runaway AC-DC can put up to about 16 V on 12V_CAM before it shuts down. In Case B an over-voltage cut-off on the board is mandatory, not optional (INFERENCE from D15 and M).
+Mas a **janela de OVP da unidade de 12 V (13,8 a 16,2 V) fica acima do teto de 13,0 V do trilho das câmeras**, então uma AC-DC descontrolada pode colocar até cerca de 16 V no 12V_CAM antes de desligar. No Caso B, um corte por sobretensão na placa é obrigatório, não opcional (DEDUÇÃO a partir de D15 e M).
 
-The 24 V unit needs no such care: 24.0 V is well inside 21.6-28.8 V, and the ±1 V tolerance of the 24 V rail is wider than the unit's ±1 %.
+A unidade de 24 V não precisa desse cuidado: 24,0 V fica bem dentro de 21,6 a 28,8 V, e a tolerância de ±1 V do trilho de 24 V é mais larga que o ±1 % da unidade.
 
 ---
 
-## 3. Part comparisons
+## 3. Comparação de peças
 
-### 3.1 Protection stage (eFuse / OV / reverse / current limit)
+### 3.1 Estágio de proteção (fusível eletrônico / OV / reverso / limite de corrente)
 
-| Part | Vin range / abs max | Reverse polarity | Reverse current | Current limit | OV | PG | Notes | Label |
+| Peça | Faixa de Vin / máx. absoluto | Polaridade invertida | Corrente reversa | Limite de corrente | OV | PG | Notas | Rótulo |
 |---|---|---|---|---|---|---|---|---|
-| **TI TPS26600** (TPS2660x family) | 4.2-60 V; abs max -60 to 62 V (±70 V for 10 ms) | to -60 V, no external parts | blocks; reverse comparator about -10 mV | 0.1-2.23 A, I = 12 V / R(kΩ), ±5 % at 1 A; fast trip 1.87 × I + 15 mA in about 250 ns | adjustable cut-off (1.19 V ref, max setting 55 V) or 33 V default | PGOOD OR'd into FLT | RON 150 mΩ typ (up to 250 mΩ hot); HTSSOP-16 or VQFN-24; MODE pin selects circuit breaker / current limit, auto-retry / latch; IMON output | D1 - VERIFIED |
-| TI TPS2663x (TPS26630/31 adjustable OV) | 4.5-60 V; 67 V abs | needs external N-FET on B_GATE | needs external N-FET | 0.6-6 A, I = 18 / R(kΩ), ±7 % | adjustable cut-off, 1.2 V ref | yes | RON 31 mΩ; power limit on some variants; more than the 24 V rail needs | D2 - VERIFIED |
-| **TI TPS259474A / L** (TPS25947 family) | 2.7-23 V; 28 V abs | to -15 V (or VOUT - 21 V) | integrated back-to-back FETs | 0.5-6 A, R(Ω) = 3334 / I(A), ±10 % above 1 A; fast trip 2 × ILIM | adjustable OVLO, 1.20 V rising / 1.09 V falling, 1.2 µs | PG with adjustable PGTH | RON 28.2 mΩ typ, 45 mΩ max; 2 × 2 mm QFN-10; A = auto-retry 110 ms, L = latch; 474 = circuit breaker | D3 - VERIFIED |
-| ADI LTC4368-1 / -2 | 2.5-60 V; protected -40 to 100 V | to -40 V | yes (-50 mV or -3 mV sense) | breaker at 50 mV / RSENSE, external sense resistor | OV/UV comparators, 500 mV | FAULT only | controller: needs two external N-FETs and a sense resistor | D4 - VERIFIED |
-| MPS MP5921 | 4-16 V | - | - | up to 50 A | - | GOK | data-centre hot-swap power stage; wrong class for this job | D5 - VERIFIED; rejected (INFERENCE) |
+| **TI TPS26600** (família TPS2660x) | 4,2 a 60 V; máx. absoluto −60 a 62 V (±70 V por 10 ms) | até −60 V, sem peças externas | bloqueia; comparador reverso em cerca de −10 mV | 0,1 a 2,23 A, I = 12 V / R(kΩ), ±5 % a 1 A; disparo rápido em 1,87 × I + 15 mA em cerca de 250 ns | corte ajustável (referência de 1,19 V, ajuste máx. de 55 V) ou 33 V padrão | PGOOD em OU com o FLT | RON 150 mΩ típ. (até 250 mΩ quente); HTSSOP-16 ou VQFN-24; o pino MODE seleciona disjuntor / limite de corrente, religamento automático / trava; saída IMON | D1 - VERIFICADO |
+| TI TPS2663x (TPS26630/31, OV ajustável) | 4,5 a 60 V; 67 V absoluto | precisa de N-FET externo no B_GATE | precisa de N-FET externo | 0,6 a 6 A, I = 18 / R(kΩ), ±7 % | corte ajustável, referência de 1,2 V | sim | RON 31 mΩ; limite de potência em algumas variantes; mais do que o trilho de 24 V precisa | D2 - VERIFICADO |
+| **TI TPS259474A / L** (família TPS25947) | 2,7 a 23 V; 28 V absoluto | até −15 V (ou VOUT − 21 V) | FETs integrados costas com costas | 0,5 a 6 A, R(Ω) = 3334 / I(A), ±10 % acima de 1 A; disparo rápido em 2 × ILIM | OVLO ajustável, 1,20 V subindo / 1,09 V descendo, 1,2 µs | PG com PGTH ajustável | RON 28,2 mΩ típ., 45 mΩ máx.; QFN-10 de 2 × 2 mm; A = religamento automático em 110 ms, L = trava; 474 = disjuntor | D3 - VERIFICADO |
+| ADI LTC4368-1 / -2 | 2,5 a 60 V; protegido de −40 a 100 V | até −40 V | sim (sensoriamento em −50 mV ou −3 mV) | disjuntor em 50 mV / RSENSE, resistor de sensoriamento externo | comparadores OV/UV, 500 mV | só FAULT | controlador: precisa de dois N-FETs externos e um resistor de sensoriamento | D4 - VERIFICADO |
+| MPS MP5921 | 4 a 16 V | - | - | até 50 A | - | GOK | estágio de potência hot-swap para data center; classe errada para este trabalho | D5 - VERIFICADO; rejeitado (DEDUÇÃO) |
 
-Recommendation (INFERENCE):
+Recomendação (DEDUÇÃO):
 
-- **24 V rail (both cases): TPS26600.** It covers 24 V with 60 V headroom, has integrated reverse-polarity and reverse-current blocking (stops motor back-EMF from back-feeding the bus), adjustable OV and UV, a 0.1-2.23 A limit that fits a 0.3 A / 1 A rail, and a circuit-breaker mode. Alternative: LTC4368-2 with external FETs (more parts) or TPS26630 with an external blocking FET.
-- **12 V rail (both cases): TPS259474A.** Correct voltage class, 0.5-6 A limit, OVLO, PG, integrated reverse blocking, tiny package. Use the A (auto-retry) version; the L (latch) version is the alternative if a manual power cycle after a fault is preferred.
-- An MPS, onsemi or Diodes eFuse in the right voltage class was not opened in this session, so none is offered here.
+- **Trilho de 24 V (os dois casos): TPS26600.** Cobre 24 V com folga até 60 V, tem bloqueio integrado de polaridade invertida e de corrente reversa (impede que a força contraeletromotriz do motor realimente o barramento), OV e UV ajustáveis, um limite de 0,1 a 2,23 A que serve a um trilho de 0,3 A / 1 A, e um modo disjuntor. Alternativa: LTC4368-2 com FETs externos (mais peças) ou TPS26630 com um FET de bloqueio externo.
+- **Trilho de 12 V (os dois casos): TPS259474A.** Classe de tensão correta, limite de 0,5 a 6 A, OVLO, PG, bloqueio reverso integrado, encapsulamento minúsculo. Usar a versão A (religamento automático); a versão L (trava) é a alternativa se for preferível desligar e religar manualmente após uma falha.
+- Nenhum fusível eletrônico MPS, onsemi ou Diodes na classe de tensão certa foi aberto nesta sessão, então nenhum é oferecido aqui.
 
-### 3.2 Buck 24 V to 12.6 V (Case A)
+### 3.2 Buck de 24 V para 12,6 V (Caso A)
 
-| Part | Vin (abs) | Iout | PG | EN | Other | Label |
+| Peça | Vin (abs.) | Iout | PG | EN | Outros | Rótulo |
 |---|---|---|---|---|---|---|
-| **TI LM76003** | 3.5-60 V (65 V abs) | 3.5 A | yes (open drain, 18 V max recommended) | precision, 1.204 V typ rising, 150 mV hysteresis | VFB 1.006 V typ (0.987-1.017); 300 kHz-2.2 MHz, 500 kHz if RT floats; internal 6.3 ms soft start; FPWM option; BIAS pin (tie to VOUT for 3.3-18 V); hiccup short protection; WQFN-30, 6 × 4 mm, RθJA 29.6 °C/W | D6 - VERIFIED |
-| TI LMR33630 | 3.8-36 V | 3 A | yes | precision | 400 kHz / 1.4 / 2.1 MHz; output up to 24 V; HSOIC-8 or VQFN-12 | D7 - VERIFIED |
-| ADI MAX17503 | 4.5-60 V (65 V abs) | 2.5 A | RESET (delayed power good) | EN/UVLO | internal compensation; FB ±1.1 %; 100 kHz-2.2 MHz; hiccup; TQFN-20 4 × 4 mm, θJA 33 °C/W | D8 - VERIFIED |
-| Diodes AP64350 | 3.8-40 V | 3.5 A | **no PG pin** (pins: BST, VIN, EN, RT/CLK, FB, COMP, GND, SW) | precision | 0.8 V ±1 % ref; spread spectrum; SO-8EP | D9 - VERIFIED |
-| MPS MP4572 | 4.5-60 V | 2 A | yes | yes | 0.8 V FB; QFN-12 2.5 × 3 mm; 0.45 ms internal soft start | D10 - VERIFIED |
+| **TI LM76003** | 3,5 a 60 V (65 V abs.) | 3,5 A | sim (dreno aberto, 18 V máx. recomendado) | de precisão, 1,204 V típ. subindo, histerese de 150 mV | VFB 1,006 V típ. (0,987 a 1,017); 300 kHz a 2,2 MHz, 500 kHz com RT flutuando; soft-start interno de 6,3 ms; opção FPWM; pino BIAS (ligar em VOUT para 3,3 a 18 V); proteção de curto por hiccup; WQFN-30, 6 × 4 mm, RθJA 29,6 °C/W | D6 - VERIFICADO |
+| TI LMR33630 | 3,8 a 36 V | 3 A | sim | de precisão | 400 kHz / 1,4 / 2,1 MHz; saída de até 24 V; HSOIC-8 ou VQFN-12 | D7 - VERIFICADO |
+| ADI MAX17503 | 4,5 a 60 V (65 V abs.) | 2,5 A | RESET (power good com atraso) | EN/UVLO | compensação interna; FB ±1,1 %; 100 kHz a 2,2 MHz; hiccup; TQFN-20 4 × 4 mm, θJA 33 °C/W | D8 - VERIFICADO |
+| Diodes AP64350 | 3,8 a 40 V | 3,5 A | **sem pino PG** (pinos: BST, VIN, EN, RT/CLK, FB, COMP, GND, SW) | de precisão | referência de 0,8 V ±1 %; espalhamento espectral; SO-8EP | D9 - VERIFICADO |
+| MPS MP4572 | 4,5 a 60 V | 2 A | sim | sim | FB de 0,8 V; QFN-12 2,5 × 3 mm; soft-start interno de 0,45 ms | D10 - VERIFICADO |
 
-Recommendation: **LM76003** (INFERENCE). It is the only candidate here with both 60 V input (large margin over the TVS clamp, see 4.1) and more than 3 A, plus PG and precision EN. LMR33630 is a good second choice only if the buck input is always behind an OV cut-off, because 36 V is too close to a 24 V-bus TVS clamp. MAX17503 is the alternative from a second vendor if 2.5 A is enough after the scanner's real 12 V current is measured. AP64350 lacks PG; MP4572 is 2 A.
+Recomendação: **LM76003** (DEDUÇÃO). É o único candidato aqui com entrada de 60 V (grande margem sobre o grampo do TVS, ver 4.1) e mais de 3 A, além de PG e EN de precisão. O LMR33630 é uma boa segunda opção só se a entrada do buck estiver sempre atrás de um corte de OV, porque 36 V é próximo demais do grampo de um TVS de barramento de 24 V. O MAX17503 é a alternativa de um segundo fornecedor se 2,5 A bastarem depois de medida a corrente real de 12 V do scanner. O AP64350 não tem PG; o MP4572 é de 2 A.
 
-### 3.3 Boost 12 V to 24 V (Case B)
+### 3.3 Boost de 12 V para 24 V (Caso B)
 
-| Part | Switch | Vin | Vout max | Disconnect | PG | Label |
+| Peça | Chave | Vin | Vout máx. | Desconexão | PG | Rótulo |
 |---|---|---|---|---|---|---|
-| **TI LM51571** (LM5157 family) | integrated 50 V; peak limit 4.33-5.67 A (LM5157: 6.5-8.5 A); RDS(on) 45-90 mΩ | 2.9-45 V (BIAS) | 48 V | no (non-synchronous; supports SEPIC) | yes, FB < 90 % | D11 - VERIFIED |
-| TI TPS55340 | 5 A, 40 V | 2.9-32 V | set by 40 V switch | no (non-synchronous) | not listed on page 1 | D12 - VERIFIED (page 1 only) |
-| ADI LT8362 | 2 A, 60 V | 2.8-60 V | boost/SEPIC/inverting | no | not listed on page 1 | D13 - VERIFIED (page 1 only) |
-| TI TPS61378-Q1 | synchronous, true load disconnect | 2.3-14 V | **18.5 V** | yes | yes | D14 - VERIFIED; cannot make 24 V, rejected |
+| **TI LM51571** (família LM5157) | integrada, 50 V; limite de pico de 4,33 a 5,67 A (LM5157: 6,5 a 8,5 A); RDS(on) de 45 a 90 mΩ | 2,9 a 45 V (BIAS) | 48 V | não (não síncrono; suporta SEPIC) | sim, FB < 90 % | D11 - VERIFICADO |
+| TI TPS55340 | 5 A, 40 V | 2,9 a 32 V | definido pela chave de 40 V | não (não síncrono) | não listado na página 1 | D12 - VERIFICADO (só a página 1) |
+| ADI LT8362 | 2 A, 60 V | 2,8 a 60 V | boost/SEPIC/inversor | não | não listado na página 1 | D13 - VERIFICADO (só a página 1) |
+| TI TPS61378-Q1 | síncrono, desconexão verdadeira da carga | 2,3 a 14 V | **18,5 V** | sim | sim | D14 - VERIFICADO; não chega a 24 V, rejeitado |
 
-Recommendation: **LM51571** (INFERENCE): its 4.33 A minimum limit leaves margin for 1 A at 24 V (see 5.2) while keeping inductor and diode stress lower than the 6.5 A LM5157; it has PGOOD, programmable UVLO/EN, soft start, FB-referred OVP (107-113 %) and selectable hiccup. TPS55340 is the alternative (5 A switch, 32 V input). LT8362's 2 A switch limits it to about 0.75 A at 24 V from 12 V (INFERENCE: (2 - 0.47) × 0.49 × 0.9). No MPS, onsemi or Diodes boost was opened in this session.
+Recomendação: **LM51571** (DEDUÇÃO): seu limite mínimo de 4,33 A deixa margem para 1 A em 24 V (ver 5.2), mantendo o estresse no indutor e no diodo menor que o do LM5157 de 6,5 A; tem PGOOD, UVLO/EN programável, soft-start, OVP referida ao FB (107 a 113 %) e hiccup selecionável. O TPS55340 é a alternativa (chave de 5 A, entrada de 32 V). A chave de 2 A do LT8362 o limita a cerca de 0,75 A em 24 V a partir de 12 V (DEDUÇÃO: (2 − 0,47) × 0,49 × 0,9). Nenhum boost MPS, onsemi ou Diodes foi aberto nesta sessão.
 
 ---
 
-## 4. Case A - 24 V bus (recommended)
+## 4. Caso A - barramento de 24 V (recomendado)
 
-### 4.1 Block diagram
+### 4.1 Diagrama de blocos
 
 ```
 24 V bus (LRS-150-24 set to 24.4 V at the board)
@@ -161,100 +163,102 @@ Recommendation: **LM51571** (INFERENCE): its 4.33 A minimum limit leaves margin 
                       --> C 470 uF --> 12V_OUT (12V_CAM, LME, fan)
 ```
 
-Why the TVS is bidirectional (INFERENCE): with a unidirectional TVS a reversed bus forward-biases it and blows the fuse. With SMBJ33CA the reversed bus (-24.4 V) is below its breakdown, U1 withstands -60 V (D1) and D2 blocks the buck branch (PDS360 60 V, D17), so nothing blows. Vishay states CA parts have the same characteristics in both directions (D16 - VERIFIED).
+(Legenda: 24 V bus = barramento de 24 V, LRS-150-24 ajustada em 24,4 V na placa; bidirectional TVS = TVS bidirecional; breaker, auto-retry = disjuntor, religamento automático; LME stepper = motor de passo da LME; reverse block = bloqueio reverso; fan = ventilador.)
 
-TVS coordination (D16 - VERIFIED values; INFERENCE coordination):
+Por que o TVS é bidirecional (DEDUÇÃO): com um TVS unidirecional, um barramento invertido o polariza diretamente e queima o fusível. Com o SMBJ33CA, o barramento invertido (−24,4 V) fica abaixo da sua tensão de ruptura, o U1 suporta −60 V (D1) e o D2 bloqueia o ramo do buck (PDS360 de 60 V, D17), então nada queima. A Vishay afirma que as peças CA têm as mesmas características nos dois sentidos (D16 - VERIFICADO).
 
-- SMBJ33CA: VWM 33 V (above 28.8 V, the highest the bus can be trimmed), VBR min 36.7 V, VC 53.3 V at 11.3 A.
-- 53.3 V clamp is below U1's 62 V abs max (D1) and the LM76003's 65 V abs max (D6). It is above the LMR33630's 36 V operating limit (D7), which is why the LM76003 was chosen.
+Coordenação do TVS (valores D16 - VERIFICADOS; coordenação por DEDUÇÃO):
 
-### 4.2 24 V branch: U1 TPS26600
+- SMBJ33CA: VWM de 33 V (acima de 28,8 V, o máximo a que o barramento pode ser ajustado), VBR mín. de 36,7 V, VC de 53,3 V a 11,3 A.
+- O grampo de 53,3 V fica abaixo do máximo absoluto de 62 V do U1 (D1) e do máximo absoluto de 65 V do LM76003 (D6). Fica acima do limite de operação de 36 V do LMR33630 (D7), e é por isso que o LM76003 foi escolhido.
 
-- **Current limit.** Rail 0.3 A rated, 1 A peak (R8). Choose I(OL) = 1.2 A.
-  - R(ILIM) = 12 / 1.2 = 10.0 kΩ (in the 5.36-120 kΩ allowed range; D1 Eq. 3 - VERIFIED formula).
-  - Circuit-breaker threshold = 12 / 10.0 - 0.03 = 1.17 A (D1 Eq. 4).
-  - Fast trip = 1.87 × 1.2 + 0.015 = 2.26 A, about 250 ns (D1).
-  - MODE open: circuit breaker, FLT after about 4 ms, auto-retry 540 ms (TPS26600; D1 - VERIFIED).
-- **OV / UV** with one string R1-R2-R3 (D1 Eqs. 10, 11; 1.19 V reference):
-  - Choose R3 = 10.0 kΩ, R2 = 3.24 kΩ, R1 = 210 kΩ; total 223.24 kΩ.
-  - V(OV) = 1.19 × 223.24 / 10.0 = 26.57 V (rail spec max 25 V, bus trim max 28.8 V).
-  - V(UV) = 1.19 × 223.24 / (3.24 + 10.0) = 20.06 V.
-  - String current at 24.4 V: 24.4 / 223.24 k = 109 µA, far above 20 × pin leakage (D1 design rule; INFERENCE that leakage is in the nA-µA range).
-- **Start-up slew (dVdT).** dV/dt = 24.6 × 4.7 µA / C(dVdT) (D1 Eq. 1). Load = 2 × 470 µF on board plus the LME's own input capacitance (unknown; assume about 220 µF, INFERENCE), total about 1160 µF.
-  - C(dVdT) = 220 nF gives 24.6 × 4.7e-6 / 220e-9 = 525 V/s, so 24.4 / 525 = 46 ms ramp.
-  - Inrush = 1160 µF × 525 V/s = 0.61 A, below the 1.17 A breaker.
-  - Cross-check: D1's own example (47 nF, about 10 ms to 23.9 V) gives 2460 V/s with the same formula; consistent.
-  - Energy dissipated in U1 at start-up = ½ × 1160e-6 × 24.4² = 0.35 J over 46 ms (average 7.5 W). Check against D1's start-up thermal guidance before release - UNVERIFIED that this is inside its safe area; if not, raise C(dVdT) to 470 nF (about 100 ms).
-- **Voltage at the load**: bus 24.4 V ± 1 % ± 0.75 % (temperature) = 23.97-24.83 V; minus U1 drop 0.3 A × 0.21 Ω = 0.06 V to 1 A × 0.25 Ω = 0.25 V; result 23.72-24.77 V, inside 23-25 V (INFERENCE).
-- **Do not tie RTN to GND**: that disables reverse-polarity protection and can destroy the part; the PowerPAD goes to the RTN copper, not as the only RTN connection (D1 - VERIFIED). Copy the RTN connection exactly from D1's application circuit (detail UNVERIFIED here).
-- FLT (open drain, 10-100 kΩ pull-up) drives a status LED and a test pad. SHDN (named in D1) can force the rail off from a jumper; check its polarity in D1 (UNVERIFIED).
+### 4.2 Ramo de 24 V: U1 TPS26600
 
-### 4.3 Motor pulses and back-EMF on 24 V
+- **Limite de corrente.** Trilho de 0,3 A nominal, 1 A de pico (R8). Escolher I(OL) = 1,2 A.
+  - R(ILIM) = 12 / 1,2 = 10,0 kΩ (dentro da faixa permitida de 5,36 a 120 kΩ; D1 Eq. 3 - fórmula VERIFICADA).
+  - Limiar do disjuntor = 12 / 10,0 − 0,03 = 1,17 A (D1 Eq. 4).
+  - Disparo rápido = 1,87 × 1,2 + 0,015 = 2,26 A, em cerca de 250 ns (D1).
+  - MODE aberto: disjuntor, FLT após cerca de 4 ms, religamento automático em 540 ms (TPS26600; D1 - VERIFICADO).
+- **OV / UV** com uma única cadeia R1-R2-R3 (D1 Eqs. 10, 11; referência de 1,19 V):
+  - Escolher R3 = 10,0 kΩ, R2 = 3,24 kΩ, R1 = 210 kΩ; total de 223,24 kΩ.
+  - V(OV) = 1,19 × 223,24 / 10,0 = 26,57 V (especificação máxima do trilho 25 V, ajuste máximo do barramento 28,8 V).
+  - V(UV) = 1,19 × 223,24 / (3,24 + 10,0) = 20,06 V.
+  - Corrente da cadeia em 24,4 V: 24,4 / 223,24 k = 109 µA, muito acima de 20 × a fuga do pino (regra de projeto do D1; DEDUÇÃO de que a fuga fica na faixa de nA a µA).
+- **Taxa de subida na partida (dVdT).** dV/dt = 24,6 × 4,7 µA / C(dVdT) (D1 Eq. 1). Carga = 2 × 470 µF na placa mais a capacitância de entrada da própria LME (desconhecida; supor cerca de 220 µF, DEDUÇÃO), total de cerca de 1160 µF.
+  - C(dVdT) = 220 nF dá 24,6 × 4,7e-6 / 220e-9 = 525 V/s, então 24,4 / 525 = rampa de 46 ms.
+  - Inrush = 1160 µF × 525 V/s = 0,61 A, abaixo do disjuntor de 1,17 A.
+  - Conferência: o próprio exemplo do D1 (47 nF, cerca de 10 ms até 23,9 V) dá 2460 V/s com a mesma fórmula; consistente.
+  - Energia dissipada no U1 na partida = ½ × 1160e-6 × 24,4² = 0,35 J em 46 ms (média de 7,5 W). Conferir com a orientação térmica de partida do D1 antes de liberar - NÃO VERIFICADO que isso esteja dentro da área segura dele; se não estiver, subir C(dVdT) para 470 nF (cerca de 100 ms).
+- **Tensão na carga**: barramento 24,4 V ± 1 % ± 0,75 % (temperatura) = 23,97 a 24,83 V; menos a queda no U1, de 0,3 A × 0,21 Ω = 0,06 V a 1 A × 0,25 Ω = 0,25 V; resultado 23,72 a 24,77 V, dentro de 23 a 25 V (DEDUÇÃO).
+- **Não ligar RTN ao GND**: isso desabilita a proteção contra polaridade invertida e pode destruir a peça; o PowerPAD vai ao cobre do RTN, não como a única ligação do RTN (D1 - VERIFICADO). Copiar a ligação do RTN exatamente do circuito de aplicação do D1 (detalhe NÃO VERIFICADO aqui).
+- O FLT (dreno aberto, pull-up de 10 a 100 kΩ) aciona um LED de status e um pad de teste. O SHDN (citado no D1) pode forçar o trilho a desligar por um jumper; conferir sua polaridade no D1 (NÃO VERIFICADO).
 
-- U1 blocks reverse current (D1 - VERIFIED), and the AC-DC output cannot sink current either (INFERENCE), so any energy the stepper returns goes into the local capacitors.
-- Worst case assumed (INFERENCE; winding data unknown): 10 mH per phase, 1 A, both phases: E = 2 × ½ × 0.010 × 1² = 10 mJ.
-  - With 470 µF from 24.4 V: V = √(24.4² + 2 × 0.010 / 470e-6) = √(595.4 + 42.6) = 25.26 V.
-  - With 2 × 470 µF: V = √(595.4 + 21.3) = 24.83 V. **Use 2 × 470 µF** (EEU-FC1V471, 35 V; D21 - VERIFIED 470 µF, 35 V, 10 × 20 mm, 3000 h at 105 °C, AEC-Q200).
-- Backstop clamp: **SMBJ26A** on 24V_OUT: VWM 26 V (above the 25 V rail maximum, so leakage is at most 1 µA), VBR 28.9-31.9 V, VC 42.1 V at 14.3 A (D16 - VERIFIED). At the low currents of a back-EMF event it clamps near VBR, below the capacitors' 35 V rating (INFERENCE). A carriage decelerating with significant mass could return more energy than computed; measure the rail during a fast stop on the bench.
-- The capacitors also supply the chopper's pulsed current, so U1 sees an averaged current and does not trip on pulses (INFERENCE). Place them at the 24V_OUT connector.
+### 4.3 Pulsos do motor e força contraeletromotriz no 24 V
 
-### 4.4 12 V branch: D2 + U2 LM76003 + U3 TPS259474A
+- O U1 bloqueia corrente reversa (D1 - VERIFICADO), e a saída da AC-DC também não consegue absorver corrente (DEDUÇÃO), então qualquer energia que o motor de passo devolva vai para os capacitores locais.
+- Pior caso suposto (DEDUÇÃO; dados do enrolamento desconhecidos): 10 mH por fase, 1 A, as duas fases: E = 2 × ½ × 0,010 × 1² = 10 mJ.
+  - Com 470 µF a partir de 24,4 V: V = √(24,4² + 2 × 0,010 / 470e-6) = √(595,4 + 42,6) = 25,26 V.
+  - Com 2 × 470 µF: V = √(595,4 + 21,3) = 24,83 V. **Usar 2 × 470 µF** (EEU-FC1V471, 35 V; D21 - VERIFICADO 470 µF, 35 V, 10 × 20 mm, 3000 h a 105 °C, AEC-Q200).
+- Grampo de reserva: **SMBJ26A** no 24V_OUT: VWM de 26 V (acima do máximo de 25 V do trilho, então a fuga é de no máximo 1 µA), VBR de 28,9 a 31,9 V, VC de 42,1 V a 14,3 A (D16 - VERIFICADO). Com as correntes baixas de um evento de força contraeletromotriz, ele grampeia perto de VBR, abaixo dos 35 V nominais dos capacitores (DEDUÇÃO). Um carro desacelerando com massa significativa poderia devolver mais energia que o calculado; medir o trilho durante uma parada rápida na bancada.
+- Os capacitores também fornecem a corrente pulsada do chopper, então o U1 vê uma corrente média e não dispara com os pulsos (DEDUÇÃO). Colocá-los no conector do 24V_OUT.
 
-**D2 PDS360** (60 V, 3 A, VF 0.57 V typ at 3 A; POWERDI5; D17 - VERIFIED). At 1.12 A, VF is about 0.5 V (INFERENCE): 0.56 W. With RθJA 50-95 °C/W (D17, pad dependent) that is a 28-53 °C rise; use the large-pad layout (both pins connected, as D17 requires).
+### 4.4 Ramo de 12 V: D2 + U2 LM76003 + U3 TPS259474A
 
-**U2 LM76003** (D6 - VERIFIED figures):
+**D2 PDS360** (60 V, 3 A, VF de 0,57 V típ. a 3 A; POWERDI5; D17 - VERIFICADO). A 1,12 A, VF fica em cerca de 0,5 V (DEDUÇÃO): 0,56 W. Com RθJA de 50 a 95 °C/W (D17, depende do pad), isso é uma elevação de 28 a 53 °C; usar o layout de pad grande (os dois pinos ligados, como o D17 exige).
 
-- PVIN = 24.4 - 0.5 = 23.9 V nominal; up to 28.3 V with the bus at its 28.8 V trim maximum.
-- **Output voltage**: Vout = VFB × (1 + RFBT / RFBB). RFBB = 10.0 kΩ 0.1 %, RFBT = 115 kΩ 0.1 %:
-  - nominal 1.006 × (1 + 11.5) = **12.575 V**
-  - worst high: 1.017 × (1 + 115 × 1.001 / 9.99) = 12.74 V
-  - worst low: 0.987 × (1 + 115 × 0.999 / 10.01) = 12.31 V
-  - at the load, after U3 (2 A × 28-45 mΩ = 0.06-0.09 V) and harness (assume 0.05 V): **12.17-12.68 V worst case, about 12.47 V typical**, inside 12.0-13.0 V (INFERENCE). Typical also meets the "±0.5 V" reading.
-- **Frequency**: RT floating gives 500 kHz (D6). D = 12.575 / 23.9 = 0.526; on-time 1.05 µs and off-time 0.95 µs, far above the 65 ns / 95 ns minimums (D6).
-- **Mode**: SYNC/MODE high = forced PWM, constant frequency at light load (D6). Recommended so switching noise near the CCD stays at a fixed 500 kHz (INFERENCE). Tie it high through 100 kΩ to VCC (D6 advises not loading VCC; 33 µA is assumed acceptable - INFERENCE) or to 12V_OUT through a divider giving 3.3 V (SYNC abs max 5.5 V, D6).
-- **EN/UVLO** (1.204 V rising, 150 mV hysteresis, D6): 140 kΩ over 10.0 kΩ gives start at 1.204 × 15 = 18.06 V and stop at 1.054 × 15 = 15.8 V.
-- **BIAS** tied to VOUT (12.575 V is within the 3.3-18 V range TI recommends; D6) with 1 µF.
-- **Soft start**: SS/TRK floating, internal 6.3 ms (D6).
-- **PGOOD**: 100 kΩ pull-up to VOUT (12.6 V below the 18 V recommended maximum; D6). It drives U3's EN node.
-- **Inductor** 15 µH, XAL7070-153MEC (15 µH, DCR 25.7 mΩ, 60 V; D18 product page - VERIFIED):
-  - ΔI = (Vin - Vout) × D / (f × L)
-  - at 23.9 V: (23.9 - 12.575) × 0.526 / (500e3 × 15e-6) = 0.79 A
-  - at 28.3 V: (28.3 - 12.575) × 0.444 / 7.5 = 0.93 A
-  - peak at 2 A: 2 + 0.47 = 2.47 A; at 3 A: 3.47 A.
-  - Isat of the 15 µH value was not legible (the series table shows 12.8 A at 6.8 µH and 5.3 A at 22 µH; D18 - VERIFIED). An Isat of about 6-7 A is INFERENCE; confirm it exceeds the LM76003 current limit (limit value UNVERIFIED, not on the pages read).
-  - Copper loss 2² × 0.0257 = 0.10 W.
-- **Output capacitors**: 3 × GRM32ER71E226KE15L (22 µF ±10 %, 25 V, X7R, 1210; D20 - VERIFIED). Effective about 30 µF at 12.6 V after DC-bias derating (INFERENCE). Ripple = ΔI / (8 f C) = 0.93 / (8 × 500e3 × 30e-6) = 7.8 mV. Plus 1 × EEU-FC1V471 on 12V_OUT after U3 for fan and motor surges. The LM76003 has no COMP pin (internal compensation; D6 pin table). Check the output capacitance against TI's typical-application tables (D6 section 8.2, not read - UNVERIFIED).
-- **Input capacitors**: 2 × GRM32ER71H106KA12L (10 µF, 50 V, X7R, 1210; D19 - VERIFIED; DigiKey marks it discontinued at DigiKey and lists Taiyo Yuden UMK325AB7106KM-T as a substitute, D19). RMS current = Iout × √(D(1-D)) = 2 × √(0.526 × 0.474) = 1.0 A, shared by two parts. Add a 100 µF / 50 V low-ESR electrolytic at J_IN to damp cable ringing (MPN not verified).
-- **Thermal**: Pout = 12.575 × 2 = 25.2 W. Assume η about 94 % (INFERENCE; D6 shows 93 % at 2 A for 24 V to 5 V, and 12 V out is usually better). Loss = 25.2 × (1/0.94 - 1) = 1.6 W, about 1.5 W in the IC: 1.5 × 29.6 °C/W = +44 °C. Tj is about 94 °C at 50 °C ambient. Acceptable; use 4 layers and thermal vias in the pad.
-- **Bus current**: Pin = 25.2 / 0.94 = 26.8 W; 26.8 / 23.9 = 1.12 A. With 0.3 A (typical) or 1 A (peak) on 24 V: **1.42 A typical, 2.12 A peak** from the 24 V unit.
+**U2 LM76003** (números D6 - VERIFICADOS):
 
-**U3 TPS259474A** on 12V_OUT (D3 formulas - VERIFIED):
+- PVIN = 24,4 − 0,5 = 23,9 V nominal; até 28,3 V com o barramento no ajuste máximo de 28,8 V.
+- **Tensão de saída**: Vout = VFB × (1 + RFBT / RFBB). RFBB = 10,0 kΩ 0,1 %, RFBT = 115 kΩ 0,1 %:
+  - nominal 1,006 × (1 + 11,5) = **12,575 V**
+  - pior caso alto: 1,017 × (1 + 115 × 1,001 / 9,99) = 12,74 V
+  - pior caso baixo: 0,987 × (1 + 115 × 0,999 / 10,01) = 12,31 V
+  - na carga, depois do U3 (2 A × 28 a 45 mΩ = 0,06 a 0,09 V) e do chicote (supor 0,05 V): **12,17 a 12,68 V no pior caso, cerca de 12,47 V típico**, dentro de 12,0 a 13,0 V (DEDUÇÃO). O típico também atende à leitura "±0,5 V".
+- **Frequência**: RT flutuando dá 500 kHz (D6). D = 12,575 / 23,9 = 0,526; tempo ligado de 1,05 µs e desligado de 0,95 µs, muito acima dos mínimos de 65 ns / 95 ns (D6).
+- **Modo**: SYNC/MODE em nível alto = PWM forçado, frequência constante em carga leve (D6). Recomendado para que o ruído de chaveamento perto do CCD fique fixo em 500 kHz (DEDUÇÃO). Ligar em nível alto por 100 kΩ ao VCC (o D6 recomenda não carregar o VCC; supõe-se que 33 µA seja aceitável - DEDUÇÃO) ou ao 12V_OUT por um divisor que dê 3,3 V (máximo absoluto do SYNC 5,5 V, D6).
+- **EN/UVLO** (1,204 V subindo, histerese de 150 mV, D6): 140 kΩ sobre 10,0 kΩ dá partida em 1,204 × 15 = 18,06 V e parada em 1,054 × 15 = 15,8 V.
+- **BIAS** ligado em VOUT (12,575 V está dentro da faixa de 3,3 a 18 V que a TI recomenda; D6) com 1 µF.
+- **Soft-start**: SS/TRK flutuando, interno de 6,3 ms (D6).
+- **PGOOD**: pull-up de 100 kΩ para VOUT (12,6 V, abaixo do máximo recomendado de 18 V; D6). Aciona o nó EN do U3.
+- **Indutor** de 15 µH, XAL7070-153MEC (15 µH, DCR de 25,7 mΩ, 60 V; página de produto D18 - VERIFICADO):
+  - ΔI = (Vin − Vout) × D / (f × L)
+  - em 23,9 V: (23,9 − 12,575) × 0,526 / (500e3 × 15e-6) = 0,79 A
+  - em 28,3 V: (28,3 − 12,575) × 0,444 / 7,5 = 0,93 A
+  - pico a 2 A: 2 + 0,47 = 2,47 A; a 3 A: 3,47 A.
+  - O Isat do valor de 15 µH não estava legível (a tabela da série mostra 12,8 A em 6,8 µH e 5,3 A em 22 µH; D18 - VERIFICADO). Um Isat de cerca de 6 a 7 A é DEDUÇÃO; confirmar que ele supera o limite de corrente do LM76003 (valor do limite NÃO VERIFICADO, não está nas páginas lidas).
+  - Perda no cobre 2² × 0,0257 = 0,10 W.
+- **Capacitores de saída**: 3 × GRM32ER71E226KE15L (22 µF ±10 %, 25 V, X7R, 1210; D20 - VERIFICADO). Cerca de 30 µF efetivos em 12,6 V após a redução por polarização DC (DEDUÇÃO). Ripple = ΔI / (8 f C) = 0,93 / (8 × 500e3 × 30e-6) = 7,8 mV. Mais 1 × EEU-FC1V471 no 12V_OUT depois do U3 para os surtos do ventilador e do motor. O LM76003 não tem pino COMP (compensação interna; tabela de pinos do D6). Conferir a capacitância de saída com as tabelas de aplicação típica da TI (D6, seção 8.2, não lida - NÃO VERIFICADO).
+- **Capacitores de entrada**: 2 × GRM32ER71H106KA12L (10 µF, 50 V, X7R, 1210; D19 - VERIFICADO; a DigiKey o marca como descontinuado na DigiKey e lista o Taiyo Yuden UMK325AB7106KM-T como substituto, D19). Corrente RMS = Iout × √(D(1−D)) = 2 × √(0,526 × 0,474) = 1,0 A, dividida entre duas peças. Acrescentar um eletrolítico de 100 µF / 50 V de baixa ESR no J_IN para amortecer a oscilação do cabo (MPN não verificado).
+- **Térmica**: Pout = 12,575 × 2 = 25,2 W. Supor η de cerca de 94 % (DEDUÇÃO; o D6 mostra 93 % a 2 A para 24 V → 5 V, e saída de 12 V costuma ser melhor). Perda = 25,2 × (1/0,94 − 1) = 1,6 W, cerca de 1,5 W no CI: 1,5 × 29,6 °C/W = +44 °C. Tj fica em cerca de 94 °C com 50 °C de ambiente. Aceitável; usar 4 camadas e vias térmicas no pad.
+- **Corrente do barramento**: Pin = 25,2 / 0,94 = 26,8 W; 26,8 / 23,9 = 1,12 A. Com 0,3 A (típico) ou 1 A (pico) no 24 V: **1,42 A típico, 2,12 A de pico** da unidade de 24 V.
 
-- ILIM 3.33 A: R(ILM) = 3334 / 3.3 = 1010 Ω, so use 1.00 kΩ, giving 3.33 A; fast trip 2 × 3.33 = 6.7 A. Circuit-breaker (474), auto-retry 110 ms (A suffix).
-- **OVLO**: V = 1.20 × (R1 + R2) / R2. R1 = 110 kΩ, R2 = 10.0 kΩ gives 14.4 V rising; it re-enables below 1.09 × 12 = 13.08 V.
-  - Why not 13.2 V (INFERENCE): the comparator hysteresis is 1.20 to 1.09 V, about 9 %. With a 13.2 V rising threshold the release point is 11.99 V, below the normal 12.6 V, so any brief spike would switch the rail off until the input fell, which in practice means a latch-off. 14.4 / 13.08 V keeps normal operation above the release point, still catches the gross faults (buck high-side short putting 24 V on the rail, AC-DC runaway in Case B), and the 13.0 V "+1 V" figure is a service tolerance, not an absolute limit of the camera parts (INFERENCE; camera-board absolute ratings unknown).
-  - U3 IN abs max is 28 V (D3), so a 24.4 V buck short does not destroy U3.
-- **EN/UVLO**: 80.6 kΩ over 10.0 kΩ gives 1.20 × 9.06 = 10.87 V on and 9.88 V off. U2 PGOOD (open drain) is wired to this node, so U3 turns on only after the buck is in regulation.
-- **PG / PGTH**: 86.6 kΩ over 10.0 kΩ gives 1.20 × 9.66 = 11.59 V. PG drives an LED and a test pad.
-- **dVdt**: load about 940 µF (470 µF here plus about 470 µF downstream, INFERENCE). For 0.5 A inrush: SR = 500 / 940 = 0.53 V/ms; C(dVdt) = 2000 / 0.53 = 3760 pF, so use 3.9 nF (ramp about 24 ms). No series resistor is needed below 10 nF (D3).
-- Loss: 2² × 0.0282 = 0.11 W typ.
+**U3 TPS259474A** no 12V_OUT (fórmulas D3 - VERIFICADAS):
 
-### 4.5 Case A fault behaviour
+- ILIM de 3,33 A: R(ILM) = 3334 / 3,3 = 1010 Ω, então usar 1,00 kΩ, que dá 3,33 A; disparo rápido em 2 × 3,33 = 6,7 A. Disjuntor (474), religamento automático em 110 ms (sufixo A).
+- **OVLO**: V = 1,20 × (R1 + R2) / R2. R1 = 110 kΩ, R2 = 10,0 kΩ dá 14,4 V subindo; religa abaixo de 1,09 × 12 = 13,08 V.
+  - Por que não 13,2 V (DEDUÇÃO): a histerese do comparador é de 1,20 para 1,09 V, cerca de 9 %. Com limiar de subida de 13,2 V, o ponto de liberação seria 11,99 V, abaixo dos 12,6 V normais, então qualquer pico breve desligaria o trilho até a entrada cair, o que na prática significa um desligamento com trava. 14,4 / 13,08 V mantém a operação normal acima do ponto de liberação, ainda pega as falhas grosseiras (curto na chave superior do buck colocando 24 V no trilho, AC-DC descontrolada no Caso B), e o número de 13,0 V "+1 V" é uma tolerância de serviço, não um limite absoluto das peças da câmera (DEDUÇÃO; especificações absolutas da placa da câmera desconhecidas).
+  - O máximo absoluto do IN do U3 é 28 V (D3), então um curto no buck com 24,4 V não destrói o U3.
+- **EN/UVLO**: 80,6 kΩ sobre 10,0 kΩ dá 1,20 × 9,06 = 10,87 V para ligar e 9,88 V para desligar. O PGOOD do U2 (dreno aberto) é ligado a este nó, então o U3 só liga depois que o buck está regulando.
+- **PG / PGTH**: 86,6 kΩ sobre 10,0 kΩ dá 1,20 × 9,66 = 11,59 V. O PG aciona um LED e um pad de teste.
+- **dVdt**: carga de cerca de 940 µF (470 µF aqui mais cerca de 470 µF adiante, DEDUÇÃO). Para 0,5 A de inrush: SR = 500 / 940 = 0,53 V/ms; C(dVdt) = 2000 / 0,53 = 3760 pF, então usar 3,9 nF (rampa de cerca de 24 ms). Nenhum resistor série é necessário abaixo de 10 nF (D3).
+- Perda: 2² × 0,0282 = 0,11 W típ.
 
-| Fault | What happens | Label |
+### 4.5 Comportamento em falha no Caso A
+
+| Falha | O que acontece | Rótulo |
 |---|---|---|
-| Stepper stalled | Chopper drivers regulate phase current, so supply current hardly rises; nothing trips | INFERENCE (LME driver IC not identified) |
-| Stepper driver shorted | U1 fast trip at 2.26 A within about 250 ns; otherwise breaker at 1.17 A after about 4 ms; retries every 540 ms (duty below 1 %) | D1 figures VERIFIED; behaviour INFERENCE |
-| Fan or 12 V motor shorted / stalled | U3 breaker at 3.33 A, fast trip 6.7 A, retry 110 ms; U2 cycle-by-cycle limit and hiccup as second layer | D3, D6 VERIFIED; INFERENCE |
-| Buck high-side FET shorted | 24 V reaches U3 IN; OVLO opens at 14.4 V in about 1.2 µs | D3 VERIFIED; INFERENCE |
-| AC-DC runs away to its OVP (up to 33.6 V) | U1 cuts 24V_OUT at 26.6 V; the buck keeps regulating (60 V part) | D15, D1, D6; INFERENCE |
-| Bus reversed | U1 blocks (-60 V), D2 blocks the buck, bidirectional TVS does not conduct | D1, D17, D16; INFERENCE |
+| Motor de passo travado | Os drivers chopper regulam a corrente de fase, então a corrente de alimentação quase não sobe; nada dispara | DEDUÇÃO (CI driver da LME não identificado) |
+| Driver do motor de passo em curto | Disparo rápido do U1 em 2,26 A em cerca de 250 ns; senão, disjuntor em 1,17 A após cerca de 4 ms; tenta de novo a cada 540 ms (ciclo de trabalho abaixo de 1 %) | Números do D1 VERIFICADOS; comportamento por DEDUÇÃO |
+| Ventilador ou motor de 12 V em curto / travado | Disjuntor do U3 em 3,33 A, disparo rápido em 6,7 A, religamento em 110 ms; limite ciclo a ciclo e hiccup do U2 como segunda camada | D3, D6 VERIFICADOS; DEDUÇÃO |
+| FET superior do buck em curto | 24 V chegam ao IN do U3; o OVLO abre em 14,4 V em cerca de 1,2 µs | D3 VERIFICADO; DEDUÇÃO |
+| AC-DC dispara até o seu OVP (até 33,6 V) | O U1 corta o 24V_OUT em 26,6 V; o buck continua regulando (peça de 60 V) | D15, D1, D6; DEDUÇÃO |
+| Barramento invertido | O U1 bloqueia (−60 V), o D2 bloqueia o buck, o TVS bidirecional não conduz | D1, D17, D16; DEDUÇÃO |
 
 ---
 
-## 5. Case B - 12 V bus
+## 5. Caso B - barramento de 12 V
 
-### 5.1 Block diagram
+### 5.1 Diagrama de blocos
 
 ```
 12 V bus (LRS-150-12 trimmed to about 12.6 V at the load)
@@ -267,165 +271,167 @@ TVS coordination (D16 - VERIFIED values; INFERENCE coordination):
                                    --> 2 x 470 uF + SMBJ26A --> 24V_OUT
 ```
 
-TVS: SMBJ15CA, VWM 15 V (above 13.8 V, the 12 V unit's trim maximum), VBR min 16.7 V, VC 24.4 V at 24.6 A, below U1's 28 V abs max (D16, D3 - VERIFIED; INFERENCE coordination). A reversed bus (-12.6 V) is inside U1's -15 V capability (D3) and below the bidirectional TVS breakdown.
+(Legenda: 12 V bus = barramento de 12 V, LRS-150-12 ajustada para cerca de 12,6 V na carga; fan = ventilador; UVLO node held low by U1 PG = nó de UVLO mantido baixo pelo PG do U1; SHDN from U2 PGOOD = SHDN vindo do PGOOD do U2.)
 
-### 5.2 The plain-boost problem and how it is solved
+TVS: SMBJ15CA, VWM de 15 V (acima de 13,8 V, o ajuste máximo da unidade de 12 V), VBR mín. de 16,7 V, VC de 24,4 V a 24,6 A, abaixo do máximo absoluto de 28 V do U1 (D16, D3 - VERIFICADO; coordenação por DEDUÇÃO). Um barramento invertido (−12,6 V) fica dentro da capacidade de −15 V do U1 (D3) e abaixo da ruptura do TVS bidirecional.
 
-A non-synchronous boost has a permanent DC path: input, inductor, diode, output. Consequences (INFERENCE, standard topology behaviour):
+### 5.2 O problema do boost comum e como ele é resolvido
 
-1. **Disabled is not off**: with the switch stopped, the output sits at Vin - VF, about 12.6 - 0.4 = 12.2 V. The LME stepper driver would see 12 V whenever the boost is "off" or starting.
-2. **No short-circuit limit**: the switch current limit only limits current through the switch. A short at the output draws current through inductor and diode limited only by upstream protection.
-3. **Uncontrolled inrush** into the output capacitors at power-up through the same path.
+Um boost não síncrono tem um caminho DC permanente: entrada, indutor, diodo, saída. Consequências (DEDUÇÃO, comportamento padrão da topologia):
 
-Options:
+1. **Desabilitado não é desligado**: com a chave parada, a saída fica em Vin − VF, cerca de 12,6 − 0,4 = 12,2 V. O driver do motor de passo da LME veria 12 V sempre que o boost estivesse "desligado" ou partindo.
+2. **Sem limite de curto-circuito**: o limite de corrente da chave só limita a corrente que passa pela chave. Um curto na saída puxa corrente pelo indutor e pelo diodo, limitada só pela proteção a montante.
+3. **Inrush descontrolado** nos capacitores de saída na energização, pelo mesmo caminho.
 
-| Option | How | Verdict |
+Opções:
+
+| Opção | Como | Veredito |
 |---|---|---|
-| Synchronous boost with true load disconnect | e.g. TPS61378-Q1 has "true load disconnect" | rejected: 18.5 V output maximum, 14 V input maximum (D14 - VERIFIED) |
-| SEPIC | coupling capacitor blocks DC; LM5157 family supports SEPIC (D11) | works, but needs two inductors or a coupled inductor plus a coupling cap with high ripple current, and costs efficiency (INFERENCE) |
-| Switch on the input | gate the boost input with an eFuse | removes the DC path when off, but the 24 V output then has no accurate current limit or reverse blocking |
-| **Switch on the output (chosen)** | TPS26600 after the boost; SHDN held active until U2 PGOOD, and UV lockout at 20.1 V | disconnects when off (12.2 V is below its 20 V UV, so it stays off even without the PG gating), limits a short to 1.2 A / 2.26 A, blocks motor back-EMF from the boost, and is the **same block as Case A** |
+| Boost síncrono com desconexão verdadeira da carga | ex.: o TPS61378-Q1 tem "true load disconnect" | rejeitado: saída máxima de 18,5 V, entrada máxima de 14 V (D14 - VERIFICADO) |
+| SEPIC | o capacitor de acoplamento bloqueia o DC; a família LM5157 suporta SEPIC (D11) | funciona, mas precisa de dois indutores ou de um indutor acoplado mais um capacitor de acoplamento com corrente de ripple alta, e custa eficiência (DEDUÇÃO) |
+| Chave na entrada | comutar a entrada do boost com um fusível eletrônico | remove o caminho DC quando desligado, mas a saída de 24 V fica sem limite de corrente preciso e sem bloqueio reverso |
+| **Chave na saída (escolhida)** | TPS26600 depois do boost; SHDN mantido ativo até o PGOOD do U2, e bloqueio por UV em 20,1 V | desconecta quando desligado (12,2 V está abaixo do seu UV de 20 V, então ele fica desligado mesmo sem o controle pelo PG), limita um curto a 1,2 A / 2,26 A, bloqueia a força contraeletromotriz do motor vinda do boost, e é o **mesmo bloco do Caso A** |
 
-### 5.3 U1 TPS259474A front end (12 V)
+### 5.3 Estágio de entrada U1 TPS259474A (12 V)
 
-- ILIM 5.0 A: R = 3334 / 5 = 667 Ω, so use 665 Ω, giving 5.01 A. This covers 12 V load 2 A plus boost input 2.24 A at 1 A out (5.4), total 4.24 A peak; 2.67 A typical (2 A + 0.67 A).
-- OVLO 14.4 V / release 13.08 V (110 kΩ / 10.0 kΩ, as in 4.4). Release 13.08 V is above the highest normal bus (12.82 V, section 2), so there is no false latch (INFERENCE).
-- UVLO 10.87 V / 9.88 V (80.6 kΩ / 10.0 kΩ). PG 11.59 V (86.6 kΩ / 10.0 kΩ).
-- dVdt 3.9 nF (load about 960 µF, inrush about 0.5 A; same arithmetic as 4.4).
-- Loss: typical 2.67² × 0.0282 = 0.20 W; worst 4.24² × 0.045 = 0.81 W during peaks (needs copper; package RθJA was not read - UNVERIFIED).
-- Voltage at the load: bus 12.38-12.82 V (section 2); minus U1 drop (0.08 V typ, 0.19 V at 4.24 A worst) and harnesses (assume 0.05 V in, 0.05 V out); result **12.04-12.64 V**. This is inside 12.0-13.0 V, but with only 40 mV margin at the low end, and the drop moves with motor current because the boost draws through the same path (INFERENCE).
+- ILIM de 5,0 A: R = 3334 / 5 = 667 Ω, então usar 665 Ω, que dá 5,01 A. Isso cobre a carga de 12 V de 2 A mais a entrada do boost de 2,24 A com 1 A na saída (5.4), total de 4,24 A de pico; 2,67 A típico (2 A + 0,67 A).
+- OVLO de 14,4 V / liberação em 13,08 V (110 kΩ / 10,0 kΩ, como em 4.4). A liberação em 13,08 V fica acima do maior barramento normal (12,82 V, seção 2), então não há trava falsa (DEDUÇÃO).
+- UVLO de 10,87 V / 9,88 V (80,6 kΩ / 10,0 kΩ). PG em 11,59 V (86,6 kΩ / 10,0 kΩ).
+- dVdt de 3,9 nF (carga de cerca de 960 µF, inrush de cerca de 0,5 A; mesma aritmética de 4.4).
+- Perda: típica 2,67² × 0,0282 = 0,20 W; pior caso 4,24² × 0,045 = 0,81 W durante os picos (precisa de cobre; o RθJA do encapsulamento não foi lido - NÃO VERIFICADO).
+- Tensão na carga: barramento de 12,38 a 12,82 V (seção 2); menos a queda no U1 (0,08 V típ., 0,19 V a 4,24 A no pior caso) e nos chicotes (supor 0,05 V na entrada e 0,05 V na saída); resultado **12,04 a 12,64 V**. Isso está dentro de 12,0 a 13,0 V, mas com apenas 40 mV de margem no extremo inferior, e a queda varia com a corrente do motor porque o boost puxa pelo mesmo caminho (DEDUÇÃO).
 
-### 5.4 U2 LM51571 boost (D11 figures - VERIFIED)
+### 5.4 U2 boost LM51571 (números D11 - VERIFICADOS)
 
-- **Output**: VREF 1.00 V (0.99-1.01). RFBT 232 kΩ / RFBB 10.0 kΩ, 0.1 %: 1 × (1 + 23.2) = **24.2 V**; worst case 23.91-24.49 V. After U3 (0.06-0.25 V): 23.66-24.43 V, inside 23-25 V.
-- **Frequency**: RT 49.3 kΩ gives 440 kHz typ (D11 table). Use 49.9 kΩ, about 435 kHz (INFERENCE by interpolation: RT × f is about 21.7e9 at the two lower table points).
-- **Duty** at the 12.0 V minimum input (VF 0.5 V): D = 1 - 12.0 / (24.2 + 0.5) = 0.514; Dmax is at least 90 % at low frequency (D11), so ample headroom.
-- **Input current** at 1 A out, η 90 % (INFERENCE): 24.2 / 0.9 / 12.0 = 2.24 A. At 0.3 A: 0.67 A.
-- **Inductor** 15 µH XAL7070-153MEC (same part as Case A): ΔI = Vin × D / (f L) = 12.0 × 0.514 / (435e3 × 15e-6) = 0.95 A.
-  - Peak = 2.24 + 0.47 = 2.71 A, below the 4.33 A minimum limit.
-  - Maximum output before limit: (4.33 - 0.47) × (1 - 0.514) × 0.9 = 1.69 A.
-  - Inductor Isat should exceed the 5.67 A maximum limit for hard overloads; inferred about 6-7 A (UNVERIFIED, see 4.4).
-- **Right-half-plane zero**: f(RHPZ) = Vout × (1 - D)² / (2π L Iout) = 24.2 × 0.236 / (2π × 15e-6 × 1) = 60.6 kHz. Keep loop crossover at or below 12 kHz (f(RHPZ) / 5). COMP network from TI's LM5157 quick-start calculator (named in D11; not opened).
-- **Diode** D2 PDS360: 60 V and 3 A rated; average 1 A, peak 2.71 A; loss about 1 × 0.5 = 0.5 W at 1 A, 0.15 W at 0.3 A (D17; INFERENCE).
-- **Switch**: RMS current ≈ Iin × √D = 2.24 × 0.717 = 1.61 A; conduction loss 1.61² × 0.09 = 0.23 W (90 mΩ max, D11).
-- **Output capacitors**: ripple = Iout × D / (f C). For 100 mV (the PPQ 24 V ripple spec is 150 mVp-p, R8): C = 1 × 0.514 / (435e3 × 0.1) = 11.8 µF effective. Use 4 × GRM32ER71H106KA12L (about 16 µF effective at 24 V, INFERENCE), giving about 74 mV, plus the 2 × 470 µF after U3.
-- **Soft start**: ISS 10 µA (D11). t ≈ CSS × VREF / ISS (INFERENCE form). 100 nF gives 10 ms.
-- **UVLO/EN**: 1.5 V rising, 5 µA hysteresis current (D11). 60.4 kΩ over 10.0 kΩ from 12V_PROT gives start at 1.5 × 70.4 / 10 = 10.56 V; hysteresis about 5 µA × 60.4 kΩ = 0.30 V (INFERENCE). U1 PG (open drain) on this node holds the boost off until the 12 V front end is good.
-- **MODE**: 62.0 kΩ to AGND: hiccup on, spread spectrum off (D11).
-- **OVP**: FB at 107-113 % stops switching: 25.9-27.3 V (D11), so the boost stops if U3 opens under load.
-- **PGOOD** (FB below 90 %, 21.8 V): abs max 18 V and sink limited to 1 mA above VBIAS (D11). Pull up to 12V_PROT through 100 kΩ, then to U3 SHDN (polarity check in D1 - UNVERIFIED).
-- **BIAS** from 12V_PROT.
+- **Saída**: VREF de 1,00 V (0,99 a 1,01). RFBT 232 kΩ / RFBB 10,0 kΩ, 0,1 %: 1 × (1 + 23,2) = **24,2 V**; pior caso 23,91 a 24,49 V. Depois do U3 (0,06 a 0,25 V): 23,66 a 24,43 V, dentro de 23 a 25 V.
+- **Frequência**: RT de 49,3 kΩ dá 440 kHz típ. (tabela do D11). Usar 49,9 kΩ, cerca de 435 kHz (DEDUÇÃO por interpolação: RT × f fica em cerca de 21,7e9 nos dois pontos mais baixos da tabela).
+- **Ciclo de trabalho** com a entrada mínima de 12,0 V (VF de 0,5 V): D = 1 − 12,0 / (24,2 + 0,5) = 0,514; Dmax é de pelo menos 90 % em baixa frequência (D11), então há folga ampla.
+- **Corrente de entrada** com 1 A na saída, η de 90 % (DEDUÇÃO): 24,2 / 0,9 / 12,0 = 2,24 A. A 0,3 A: 0,67 A.
+- **Indutor** de 15 µH XAL7070-153MEC (mesma peça do Caso A): ΔI = Vin × D / (f L) = 12,0 × 0,514 / (435e3 × 15e-6) = 0,95 A.
+  - Pico = 2,24 + 0,47 = 2,71 A, abaixo do limite mínimo de 4,33 A.
+  - Saída máxima antes do limite: (4,33 − 0,47) × (1 − 0,514) × 0,9 = 1,69 A.
+  - O Isat do indutor deve superar o limite máximo de 5,67 A para sobrecargas severas; deduzido em cerca de 6 a 7 A (NÃO VERIFICADO, ver 4.4).
+- **Zero no semiplano direito**: f(RHPZ) = Vout × (1 − D)² / (2π L Iout) = 24,2 × 0,236 / (2π × 15e-6 × 1) = 60,6 kHz. Manter o cruzamento da malha em 12 kHz ou abaixo (f(RHPZ) / 5). Rede de COMP pela calculadora de início rápido do LM5157 da TI (citada no D11; não aberta).
+- **Diodo** D2 PDS360: 60 V e 3 A nominais; média de 1 A, pico de 2,71 A; perda de cerca de 1 × 0,5 = 0,5 W a 1 A, 0,15 W a 0,3 A (D17; DEDUÇÃO).
+- **Chave**: corrente RMS ≈ Iin × √D = 2,24 × 0,717 = 1,61 A; perda de condução 1,61² × 0,09 = 0,23 W (90 mΩ máx., D11).
+- **Capacitores de saída**: ripple = Iout × D / (f C). Para 100 mV (a especificação de ripple do 24 V da PPQ é 150 mVp-p, R8): C = 1 × 0,514 / (435e3 × 0,1) = 11,8 µF efetivos. Usar 4 × GRM32ER71H106KA12L (cerca de 16 µF efetivos em 24 V, DEDUÇÃO), o que dá cerca de 74 mV, mais os 2 × 470 µF depois do U3.
+- **Soft-start**: ISS de 10 µA (D11). t ≈ CSS × VREF / ISS (forma por DEDUÇÃO). 100 nF dá 10 ms.
+- **UVLO/EN**: 1,5 V subindo, corrente de histerese de 5 µA (D11). 60,4 kΩ sobre 10,0 kΩ a partir do 12V_PROT dá partida em 1,5 × 70,4 / 10 = 10,56 V; histerese de cerca de 5 µA × 60,4 kΩ = 0,30 V (DEDUÇÃO). O PG do U1 (dreno aberto) neste nó mantém o boost desligado até o estágio de entrada de 12 V estar bom.
+- **MODE**: 62,0 kΩ para AGND: hiccup ligado, espalhamento espectral desligado (D11).
+- **OVP**: FB em 107 a 113 % para o chaveamento: 25,9 a 27,3 V (D11), então o boost para se o U3 abrir com carga.
+- **PGOOD** (FB abaixo de 90 %, 21,8 V): máximo absoluto de 18 V e absorção limitada a 1 mA acima de VBIAS (D11). Pull-up para 12V_PROT por 100 kΩ, e daí para o SHDN do U3 (conferir a polaridade no D1 - NÃO VERIFICADO).
+- **BIAS** a partir do 12V_PROT.
 
-### 5.5 U3 TPS26600 on the boost output
+### 5.5 U3 TPS26600 na saída do boost
 
-Identical to 4.2: 10.0 kΩ ILIM (1.2 A), 210 kΩ / 3.24 kΩ / 10.0 kΩ OV-UV string (26.6 V / 20.1 V), 220 nF dVdT, MODE open, 2 × EEU-FC1V471 + SMBJ26A after it. Same back-EMF arithmetic (4.3).
+Idêntico ao 4.2: ILIM de 10,0 kΩ (1,2 A), cadeia OV-UV de 210 kΩ / 3,24 kΩ / 10,0 kΩ (26,6 V / 20,1 V), dVdT de 220 nF, MODE aberto, 2 × EEU-FC1V471 + SMBJ26A depois dele. Mesma aritmética de força contraeletromotriz (4.3).
 
-### 5.6 Case B fault behaviour
+### 5.6 Comportamento em falha no Caso B
 
-| Fault | What happens | Label |
+| Falha | O que acontece | Rótulo |
 |---|---|---|
-| Stepper driver shorted | U3 trips (1.17 A breaker / 2.26 A fast); boost goes to its OVP or hiccup and recovers | D1, D11; INFERENCE |
-| Fan / 12 V motor shorted | U1 trips at 5 A; **the whole board, including 24 V, goes off** and retries every 110 ms | D3; INFERENCE |
-| AC-DC runs away (13.8-16.2 V OVP band) | U1 OVLO opens at 14.4 V. Between 13.0 and 14.4 V the cameras are exposed; trimming discipline matters | D15, D3; INFERENCE |
-| Bus reversed | U1 blocks to -15 V; bidirectional TVS idle | D3, D16; INFERENCE |
+| Driver do motor de passo em curto | O U3 dispara (disjuntor em 1,17 A / rápido em 2,26 A); o boost vai para o seu OVP ou hiccup e se recupera | D1, D11; DEDUÇÃO |
+| Ventilador / motor de 12 V em curto | O U1 dispara em 5 A; **a placa inteira, incluindo o 24 V, desliga** e tenta de novo a cada 110 ms | D3; DEDUÇÃO |
+| AC-DC dispara (faixa de OVP de 13,8 a 16,2 V) | O OVLO do U1 abre em 14,4 V. Entre 13,0 e 14,4 V as câmeras ficam expostas; a disciplina no ajuste importa | D15, D3; DEDUÇÃO |
+| Barramento invertido | O U1 bloqueia até −15 V; o TVS bidirecional fica inativo | D3, D16; DEDUÇÃO |
 
-For better fault isolation in Case B, split U1 into two TPS259474A (one for 12V_OUT at 3.3 A, one for the boost input at 3.5 A). That costs one more part and still leaves 12V_CAM dependent on the bus trim.
+Para isolar melhor as falhas no Caso B, dividir o U1 em dois TPS259474A (um para o 12V_OUT em 3,3 A, outro para a entrada do boost em 3,5 A). Isso custa uma peça a mais e ainda deixa o 12V_CAM dependente do ajuste do barramento.
 
 ---
 
 ## 6. BOMs
 
-All values from sections 4-5. "Alt" = acceptable alternative. Passive tolerance and voltage as stated.
+Todos os valores das seções 4 e 5. "Alt." = alternativa aceitável. Tolerância e tensão dos passivos conforme indicado.
 
-### 6.1 Case A (24 V bus) - recommended
+### 6.1 Caso A (barramento de 24 V) - recomendado
 
-| Ref | Function | MPN (base) | Alt | Key values | Label |
+| Ref. | Função | MPN (base) | Alt. | Valores principais | Rótulo |
 |---|---|---|---|---|---|
-| U1 | 24 V eFuse | TI TPS26600 (PWP HTSSOP-16 or RHF VQFN-24) | ADI LTC4368-2 + 2 N-FETs + RSENSE; TI TPS26630 + blocking FET | RILIM 10.0 kΩ; R1/R2/R3 210 k / 3.24 k / 10.0 k; CdVdT 220 nF; MODE open | D1, D4, D2 VERIFIED |
-| U2 | Buck | TI LM76003 (RNP WQFN-30) | ADI MAX17503 (2.5 A); TI LMR33630 (only behind OV cut-off) | RFBT 115 kΩ 0.1 %, RFBB 10.0 kΩ 0.1 %; EN 140 k / 10.0 k; RT open; SS open | D6, D8, D7 VERIFIED |
-| U3 | 12 V eFuse | TI TPS259474A | TPS259474L (latch) | RILM 1.00 kΩ; OVLO 110 k / 10.0 k; EN 80.6 k / 10.0 k; PGTH 86.6 k / 10.0 k; CdVdt 3.9 nF | D3 VERIFIED |
-| L1 | Buck inductor | Coilcraft XAL7070-153MEC (15 µH) | - | DCR 25.7 mΩ; Isat to confirm | D18 VERIFIED (Isat UNVERIFIED) |
-| D1 | Bus TVS | Vishay SMBJ33CA (e.g. -E3/52 reel code) | - | VWM 33 V, VBR 36.7 V min, VC 53.3 V | D16 VERIFIED (reel code from Vishay's ordering pattern) |
-| D2 | Buck reverse block | Diodes PDS360-13 | - | 60 V, 3 A, POWERDI5 | D17 VERIFIED |
-| D3 | 24 V clamp | Vishay SMBJ26A | - | VWM 26 V, VBR 28.9-31.9 V | D16 VERIFIED |
-| C 24V | Motor bulk | Panasonic EEU-FC1V471 × 2 | - | 470 µF 35 V | D21 VERIFIED |
-| C 12V | 12 V bulk | Panasonic EEU-FC1V471 × 1 | - | 470 µF 35 V | D21 VERIFIED |
-| Cin | Buck input | Murata GRM32ER71H106KA12L × 2 | Taiyo Yuden UMK325AB7106KM-T | 10 µF 50 V X7R 1210 | D19 VERIFIED |
-| Cout | Buck output | Murata GRM32ER71E226KE15L × 3 | - | 22 µF 25 V X7R 1210 | D20 VERIFIED |
-| C bulk in | Cable damping | 100 µF 50 V low-ESR electrolytic | - | - | MPN not verified |
-| Misc | LM76003 support | 470 nF BOOT, 2.2 µF VCC, 1 µF BIAS (values from the pin table) | - | - | D6 VERIFIED |
-| F1 | Backup fuse | SMD fuse, about 4 A, 32 V or higher | - | - | MPN not verified |
+| U1 | Fusível eletrônico de 24 V | TI TPS26600 (PWP HTSSOP-16 ou RHF VQFN-24) | ADI LTC4368-2 + 2 N-FETs + RSENSE; TI TPS26630 + FET de bloqueio | RILIM 10,0 kΩ; R1/R2/R3 210 k / 3,24 k / 10,0 k; CdVdT 220 nF; MODE aberto | D1, D4, D2 VERIFICADOS |
+| U2 | Buck | TI LM76003 (RNP WQFN-30) | ADI MAX17503 (2,5 A); TI LMR33630 (só atrás de corte de OV) | RFBT 115 kΩ 0,1 %, RFBB 10,0 kΩ 0,1 %; EN 140 k / 10,0 k; RT aberto; SS aberto | D6, D8, D7 VERIFICADOS |
+| U3 | Fusível eletrônico de 12 V | TI TPS259474A | TPS259474L (trava) | RILM 1,00 kΩ; OVLO 110 k / 10,0 k; EN 80,6 k / 10,0 k; PGTH 86,6 k / 10,0 k; CdVdt 3,9 nF | D3 VERIFICADO |
+| L1 | Indutor do buck | Coilcraft XAL7070-153MEC (15 µH) | - | DCR 25,7 mΩ; Isat a confirmar | D18 VERIFICADO (Isat NÃO VERIFICADO) |
+| D1 | TVS do barramento | Vishay SMBJ33CA (ex.: código de rolo -E3/52) | - | VWM 33 V, VBR 36,7 V mín., VC 53,3 V | D16 VERIFICADO (código de rolo pelo padrão de pedido da Vishay) |
+| D2 | Bloqueio reverso do buck | Diodes PDS360-13 | - | 60 V, 3 A, POWERDI5 | D17 VERIFICADO |
+| D3 | Grampo do 24 V | Vishay SMBJ26A | - | VWM 26 V, VBR 28,9 a 31,9 V | D16 VERIFICADO |
+| C 24V | Volume do motor | Panasonic EEU-FC1V471 × 2 | - | 470 µF 35 V | D21 VERIFICADO |
+| C 12V | Volume do 12 V | Panasonic EEU-FC1V471 × 1 | - | 470 µF 35 V | D21 VERIFICADO |
+| Cin | Entrada do buck | Murata GRM32ER71H106KA12L × 2 | Taiyo Yuden UMK325AB7106KM-T | 10 µF 50 V X7R 1210 | D19 VERIFICADO |
+| Cout | Saída do buck | Murata GRM32ER71E226KE15L × 3 | - | 22 µF 25 V X7R 1210 | D20 VERIFICADO |
+| C volume entrada | Amortecimento do cabo | Eletrolítico de 100 µF 50 V baixa ESR | - | - | MPN não verificado |
+| Diversos | Apoio do LM76003 | 470 nF BOOT, 2,2 µF VCC, 1 µF BIAS (valores da tabela de pinos) | - | - | D6 VERIFICADO |
+| F1 | Fusível de reserva | Fusível SMD, cerca de 4 A, 32 V ou mais | - | - | MPN não verificado |
 
-### 6.2 Case B (12 V bus)
+### 6.2 Caso B (barramento de 12 V)
 
-| Ref | Function | MPN (base) | Alt | Key values | Label |
+| Ref. | Função | MPN (base) | Alt. | Valores principais | Rótulo |
 |---|---|---|---|---|---|
-| U1 | 12 V front eFuse | TI TPS259474A | 2 × TPS259474A (split) | RILM 665 Ω; OVLO 110 k / 10.0 k; EN 80.6 k / 10.0 k; PGTH 86.6 k / 10.0 k; 3.9 nF | D3 VERIFIED |
-| U2 | Boost | TI LM51571 (RTE WQFN-16) | TI TPS55340; TI LM5157 (6.5 A limit); ADI LT8362 if 24 V current is under about 0.7 A | RFBT 232 kΩ 0.1 %, RFBB 10.0 kΩ 0.1 %; RT 49.9 kΩ; CSS 100 nF; UVLO 60.4 k / 10.0 k; MODE 62.0 kΩ | D11, D12, D13 VERIFIED |
-| U3 | 24 V output eFuse / disconnect | TI TPS26600 | as Case A | as Case A | D1 VERIFIED |
-| L1 | Boost inductor | Coilcraft XAL7070-153MEC | - | 15 µH | D18 VERIFIED (Isat UNVERIFIED) |
-| D2 | Boost rectifier | Diodes PDS360-13 | - | 60 V 3 A | D17 VERIFIED |
-| D1 | Bus TVS | Vishay SMBJ15CA | - | VWM 15 V, VC 24.4 V | D16 VERIFIED |
-| D3 | 24 V clamp | Vishay SMBJ26A | - | - | D16 VERIFIED |
-| Cout boost | | Murata GRM32ER71H106KA12L × 4 | Taiyo Yuden UMK325AB7106KM-T | 10 µF 50 V | D19 VERIFIED |
-| Cin boost | | Murata GRM32ER71E226KE15L × 2 | - | 22 µF 25 V | D20 VERIFIED |
-| C bulk | 24 V × 2, 12 V × 1 | Panasonic EEU-FC1V471 | - | 470 µF 35 V | D21 VERIFIED |
-| Misc | LM51571 support | VCC: 5 Ω in series with 1 µF (pin table) | - | - | D11 VERIFIED |
-| F1 | Backup fuse | SMD fuse, about 7 A, 32 V or higher | - | - | MPN not verified |
+| U1 | Fusível eletrônico de entrada de 12 V | TI TPS259474A | 2 × TPS259474A (dividido) | RILM 665 Ω; OVLO 110 k / 10,0 k; EN 80,6 k / 10,0 k; PGTH 86,6 k / 10,0 k; 3,9 nF | D3 VERIFICADO |
+| U2 | Boost | TI LM51571 (RTE WQFN-16) | TI TPS55340; TI LM5157 (limite de 6,5 A); ADI LT8362 se a corrente do 24 V ficar abaixo de cerca de 0,7 A | RFBT 232 kΩ 0,1 %, RFBB 10,0 kΩ 0,1 %; RT 49,9 kΩ; CSS 100 nF; UVLO 60,4 k / 10,0 k; MODE 62,0 kΩ | D11, D12, D13 VERIFICADOS |
+| U3 | Fusível eletrônico / desconexão da saída de 24 V | TI TPS26600 | como no Caso A | como no Caso A | D1 VERIFICADO |
+| L1 | Indutor do boost | Coilcraft XAL7070-153MEC | - | 15 µH | D18 VERIFICADO (Isat NÃO VERIFICADO) |
+| D2 | Retificador do boost | Diodes PDS360-13 | - | 60 V 3 A | D17 VERIFICADO |
+| D1 | TVS do barramento | Vishay SMBJ15CA | - | VWM 15 V, VC 24,4 V | D16 VERIFICADO |
+| D3 | Grampo do 24 V | Vishay SMBJ26A | - | - | D16 VERIFICADO |
+| Cout boost | | Murata GRM32ER71H106KA12L × 4 | Taiyo Yuden UMK325AB7106KM-T | 10 µF 50 V | D19 VERIFICADO |
+| Cin boost | | Murata GRM32ER71E226KE15L × 2 | - | 22 µF 25 V | D20 VERIFICADO |
+| C volume | 24 V × 2, 12 V × 1 | Panasonic EEU-FC1V471 | - | 470 µF 35 V | D21 VERIFICADO |
+| Diversos | Apoio do LM51571 | VCC: 5 Ω em série com 1 µF (tabela de pinos) | - | - | D11 VERIFICADO |
+| F1 | Fusível de reserva | Fusível SMD, cerca de 7 A, 32 V ou mais | - | - | MPN não verificado |
 
-### 6.3 Shared parts between the cases
+### 6.3 Peças comuns aos dois casos
 
-TPS26600 block, TPS259474A, XAL7070-153MEC, PDS360, SMBJ26A, EEU-FC1V471 and both MLCCs are common to the two designs. Only the converter IC, the input TVS and the resistor values change (INFERENCE). That keeps the decision open late: a layout with both footprints is possible but not recommended (it adds untested paths).
+O bloco TPS26600, o TPS259474A, o XAL7070-153MEC, o PDS360, o SMBJ26A, o EEU-FC1V471 e os dois MLCCs são comuns aos dois projetos. Só mudam o CI conversor, o TVS de entrada e os valores dos resistores (DEDUÇÃO). Isso permite adiar a decisão: um layout com os dois footprints é possível, mas não recomendado (acrescenta caminhos não testados).
 
-### 6.4 Open items before ordering
+### 6.4 Pendências antes da compra
 
-- Orderable suffixes for TPS26600, TPS259474A, LM76003, LM51571 (UNVERIFIED).
-- XAL7070-153 Isat; LM76003 high-side current limit (UNVERIFIED).
-- Fuse MPN (none verified); the 100 µF / 50 V input electrolytic MPN.
-- TPS2660 SHDN polarity, RTN wiring and start-up thermal limit from D1's application section.
-- GRM32ER71H106KA12L lifecycle: DigiKey shows it discontinued there (D19, VERIFIED); a search snippet said Mouser lists it as scheduled for end of life (UNVERIFIED). Prefer the Taiyo Yuden substitute or whatever PCBWay stocks with the same rating.
-- The LME stepper driver IC and the LME input capacitance (not in the manual pages read).
+- Sufixos de encomenda do TPS26600, TPS259474A, LM76003, LM51571 (NÃO VERIFICADO).
+- Isat do XAL7070-153; limite de corrente do lado alto do LM76003 (NÃO VERIFICADO).
+- MPN do fusível (nenhum verificado); MPN do eletrolítico de entrada de 100 µF / 50 V.
+- Polaridade do SHDN do TPS2660, ligação do RTN e limite térmico de partida, pela seção de aplicação do D1.
+- Ciclo de vida do GRM32ER71H106KA12L: a DigiKey o mostra como descontinuado lá (D19, VERIFICADO); um trecho de resultado de busca dizia que a Mouser o lista com fim de vida programado (NÃO VERIFICADO). Preferir o substituto Taiyo Yuden ou o que a PCBWay tiver em estoque com a mesma especificação.
+- O CI driver do motor de passo da LME e a capacitância de entrada da LME (não estão nas páginas do manual lidas).
 
 ---
 
-## 7. Layout notes (both cases)
+## 7. Notas de layout (os dois casos)
 
-1. **Input**: connector, fuse and TVS together at the board edge; TVS to ground with the shortest wide path. Bus electrolytic next to the TVS.
-2. **TPS26600**: its RTN/PowerPAD copper is a separate local island tied to system ground only as D1's application circuit shows, not through a direct plane connection (D1 warning). Multiple vias from the PowerPAD into that island. RILIM and RIMON short and away from switch nodes (D1).
-3. **TPS259474A**: 2 × 2 mm QFN; wide IN/OUT copper on two layers with via arrays for heat; RILM next to the pin.
-4. **Buck hot loop** (Case A): Cin from PVIN to PGND as close as possible (D6 pin table insists on this); SW copper only as large as the inductor pad needs; FB divider at the FB pin, away from SW and L1; EP soldered with thermal vias into an inner ground plane.
-5. **Boost hot loop** (Case B): switch SW pins, D2 and Cout form the high-di/dt loop; keep it minimal. The inductor input side is low di/dt. COMP and FB parts near AGND, which connects to PGND at one point.
-6. **Ground**: 4 layers, 2 oz outer copper; one solid ground plane. Route 24 V motor return and 12V_CAM return so motor current does not flow under the 12V_CAM output path: separate output connector pins and a star point at the input connector (INFERENCE).
-7. **Bulk capacitors** at the output connectors (they serve the cable and the load pulses); MLCCs at the converter.
-8. **Test pads** on every rail, every PG/FLT and IMON; status LEDs on U1/U3 FLT/PG.
-9. **PCBWay assembly**: QFN exposed pads need via-in-pad plugged/capped or vias just outside the pad, with a windowpane stencil aperture to avoid voids and float; request X-ray or AOI on U1-U3. Polarity marks on PDS360, SMBJ26A (unidirectional) and electrolytics; the CA TVS parts have no polarity (D16).
+1. **Entrada**: conector, fusível e TVS juntos na borda da placa; TVS para o terra pelo caminho mais curto e largo. Eletrolítico do barramento ao lado do TVS.
+2. **TPS26600**: o cobre do RTN/PowerPAD é uma ilha local separada, ligada ao terra do sistema só como mostra o circuito de aplicação do D1, não por ligação direta ao plano (aviso do D1). Várias vias do PowerPAD para essa ilha. RILIM e RIMON curtos e longe dos nós de chaveamento (D1).
+3. **TPS259474A**: QFN de 2 × 2 mm; cobre largo de IN/OUT em duas camadas, com matrizes de vias para o calor; RILM junto ao pino.
+4. **Malha quente do buck** (Caso A): Cin de PVIN para PGND o mais perto possível (a tabela de pinos do D6 insiste nisso); cobre do SW só do tamanho que o pad do indutor exige; divisor do FB junto ao pino FB, longe do SW e do L1; EP soldado com vias térmicas para um plano de terra interno.
+5. **Malha quente do boost** (Caso B): os pinos SW da chave, o D2 e o Cout formam a malha de di/dt alto; mantê-la mínima. O lado de entrada do indutor tem di/dt baixo. Peças de COMP e FB perto do AGND, que se liga ao PGND num único ponto.
+6. **Terra**: 4 camadas, cobre externo de 2 oz; um plano de terra contínuo. Rotear o retorno do motor de 24 V e o retorno do 12V_CAM de forma que a corrente do motor não passe sob o caminho de saída do 12V_CAM: pinos separados no conector de saída e um ponto estrela no conector de entrada (DEDUÇÃO).
+7. **Capacitores de volume** nos conectores de saída (atendem ao cabo e aos pulsos da carga); MLCCs no conversor.
+8. **Pads de teste** em todo trilho, todo PG/FLT e IMON; LEDs de status nos FLT/PG de U1/U3.
+9. **Montagem na PCBWay**: pads expostos de QFN precisam de via-in-pad tampada/coberta ou vias logo fora do pad, com abertura de stencil em janelas para evitar vazios e flutuação; pedir raio X ou AOI em U1 a U3. Marcas de polaridade no PDS360, no SMBJ26A (unidirecional) e nos eletrolíticos; os TVS CA não têm polaridade (D16).
 
 ---
 
-## 8. Which bus makes the two rails simpler and more robust
+## 8. Qual barramento deixa os dois trilhos mais simples e robustos
 
-| Criterion | Case A, 24 V bus | Case B, 12 V bus |
+| Critério | Caso A, barramento de 24 V | Caso B, barramento de 12 V |
 |---|---|---|
-| 12V_CAM accuracy | regulated on board: 12.17-12.68 V worst case at the load, independent of AC-DC trim and cable | set by AC-DC trimmer, ±1 % plus temperature plus cable and eFuse drop: 12.04-12.64 V, and it moves with motor current |
-| Motor coupling into camera supply | motor pulses are on 24 V; the buck rejects them | boost input current shares the 12 V path with the cameras |
-| Converter's natural behaviour | buck: 0 V when off, cycle-by-cycle limit and hiccup on shorts | boost: Vin - VF when off, no short-circuit limit; needs an extra disconnect |
-| AC-DC failure exposure | runaway to 33.6 V is stopped at 26.6 V on 24 V; 12 V is unaffected | 12 V unit OVP band (13.8-16.2 V) is above the camera tolerance; relies on the 14.4 V OVLO |
-| Bus current | 1.42 A typical, 2.12 A peak | 2.67 A typical, 4.24 A peak |
-| Extra parts | Schottky D2 (0.56 W) | nothing extra, but the front-end eFuse carries everything |
-| Fault isolation | 12 V and 24 V protected separately | a 12 V fault drops 24 V too, unless U1 is split |
-| Converter dissipation | about 1.6 W at 2 A on 12 V | about 0.8 W at 0.3 A on 24 V (peak about 2.7 W at 1 A) |
+| Precisão do 12V_CAM | regulado na placa: 12,17 a 12,68 V no pior caso na carga, independente do ajuste da AC-DC e do cabo | definido pelo trimpot da AC-DC, ±1 % mais temperatura mais queda no cabo e no fusível eletrônico: 12,04 a 12,64 V, e varia com a corrente do motor |
+| Acoplamento do motor na alimentação das câmeras | os pulsos do motor ficam no 24 V; o buck os rejeita | a corrente de entrada do boost divide o caminho de 12 V com as câmeras |
+| Comportamento natural do conversor | buck: 0 V quando desligado, limite ciclo a ciclo e hiccup em curtos | boost: Vin − VF quando desligado, sem limite de curto-circuito; precisa de uma desconexão extra |
+| Exposição a falha da AC-DC | disparo até 33,6 V é barrado em 26,6 V no 24 V; o 12 V não é afetado | a faixa de OVP da unidade de 12 V (13,8 a 16,2 V) fica acima da tolerância das câmeras; depende do OVLO de 14,4 V |
+| Corrente do barramento | 1,42 A típico, 2,12 A de pico | 2,67 A típico, 4,24 A de pico |
+| Peças extras | Schottky D2 (0,56 W) | nada extra, mas o fusível eletrônico de entrada carrega tudo |
+| Isolamento de falhas | 12 V e 24 V protegidos separadamente | uma falha no 12 V derruba também o 24 V, a menos que o U1 seja dividido |
+| Dissipação do conversor | cerca de 1,6 W a 2 A no 12 V | cerca de 0,8 W a 0,3 A no 24 V (pico de cerca de 2,7 W a 1 A) |
 
-**Recommendation: 24 V bus (Case A)** (INFERENCE). The camera rail, which has the tightest window (+1/-0 V, possibly ±0.5 V), is regulated locally and stays isolated from the motor and the cabling. The only rail taken straight from the bus is the one with the loosest tolerance (24 V ± 1 V). The buck is short-circuit tolerant by nature, the bus current halves, and every rail keeps its own protection. Case B is workable with the design in section 5, but it hands the camera-rail accuracy to a trimmer on the AC-DC unit and needs more protection logic to make the boost behave like a switched rail.
+**Recomendação: barramento de 24 V (Caso A)** (DEDUÇÃO). O trilho das câmeras, que tem a janela mais apertada (+1/−0 V, possivelmente ±0,5 V), é regulado localmente e fica isolado do motor e do cabeamento. O único trilho tirado direto do barramento é o de tolerância mais folgada (24 V ± 1 V). O buck tolera curto-circuito por natureza, a corrente do barramento cai pela metade e cada trilho mantém a própria proteção. O Caso B é viável com o projeto da seção 5, mas entrega a precisão do trilho das câmeras a um trimpot na unidade AC-DC e precisa de mais lógica de proteção para que o boost se comporte como um trilho chaveado.
 
-Not decided here: the 5.3 V and 3.3 V rails (10 A class) will also come from this bus; a 24 V to 5.3 V buck at 10 A runs at D of about 0.22, which is routine, so that side does not argue against 24 V (INFERENCE). Check it in the companion document.
+Não decidido aqui: os trilhos de 5,3 V e 3,3 V (classe de 10 A) também virão deste barramento; um buck de 24 V para 5,3 V a 10 A opera com D de cerca de 0,22, o que é rotineiro, então esse lado não pesa contra o 24 V (DEDUÇÃO). Conferir no documento correspondente.
 
 ---
 
-## 9. Bench checks before the board goes into the scanner
+## 9. Verificações de bancada antes de a placa entrar no scanner
 
-1. Electronic load: 12V_OUT at 0.2 / 2 / 3 A, record voltage at the output connector; must stay 12.2-12.8 V.
-2. 24V_OUT at 0.3 A and 1 A pulsed (1 kHz, 50 %); ripple under 150 mVp-p at 20 MHz bandwidth (Mean Well method, R8).
-3. Short 24V_OUT and 12V_OUT (one at a time): confirm trip, retry period and case temperatures.
-4. Hot-plug the bus with 1 m of cable: input overshoot below 40 V (Case A) or 20 V (Case B).
-5. Reverse the bus briefly through a current-limited supply: no damage, fuse intact.
-6. Back-EMF: in the scanner, capture 24V_OUT during the fastest carriage stop; it must stay under 26 V.
+1. Carga eletrônica: 12V_OUT a 0,2 / 2 / 3 A, registrar a tensão no conector de saída; deve ficar entre 12,2 e 12,8 V.
+2. 24V_OUT a 0,3 A e a 1 A pulsado (1 kHz, 50 %); ripple abaixo de 150 mVp-p com banda de 20 MHz (método da Mean Well, R8).
+3. Curto no 24V_OUT e no 12V_OUT (um de cada vez): confirmar o disparo, o período de religamento e as temperaturas dos encapsulamentos.
+4. Conexão a quente do barramento com 1 m de cabo: sobressinal na entrada abaixo de 40 V (Caso A) ou 20 V (Caso B).
+5. Inverter o barramento brevemente com uma fonte com limite de corrente: sem danos, fusível intacto.
+6. Força contraeletromotriz: no scanner, capturar o 24V_OUT durante a parada mais rápida do carro; ele deve ficar abaixo de 26 V.

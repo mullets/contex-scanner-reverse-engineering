@@ -1,7 +1,9 @@
-# 14 - Mag-amp post-regulator, minimum load / cross regulation and the OVP latch: deep dive (round 2)
+# 14 - Pós-regulador mag-amp, carga mínima / regulação cruzada e a trava de OVP: estudo aprofundado (rodada 2)
 
-Scope: Mean Well PPQ-1003D (3.3 V 10 A, 5 V 10 A, 12 V 2 A, 24 V 0.3 A; 2005 unit) feeding the scanner's digital board. Candidate causes 2 (minimum load / cross regulation), 3 (ramp anomalies) and 4 (OVP latch) from `README.md`, seen through the part round 1 did not study: the magnetic-amplifier (saturable-reactor) post-regulator on the 3.3 V output.
-Research date: 2026-12-05. 47 distinct web searches in English, Portuguese, German, Russian, Polish, Chinese and Japanese (log in section 10).
+English version: [14-magamp-minload-ovp-deep-dive.en.md](14-magamp-minload-ovp-deep-dive.en.md)
+
+Escopo: Mean Well PPQ-1003D (3,3 V 10 A, 5 V 10 A, 12 V 2 A, 24 V 0,3 A; unidade de 2005) alimentando a placa digital do scanner. Causas candidatas 2 (carga mínima / regulação cruzada), 3 (anomalias de rampa) e 4 (trava de OVP) do `README.md`, vistas pela peça que a rodada 1 não estudou: o pós-regulador por amplificador magnético (reator saturável) na saída de 3,3 V.
+Data da pesquisa: 2026-12-05. 47 buscas distintas na web em inglês, português, alemão, russo, polonês, chinês e japonês (registro na seção 10).
 
 ## Resumo (pt-BR)
 
@@ -11,366 +13,366 @@ Research date: 2026-12-05. 47 distinct web searches in English, Portuguese, Germ
 4. **3,3 V medindo 2,9 V não é "só trimpot"**: a faixa de ajuste da ficha vai de 3,14 a 3,63 V. Causas possíveis: excesso de "reset" (TL431, transistor PNP, resistores, limite de corrente), falta de folga (5 V sem carga mínima, ou ondulação de 120 Hz por capacitor primário cansado: caso do EEVblog, 2,7 V curado trocando os capacitores primários), diodo/núcleo, queda em contatos, ou o multímetro lendo a média de uma saída que oscila. O osciloscópio separa essas hipóteses (seção 8).
 5. Trava de OVP: num exemplar irmão (relato romeno) há um segundo optoacoplador alimentado por zeners de 3,6 V e 5,4 V que dispara um tiristor BT169D no primário. Isso combina com "só volta religando a rede". Continua valendo a objeção da rodada 1: uma fonte travada não mostra 4,95 V na saída.
 6. O LM358 (U5): no mesmo relato, um "358" aciona o LED do optoacoplador de realimentação; a literatura mostra o duplo amp-op em fontes com mag-amp como amplificador de erro mais limite de corrente/proteção. O papel exato na nossa placa não está confirmado.
-7. Carga fantasma para o teste: 2 A em 5,3 V pede no máximo 2,65 Ω; com 2,5 Ω são 2,12 A e 11,2 W contínuos. Usar resistor de alumínio de 50 W parafusado em chapa (o de 25 W só vale 12,5 W sem dissipador) ou 4 x 10 Ω 5 W em paralelo. Para o 12 V: 56 Ω, 5 W.
-8. Ordem sugerida na bancada: (a) fonte sozinha com cargas resistivas, com e sem a carga fantasma do 5 V; (b) forma de onda depois do indutor saturável; (c) 30 partidas a frio com o scanner, com e sem a carga fantasma (A-B-A). Tudo no lado secundário.
+7. Carga de teste: 2 A em 5,3 V pede no máximo 2,65 Ω; com 2,5 Ω são 2,12 A e 11,2 W contínuos. Usar resistor de alumínio de 50 W parafusado em chapa (o de 25 W só vale 12,5 W sem dissipador) ou 4 x 10 Ω 5 W em paralelo. Para o 12 V: 56 Ω, 5 W.
+8. Ordem sugerida na bancada: (a) fonte sozinha com cargas resistivas, com e sem a carga de teste do 5 V; (b) forma de onda depois do indutor saturável; (c) 30 partidas a frio com o scanner, com e sem a carga de teste (A-B-A). Tudo no lado secundário.
 
-## 0. How to read this file
+## 0. Como ler este arquivo
 
-Labels:
+Rótulos:
 
-- **VERIFIED** - I read it in the fetched document. Two reading modes were used and are marked per source in section 9: *raw* (full text extracted and read by me) and *summary* (the fetch tool returned a model-written extraction of the page; numbers come from that extraction and wording details may be lost).
-- **REPORTED** - a forum or blog account; I read the page, but the fact is one person's statement.
-- **UNVERIFIED** - not confirmed by a fetched source.
-- **INFERENCE** - my reasoning from the facts above; not a source statement.
+- **VERIFICADO** - li no documento baixado. Foram usados dois modos de leitura, marcados por fonte na seção 9: *bruto* (texto completo extraído e lido por mim) e *resumo* (a ferramenta de captura devolveu uma extração da página escrita por um modelo; os números vêm dessa extração e detalhes de redação podem se perder).
+- **RELATO** - relato de fórum ou blog; li a página, mas o fato é a afirmação de uma pessoa.
+- **NÃO VERIFICADO** - não confirmado por uma fonte baixada.
+- **DEDUÇÃO** - meu raciocínio a partir dos fatos acima; não é afirmação de fonte.
 
-Sections 2 to 6 are general theory and other people's supplies unless a line says "PPQ". **We have no schematic of the PPQ-1003D.** Everything about its internals comes from the datasheet block diagram (report 01), the photos (reports 05 and 15) and one Romanian forum description of a sibling board (report 11, section D1), which is REPORTED.
+As seções 2 a 6 são teoria geral e fontes de outras pessoas, a menos que uma linha diga "PPQ". **Não temos esquema da PPQ-1003D.** Tudo sobre o interior dela vem do diagrama de blocos do datasheet (relatório 01), das fotos (relatórios 05 e 15) e de uma descrição num fórum romeno de uma placa irmã (relatório 11, seção D1), que é RELATO.
 
-At most one short quotation per source is used; everything else is paraphrase.
+No máximo uma citação curta por fonte é usada; todo o resto é paráfrase.
 
-## 1. What is known about the PPQ-1003D itself
+## 1. O que se sabe sobre a própria PPQ-1003D
 
-| Fact | Label | Source |
+| Fato | Rótulo | Fonte |
 |---|---|---|
-| Current range 3.3 V: 0 to 15 A; 5 V: 2 to 15 A; 12 V: 0.2 to 3 A; 24 V: 0 to 1 A | VERIFIED (round 1) | Mean Well PPQ-1003 spec, https://media.onlinecomponents.com/productfiles/mf-mw/581ppq-1003-spec.pdf ; see `01-ppq-1003d-datasheet-family.md` |
-| Adjust range 3.14 to 3.63 V (3.3 V) and 4.75 to 5.5 V (5 V); OVP 3.6 to 4.3 V and 5.75 to 6.75 V, shut-down, recover by re-powering | VERIFIED (round 1) | same |
-| Block diagram: "MA & CONTROL" block ahead of the 3.3 V rectifier/filter; a detection circuit on 3.3 V / 5 V drives one optocoupler; an "O.V.P." block drives a second optocoupler | VERIFIED (round 1) | same, page 3; `01-...md` section 4 |
-| Photos: U5 = LM358P on the secondary side; SCR1 on the primary side beside the FAN4803, marking consistent with BT169D (partly read) | VERIFIED / PARTIAL (round 2 sibling report) | `15-photo-inventory-and-part-datasheets.md` |
-| Sibling board marked PPQ-1003-R4: 3.3 V is taken from the same winding as 5 V and controlled by a TL431 plus a 2SA1020 PNP; a "6358" dual op-amp drives the feedback optocoupler LED; a second optocoupler is fed from the 3.3 V and 5 V rails through 3.6 V and 5.4 V zeners and fires a BT169D thyristor on the primary; fixed load resistors of 27 ohm (3.3 V), 51 ohm (5 V) and 270 ohm (12 V) are fitted | REPORTED | elforum.info thread, https://www.elforum.info/topic/33851-fan4803-ml4803/ , as read in `11-threads-read-in-full.md` section D1 (I did not re-read it) |
-| Owner's 2024 reading: 3.3 V rail at 2.9 V, 5 V rail at 5.5 V before trimming; measuring point not stated | REPORTED | `11-threads-read-in-full.md` section A2 |
-| Scanner service manual targets: 3.3 V +/-0.1 and 5.3 V +0/-0.1 | VERIFIED (round 1) | `04-contex-scanner-psu-reports.md` |
+| Faixa de corrente 3,3 V: 0 a 15 A; 5 V: 2 a 15 A; 12 V: 0,2 a 3 A; 24 V: 0 a 1 A | VERIFICADO (rodada 1) | Especificação Mean Well PPQ-1003, https://media.onlinecomponents.com/productfiles/mf-mw/581ppq-1003-spec.pdf ; ver `01-ppq-1003d-datasheet-family.md` |
+| Faixa de ajuste 3,14 a 3,63 V (3,3 V) e 4,75 a 5,5 V (5 V); OVP 3,6 a 4,3 V e 5,75 a 6,75 V, desligamento, recupera religando | VERIFICADO (rodada 1) | idem |
+| Diagrama de blocos: bloco "MA & CONTROL" antes do retificador/filtro do 3,3 V; um circuito de detecção no 3,3 V / 5 V aciona um optoacoplador; um bloco "O.V.P." aciona um segundo optoacoplador | VERIFICADO (rodada 1) | idem, página 3; `01-...md` seção 4 |
+| Fotos: U5 = LM358P no lado secundário; SCR1 no lado primário ao lado do FAN4803, marcação coerente com BT169D (lida em parte) | VERIFICADO / PARCIAL (relatório irmão da rodada 2) | `15-photo-inventory-and-part-datasheets.md` |
+| Placa irmã marcada PPQ-1003-R4: o 3,3 V é tirado do mesmo enrolamento do 5 V e controlado por um TL431 mais um PNP 2SA1020; um amp-op duplo "6358" aciona o LED do optoacoplador de realimentação; um segundo optoacoplador é alimentado a partir dos trilhos de 3,3 V e 5 V através de zeners de 3,6 V e 5,4 V e dispara um tiristor BT169D no primário; há resistores de carga fixos de 27 ohm (3,3 V), 51 ohm (5 V) e 270 ohm (12 V) | RELATO | tópico do elforum.info, https://www.elforum.info/topic/33851-fan4803-ml4803/ , conforme lido em `11-threads-read-in-full.md` seção D1 (não reli) |
+| Leitura do dono em 2024: trilho de 3,3 V em 2,9 V, trilho de 5 V em 5,5 V antes do ajuste; ponto de medição não informado | RELATO | `11-threads-read-in-full.md` seção A2 |
+| Alvos do manual de serviço do scanner: 3,3 V +/-0,1 e 5,3 V +0/-0,1 | VERIFICADO (rodada 1) | `04-contex-scanner-psu-reports.md` |
 
-Arithmetic on the REPORTED fixed load resistors (mine):
+Contas sobre os resistores de carga fixos RELATADOS (minhas):
 
-- 5 V rail at 5.3 V: 5.3 / 51 = 0.104 A, 5.3 x 0.104 = 0.55 W.
-- 3.3 V rail: 3.3 / 27 = 0.122 A, 0.40 W.
-- 12 V rail: 12 / 270 = 0.044 A, 0.53 W.
+- Trilho de 5 V em 5,3 V: 5,3 / 51 = 0,104 A, 5,3 x 0,104 = 0,55 W.
+- Trilho de 3,3 V: 3,3 / 27 = 0,122 A, 0,40 W.
+- Trilho de 12 V: 12 / 270 = 0,044 A, 0,53 W.
 
-INFERENCE: if those values apply to our board, the built-in load on 5 V is about one twentieth of the 2 A minimum and the built-in load on 12 V about one fifth of the 0.2 A minimum. The datasheet minimums are therefore real external requirements, not something the supply already satisfies internally. A TL431 with a PNP transistor next to a rail taken from the 5 V winding is the textbook mag-amp reset circuit (section 2.2), which agrees with the block diagram.
+DEDUÇÃO: se esses valores valem para a nossa placa, a carga embutida no 5 V é cerca de um vigésimo do mínimo de 2 A, e a carga embutida no 12 V cerca de um quinto do mínimo de 0,2 A. Os mínimos do datasheet são, portanto, exigências externas reais, não algo que a fonte já satisfaz internamente. Um TL431 com um transistor PNP ao lado de um trilho tirado do enrolamento de 5 V é o circuito de reset de mag-amp dos livros (seção 2.2), o que concorda com o diagrama de blocos.
 
-## 2. Mag-amp post-regulators (general theory)
+## 2. Pós-reguladores mag-amp (teoria geral)
 
-### 2.1 Operating principle
+### 2.1 Princípio de funcionamento
 
-| Claim | Label | Source |
+| Afirmação | Rótulo | Fonte |
 |---|---|---|
-| The device is a coil on a square-loop core used as a switch: unsaturated it blocks the secondary pulse, saturated it passes it. It delays the leading edge of each pulse; an LC filter averages the remainder. | VERIFIED (raw) | B. Mammano, "Magnetic Amplifier Control for Simple, Low-Cost, Secondary Regulation", Unitrode SEM-500 Topic 7 (TI SLUP129), section "Magnetic Amplifiers", pp. 7-2 to 7-3 - https://www.ti.com/lit/pdf/slup129 |
-| Being a buck-type stage, it can only take away from the incoming waveform: the output can never exceed what it would be with the reactor bypassed. | VERIFIED (raw) | same |
-| The delay equals the volt-seconds put into the core during the previous off-interval ("reset"). Worked example: 4 V for 10 microseconds of reset gives a 4 microsecond delay of a 10 V pulse. | VERIFIED (raw) | same, "Mag Amp Operation" |
-| Reset is set by core and turns, not by load current, so a few milliamps control many amps. | VERIFIED (raw) | same |
-| Magnetics Inc. gives the same picture with a forward-converter example: the primary PWM senses the 5 V output; without the saturable core the second output would only be semi-regulated. | VERIFIED (raw) | Magnetics Technical Bulletin SR-4, "Mag Amp Cores and Materials", section "Output Regulators for Switch-Mode Power Converters" - https://electronix.org.ru/datasheet/Magnetics/sr-4%20-%20MAGNETICS%20-%20mag%20amp%20cores%20and%20materials.pdf |
-| The designer must leave headroom: SR-4 suggests a secondary voltage at least 20 % above what would be needed without the reactor, plus about 1 microsecond for the current rise after saturation. | VERIFIED (raw) | same, design step 1 |
-| A dedicated controller exists (UC1838/UC3838): 2.5 V reference, two op-amps, and a PNP-type current source able to deliver up to 100 mA of reset current with up to -120 V compliance; meant for outputs of 2 to 20 A. | VERIFIED (raw) | TI UC2838A/UC3838A datasheet SLUS221A, pp. 1-3 - https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2182/UC2838(A)_3838(A)_Rev_Mar_2017.pdf |
-| Hitachi Metals describes the standard PC arrangement: +5 V regulated by the primary PWM, +3.3 V regulated on the secondary by a saturable reactor, a diode and an error amplifier. | VERIFIED (summary) | US 6,504,737 B2 (Hitachi Metals), Background - https://patents.google.com/patent/US6504737B2/en |
-| Cobalt-based amorphous cores (Metglas 2714A): Curie temperature 225 C, continuous service below 120 C; coated mag-amp cores are listed with 90 C maximum continuous operating temperature; squareness falls slightly with temperature (0.93 at 25 C to 0.87 at 125 C in the typical curve). | VERIFIED (raw) | Metglas Technical Bulletin, MAGAMP square-loop cores - https://www.mouser.com/datasheet/2/957/magamp_opt-1509990.pdf |
+| O dispositivo é uma bobina num núcleo de laço quadrado usada como chave: não saturada, bloqueia o pulso do secundário; saturada, deixa-o passar. Atrasa a borda de subida de cada pulso; um filtro LC faz a média do restante. | VERIFICADO (bruto) | B. Mammano, "Magnetic Amplifier Control for Simple, Low-Cost, Secondary Regulation", Unitrode SEM-500 Topic 7 (TI SLUP129), seção "Magnetic Amplifiers", pp. 7-2 a 7-3 - https://www.ti.com/lit/pdf/slup129 |
+| Por ser um estágio do tipo buck, só pode tirar da forma de onda que chega: a saída nunca pode exceder o que seria com o reator em curto (contornado). | VERIFICADO (bruto) | idem |
+| O atraso é igual aos volt-segundos aplicados ao núcleo durante o intervalo desligado anterior ("reset"). Exemplo resolvido: 4 V durante 10 microssegundos de reset dão um atraso de 4 microssegundos num pulso de 10 V. | VERIFICADO (bruto) | idem, "Mag Amp Operation" |
+| O reset é definido pelo núcleo e pelas espiras, não pela corrente de carga, então alguns miliampères controlam muitos ampères. | VERIFICADO (bruto) | idem |
+| A Magnetics Inc. dá a mesma imagem com um exemplo de conversor forward: o PWM do primário sensoria a saída de 5 V; sem o núcleo saturável, a segunda saída seria só semirregulada. | VERIFICADO (bruto) | Magnetics Technical Bulletin SR-4, "Mag Amp Cores and Materials", seção "Output Regulators for Switch-Mode Power Converters" - https://electronix.org.ru/datasheet/Magnetics/sr-4%20-%20MAGNETICS%20-%20mag%20amp%20cores%20and%20materials.pdf |
+| O projetista precisa deixar folga: o SR-4 sugere uma tensão de secundário pelo menos 20 % acima do que seria necessário sem o reator, mais cerca de 1 microssegundo para a subida da corrente depois da saturação. | VERIFICADO (bruto) | idem, passo de projeto 1 |
+| Existe um controlador dedicado (UC1838/UC3838): referência de 2,5 V, dois amp-ops e uma fonte de corrente tipo PNP capaz de fornecer até 100 mA de corrente de reset com excursão de até -120 V; destinado a saídas de 2 a 20 A. | VERIFICADO (bruto) | Datasheet TI UC2838A/UC3838A SLUS221A, pp. 1-3 - https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2182/UC2838(A)_3838(A)_Rev_Mar_2017.pdf |
+| A Hitachi Metals descreve o arranjo padrão de PC: +5 V regulado pelo PWM do primário, +3,3 V regulado no secundário por um reator saturável, um diodo e um amplificador de erro. | VERIFICADO (resumo) | US 6,504,737 B2 (Hitachi Metals), Background - https://patents.google.com/patent/US6504737B2/en |
+| Núcleos amorfos à base de cobalto (Metglas 2714A): temperatura de Curie 225 °C, serviço contínuo abaixo de 120 °C; núcleos de mag-amp revestidos são listados com temperatura máxima de operação contínua de 90 °C; a quadratura cai um pouco com a temperatura (0,93 a 25 °C para 0,87 a 125 °C na curva típica). | VERIFICADO (bruto) | Metglas Technical Bulletin, núcleos de laço quadrado MAGAMP - https://www.mouser.com/datasheet/2/957/magamp_opt-1509990.pdf |
 
-### 2.2 The reset circuit
+### 2.2 O circuito de reset
 
-| Claim | Label | Source |
+| Afirmação | Rótulo | Fonte |
 |---|---|---|
-| Typical 3.3 V PC circuit: a TL431 is reference and error amplifier; a PNP transistor driven by it acts as a controlled current source that resets the core; an over-current comparator with open-collector output can saturate that PNP, which delays the pulses as far as possible and so limits the output. | VERIFIED (raw) | C. Adragna, ST AN1007, "L6561-based switcher replaces mag amps in silver boxes", p. 2 and Fig. 3 - https://www.st.com/resource/en/application_note/an1007-l6561--based-switcher-replaces-mag-amps-in-silver-boxes-stmicroelectronics.pdf |
-| In the UC1838 the driver is turned on by pulling its input low, and more reset means the regulator output goes down. Two inputs are diode-ORed so that either amplifier can turn the output off. | VERIFIED (raw) | Mammano SEM-500, "The UC1838 Mag Amp Controller", p. 7-4 |
-| The two op-amps are there so that one closes the voltage loop and the other does a protection job such as current limiting or over-voltage shutdown. | VERIFIED (raw) | same |
-| Reset can come from a current source or a voltage source; current-source reset adds less phase lag. The modulator's phase lag grows with frequency because the output appears only after the reset has been applied. | VERIFIED (raw) | same, "Additional Phase Shift of the Modulator", p. 7-6; SR-4, text under Fig. 3 |
-| Magnetics' alternative circuit draws the reset from the regulator's own output, and names this a "preload" that stops the reactor's magnetizing current from lifting the output at zero load. | VERIFIED (raw) | SR-4, "An alternative control circuit ... Figure 3" |
-| Magnetics also shows a two-op-amp version (U1A voltage error amplifier, U1B current amplifier, 2.5 V reference, reset transistor Q1) with built-in current limiting. | VERIFIED (raw) | SR-4, "Current Mode Control", Fig. 5 |
-| "Type B" circuits take the reset voltage from another output (often the main 5 V). They are used when the mag-amp must also give short-circuit protection, and they bring cross-talk from that other output. | VERIFIED (raw) | C. Jamerson and A. Hosseini, "Techniques for Reduction of Control-Loop Interactions in Magamp Supplies" (Magnetics reprint SR-6), "Source #2" - https://bitsavers.mirrorservice.org/components/magneticsInc/SR-6v5G_Techniques_for_Reduction_of_Control-Loop_Interactions_In_Magamp_Supplies.pdf |
-| Reverse-recovery current of the reset diode can reach the error amplifier through the forward-biased collector-base junction of the reset transistor and confuse the control; cures are an extra diode from the reset diode's anode to return, or a small capacitor at the error-amplifier output. | VERIFIED (raw) | same, section "Oscillations", Fig. 5 |
-| In the conventional single-transistor circuit the series diode's reverse recovery (25 ns to 200 ns and more, worse when hot) applies an unwanted reset to the core, which limits the maximum duty cycle so that the output drops and loses regulation. | VERIFIED (summary) | US 6,147,476 (Deltron), Background - https://patents.google.com/patent/US6147476 |
-| The secondary output can fall below its set value as load current rises even with zero reset current, because of the core's residual flux swing and the series diode's recovery current. | VERIFIED (summary) | US 6,504,737 B2, Background |
+| Circuito típico de 3,3 V em PC: um TL431 é referência e amplificador de erro; um transistor PNP acionado por ele funciona como fonte de corrente controlada que faz o reset do núcleo; um comparador de sobrecorrente com saída em coletor aberto pode saturar esse PNP, o que atrasa os pulsos ao máximo e assim limita a saída. | VERIFICADO (bruto) | C. Adragna, ST AN1007, "L6561-based switcher replaces mag amps in silver boxes", p. 2 e Fig. 3 - https://www.st.com/resource/en/application_note/an1007-l6561--based-switcher-replaces-mag-amps-in-silver-boxes-stmicroelectronics.pdf |
+| No UC1838 o driver é ligado puxando a entrada dele para baixo, e mais reset significa saída do regulador mais baixa. Duas entradas são combinadas por diodos (OU) para que qualquer dos amplificadores possa desligar a saída. | VERIFICADO (bruto) | Mammano SEM-500, "The UC1838 Mag Amp Controller", p. 7-4 |
+| Os dois amp-ops existem para que um feche a malha de tensão e o outro faça uma função de proteção, como limite de corrente ou desligamento por sobretensão. | VERIFICADO (bruto) | idem |
+| O reset pode vir de uma fonte de corrente ou de uma fonte de tensão; o reset por fonte de corrente acrescenta menos atraso de fase. O atraso de fase do modulador cresce com a frequência porque a saída só aparece depois de aplicado o reset. | VERIFICADO (bruto) | idem, "Additional Phase Shift of the Modulator", p. 7-6; SR-4, texto sob a Fig. 3 |
+| O circuito alternativo da Magnetics tira o reset da própria saída do regulador, e chama isso de "preload" (pré-carga), que impede a corrente de magnetização do reator de levantar a saída com carga zero. | VERIFICADO (bruto) | SR-4, "An alternative control circuit ... Figure 3" |
+| A Magnetics também mostra uma versão com dois amp-ops (U1A amplificador de erro de tensão, U1B amplificador de corrente, referência de 2,5 V, transistor de reset Q1) com limite de corrente embutido. | VERIFICADO (bruto) | SR-4, "Current Mode Control", Fig. 5 |
+| Circuitos "Tipo B" tiram a tensão de reset de outra saída (muitas vezes o 5 V principal). São usados quando o mag-amp também precisa dar proteção contra curto-circuito, e trazem interferência cruzada dessa outra saída. | VERIFICADO (bruto) | C. Jamerson e A. Hosseini, "Techniques for Reduction of Control-Loop Interactions in Magamp Supplies" (reimpressão Magnetics SR-6), "Source #2" - https://bitsavers.mirrorservice.org/components/magneticsInc/SR-6v5G_Techniques_for_Reduction_of_Control-Loop_Interactions_In_Magamp_Supplies.pdf |
+| A corrente de recuperação reversa do diodo de reset pode chegar ao amplificador de erro pela junção coletor-base diretamente polarizada do transistor de reset e confundir o controle; as soluções são um diodo extra do anodo do diodo de reset para o retorno, ou um capacitor pequeno na saída do amplificador de erro. | VERIFICADO (bruto) | idem, seção "Oscillations", Fig. 5 |
+| No circuito convencional de um transistor, a recuperação reversa do diodo em série (25 ns a 200 ns ou mais, pior quando quente) aplica um reset indesejado ao núcleo, o que limita o ciclo de trabalho máximo, de modo que a saída cai e perde a regulação. | VERIFICADO (resumo) | US 6,147,476 (Deltron), Background - https://patents.google.com/patent/US6147476 |
+| A saída do secundário pode cair abaixo do valor ajustado à medida que a corrente de carga sobe, mesmo com corrente de reset zero, por causa da excursão de fluxo residual do núcleo e da corrente de recuperação do diodo em série. | VERIFICADO (resumo) | US 6,504,737 B2, Background |
 
-### 2.3 Light load, minimum load, preload
+### 2.3 Carga leve, carga mínima, pré-carga
 
-| Claim | Label | Source |
+| Afirmação | Rótulo | Fonte |
 |---|---|---|
-| ST lists it among the drawbacks: "the system loses regulation at light output current", and the output drifts high. A minimum consumption that may be in the hundreds of mA has to be ensured, by a larger core or by a dummy load. | VERIFIED (raw) | ST AN1007, p. 3 |
-| The magnetizing current of the reactor is what raises the output at zero load; a preload prevents it. | VERIFIED (raw) | SR-4, Fig. 3 text |
-| A mag-amp can keep regulating with its output choke in discontinuous conduction only if the reactor was designed to shorten the pulse far enough; transient response gets poorer. | VERIFIED (raw) | Mammano SEM-500, "Continuous vs. Discontinuous Conduction of the Output Inductor", p. 7-9 |
-| A reactor sized for "regulation only" withstands far fewer volt-seconds than one sized for full shut-down (60 against 200 volt-microseconds in the SR-4 example), so it cannot hold the output off completely. | VERIFIED (raw) | SR-4, design step 1 |
-| The opposite limit also exists: when the *master* output is lightly loaded and the mag-amp output heavily loaded, the pulse set by the master loop can be too short for the mag-amp output to be maintained. The patent names a dummy load or an imposed minimum load on the master output as the usual answers and rejects both on efficiency grounds. | VERIFIED (summary) | US 6,501,666 B1 (System General), Background - https://patents.google.com/patent/US6501666B1/en |
-| Toshiba's amorphous-core catalogue contrasts a cross-regulated design, which needs a minimum load on the main circuit, with a "full mag-amp" design in which every output has its own reactor and regulates from no load. | VERIFIED (summary; catalogue only partly extracted) | Toshiba Materials amorphous magnetic parts catalogue, p. 6 - https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6165/e_amo02_2014.pdf |
-| In old ATX units a low-value resistor sits permanently across the 3.3 V output (4.7 ohm in the schematic discussed); forum members with repair experience say it is there so the mag-amp works and the rail stays stable at light load. | REPORTED | EEVblog, "ATX PSU 3.3V rail too low - dead dual diode?", posts 2, 11, 22, 23 - https://www.eevblog.com/forum/repair/atx-psu-3-3v-rail-too-low-dead-dual-diode/?wap2 |
+| A ST lista entre as desvantagens: "the system loses regulation at light output current", e a saída deriva para cima. Um consumo mínimo, que pode estar na casa das centenas de mA, tem de ser garantido, com um núcleo maior ou com uma carga de teste. | VERIFICADO (bruto) | ST AN1007, p. 3 |
+| A corrente de magnetização do reator é o que levanta a saída com carga zero; uma pré-carga impede isso. | VERIFICADO (bruto) | SR-4, texto da Fig. 3 |
+| Um mag-amp só continua regulando com o indutor de saída em condução descontínua se o reator foi projetado para encurtar o pulso o suficiente; a resposta a transitórios piora. | VERIFICADO (bruto) | Mammano SEM-500, "Continuous vs. Discontinuous Conduction of the Output Inductor", p. 7-9 |
+| Um reator dimensionado "só para regulação" suporta muito menos volt-segundos que um dimensionado para desligamento total (60 contra 200 volt-microssegundos no exemplo do SR-4), então não consegue manter a saída totalmente desligada. | VERIFICADO (bruto) | SR-4, passo de projeto 1 |
+| O limite oposto também existe: quando a saída *mestre* está pouco carregada e a saída do mag-amp muito carregada, o pulso definido pela malha mestre pode ser curto demais para manter a saída do mag-amp. A patente cita uma carga de teste ou uma carga mínima imposta na saída mestre como as respostas usuais e rejeita as duas por razões de eficiência. | VERIFICADO (resumo) | US 6,501,666 B1 (System General), Background - https://patents.google.com/patent/US6501666B1/en |
+| O catálogo de núcleos amorfos da Toshiba contrapõe um projeto com regulação cruzada, que precisa de carga mínima no circuito principal, a um projeto "full mag-amp", em que cada saída tem seu próprio reator e regula desde carga zero. | VERIFICADO (resumo; catálogo só parcialmente extraído) | Catálogo de peças magnéticas amorfas da Toshiba Materials, p. 6 - https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6165/e_amo02_2014.pdf |
+| Em fontes ATX antigas, um resistor de valor baixo fica permanentemente sobre a saída de 3,3 V (4,7 ohm no esquema discutido); membros do fórum com experiência em conserto dizem que ele está lá para o mag-amp funcionar e o trilho ficar estável com carga leve. | RELATO | EEVblog, "ATX PSU 3.3V rail too low - dead dual diode?", postagens 2, 11, 22, 23 - https://www.eevblog.com/forum/repair/atx-psu-3-3v-rail-too-low-dead-dual-diode/?wap2 |
 
-INFERENCE for the PPQ: the datasheet allows 0 A on the 3.3 V output, and a 27 ohm resistor (0.12 A) is REPORTED across it. That is the preload the literature describes. It is at the low end of the "hundreds of mA" ST mentions, so behaviour of the 3.3 V rail when the scanner draws almost nothing from it (board in reset) is worth capturing, not assuming.
+DEDUÇÃO para a PPQ: o datasheet permite 0 A na saída de 3,3 V, e há RELATO de um resistor de 27 ohm (0,12 A) sobre ela. Essa é a pré-carga que a literatura descreve. Ela está no limite inferior das "centenas de mA" que a ST menciona, então vale capturar, e não supor, o comportamento do trilho de 3,3 V quando o scanner não puxa quase nada dele (placa em reset).
 
-### 2.4 Start-up
+### 2.4 Partida
 
-| Claim | Label | Source |
+| Afirmação | Rótulo | Fonte |
 |---|---|---|
-| A mag-amp regulator that starts into a light load overshoots, which ST calls risky for the load. | VERIFIED (raw) | ST AN1007, p. 3 |
-| Mechanism: the error amplifier cannot command reset until its own supply rails exist and its output has slewed; meanwhile the reactor saturates within the first one or two cycles and, with no reset, passes the full pulse. The patent names spurious over-voltage shutdowns at start-up as one consequence. | VERIFIED (summary) | US 5,521,808 (Alcatel), Background and Summary - https://patents.google.com/patent/US5521808A/en |
-| Race conditions at start-up or after a fault are common when reset is taken from another output; an error amplifier that is not satisfied slews to a rail, and getting back from the rail takes time. A clamp on the error-amplifier output reduces the overshoot. | VERIFIED (raw) | Jamerson and Hosseini, "Large scale transients" |
-| Overshoot after a large load step is common even with good phase margin, for the same rail-slewing reason; adding a transformer turn (more headroom) often helps more than changing compensation. | VERIFIED (raw) | same |
+| Um regulador mag-amp que parte com carga leve tem sobressinal, o que a ST chama de arriscado para a carga. | VERIFICADO (bruto) | ST AN1007, p. 3 |
+| Mecanismo: o amplificador de erro não consegue comandar o reset enquanto seus próprios trilhos de alimentação não existem e sua saída não terminou de excursionar; enquanto isso o reator satura nos primeiros um ou dois ciclos e, sem reset, deixa passar o pulso inteiro. A patente cita desligamentos espúrios por sobretensão na partida como uma consequência. | VERIFICADO (resumo) | US 5,521,808 (Alcatel), Background e Summary - https://patents.google.com/patent/US5521808A/en |
+| Condições de corrida na partida ou depois de uma falha são comuns quando o reset é tirado de outra saída; um amplificador de erro não satisfeito excursiona até um trilho, e voltar do trilho leva tempo. Um grampo na saída do amplificador de erro reduz o sobressinal. | VERIFICADO (bruto) | Jamerson e Hosseini, "Large scale transients" |
+| Sobressinal depois de um degrau grande de carga é comum mesmo com boa margem de fase, pela mesma razão de excursão até o trilho; acrescentar uma espira ao transformador (mais folga) muitas vezes ajuda mais do que mudar a compensação. | VERIFICADO (bruto) | idem |
 
-### 2.5 Interaction with the main loop that regulates 5 V
+### 2.5 Interação com a malha principal que regula o 5 V
 
-| Claim | Label | Source |
+| Afirmação | Rótulo | Fonte |
 |---|---|---|
-| The mag-amp is "inseparably" tied to the main output for its power; anything the main PWM does to the pulse reaches it. | VERIFIED (raw) | Jamerson and Hosseini, "Large scale transients" and Source #5 |
-| With peak-current-mode control that senses primary current, mag-amp load changes alter the primary current waveform and so disturb the main loop; the main loop's gain dips near the mag-amp's crossover frequency. Keep the two crossover frequencies at least an octave apart. | VERIFIED (raw) | same, Source #1 and Summary |
-| An oscillation in one loop is almost certain to produce a sympathetic one in the other in a current-mode supply; leading-edge jitter on the mag-amp step in the primary current is the sign that the mag-amp loop is the culprit. | VERIFIED (raw) | same, "Oscillations" |
-| In PFC supplies the boost stage can talk to the downstream converter: glitches of about half a millisecond at a 240 Hz rate on the low-voltage outputs, with slight overshoot afterwards. | VERIFIED (raw) | same, Source #4 |
-| Current limiting by squeezing the main PWM pulse while a mag-amp is present produces wild oscillation: the main output falls before the mag-amp output does. | VERIFIED (raw) | same, "Interaction in current limiting" |
-| Mammano's earlier, more optimistic statement: if both loops are stable individually they will not upset each other. Jamerson's paper was written to correct exactly this view. | VERIFIED (raw) | Mammano SEM-500, p. 7-9; Jamerson, Introduction |
-| The FAN4803 PWM section is peak-current-mode (round 1). | VERIFIED (round 1) | `06-optocoupler-tl431-feedback.md` section 1 |
+| O mag-amp está "inseparavelmente" ligado à saída principal para obter sua energia; tudo o que o PWM principal faz ao pulso chega até ele. | VERIFICADO (bruto) | Jamerson e Hosseini, "Large scale transients" e Source #5 |
+| Com controle por corrente de pico que sensoria a corrente do primário, mudanças de carga no mag-amp alteram a forma de onda da corrente do primário e assim perturbam a malha principal; o ganho da malha principal afunda perto da frequência de cruzamento do mag-amp. Manter as duas frequências de cruzamento pelo menos uma oitava separadas. | VERIFICADO (bruto) | idem, Source #1 e Summary |
+| Numa fonte em modo corrente, uma oscilação numa malha quase certamente produz uma oscilação simpática na outra; tremulação (jitter) da borda de subida no degrau do mag-amp na corrente do primário é o sinal de que a malha do mag-amp é a culpada. | VERIFICADO (bruto) | idem, "Oscillations" |
+| Em fontes com PFC, o estágio boost pode interferir no conversor a jusante: falhas de cerca de meio milissegundo num ritmo de 240 Hz nas saídas de baixa tensão, com leve sobressinal depois. | VERIFICADO (bruto) | idem, Source #4 |
+| Limitar corrente estreitando o pulso do PWM principal com um mag-amp presente produz oscilação violenta: a saída principal cai antes da saída do mag-amp. | VERIFICADO (bruto) | idem, "Interaction in current limiting" |
+| Afirmação anterior, mais otimista, de Mammano: se as duas malhas são estáveis individualmente, elas não se perturbam. O artigo de Jamerson foi escrito justamente para corrigir essa visão. | VERIFICADO (bruto) | Mammano SEM-500, p. 7-9; Jamerson, Introduction |
+| A seção PWM do FAN4803 é em modo corrente de pico (rodada 1). | VERIFICADO (rodada 1) | `06-optocoupler-tl431-feedback.md` seção 1 |
 
-INFERENCE for the PPQ: the controller is a PFC plus current-mode PWM combo and the 3.3 V rail is a mag-amp, which is the combination Jamerson treats as the difficult one. That does not show a fault; it says the design has less margin against aged output capacitors (they set both loops' dynamics) than a single-loop supply.
+DEDUÇÃO para a PPQ: o controlador é um combinado PFC mais PWM em modo corrente, e o trilho de 3,3 V é um mag-amp, que é a combinação que Jamerson trata como a difícil. Isso não mostra um defeito; diz que o projeto tem menos margem contra capacitores de saída envelhecidos (eles definem a dinâmica das duas malhas) do que uma fonte de malha única.
 
-### 2.6 Failure modes of the reset path (theory, with the sources they follow from)
+### 2.6 Modos de falha do caminho de reset (teoria, com as fontes de onde decorrem)
 
-| Fault | Expected effect on the mag-amp output | Basis |
+| Defeito | Efeito esperado na saída do mag-amp | Base |
 |---|---|---|
-| Reset path open (reset diode open, PNP open, TL431 never conducting, broken track) | No reset, reactor passes the whole pulse, output rises to the unregulated value set by the winding and the main duty cycle. On a 3.3 V output taken from the 5 V winding that is well above 3.3 V and should trip a 3.6 to 4.3 V OVP. | INFERENCE from Mammano (can only subtract; more reset lowers the output) and US 5,521,808 (no reset means the pulse passes) |
-| Reset path stuck on (PNP shorted or leaky collector-emitter, TL431 shorted or leaky, protection comparator output stuck low) | Maximum reset, pulses delayed as far as the core allows, output low or collapsing under load | INFERENCE from ST AN1007 (the over-current comparator limits the output by saturating the PNP) |
-| Reference or divider drift, trimmer wiper resistance | Output regulates, but at the wrong voltage; stable with load | INFERENCE |
-| Reactor winding insulation breakdown | Output pulled up toward the 5 V winding voltage; in the one report found the output capacitor bulged and OVP tripped | REPORTED: All About Circuits, "Magnetic amplifier I found in a SMPS released in 2013", post 10 (page 1 of 2 read) - https://forum.allaboutcircuits.com/threads/magnetic-amplifier-i-found-in-a-smps-released-in-2013-modern.211146/ |
-| Loss of headroom (main pulse too narrow, or bulk-voltage ripple) | Reset current falls to zero and the output still sags, usually load-dependent and possibly with mains-frequency ripple | VERIFIED mechanism (US 6,501,666; SR-4 headroom rule); REPORTED cases in section 6 |
-| Slow or ringing series diode, core with large residual flux swing | Output drops with load even at zero reset; worse when hot | VERIFIED (summary): US 6,504,737; US 6,147,476 |
+| Caminho de reset aberto (diodo de reset aberto, PNP aberto, TL431 nunca conduzindo, trilha rompida) | Sem reset, o reator deixa passar o pulso inteiro, a saída sobe até o valor não regulado definido pelo enrolamento e pelo ciclo de trabalho principal. Numa saída de 3,3 V tirada do enrolamento de 5 V isso fica bem acima de 3,3 V e deveria disparar um OVP de 3,6 a 4,3 V. | DEDUÇÃO a partir de Mammano (só pode subtrair; mais reset baixa a saída) e de US 5,521,808 (sem reset o pulso passa) |
+| Caminho de reset preso ligado (PNP em curto ou com fuga coletor-emissor, TL431 em curto ou com fuga, saída do comparador de proteção presa em nível baixo) | Reset máximo, pulsos atrasados tanto quanto o núcleo permite, saída baixa ou colapsando sob carga | DEDUÇÃO a partir de ST AN1007 (o comparador de sobrecorrente limita a saída saturando o PNP) |
+| Deriva da referência ou do divisor, resistência do cursor do trimpot | A saída regula, mas na tensão errada; estável com carga | DEDUÇÃO |
+| Ruptura da isolação do enrolamento do reator | Saída puxada para a tensão do enrolamento de 5 V; no único relato encontrado o capacitor de saída estufou e o OVP disparou | RELATO: All About Circuits, "Magnetic amplifier I found in a SMPS released in 2013", postagem 10 (página 1 de 2 lida) - https://forum.allaboutcircuits.com/threads/magnetic-amplifier-i-found-in-a-smps-released-in-2013-modern.211146/ |
+| Perda de folga (pulso principal estreito demais, ou ripple na tensão do barramento) | A corrente de reset cai a zero e a saída ainda afunda, normalmente dependendo da carga e possivelmente com ripple na frequência da rede | Mecanismo VERIFICADO (US 6,501,666; regra de folga do SR-4); casos RELATADOS na seção 6 |
+| Diodo em série lento ou com oscilação, núcleo com grande excursão de fluxo residual | A saída cai com a carga mesmo com reset zero; pior quando quente | VERIFICADO (resumo): US 6,504,737; US 6,147,476 |
 
-### 2.7 What a 3.3 V output that reads 2.9 V suggests (INFERENCE, to be tested)
+### 2.7 O que sugere uma saída de 3,3 V que lê 2,9 V (DEDUÇÃO, a testar)
 
-Starting facts: the adjust range in the datasheet stops at 3.14 V, so a healthy unit should not be able to sit at 2.9 V by trimmer position alone; 2.9 V is 12 % low against a +/-3 % tolerance; the measuring point of the 2024 reading is unknown.
+Fatos de partida: a faixa de ajuste do datasheet para em 3,14 V, então uma unidade saudável não deveria conseguir ficar em 2,9 V só pela posição do trimpot; 2,9 V é 12 % abaixo, contra uma tolerância de +/-3 %; o ponto de medição da leitura de 2024 é desconhecido.
 
-| Hypothesis | What would be seen on the bench (secondary side) |
+| Hipótese | O que se veria na bancada (lado secundário) |
 |---|---|
-| A. Reading taken at the board under load, with voltage lost in JST VH + harness + Mini-Fit | 3.3 V correct at CN3 of the supply, low at J18. Millivolt drop across each contact pair. |
-| B. The meter averaged an oscillating rail | Scope shows a large low-frequency swing. Precedent: 2.7 V on the meter was really 1.8 to 4 V at 100 Hz (EEVblog thread, post 4). |
-| C. Too much reset (PNP, TL431, their resistors, a protection stage pulling the reset on) | Node after the reactor shows a long blocking delay while the output is low; TL431 reference pin below about 2.5 V and yet reset current flowing means the control is faulty, not the set-point. |
-| D. No headroom because the 5 V rail is under its minimum load, so the main pulse is narrow | Blocking delay near zero and the output still low; 3.3 V recovers when 2 A is drawn from 5 V. Precedent: Corsair CX600 thread (section 6). |
-| E. No headroom because of bulk-capacitor ripple or a weak primary stage | Mains-frequency (120 Hz in Brazil) ripple on 3.3 V that grows with load; 5 V also noisy. Precedent: EEVblog thread, fixed by the primary capacitors. Our unit has an 85 C Rubycon bulk capacitor (report 15) and was REPORTED serviced and recapped by a professional by January 2026 (report 11); which capacitors were replaced is not recorded. |
-| F. Series rectifier or reactor (recovery, residual flux, changed diode type) | Output falls with load and with temperature although reset is zero. Precedent: after a rectifier of another type was fitted, a 3.3 V rail went from about 3.35 V to 3 V (Badcaps AXP thread, post 1). |
-| G. Set-point really wrong (reference, divider, SVR2 wiper) | Output steady, clean and load-independent at the wrong value; TL431 reference pin at 2.5 V. |
-| H. Main loop senses a mix of 3.3 V and 5 V (the block diagram draws the detection circuit on both) | A low 3.3 V would make the main loop raise 5 V. The 2024 pair (2.9 V low, 5.5 V high) fits this, but also fits a simple mis-set SVR1. Test: load only the 3.3 V output and watch the 5 V reading. |
+| A. Leitura feita na placa sob carga, com tensão perdida no JST VH + chicote + Mini-Fit | 3,3 V correto no CN3 da fonte, baixo no J18. Queda de milivolts em cada par de contatos. |
+| B. O multímetro fez a média de um trilho oscilando | O osciloscópio mostra uma grande oscilação de baixa frequência. Precedente: 2,7 V no multímetro eram na verdade 1,8 a 4 V a 100 Hz (tópico do EEVblog, postagem 4). |
+| C. Reset demais (PNP, TL431, seus resistores, um estágio de proteção puxando o reset) | O nó depois do reator mostra um atraso de bloqueio longo enquanto a saída está baixa; pino de referência do TL431 abaixo de cerca de 2,5 V e mesmo assim corrente de reset fluindo significa que o controle está com defeito, não o ponto de ajuste. |
+| D. Sem folga porque o trilho de 5 V está abaixo da carga mínima, então o pulso principal é estreito | Atraso de bloqueio perto de zero e a saída ainda baixa; o 3,3 V se recupera quando se puxam 2 A do 5 V. Precedente: tópico do Corsair CX600 (seção 6). |
+| E. Sem folga por ripple do capacitor principal ou por um estágio primário fraco | Ripple na frequência da rede (120 Hz no Brasil) no 3,3 V, que cresce com a carga; 5 V também ruidoso. Precedente: tópico do EEVblog, consertado pelos capacitores primários. Nossa unidade tem um capacitor principal Rubycon de 85 °C (relatório 15) e há RELATO de que passou por manutenção e troca de capacitores por um profissional até janeiro de 2026 (relatório 11); quais capacitores foram trocados não está registrado. |
+| F. Retificador em série ou reator (recuperação, fluxo residual, tipo de diodo trocado) | A saída cai com a carga e com a temperatura embora o reset seja zero. Precedente: depois de colocado um retificador de outro tipo, um trilho de 3,3 V passou de cerca de 3,35 V para 3 V (tópico AXP do Badcaps, postagem 1). |
+| G. Ponto de ajuste realmente errado (referência, divisor, cursor do SVR2) | Saída estável, limpa e independente da carga no valor errado; pino de referência do TL431 em 2,5 V. |
+| H. A malha principal sensoria uma mistura de 3,3 V e 5 V (o diagrama de blocos desenha o circuito de detecção nos dois) | Um 3,3 V baixo faria a malha principal subir o 5 V. O par de 2024 (2,9 V baixo, 5,5 V alto) se encaixa nisso, mas também se encaixa num SVR1 simplesmente mal ajustado. Teste: carregar só a saída de 3,3 V e observar a leitura do 5 V. |
 
-## 3. Cross regulation and minimum load on the main output
+## 3. Regulação cruzada e carga mínima na saída principal
 
-### 3.1 What the other rails do when the main rail is under its minimum
+### 3.1 O que os outros trilhos fazem quando o trilho principal está abaixo do mínimo
 
-| Claim | Label | Source |
+| Afirmação | Rótulo | Fonte |
 |---|---|---|
-| Only the main channel is sensed; the others follow the pulse width the main channel's load dictates. Light main load gives a very narrow pulse and the auxiliaries drop, the more so when they are loaded (example: a 12 V output at 8 V). Heavy main load with unloaded auxiliaries pushes them up (12 V above 14 V). | VERIFIED (summary; also read in round 1) | TDK-Lambda Americas blog, "Minimum loads and cross-regulation on multiple output power supplies", 9 Apr 2012 - https://www.us.lambda.tdk.com/resources/blogs/20120409.html |
-| Running below minimum load does not normally damage the supply, but the excursions can stress the connected equipment. The remedies TDK names are design ones (two converters, or a post-regulator on every output); the article does not tell users to add a resistor. | VERIFIED (summary) | same |
-| Mean Well FAQ: every output of a multi-output unit may need a minimum load, read from the "current range" row; without it the output may be unstable or out of tolerance. The page does not mention dummy loads. | VERIFIED (summary; also round 1) | https://www.meanwell.com/qa.aspx?c=9 , Q3 |
-| Goldwasser: a typical SMPS wants 5 to 20 % of full load on at least the main output; an under-loaded supply may cycle on over-voltage with nothing faulty. For a PC supply he suggests a 2 or 3 ohm 15 W resistor on +5 V as test load. | VERIFIED (summary; page truncated after about half) | S. Goldwasser, "Notes on the Troubleshooting and Repair of Small Switchmode Power Supplies", sections "General SMPS troubleshooting approach", "Initial post-repair testing", "Periodic power cycling problems" - https://repairfaq.org/sam/smpsfaq.htm |
-| In a supply with a mag-amp, low main load starves the mag-amp output specifically (section 2.3, US 6,501,666). | VERIFIED (summary) | https://patents.google.com/patent/US6501666B1/en |
-| For a forward-type design with an output inductor, some minimum current must flow in the inductor for regulation to work; LLC designs with skip mode tolerate near-zero load. | REPORTED | Badcaps CX600 thread, post 7 (URL in section 6) |
+| Só o canal principal é sensoriado; os outros seguem a largura de pulso que a carga do canal principal determina. Carga principal leve dá um pulso muito estreito e os auxiliares caem, tanto mais quanto mais carregados (exemplo: uma saída de 12 V em 8 V). Carga principal pesada com auxiliares sem carga os empurra para cima (12 V acima de 14 V). | VERIFICADO (resumo; também lido na rodada 1) | Blog da TDK-Lambda Americas, "Minimum loads and cross-regulation on multiple output power supplies", 9 abr. 2012 - https://www.us.lambda.tdk.com/resources/blogs/20120409.html |
+| Funcionar abaixo da carga mínima normalmente não danifica a fonte, mas as excursões podem estressar o equipamento conectado. As soluções que a TDK cita são de projeto (dois conversores, ou um pós-regulador em cada saída); o artigo não manda o usuário acrescentar um resistor. | VERIFICADO (resumo) | idem |
+| FAQ da Mean Well: cada saída de uma unidade de várias saídas pode precisar de carga mínima, lida na linha "current range"; sem ela a saída pode ficar instável ou fora da tolerância. A página não menciona cargas de teste. | VERIFICADO (resumo; também rodada 1) | https://www.meanwell.com/qa.aspx?c=9 , Q3 |
+| Goldwasser: uma SMPS típica quer de 5 a 20 % da carga total pelo menos na saída principal; uma fonte com pouca carga pode ciclar por sobretensão sem nada com defeito. Para uma fonte de PC ele sugere um resistor de 2 ou 3 ohm 15 W no +5 V como carga de teste. | VERIFICADO (resumo; página truncada depois de cerca da metade) | S. Goldwasser, "Notes on the Troubleshooting and Repair of Small Switchmode Power Supplies", seções "General SMPS troubleshooting approach", "Initial post-repair testing", "Periodic power cycling problems" - https://repairfaq.org/sam/smpsfaq.htm |
+| Numa fonte com mag-amp, carga principal baixa deixa sem energia justamente a saída do mag-amp (seção 2.3, US 6,501,666). | VERIFICADO (resumo) | https://patents.google.com/patent/US6501666B1/en |
+| Num projeto do tipo forward com indutor de saída, alguma corrente mínima tem de circular no indutor para a regulação funcionar; projetos LLC com modo de pulo de ciclos toleram carga quase zero. | RELATO | Tópico CX600 do Badcaps, postagem 7 (URL na seção 6) |
 
-### 3.2 Documented cases where a digital load fails to start because the supply is under its minimum load
+### 3.2 Casos documentados em que uma carga digital não parte porque a fonte está abaixo da carga mínima
 
-| Case | Label | Source |
+| Caso | Rótulo | Fonte |
 |---|---|---|
-| Supermicro: a 400 W redundant supply (PWS-029) with a P4DCE+II board, CPU and memory only, does not start; another supply works. Cause given by the manufacturer: the supply needs a "minimum load of 3 Amps for 5V"; adding a hard disk and PCI cards cures it. Dated 04/04/03. | VERIFIED (summary) | Supermicro FAQ 560 - https://www.supermicro.com/es/support/faqs/faq.php?faq=560 |
-| Corsair CX600 (two-switch forward, regulation point on 12 V, 3.3 V by mag-amp from the 5 V winding): a motherboard with no CPU, RAM or GPU switches on and is shut down after about 1 s because 3.3 V falls and power-good trips. With the main rail unloaded the duty cycle is low and erratic and 3.3 V collapses above 200 mA; a 22 ohm resistor on 12 V makes the switching clean and 3.3 V holds several amps. With CPU, GPU and RAM fitted the same board runs. An LLC supply with buck post-regulators starts the bare board without trouble. | REPORTED (raw, 8 posts, whole thread) | Badcaps, "Weird behavior on 3.3V rail of a CORSAIR CX600", Feb 2025 - https://www.badcaps.net/forum/troubleshooting-hardware-devices-and-electronics-theory/troubleshooting-power-supplies-and-power-supply-design/3570600-weird-behavior-on-3-3v-rail-of-a-corsair-cx600 |
-| Same thread, experienced member: a bare motherboard disables most of its rails and draws very little, which is why it is a poor test load; older 5 V-heavy ATX units typically wanted 0.5 to 1 A on 5 V and 0.1 to 0.5 A on 12 V. | REPORTED | same, posts 3 and 5 |
-| Mean Well QP-320D: with channel 3 almost unloaded and 0.5 A on channel 2, channel 2 sat at 9 V and could not be trimmed up; DigiKey's engineer calls it normal cross-regulation behaviour and recommends a dummy load on channel 1. | REPORTED (summary) | DigiKey TechForum, "DC Supply Complexity: Regulation Limitations", 22 Dec 2025 - https://forum.digikey.com/t/dc-supply-complexity-regulation-limitations/63568 |
-| Mean Well RD-50A class supply: 5 V output at 8 to 9 V and 12 V at 18 to 19 V because the circuit drew less than the 0.3 A minimum per output. | REPORTED (summary) | DigiKey TechForum, "AC-DC converter incorrect output voltage", Dec 2021 - https://forum.digikey.com/t/ac-dc-converter-incorrect-output-voltage/18339 |
-| A Fujitsu supply with a dried capacitor let 5 V rise to about 6 V unloaded and tripped OVP; a 100 ohm load cured the symptom. | REPORTED | EEVblog thread, post 18 |
-| Mean Well RSP-750-24 units that give no output at remote-on after days off and work after AC is removed for 30 s; a forum member suspects OVP tripping at turn-on and suggests a small static load. Not resolved. | REPORTED (summary; hypothesis only) | All About Circuits, Jul 2022 - https://forum.allaboutcircuits.com/threads/mean-well-rsp-psus-not-working-on-startup-work-fine-on-restart.187889/ |
+| Supermicro: uma fonte redundante de 400 W (PWS-029) com uma placa P4DCE+II, só CPU e memória, não parte; outra fonte funciona. Causa dada pelo fabricante: a fonte precisa de "minimum load of 3 Amps for 5V"; acrescentar um disco rígido e placas PCI resolve. Datado de 04/04/03. | VERIFICADO (resumo) | Supermicro FAQ 560 - https://www.supermicro.com/es/support/faqs/faq.php?faq=560 |
+| Corsair CX600 (forward de duas chaves, ponto de regulação no 12 V, 3,3 V por mag-amp a partir do enrolamento de 5 V): uma placa-mãe sem CPU, RAM ou GPU liga e é desligada depois de cerca de 1 s porque o 3,3 V cai e o power-good desarma. Com o trilho principal sem carga o ciclo de trabalho é baixo e errático e o 3,3 V colapsa acima de 200 mA; um resistor de 22 ohm no 12 V torna o chaveamento limpo e o 3,3 V aguenta vários ampères. Com CPU, GPU e RAM instaladas a mesma placa funciona. Uma fonte LLC com pós-reguladores buck parte a placa pelada sem problema. | RELATO (bruto, 8 postagens, tópico inteiro) | Badcaps, "Weird behavior on 3.3V rail of a CORSAIR CX600", fev. 2025 - https://www.badcaps.net/forum/troubleshooting-hardware-devices-and-electronics-theory/troubleshooting-power-supplies-and-power-supply-design/3570600-weird-behavior-on-3-3v-rail-of-a-corsair-cx600 |
+| Mesmo tópico, membro experiente: uma placa-mãe pelada desativa a maioria dos seus trilhos e consome muito pouco, por isso é uma carga de teste ruim; fontes ATX antigas, com mais carga no 5 V, tipicamente queriam 0,5 a 1 A no 5 V e 0,1 a 0,5 A no 12 V. | RELATO | idem, postagens 3 e 5 |
+| Mean Well QP-320D: com o canal 3 quase sem carga e 0,5 A no canal 2, o canal 2 ficava em 9 V e não podia ser ajustado para cima; o engenheiro da DigiKey chama isso de comportamento normal de regulação cruzada e recomenda uma carga de teste no canal 1. | RELATO (resumo) | DigiKey TechForum, "DC Supply Complexity: Regulation Limitations", 22 dez. 2025 - https://forum.digikey.com/t/dc-supply-complexity-regulation-limitations/63568 |
+| Fonte da classe Mean Well RD-50A: saída de 5 V em 8 a 9 V e 12 V em 18 a 19 V porque o circuito puxava menos que o mínimo de 0,3 A por saída. | RELATO (resumo) | DigiKey TechForum, "AC-DC converter incorrect output voltage", dez. 2021 - https://forum.digikey.com/t/ac-dc-converter-incorrect-output-voltage/18339 |
+| Uma fonte Fujitsu com um capacitor ressecado deixava o 5 V subir a cerca de 6 V sem carga e disparava o OVP; uma carga de 100 ohm curou o sintoma. | RELATO | Tópico do EEVblog, postagem 18 |
+| Unidades Mean Well RSP-750-24 que não dão saída no comando remoto de ligar depois de dias desligadas e funcionam depois de tirar a rede por 30 s; um membro do fórum suspeita de OVP disparando ao ligar e sugere uma pequena carga estática. Sem solução. | RELATO (resumo; só hipótese) | All About Circuits, jul. 2022 - https://forum.allaboutcircuits.com/threads/mean-well-rsp-psus-not-working-on-startup-work-fine-on-restart.187889/ |
 
-I found no document that describes this exact chain for an embedded 386-class board ("under minimum load only while the board is in reset"). The Supermicro and CX600 cases are the closest: a digital load in a low-consumption state, a supply with a minimum on its main rail, failure to start, cured by more load. INFERENCE: the mechanism is established; whether it applies here depends on one unknown number, the scanner's 5 V current during reset.
+Não encontrei documento que descreva exatamente esta cadeia para uma placa embarcada classe 386 ("abaixo da carga mínima só enquanto a placa está em reset"). Os casos Supermicro e CX600 são os mais próximos: uma carga digital num estado de baixo consumo, uma fonte com mínimo no trilho principal, falha na partida, curada com mais carga. DEDUÇÃO: o mecanismo está estabelecido; se ele se aplica aqui depende de um número desconhecido, a corrente de 5 V do scanner durante o reset.
 
-### 3.3 Dummy (preload) resistor practice
+### 3.3 Prática com resistor de carga de teste (pré-carga)
 
-Manufacturer and distributor sources:
+Fontes de fabricantes e distribuidores:
 
-| Claim | Label | Source |
+| Afirmação | Rótulo | Fonte |
 |---|---|---|
-| A dummy load is a power resistor chosen to draw the specified minimum current; it costs efficiency and its dissipation must be included in the design. | VERIFIED (summary) | P. Ebbert (Riedon), "High performance resistors for custom power supplies" - https://riedon.com/media/pdf-tech/Resistor_-_Power_Supplies.pdf |
-| Worked example by a DigiKey engineer for a 0.3 A minimum on 5 V: any value under 16.7 ohm; 15 ohm 3 W gives about 0.33 A and 1.67 W. For 12 V: 40 ohm or less, 4 W or more. | REPORTED (summary) | DigiKey TechForum thread of Dec 2021 above, post 5 |
-| Mag-amp designers treat the preload as a cost: ST lists the dummy load as hurting efficiency; the System General patent says the same. | VERIFIED | ST AN1007 p. 3; US 6,501,666 |
-| Aluminium-housed resistors carry their nameplate power only on the specified heatsink: TE HS series, HSA25 is 25 W on heatsink and 12.5 W without; HSA50 is 50 W and 20 W. | VERIFIED (summary) | TE Connectivity HS series datasheet 1773035 rev. F - https://www.mouser.lt/datasheet/3/80/46/ENG_DS_1773035_F.pdf |
+| Uma carga de teste é um resistor de potência escolhido para puxar a corrente mínima especificada; custa eficiência e sua dissipação tem de ser incluída no projeto. | VERIFICADO (resumo) | P. Ebbert (Riedon), "High performance resistors for custom power supplies" - https://riedon.com/media/pdf-tech/Resistor_-_Power_Supplies.pdf |
+| Exemplo resolvido por um engenheiro da DigiKey para um mínimo de 0,3 A no 5 V: qualquer valor abaixo de 16,7 ohm; 15 ohm 3 W dá cerca de 0,33 A e 1,67 W. Para o 12 V: 40 ohm ou menos, 4 W ou mais. | RELATO (resumo) | Tópico do DigiKey TechForum de dez. 2021 acima, postagem 5 |
+| Projetistas de mag-amp tratam a pré-carga como custo: a ST lista a carga de teste como prejudicial à eficiência; a patente da System General diz o mesmo. | VERIFICADO | ST AN1007 p. 3; US 6,501,666 |
+| Resistores com carcaça de alumínio só aguentam a potência nominal no dissipador especificado: série HS da TE, o HSA25 é 25 W no dissipador e 12,5 W sem; o HSA50 é 50 W e 20 W. | VERIFICADO (resumo) | Datasheet da série HS da TE Connectivity 1773035 rev. F - https://www.mouser.lt/datasheet/3/80/46/ENG_DS_1773035_F.pdf |
 
-Arithmetic for this supply (mine; shown in full):
+Contas para esta fonte (minhas; mostradas por inteiro):
 
-| Rail | Requirement | Resistor | Current | Power |
+| Trilho | Exigência | Resistor | Corrente | Potência |
 |---|---|---|---|---|
-| 5 V set to 5.3 V | at least 2 A, so R at most 5.3 / 2 = 2.65 ohm | 2.5 ohm | 5.3 / 2.5 = 2.12 A | 5.3 x 2.12 = 11.2 W |
-| same | | 2.2 ohm | 5.3 / 2.2 = 2.41 A | 5.3 x 2.41 = 12.8 W |
-| 5 V at 5.0 V | R at most 5.0 / 2 = 2.5 ohm | 2.5 ohm | 2.00 A | 10.0 W |
-| same | | 2.2 ohm | 2.27 A | 11.4 W |
-| 12 V | at least 0.2 A, so R at most 12 / 0.2 = 60 ohm | 56 ohm | 12 / 56 = 0.214 A | 12 x 0.214 = 2.57 W |
+| 5 V ajustado em 5,3 V | pelo menos 2 A, então R no máximo 5,3 / 2 = 2,65 ohm | 2,5 ohm | 5,3 / 2,5 = 2,12 A | 5,3 x 2,12 = 11,2 W |
+| idem | | 2,2 ohm | 5,3 / 2,2 = 2,41 A | 5,3 x 2,41 = 12,8 W |
+| 5 V em 5,0 V | R no máximo 5,0 / 2 = 2,5 ohm | 2,5 ohm | 2,00 A | 10,0 W |
+| idem | | 2,2 ohm | 2,27 A | 11,4 W |
+| 12 V | pelo menos 0,2 A, então R no máximo 12 / 0,2 = 60 ohm | 56 ohm | 12 / 56 = 0,214 A | 12 x 0,214 = 2,57 W |
 
-Practical realisations: four 10 ohm 5 W resistors in parallel (2.5 ohm; each carries 5.3 squared / 10 = 2.8 W); or two 4.7 ohm 10 W in parallel (2.35 ohm; each 5.3 squared / 4.7 = 6.0 W); or one 2.2 to 2.5 ohm 50 W aluminium-housed part bolted to a metal plate (20 W class without a heatsink per the TE table, so about 60 % loaded at 12.8 W). A 25 W aluminium-housed part without a heatsink is rated 12.5 W and would run at its limit. For 12 V: 56 ohm, 5 W.
+Realizações práticas: quatro resistores de 10 ohm 5 W em paralelo (2,5 ohm; cada um dissipa 5,3 ao quadrado / 10 = 2,8 W); ou dois de 4,7 ohm 10 W em paralelo (2,35 ohm; cada um 5,3 ao quadrado / 4,7 = 6,0 W); ou um único de 2,2 a 2,5 ohm 50 W com carcaça de alumínio parafusado numa chapa metálica (classe de 20 W sem dissipador pela tabela da TE, então com cerca de 60 % de carga a 12,8 W). Um de 25 W com carcaça de alumínio sem dissipador tem especificação de 12,5 W e trabalharia no limite. Para o 12 V: 56 ohm, 5 W.
 
-Pros: cheap; direct test of candidate cause 2; removes the dependence on what the board draws in reset; gives the mag-amp its headroom. Cons: 11 to 13 W of continuous heat inside or near the scanner, about a tenth of the supply's 114 W rating; it uses up part of the 70 % natural-convection derating noted in report 01; it masks, and does not repair, an aged supply; the resistor surface gets hot enough to burn.
+Prós: barato; teste direto da causa candidata 2; elimina a dependência do que a placa consome em reset; dá ao mag-amp sua folga. Contras: 11 a 13 W de calor contínuo dentro ou perto do scanner, cerca de um décimo dos 114 W nominais da fonte; consome parte da redução de 70 % para convecção natural anotada no relatório 01; mascara, e não conserta, uma fonte envelhecida; a superfície do resistor fica quente o bastante para queimar.
 
-### 3.4 Mean Well's own statements about adding a dummy load
+### 3.4 Afirmações da própria Mean Well sobre acrescentar uma carga de teste
 
-- FAQ Q3 (https://www.meanwell.com/qa.aspx?c=9): states the requirement and the consequence, says nothing about a resistor. VERIFIED (summary).
-- A notice titled "Product Upgrade Notice: No More Minimum Load Limit & 62368-1 standard replacement For G3 Family" exists at https://www.meanwell.com/newsInfo.aspx?c=2&i=758 . The page now returns "content not found"; only the title was seen in search results. UNVERIFIED.
-- A Mean Well distributor describes that change: for RD/RID/RT/RQ-50 to -125 and RD-35 made before the revision (first revised lot code Y1909B, 2019), every output must be loaded inside its listed current range or the unit will not work correctly; on some revised models channel 1 should still carry at least 10 %. VERIFIED (summary): https://power-supplies-australia.com.au/blog/important-information-about-using-multi-rail-power-supplies
-- The current PPT-125 (same open-frame family style, no mag-amp visible in the extracted block-diagram labels) still lists minimum currents: 1 A on channel 1, 0.25 to 0.8 A on channel 2, 0.05 A on channel 3; datasheet dated 2024-10-30. VERIFIED (summary; table partly garbled): https://www.power-supplies-australia.com.au/sites/default/files/specifications/MEAN%20WELL%20PPT-125%20DATA%20SHEET.pdf
-- I found no Mean Well document that recommends a specific dummy resistor for the PPQ series. Not found.
+- FAQ Q3 (https://www.meanwell.com/qa.aspx?c=9): declara a exigência e a consequência, não diz nada sobre resistor. VERIFICADO (resumo).
+- Existe um aviso intitulado "Product Upgrade Notice: No More Minimum Load Limit & 62368-1 standard replacement For G3 Family" em https://www.meanwell.com/newsInfo.aspx?c=2&i=758 . A página agora devolve "content not found"; só o título foi visto nos resultados de busca. NÃO VERIFICADO.
+- Um distribuidor Mean Well descreve essa mudança: para RD/RID/RT/RQ-50 a -125 e RD-35 fabricados antes da revisão (primeiro código de lote revisado Y1909B, 2019), toda saída tem de ser carregada dentro da sua faixa de corrente listada, senão a unidade não funciona corretamente; em alguns modelos revisados o canal 1 ainda deve levar pelo menos 10 %. VERIFICADO (resumo): https://power-supplies-australia.com.au/blog/important-information-about-using-multi-rail-power-supplies
+- A atual PPT-125 (mesmo estilo de família de quadro aberto, sem mag-amp visível nos rótulos extraídos do diagrama de blocos) ainda lista correntes mínimas: 1 A no canal 1, 0,25 a 0,8 A no canal 2, 0,05 A no canal 3; datasheet datado de 2024-10-30. VERIFICADO (resumo; tabela parcialmente embaralhada): https://www.power-supplies-australia.com.au/sites/default/files/specifications/MEAN%20WELL%20PPT-125%20DATA%20SHEET.pdf
+- Não encontrei documento da Mean Well que recomende um resistor de carga de teste específico para a série PPQ. Não encontrado.
 
-## 4. The OVP latch
+## 4. A trava de OVP
 
-### 4.1 Types and how they reset (general)
+### 4.1 Tipos e como rearmam (geral)
 
-| Claim | Label | Source |
+| Afirmação | Rótulo | Fonte |
 |---|---|---|
-| Resettable OVP in AC-DC supplies uses a second optocoupler across the isolation barrier, separate from the regulation one, to tell the primary control to stop. Latching types are common and are reset by removing AC briefly; TDK advises waiting a few minutes because the bulk capacitors must discharge. | VERIFIED (summary) | TDK-Lambda Americas blog, "How does a power supply output overvoltage protection work?", 25 Oct 2023 - https://www.us.lambda.tdk.com/resources/blogs/20231025.html |
-| Most common cause of an OVP trip: the output was adjusted too high. Others: sense or cable-drop compensation, and spikes fed back from inductive loads. | VERIFIED (summary) | same |
-| Primary-side latch built as a discrete SCR (PNP + NPN): output zeners drive an optocoupler on over-voltage, the optocoupler fires the latch, the latch discharges the controller's bias capacitor and the controller stops at its under-voltage lock-out. Whether the unit then retries or stays off depends on the resistors that feed the latch: with enough current to hold it, power must be cycled. | VERIFIED (summary) | R. Kollman (TI), "Power Tip 38: Simple latch circuit protects power supplies", 2011 - https://www.eenewseurope.com/en/power-tip-38-simple-latch-circuit-protects-power-supplies/ |
-| Secondary SCR crowbar: an SCR across the output pulls it to near zero; once fired it stays latched until the supply is cycled. Fast sensing trips on harmless transients, slow sensing lets damaging ones through; practical designs add a delay (an RC on the gate drive in Billings' example). | VERIFIED (summary) | K. Billings, "Crowbar Methods Protect Overvoltage Transients", Electronic Design, 1 Jun 2002 - https://www.electronicdesign.com/content/article/21186267/crowbar-methods-protect-overvoltage-transients |
-| A momentary over-voltage spike at turn-on can trip a crowbar; Goldwasser links it to a faulty slew-rate-limiting (soft-start) circuit. A faulty sense circuit or SCR can also produce low output with a whine, or cycling. | VERIFIED (summary) | Goldwasser SMPS notes, "Components > SCRs", "Most Common Problems" |
-| Start-up overshoot when the feedback is slow to take control, and soft-start capacitors at the reference as the usual cure, were covered in round 1. | VERIFIED (round 1) | `06-optocoupler-tl431-feedback.md`, `07-startup-minload-protections.md` |
-| Mag-amp outputs overshoot at start with light load, and that overshoot is named as a cause of spurious over-voltage shutdown. | VERIFIED | ST AN1007 p. 3 (raw); US 5,521,808 (summary) |
+| OVP rearmável em fontes CA-CC usa um segundo optoacoplador atravessando a barreira de isolação, separado do de regulação, para mandar o controle do primário parar. Tipos com trava são comuns e são rearmados tirando a rede por um instante; a TDK recomenda esperar alguns minutos porque os capacitores principais precisam descarregar. | VERIFICADO (resumo) | Blog da TDK-Lambda Americas, "How does a power supply output overvoltage protection work?", 25 out. 2023 - https://www.us.lambda.tdk.com/resources/blogs/20231025.html |
+| Causa mais comum de disparo de OVP: a saída foi ajustada alta demais. Outras: compensação de sensoriamento remoto ou de queda no cabo, e picos devolvidos por cargas indutivas. | VERIFICADO (resumo) | idem |
+| Trava no lado primário montada como SCR discreto (PNP + NPN): zeners da saída acionam um optoacoplador em caso de sobretensão, o optoacoplador dispara a trava, a trava descarrega o capacitor de polarização do controlador e o controlador para no seu bloqueio por subtensão. Se a unidade depois tenta de novo ou fica desligada depende dos resistores que alimentam a trava: com corrente suficiente para mantê-la, é preciso ciclar a energia. | VERIFICADO (resumo) | R. Kollman (TI), "Power Tip 38: Simple latch circuit protects power supplies", 2011 - https://www.eenewseurope.com/en/power-tip-38-simple-latch-circuit-protects-power-supplies/ |
+| Crowbar com SCR no secundário: um SCR sobre a saída a puxa para perto de zero; uma vez disparado, fica travado até a fonte ser ciclada. Sensoriamento rápido dispara em transitórios inofensivos, sensoriamento lento deixa passar os danosos; projetos práticos acrescentam um atraso (um RC no acionamento do portão, no exemplo de Billings). | VERIFICADO (resumo) | K. Billings, "Crowbar Methods Protect Overvoltage Transients", Electronic Design, 1 jun. 2002 - https://www.electronicdesign.com/content/article/21186267/crowbar-methods-protect-overvoltage-transients |
+| Um pico momentâneo de sobretensão ao ligar pode disparar um crowbar; Goldwasser o associa a um circuito limitador de taxa de subida (partida suave) com defeito. Um circuito de sensoriamento ou um SCR com defeito também pode produzir saída baixa com chiado, ou ciclagem. | VERIFICADO (resumo) | Notas de SMPS de Goldwasser, "Components > SCRs", "Most Common Problems" |
+| Sobressinal na partida quando a realimentação demora a assumir o controle, e capacitores de partida suave na referência como a solução usual, foram cobertos na rodada 1. | VERIFICADO (rodada 1) | `06-optocoupler-tl431-feedback.md`, `07-startup-minload-protections.md` |
+| Saídas mag-amp têm sobressinal na partida com carga leve, e esse sobressinal é citado como causa de desligamento espúrio por sobretensão. | VERIFICADO | ST AN1007 p. 3 (bruto); US 5,521,808 (resumo) |
 
-### 4.2 PPQ specifics
+### 4.2 Particularidades da PPQ
 
-- Arrangement REPORTED on the sibling board: zeners of 3.6 V (3.3 V rail) and 5.4 V (5 V rail) feed the second optocoupler; its transistor fires a BT169D on the primary (section 1). This is the optocoupler-to-primary-latch type, not a secondary crowbar. The SCR1 position and partial marking on our board agree (report 15).
-- BT169D: sensitive gate, 200 microamp maximum trigger current, 5 mA maximum holding current. VERIFIED in report 15 (DigiKey listing).
-- INFERENCE: the "active start circuit" keeps supplying current from the rectified mains while AC is present, which is what holds such a latch and explains the datasheet's "re-power on". Removing or re-plugging the DC load cannot release it (round 1 conclusion stands). If the start circuit can barely supply the holding current, the latch could drop out by itself and the unit would retry; that would look like slow hiccup, not like a dead supply.
-- INFERENCE on thresholds: a simple sum of zener voltage and optocoupler LED drop (about 1 V at small current; LED figure UNVERIFIED) gives roughly 6.4 V for the 5 V rail, inside the 5.75 to 6.75 V window, but about 4.6 V for the 3.3 V rail, above the 3.6 to 4.3 V window. So either low-voltage zener knee softness or extra parts set the real 3.3 V threshold; the REPORTED description is incomplete. Do not rely on a computed trip point.
+- Arranjo RELATADO na placa irmã: zeners de 3,6 V (trilho de 3,3 V) e 5,4 V (trilho de 5 V) alimentam o segundo optoacoplador; o transistor dele dispara um BT169D no primário (seção 1). É o tipo optoacoplador-para-trava-no-primário, não um crowbar no secundário. A posição de SCR1 e a marcação parcial na nossa placa concordam (relatório 15).
+- BT169D: portão sensível, corrente de disparo máxima de 200 microampères, corrente de manutenção máxima de 5 mA. VERIFICADO no relatório 15 (anúncio da DigiKey).
+- DEDUÇÃO: o "circuito de partida ativa" continua fornecendo corrente a partir da rede retificada enquanto há CA presente, e é isso que mantém uma trava dessas e explica o "re-power on" do datasheet. Retirar ou reconectar a carga CC não consegue liberá-la (a conclusão da rodada 1 se mantém). Se o circuito de partida mal consegue fornecer a corrente de manutenção, a trava poderia se soltar sozinha e a unidade tentaria de novo; isso pareceria um hiccup lento, não uma fonte morta.
+- DEDUÇÃO sobre os limiares: uma soma simples da tensão do zener com a queda do LED do optoacoplador (cerca de 1 V a corrente baixa; valor do LED NÃO VERIFICADO) dá uns 6,4 V para o trilho de 5 V, dentro da janela de 5,75 a 6,75 V, mas uns 4,6 V para o trilho de 3,3 V, acima da janela de 3,6 a 4,3 V. Então, ou o joelho suave de zeners de baixa tensão ou peças adicionais definem o limiar real do 3,3 V; a descrição RELATADA está incompleta. Não confie num ponto de disparo calculado.
 
-### 4.3 Is an OVP event plausible here?
+### 4.3 Um evento de OVP é plausível aqui?
 
-Margins from datasheet numbers (my arithmetic):
+Margens a partir dos números do datasheet (minhas contas):
 
-| Rail | Set point | Lowest possible OVP threshold | Margin |
+| Trilho | Ponto de ajuste | Menor limiar de OVP possível | Margem |
 |---|---|---|---|
-| 5 V at the manual's 5.3 V | 5.3 V | 5.75 V | 0.45 V = 8.5 % |
-| 5 V as found in 2024 | 5.5 V | 5.75 V | 0.25 V = 4.5 % |
-| 3.3 V nominal | 3.3 V | 3.6 V | 0.30 V = 9.1 % |
-| 3.3 V at top of adjust range | 3.63 V | 3.6 V | none: the ranges overlap by 0.03 V |
+| 5 V nos 5,3 V do manual | 5,3 V | 5,75 V | 0,45 V = 8,5 % |
+| 5 V como encontrado em 2024 | 5,5 V | 5,75 V | 0,25 V = 4,5 % |
+| 3,3 V nominal | 3,3 V | 3,6 V | 0,30 V = 9,1 % |
+| 3,3 V no topo da faixa de ajuste | 3,63 V | 3,6 V | nenhuma: as faixas se sobrepõem em 0,03 V |
 
-INFERENCE:
+DEDUÇÃO:
 
-1. A 3.3 V rail sitting at 2.9 V is far from its OVP threshold, so "3.3 V sitting wrong" does not by itself cause a trip. The risk is in the correction: if 2.9 V was caused by missing headroom (hypothesis D or E) and someone turned SVR2 up to compensate, the mag-amp would be commanded to zero reset; when headroom returns (board leaves reset, 5 V load rises) the 3.3 V output can jump toward the top of its range, where adjust range and OVP window meet.
-2. With 5 V at 5.5 V the unit had only 0.25 V of guaranteed margin against start-up overshoot. At 5.3 V it is 0.45 V. An individual unit's threshold may be anywhere up to 6.75 V, so this is a worst-case statement.
-3. Start-up overshoot of the mag-amp rail at light load is a documented behaviour (section 2.4) and the 3.3 V window starts 9 % above nominal. This is a new, specific path to candidate cause 4.
-4. Against candidate 4, unchanged from round 1: a failed start with 4.95 V present means the supply was running, so that failure was not a latched OVP. Candidate 4 stays possible only for failures in which all outputs are found at zero.
+1. Um trilho de 3,3 V parado em 2,9 V está longe do seu limiar de OVP, então "3,3 V no valor errado" sozinho não causa disparo. O risco está na correção: se os 2,9 V foram causados por falta de folga (hipótese D ou E) e alguém girou o SVR2 para compensar, o mag-amp ficaria comandado para reset zero; quando a folga voltar (placa sai do reset, carga do 5 V sobe) a saída de 3,3 V pode saltar para o topo da sua faixa, onde a faixa de ajuste e a janela de OVP se encontram.
+2. Com o 5 V em 5,5 V a unidade tinha só 0,25 V de margem garantida contra sobressinal de partida. Em 5,3 V são 0,45 V. O limiar de uma unidade individual pode estar em qualquer ponto até 6,75 V, então esta é uma afirmação de pior caso.
+3. Sobressinal de partida do trilho mag-amp com carga leve é um comportamento documentado (seção 2.4), e a janela do 3,3 V começa 9 % acima do nominal. Este é um caminho novo e específico para a causa candidata 4.
+4. Contra a candidata 4, sem mudança desde a rodada 1: uma partida falha com 4,95 V presentes significa que a fonte estava funcionando, então aquela falha não foi um OVP travado. A candidata 4 continua possível só para falhas em que todas as saídas são encontradas em zero.
 
-### 4.4 How to recognise a trip on the scope
+### 4.4 Como reconhecer um disparo no osciloscópio
 
-- Outputs rise, one rail crosses its threshold (peak above 5.75 V or above 3.6 V), then all rails decay together at the rate set by the output capacitors and loads and stay at zero with AC still applied. No retry. INFERENCE from 4.1.
-- Hiccup from the controller's supply (candidate 1) looks different: repeated partial ramps (the Swedish unit: about two thirds of nominal, about 70 cycles per minute, REPORTED in report 11).
-- Secondary-side confirmation without touching the primary: measure across the LED pins of the OVP optocoupler (secondary side of the part) with a second scope channel in single-shot. More than about 1 V there during the start means the OVP path conducted. INFERENCE.
-- Recovery test: after a no-output event, removing AC until the bulk capacitor has discharged (minutes, per TDK) restores operation, while leaving AC on and re-plugging the DC side does not.
+- As saídas sobem, um trilho cruza seu limiar (pico acima de 5,75 V ou acima de 3,6 V), depois todos os trilhos decaem juntos no ritmo definido pelos capacitores de saída e pelas cargas e ficam em zero com a CA ainda aplicada. Sem nova tentativa. DEDUÇÃO a partir de 4.1.
+- Hiccup vindo da alimentação do controlador (candidata 1) tem outra cara: rampas parciais repetidas (a unidade sueca: cerca de dois terços do nominal, cerca de 70 ciclos por minuto, RELATO no relatório 11).
+- Confirmação no lado secundário sem tocar no primário: medir nos pinos do LED do optoacoplador de OVP (lado secundário da peça) com um segundo canal do osciloscópio em disparo único. Mais de cerca de 1 V ali durante a partida significa que o caminho de OVP conduziu. DEDUÇÃO.
+- Teste de recuperação: depois de um evento sem saída, tirar a CA até o capacitor principal descarregar (minutos, segundo a TDK) restaura o funcionamento, enquanto deixar a CA ligada e reconectar o lado CC não.
 
-## 5. The LM358 on the secondary side
+## 5. O LM358 no lado secundário
 
-| Claim | Label | Source |
+| Afirmação | Rótulo | Fonte |
 |---|---|---|
-| Mag-amp controllers pair a reference with two op-amps: one for the voltage loop, the other for current limiting or over-voltage shutdown. | VERIFIED (raw) | Mammano SEM-500 p. 7-4; UC3838A datasheet |
-| Magnetics' current-mode mag-amp circuit uses a dual op-amp: voltage error amplifier plus current amplifier driving the reset transistor. | VERIFIED (raw) | SR-4, Fig. 5 |
-| In PC 3.3 V mag-amps the voltage loop is usually a TL431 and the second function is an open-collector over-current comparator acting on the reset PNP. | VERIFIED (raw) | ST AN1007, Fig. 3 |
-| In a Mean Well S-350 (single output, TL494) an LM358 sits in the current-sensing and protection section. | VERIFIED (summary; page text only, schematic images not read) | https://320volt.com/en/meanwell-s-350-24-guc-kaynagi-semasi/ |
-| On the PPQ-1003-R4 sibling a "6358" dual op-amp drives the LED of the feedback optocoupler; the 3.3 V control is a TL431 with a 2SA1020. | REPORTED | elforum.info thread via report 11 |
-| LM358 limits: input common-mode range from the negative rail up to V+ minus 1.5 V at 25 C (minus 2 V over temperature); output high swing stops about 1.5 V below V+ on a 5 V supply; input offset up to 7 mV (9 mV over temperature); with the output near the negative rail the sink capability is only tens of microamps (12 typical, 30 maximum at 200 mV). | VERIFIED (summary) | TI LM158/LM258/LM358 datasheet SLOS068, electrical characteristics - https://www.ti.com/lit/gpn/lm358 |
-| If both inputs are outside the valid common-mode range the output phase is undefined; at least one input must be inside it. Inputs may be driven before the supply is present without damage. | VERIFIED (summary) | same, section 7.3.3 and 8.1 |
-| Field case: an LM358B output went to the wrong rail when a sense signal arrived before its supply rails; it behaved normally when signal and supply rose together. TI's engineer: behaviour with inputs outside the range differs between designs and usually recovers when the inputs return to range. | REPORTED (summary) | TI E2E, "LM358B bad behavior when signal to input comes before power supply goes up" - https://e2e.ti.com/support/amplifiers-group/amplifiers/f/amplifiers-forum/909667/lm358b-bad-behavior-when-signal-to-input-comes-before-power-supply-goes-up |
+| Controladores de mag-amp juntam uma referência com dois amp-ops: um para a malha de tensão, o outro para limite de corrente ou desligamento por sobretensão. | VERIFICADO (bruto) | Mammano SEM-500 p. 7-4; datasheet UC3838A |
+| O circuito mag-amp em modo corrente da Magnetics usa um amp-op duplo: amplificador de erro de tensão mais amplificador de corrente acionando o transistor de reset. | VERIFICADO (bruto) | SR-4, Fig. 5 |
+| Em mag-amps de 3,3 V de PC, a malha de tensão normalmente é um TL431 e a segunda função é um comparador de sobrecorrente com coletor aberto atuando no PNP de reset. | VERIFICADO (bruto) | ST AN1007, Fig. 3 |
+| Numa Mean Well S-350 (saída única, TL494) um LM358 fica na seção de sensoriamento de corrente e proteção. | VERIFICADO (resumo; só o texto da página, imagens de esquema não lidas) | https://320volt.com/en/meanwell-s-350-24-guc-kaynagi-semasi/ |
+| Na irmã PPQ-1003-R4, um amp-op duplo "6358" aciona o LED do optoacoplador de realimentação; o controle do 3,3 V é um TL431 com um 2SA1020. | RELATO | tópico do elforum.info via relatório 11 |
+| Limites do LM358: faixa de modo comum de entrada desde o trilho negativo até V+ menos 1,5 V a 25 °C (menos 2 V na faixa de temperatura); a excursão alta da saída para cerca de 1,5 V abaixo de V+ com alimentação de 5 V; offset de entrada de até 7 mV (9 mV na faixa de temperatura); com a saída perto do trilho negativo, a capacidade de drenar corrente é só de dezenas de microampères (12 típico, 30 máximo a 200 mV). | VERIFICADO (resumo) | Datasheet TI LM158/LM258/LM358 SLOS068, características elétricas - https://www.ti.com/lit/gpn/lm358 |
+| Se as duas entradas estão fora da faixa de modo comum válida, a fase da saída é indefinida; pelo menos uma entrada tem de estar dentro dela. As entradas podem ser excitadas antes da alimentação estar presente, sem dano. | VERIFICADO (resumo) | idem, seções 7.3.3 e 8.1 |
+| Caso de campo: a saída de um LM358B foi para o trilho errado quando um sinal de sensoriamento chegou antes dos trilhos de alimentação; comportou-se normalmente quando sinal e alimentação subiam juntos. Engenheiro da TI: o comportamento com entradas fora da faixa difere entre projetos e normalmente se recupera quando as entradas voltam à faixa. | RELATO (resumo) | TI E2E, "LM358B bad behavior when signal to input comes before power supply goes up" - https://e2e.ti.com/support/amplifiers-group/amplifiers/f/amplifiers-forum/909667/lm358b-bad-behavior-when-signal-to-input-comes-before-power-supply-goes-up |
 
-INFERENCE for the PPQ:
+DEDUÇÃO para a PPQ:
 
-- Most likely roles of U5, in order: (1) error amplifier of the main 5 V (or 5 V + 3.3 V) loop driving the feedback optocoupler, as REPORTED on the sibling; (2) second half as current-limit amplifier (the datasheet's constant-current overload behaviour needs one) or as part of the mag-amp/OVP circuitry. Report 15 guessed "mag-amp error amplifier and/or OVP comparator" from position alone; the sibling description makes the main-loop role more likely. Tracing pins 1 and 7 on the board settles it in minutes.
-- Failure signatures to look for if U5 is the main error amplifier: output stuck high or low gives runaway (OVP trip) or no output; a degraded input stage gives a shifted set-point on *both* regulated rails if they share the reference; start-up misbehaviour is possible in the interval where its supply is still rising and its inputs are outside the valid range (undefined phase), which would show as a different overshoot from one start to the next. None of these was found documented for this supply.
-- A 358-type part is cheap and socketable; replacing it is reasonable only after its pin voltages have been recorded in the good and bad states, otherwise the evidence is lost.
+- Papéis mais prováveis do U5, em ordem: (1) amplificador de erro da malha principal de 5 V (ou 5 V + 3,3 V) acionando o optoacoplador de realimentação, como RELATADO na irmã; (2) a segunda metade como amplificador de limite de corrente (o comportamento de sobrecarga em corrente constante do datasheet precisa de um) ou como parte do circuito do mag-amp/OVP. O relatório 15 supôs "amplificador de erro do mag-amp e/ou comparador de OVP" só pela posição; a descrição da irmã torna o papel na malha principal mais provável. Rastrear os pinos 1 e 7 na placa resolve isso em minutos.
+- Assinaturas de falha a procurar se o U5 for o amplificador de erro principal: saída presa em alto ou baixo dá saída descontrolada (disparo de OVP) ou nenhuma saída; um estágio de entrada degradado dá um ponto de ajuste deslocado em *ambos* os trilhos regulados, se eles compartilham a referência; mau comportamento na partida é possível no intervalo em que a alimentação dele ainda está subindo e suas entradas estão fora da faixa válida (fase indefinida), o que apareceria como um sobressinal diferente de uma partida para outra. Nenhum desses foi encontrado documentado para esta fonte.
+- Uma peça tipo 358 é barata e pode ir em soquete; trocá-la só é razoável depois de registradas as tensões dos pinos nos estados bom e ruim, senão a evidência se perde.
 
-## 6. Repair reports of mag-amp-regulated supplies, read in full
+## 6. Relatos de conserto de fontes reguladas por mag-amp, lidos por inteiro
 
-| # | Thread | Read | Supply and symptom | Findings | Outcome |
+| # | Tópico | Lido | Fonte e sintoma | Achados | Resultado |
 |---|---|---|---|---|---|
-| 1 | EEVblog, "ATX PSU 3.3V rail too low - dead dual diode?", Mar 2023 - https://www.eevblog.com/forum/repair/atx-psu-3-3v-rail-too-low-dead-dual-diode/?wap2 | All 25 posts (summary mode, three overlapping fetches agree) | 300 W ATX, 3.3 V by mag-amp. Meter shows 2.7 V with and without load; other rails "fine" on the meter. | Scope: 3.3 V swings about 1.8 to 4 V at exactly 100 Hz; power-good never rises; other rails also noisy. Reset transistor Q7 (8550), its diodes and resistors test good. Secondary electrolytics had been replaced 1.5 years earlier, the two primary bulk capacitors had not. | Both primary capacitors had leaked. Replacing them gave a clean, correct 3.3 V with or without load. REPORTED. |
-| 2 | Badcaps, "AXP AXP-500P12P 3.3V line issue", Nov-Dec 2021 - https://www.badcaps.net/forum/troubleshooting-hardware-devices-and-electronics-theory/troubleshooting-power-supplies-and-power-supply-design/89106-axp-axp-500p12p-3-3v-line-issue | All 3 posts (raw) | ATX, 3.3 V at 3.55 to 3.6 V, boards beep and shut off; sometimes about 3.4 V. Later the unit runs 1 to 2 s and switches off. | Recapping twice changed nothing. Swapping the 3.3 V rectifier for another type made the rail start at 3.35 V and fall to 3 V. A 50 ohm load resistor on 3.3 V was "played with". | Fixed by replacing the TL431, the 2SA1015 PNP and a suspect zener nearby; the owner cannot say which of the first two was bad. REPORTED. |
-| 3 | Badcaps, "Weird behavior on 3.3V rail of a CORSAIR CX600", Feb 2025 (URL in 3.2) | All 8 posts (raw) | 3.3 V collapses above 200 mA, bare motherboard shuts down after 1 s. | Every mag-amp part tested good. Behaviour disappears when the main rail is loaded. | Declared not a fault: minimum load. REPORTED. |
-| 4 | Badcaps, "Excellent power model IT ATX 300w - shuts down after a split second", 2024-2025 - https://www.badcaps.net/forum/troubleshooting-hardware-devices-and-electronics-theory/troubleshooting-power-supplies-and-power-supply-design/3563679-excellent-power-model-it-atx-300w-shuts-down-after-a-split-second | Posts 1 to 20 (summary); later pages not confirmed | Rails rise partly and the unit shuts down; 3.3 V about 0.5 V, 5 V about 1 V. | Mag-amp parts checked: PNP 8550 good, diodes D25/D26 good, 100 ohm resistor good; fixed load resistor on 3.3 V is 6.8 ohm (about 0.48 A). Warning that load resistors make in-circuit rectifier readings look shorted. | No fix reported. REPORTED. |
-| 5 | elektroda.pl, "ENlight ATX-3001-200 - brak napiecia 3.3V", Aug-Sep 2003 - https://www.elektroda.pl/rtvforum/topic64742.html | All 6 posts (summary) | No 3.3 V at all; unit only starts with a load; a 100 microfarad 35 V capacitor near the 3.3 V output looks browned. | Posters point to the 3.3 V stage; one identifies it as a saturable choke controlled by a TL431 and cites a magazine series. | No fix reported. REPORTED. |
-| 6 | All About Circuits, "Magnetic amplifier I found in a SMPS released in 2013 (modern)", Sep-Oct 2026 (URL in 2.6) | Page 1 of 2 (summary); page 2 not read | FSP350-60APN, 3.3 V mag-amp. | Insulation between the saturable inductor's leads broke down and connected the 5 V winding pulse to the 3.3 V rail; the filter capacitor bulged and OVP tripped. | New inductor, normal after three tests. REPORTED. |
-| 7 | elforum.info, PPQ-1003-R4 with low outputs, 2011 | Via report 11 (not re-read) | **PPQ-1003D sibling**: all outputs low, steady and noisy; no power to the load. | TL431 + 2SA1020 on 3.3 V; all parts measured good; no capacitor replaced; controller replaced without effect. | Abandoned. REPORTED. |
-| 8 | Svenska ElektronikForumet, PPQ-1003D hiccup, 2013 | Via reports 04 and 11 | **PPQ-1003D**: outputs cycle to two thirds and fall. | Output electrolytics replaced; slower cycling. | Unresolved. REPORTED. |
+| 1 | EEVblog, "ATX PSU 3.3V rail too low - dead dual diode?", mar. 2023 - https://www.eevblog.com/forum/repair/atx-psu-3-3v-rail-too-low-dead-dual-diode/?wap2 | Todas as 25 postagens (modo resumo, três capturas sobrepostas concordam) | ATX de 300 W, 3,3 V por mag-amp. O multímetro mostra 2,7 V com e sem carga; outros trilhos "bons" no multímetro. | Osciloscópio: o 3,3 V oscila de cerca de 1,8 a 4 V a exatamente 100 Hz; o power-good nunca sobe; outros trilhos também ruidosos. Transistor de reset Q7 (8550), seus diodos e resistores testam bons. Os eletrolíticos do secundário tinham sido trocados 1,5 ano antes; os dois capacitores principais do primário não. | Os dois capacitores do primário tinham vazado. Trocá-los deu um 3,3 V limpo e correto com ou sem carga. RELATO. |
+| 2 | Badcaps, "AXP AXP-500P12P 3.3V line issue", nov.-dez. 2021 - https://www.badcaps.net/forum/troubleshooting-hardware-devices-and-electronics-theory/troubleshooting-power-supplies-and-power-supply-design/89106-axp-axp-500p12p-3-3v-line-issue | Todas as 3 postagens (bruto) | ATX, 3,3 V em 3,55 a 3,6 V, as placas apitam e desligam; às vezes cerca de 3,4 V. Depois a unidade funciona 1 a 2 s e desliga. | Trocar os capacitores duas vezes não mudou nada. Trocar o retificador do 3,3 V por outro tipo fez o trilho partir em 3,35 V e cair para 3 V. "Brincaram" com um resistor de carga de 50 ohm no 3,3 V. | Consertado trocando o TL431, o PNP 2SA1015 e um zener suspeito próximo; o dono não sabe dizer qual dos dois primeiros estava ruim. RELATO. |
+| 3 | Badcaps, "Weird behavior on 3.3V rail of a CORSAIR CX600", fev. 2025 (URL em 3.2) | Todas as 8 postagens (bruto) | O 3,3 V colapsa acima de 200 mA, a placa-mãe pelada desliga depois de 1 s. | Todas as peças do mag-amp testaram boas. O comportamento desaparece quando o trilho principal é carregado. | Declarado não-defeito: carga mínima. RELATO. |
+| 4 | Badcaps, "Excellent power model IT ATX 300w - shuts down after a split second", 2024-2025 - https://www.badcaps.net/forum/troubleshooting-hardware-devices-and-electronics-theory/troubleshooting-power-supplies-and-power-supply-design/3563679-excellent-power-model-it-atx-300w-shuts-down-after-a-split-second | Postagens 1 a 20 (resumo); páginas seguintes não confirmadas | Os trilhos sobem em parte e a unidade desliga; 3,3 V cerca de 0,5 V, 5 V cerca de 1 V. | Peças do mag-amp conferidas: PNP 8550 bom, diodos D25/D26 bons, resistor de 100 ohm bom; o resistor de carga fixo no 3,3 V é de 6,8 ohm (cerca de 0,48 A). Alerta de que resistores de carga fazem leituras de retificadores no circuito parecerem em curto. | Nenhum conserto relatado. RELATO. |
+| 5 | elektroda.pl, "ENlight ATX-3001-200 - brak napiecia 3.3V", ago.-set. 2003 - https://www.elektroda.pl/rtvforum/topic64742.html | Todas as 6 postagens (resumo) | Nenhum 3,3 V; a unidade só parte com carga; um capacitor de 100 microfarads 35 V perto da saída de 3,3 V parece escurecido. | Os participantes apontam para o estágio de 3,3 V; um o identifica como um indutor saturável controlado por um TL431 e cita uma série de artigos de revista. | Nenhum conserto relatado. RELATO. |
+| 6 | All About Circuits, "Magnetic amplifier I found in a SMPS released in 2013 (modern)", set.-out. 2026 (URL em 2.6) | Página 1 de 2 (resumo); página 2 não lida | FSP350-60APN, mag-amp de 3,3 V. | A isolação entre os terminais do indutor saturável rompeu e ligou o pulso do enrolamento de 5 V ao trilho de 3,3 V; o capacitor de filtro estufou e o OVP disparou. | Indutor novo, normal depois de três testes. RELATO. |
+| 7 | elforum.info, PPQ-1003-R4 com saídas baixas, 2011 | Via relatório 11 (não relido) | **Irmã da PPQ-1003D**: todas as saídas baixas, estáveis e ruidosas; nenhuma potência para a carga. | TL431 + 2SA1020 no 3,3 V; todas as peças medidas boas; nenhum capacitor trocado; controlador trocado sem efeito. | Abandonado. RELATO. |
+| 8 | Svenska ElektronikForumet, hiccup da PPQ-1003D, 2013 | Via relatórios 04 e 11 | **PPQ-1003D**: saídas ciclam até dois terços e caem. | Eletrolíticos de saída trocados; ciclagem mais lenta. | Sem solução. RELATO. |
 
-Patterns (INFERENCE from eight reports, a small sample):
+Padrões (DEDUÇÃO a partir de oito relatos, uma amostra pequena):
 
-- A low or collapsing mag-amp rail was caused by lost headroom in two of the three resolved cases (primary capacitors; under-loaded main rail) and by the reset semiconductors in one. In none was the saturable core itself aged; the one core-related fault was insulation damage.
-- Meter readings hid oscillation in case 1. A scope reading of the 3.3 V rail is mandatory before any conclusion from "2.9 V".
-- Secondary recapping alone did not cure cases 1 and 2.
+- Um trilho mag-amp baixo ou colapsando foi causado por perda de folga em dois dos três casos resolvidos (capacitores do primário; trilho principal com pouca carga) e pelos semicondutores do reset em um. Em nenhum o próprio núcleo saturável estava envelhecido; o único defeito ligado ao núcleo foi dano na isolação.
+- Leituras de multímetro esconderam oscilação no caso 1. Uma leitura do trilho de 3,3 V no osciloscópio é obrigatória antes de qualquer conclusão a partir de "2,9 V".
+- Trocar só os capacitores do secundário não curou os casos 1 e 2.
 
-## 7. What this changes for candidate causes 2, 3 and 4 (INFERENCE)
+## 7. O que isto muda para as causas candidatas 2, 3 e 4 (DEDUÇÃO)
 
-| Candidate | Round-1 status | After this round |
+| Candidata | Situação na rodada 1 | Depois desta rodada |
 |---|---|---|
-| 2. 5 V under its 2 A minimum while the board is in reset | Plausible, unmeasured | Strengthened and made more specific. With a mag-amp, an under-loaded main rail does not only disturb 12 V and 24 V: it removes the 3.3 V rail's headroom. The rail the FPGAs and flash depend on is the one that suffers. Two documented start failures of digital loads have this cause (3.2). The reported internal preload on 5 V is about 0.1 A. It also offers one explanation for the 2.9 V reading. Still depends on the unmeasured 5 V current of the scanner. |
-| 3. Ramp anomalies | Aged output capacitors as the suspected cause | A second source of ramp anomalies exists that capacitors do not explain: the mag-amp loop at start-up (no reset until its error amplifier is alive, rail-slewing, light-load overshoot) and its interaction with a current-mode main loop. Expect the anomaly on 3.3 V rather than on 5 V, and expect it to vary with how the 5 V load comes up. A step or setback on 3.3 V when the board leaves reset would fail the FPGA "monotonic" requirement of report 08. |
-| 4. OVP latch | Weakened by the 4.95 V reading and by the DC re-plug cure | Mechanism now concrete (zener + optocoupler + BT169D reported on a sibling) and one new trigger path identified (mag-amp overshoot against a threshold that can be as low as 3.6 V; margin on 5 V was only 0.25 V while it sat at 5.5 V). The round-1 objection is untouched: it cannot explain a failed start in which the rails are present. Keep it as the explanation only for "everything at zero until mains is cycled" events, if any occur. |
+| 2. 5 V abaixo do mínimo de 2 A enquanto a placa está em reset | Plausível, não medida | Reforçada e tornada mais específica. Com um mag-amp, um trilho principal com pouca carga não perturba só o 12 V e o 24 V: ele tira a folga do trilho de 3,3 V. O trilho de que as FPGAs e a flash dependem é o que sofre. Duas falhas de partida documentadas de cargas digitais têm esta causa (3.2). A pré-carga interna relatada no 5 V é de cerca de 0,1 A. Também oferece uma explicação para a leitura de 2,9 V. Ainda depende da corrente de 5 V do scanner, não medida. |
+| 3. Anomalias de rampa | Capacitores de saída envelhecidos como causa suspeita | Existe uma segunda fonte de anomalias de rampa que os capacitores não explicam: a malha do mag-amp na partida (sem reset até seu amplificador de erro estar vivo, excursão até o trilho, sobressinal com carga leve) e sua interação com uma malha principal em modo corrente. Esperar a anomalia no 3,3 V e não no 5 V, e esperar que ela varie conforme a carga do 5 V sobe. Um degrau ou recuo no 3,3 V quando a placa sai do reset violaria a exigência de rampa "monotônica" das FPGAs do relatório 08. |
+| 4. Trava de OVP | Enfraquecida pela leitura de 4,95 V e pela cura com reconexão CC | Mecanismo agora concreto (zener + optoacoplador + BT169D relatados numa irmã) e um novo caminho de disparo identificado (sobressinal do mag-amp contra um limiar que pode ser tão baixo quanto 3,6 V; a margem no 5 V era só 0,25 V enquanto ele estava em 5,5 V). A objeção da rodada 1 continua intacta: ela não explica uma partida falha em que os trilhos estão presentes. Manter como explicação só para eventos de "tudo em zero até ciclar a rede", se ocorrerem. |
 
-One measurement decides most of this: capture 5 V, 3.3 V and 12 V at the board on good and bad starts, with and without a 2 A dummy load on 5 V.
+Uma medição decide a maior parte disto: capturar 5 V, 3,3 V e 12 V na placa em partidas boas e ruins, com e sem uma carga de teste de 2 A no 5 V.
 
-## 8. Bench checklist (secondary side only)
+## 8. Lista de verificação de bancada (só lado secundário)
 
-Safety rules for all steps: scope ground and meter common on the output COM pins only; nothing on the primary side of the isolation slot (FAN4803, SCR1, bulk capacitor, heatsink HS1) is to be probed; the two heatsinks must not be bridged (datasheet note); AC off and outputs discharged before moving a probe clip; x10 probes; resistors on a metal plate, never on the bench surface or against plastic. Do not hot-plug the DC connectors.
+Regras de segurança para todos os passos: terra do osciloscópio e comum do multímetro só nos pinos COM da saída; nada no lado primário do rasgo de isolação (FAN4803, SCR1, capacitor principal, dissipador HS1) deve ser sondado; os dois dissipadores não podem ser interligados (nota do datasheet); CA desligada e saídas descarregadas antes de mudar uma garra de sonda; sondas x10; resistores sobre uma chapa metálica, nunca sobre a bancada ou encostados em plástico. Não conectar nem desconectar os conectores CC com a fonte ligada.
 
-**Step 0 - Preparation**
+**Passo 0 - Preparação**
 
-1. Dummy loads: 5 V: 2.5 ohm (four 10 ohm 5 W in parallel) or 2.2 ohm 50 W aluminium-housed on a plate. 12 V: 56 ohm 5 W. 3.3 V: 3.3 ohm 10 W (1 A, 3.3 W) for the bench runs. 24 V: none needed (0 A minimum).
-2. Make a short harness with the mating JST VH housings so that the resistors connect at the supply's CN2/CN3 and the scanner can be connected in parallel. Confirm pin functions with a meter (report 01 notes that pin numbering differs between documents).
-3. Read and note the markings of the TL431-type parts, the PNP near the 3.3 V section, the zeners near U2 and the fixed load resistors; compare with the sibling description (27, 51, 270 ohm; 2SA1020; 3.6 V and 5.4 V zeners).
+1. Cargas de teste: 5 V: 2,5 ohm (quatro de 10 ohm 5 W em paralelo) ou 2,2 ohm 50 W com carcaça de alumínio sobre uma chapa. 12 V: 56 ohm 5 W. 3,3 V: 3,3 ohm 10 W (1 A, 3,3 W) para os ensaios de bancada. 24 V: nenhuma necessária (mínimo de 0 A).
+2. Montar um chicote curto com as carcaças JST VH correspondentes para que os resistores se liguem no CN2/CN3 da fonte e o scanner possa ser conectado em paralelo. Confirmar as funções dos pinos com o multímetro (o relatório 01 observa que a numeração dos pinos difere entre documentos).
+3. Ler e anotar as marcações das peças tipo TL431, do PNP perto da seção de 3,3 V, dos zeners perto do U2 e dos resistores de carga fixos; comparar com a descrição da irmã (27, 51, 270 ohm; 2SA1020; zeners de 3,6 V e 5,4 V).
 
-**Step 1 - Supply alone, minimum load satisfied (baseline)**
+**Passo 1 - Fonte sozinha, carga mínima satisfeita (referência)**
 
-1. Scanner disconnected. All three dummy loads fitted.
-2. Meter at the supply connector: 5 V rail, 3.3 V rail, 12 V, 24 V. Expected if healthy: 3.3 V inside 3.2 to 3.4 V, 5 V at the set value, 12 V inside 11.76 to 12.84 V (report 07).
-3. Scope, DC coupling, 20 MHz limit: 3.3 V and 5 V. Look for mains-frequency (120 Hz) or low-frequency swing (hypotheses B and E). Then AC coupling for ripple against the 100 mV limit.
-4. Do not touch SVR1 or SVR2 yet.
+1. Scanner desconectado. As três cargas de teste instaladas.
+2. Multímetro no conector da fonte: trilho de 5 V, trilho de 3,3 V, 12 V, 24 V. Esperado se saudável: 3,3 V dentro de 3,2 a 3,4 V, 5 V no valor ajustado, 12 V dentro de 11,76 a 12,84 V (relatório 07).
+3. Osciloscópio, acoplamento CC, limite de 20 MHz: 3,3 V e 5 V. Procurar oscilação na frequência da rede (120 Hz) ou de baixa frequência (hipóteses B e E). Depois acoplamento CA para o ripple contra o limite de 100 mV.
+4. Ainda não mexer no SVR1 nem no SVR2.
 
-**Step 2 - Same, with the 5 V dummy load removed (tests candidate 2 and hypothesis D directly)**
+**Passo 2 - Igual, com a carga de teste do 5 V retirada (testa diretamente a candidata 2 e a hipótese D)**
 
-1. Remove only the 5 V resistor; keep 3.3 V and 12 V loaded.
-2. Repeat the meter and scope readings. Record how far 3.3 V and 12 V move.
-3. Pass/fail reading: if 3.3 V drops (toward the 2.9 V of 2024) or becomes noisy without the 5 V load and recovers with it, minimum load on 5 V governs the 3.3 V rail in this unit.
-4. Optional: load only 3.3 V more heavily (two 3.3 ohm in parallel, 2 A) and watch 5 V (hypothesis H).
+1. Retirar só o resistor do 5 V; manter o 3,3 V e o 12 V com carga.
+2. Repetir as leituras de multímetro e osciloscópio. Registrar quanto o 3,3 V e o 12 V se movem.
+3. Leitura passa/falha: se o 3,3 V cai (em direção aos 2,9 V de 2024) ou fica ruidoso sem a carga do 5 V e se recupera com ela, a carga mínima no 5 V governa o trilho de 3,3 V nesta unidade.
+4. Opcional: carregar mais só o 3,3 V (dois de 3,3 ohm em paralelo, 2 A) e observar o 5 V (hipótese H).
 
-**Step 3 - Mag-amp waveform (tests hypotheses C, D, F)**
+**Passo 3 - Forma de onda do mag-amp (testa as hipóteses C, D, F)**
 
-1. Find the 3.3 V rectifier (dual diode on the secondary heatsink) and the saturable reactor (small toroid with few turns of heavy wire in series with it).
-2. Channel 1 on the winding side of the reactor, channel 2 on the rectifier side, both referenced to COM. Expect tens of volts peak-to-peak and a negative excursion; set the probe to x10 and start at 10 V/div.
-3. Healthy picture: channel 2 repeats channel 1 with the leading edge of each positive pulse delayed; the delay shrinks as 3.3 V load is added.
-4. Reading: long delay while the output is low means the control is asking for too much reset (hypothesis C; then measure the TL431 reference pin: about 2.5 V in regulation; less than that with reset still flowing points at the PNP, the TL431 or a protection stage). Delay near zero while the output is low means no headroom (D or E) or diode/core loss (F). Leading-edge jitter means the mag-amp loop is unstable (section 2.5).
-5. Repeat with and without the 5 V dummy load.
+1. Achar o retificador do 3,3 V (diodo duplo no dissipador do secundário) e o reator saturável (toroide pequeno com poucas espiras de fio grosso em série com ele).
+2. Canal 1 no lado do enrolamento do reator, canal 2 no lado do retificador, ambos referenciados ao COM. Esperar dezenas de volts pico a pico e uma excursão negativa; pôr a sonda em x10 e começar em 10 V/div.
+3. Imagem saudável: o canal 2 repete o canal 1 com a borda de subida de cada pulso positivo atrasada; o atraso diminui à medida que se acrescenta carga no 3,3 V.
+4. Leitura: atraso longo enquanto a saída está baixa significa que o controle está pedindo reset demais (hipótese C; então medir o pino de referência do TL431: cerca de 2,5 V em regulação; menos que isso com reset ainda fluindo aponta para o PNP, o TL431 ou um estágio de proteção). Atraso perto de zero enquanto a saída está baixa significa falta de folga (D ou E) ou perda no diodo/núcleo (F). Tremulação na borda de subida significa que a malha do mag-amp está instável (seção 2.5).
+5. Repetir com e sem a carga de teste do 5 V.
 
-**Step 4 - Start-up captures, supply alone (tests candidates 3 and 4)**
+**Passo 4 - Capturas de partida, fonte sozinha (testa as candidatas 3 e 4)**
 
-1. Four channels: 5 V, 3.3 V, 12 V, and the LED pins of the OVP optocoupler (secondary side; identify it as the one whose LED goes to zeners, not to the op-amp). Single-shot, trigger on 5 V rising through 1 V, 20 ms/div, then 200 ms/div.
-2. Ten cold starts with all dummy loads; ten with only the internal loads (all external resistors removed, minimum-load violated on purpose; resistive loads only, never with the scanner).
-3. Record for each: peak of 5 V against 5.75 V; peak of 3.3 V against 3.6 V; any step or setback; time from 10 % to 90 %; whether all rails collapse and stay at zero.
-4. If a latch event occurs: leave AC on for one minute and confirm the outputs stay at zero; then remove AC for five minutes and confirm recovery. That is the OVP signature (section 4.4).
+1. Quatro canais: 5 V, 3,3 V, 12 V e os pinos do LED do optoacoplador de OVP (lado secundário; identificá-lo como aquele cujo LED vai aos zeners, não ao amp-op). Disparo único, disparo no 5 V subindo através de 1 V, 20 ms/div, depois 200 ms/div.
+2. Dez partidas a frio com todas as cargas de teste; dez só com as cargas internas (todos os resistores externos retirados, carga mínima violada de propósito; só cargas resistivas, nunca com o scanner).
+3. Registrar em cada uma: pico do 5 V contra 5,75 V; pico do 3,3 V contra 3,6 V; qualquer degrau ou recuo; tempo de 10 % a 90 %; se todos os trilhos colapsam e ficam em zero.
+4. Se ocorrer um evento de trava: deixar a CA ligada por um minuto e confirmar que as saídas ficam em zero; depois tirar a CA por cinco minutos e confirmar a recuperação. Essa é a assinatura do OVP (seção 4.4).
 
-**Step 5 - Safe dummy-load experiment with the scanner (A-B-A)**
+**Passo 5 - Experimento seguro de carga de teste com o scanner (A-B-A)**
 
-1. First measure the scanner's real 5 V and 3.3 V current, in the first second and when running: a DC clamp meter on the 5 V wires, or the drop across a 10 milliohm shunt in the harness. If the 5 V current during reset is already above 2 A, candidate 2 is closed and the resistor is pointless.
-2. Check the total: scanner 5 V current plus 2.1 to 2.4 A must stay below the 10 A rating (and below 70 % of rated power without forced air, per report 01).
-3. A: 30 cold starts (AC off at least 5 minutes between starts, or the interval at which the fault normally shows) without the dummy load. Count failures; on each failure capture the four channels at the board connector.
-4. B: 30 cold starts with the 2.5 ohm resistor on 5 V at the supply connector (and the 56 ohm on 12 V if the 12 V current measured under 0.2 A).
-5. A again: 30 starts without. The fault should return if the resistor was the cure.
-6. Reading the result: zero failures in 30 starts only bounds the failure rate below about 3 / 30 = 10 % (rule of three, 95 %). If the baseline failure rate in A is below about one in five, 30 starts are too few; extend B until its count is clearly different from A.
-7. During B, check the resistor temperature after 15 minutes and do not leave the bench unattended. This is a test fixture, not yet a permanent fix: a permanent preload needs a mounted, derated resistor with airflow and should follow, not replace, the repair of whatever aged.
+1. Primeiro medir a corrente real de 5 V e de 3,3 V do scanner, no primeiro segundo e em funcionamento: um alicate amperímetro CC nos fios de 5 V, ou a queda num shunt de 10 miliohms no chicote. Se a corrente de 5 V durante o reset já está acima de 2 A, a candidata 2 está encerrada e o resistor é inútil.
+2. Conferir o total: corrente de 5 V do scanner mais 2,1 a 2,4 A tem de ficar abaixo dos 10 A nominais (e abaixo de 70 % da potência nominal sem ventilação forçada, conforme o relatório 01).
+3. A: 30 partidas a frio (CA desligada pelo menos 5 minutos entre partidas, ou o intervalo em que o defeito normalmente aparece) sem a carga de teste. Contar as falhas; em cada falha capturar os quatro canais no conector da placa.
+4. B: 30 partidas a frio com o resistor de 2,5 ohm no 5 V no conector da fonte (e o de 56 ohm no 12 V, se a corrente de 12 V medida ficou abaixo de 0,2 A).
+5. A de novo: 30 partidas sem. O defeito deve voltar se o resistor foi a cura.
+6. Leitura do resultado: zero falhas em 30 partidas só limita a taxa de falha abaixo de cerca de 3 / 30 = 10 % (regra de três, 95 %). Se a taxa de falha de referência em A está abaixo de cerca de uma em cinco, 30 partidas são poucas; estender B até que sua contagem seja claramente diferente da de A.
+7. Durante B, conferir a temperatura do resistor depois de 15 minutos e não deixar a bancada sem supervisão. Isto é um dispositivo de teste, ainda não um conserto permanente: uma pré-carga permanente precisa de um resistor montado, com folga de potência e ventilação, e deve vir depois, não no lugar, do conserto do que envelheceu.
 
-**Step 6 - Only after steps 1 to 5: adjustment**
+**Passo 6 - Só depois dos passos 1 a 5: ajuste**
 
-1. With the minimum load satisfied and the scanner connected, set 5 V first (manual: 5.3 V +0/-0.1, measured at the board), then 3.3 V. Turn slowly, watch both rails; each rail moves the other if the detection circuit mixes them.
-2. Keep 5 V at or below 5.3 V and 3.3 V at or below 3.4 V. If SVR2 has to be near its end to reach 3.3 V, stop: that is a fault to find (section 2.7), and extra turn-up brings the rail into the OVP window when conditions change.
-3. Never test the OVP by turning the trimmers up with the scanner connected: the 3.3 V threshold may be as high as 4.3 V, and report 08 gives 4.6 V as the FPGA absolute maximum.
+1. Com a carga mínima satisfeita e o scanner conectado, ajustar primeiro o 5 V (manual: 5,3 V +0/-0,1, medido na placa), depois o 3,3 V. Girar devagar, observando os dois trilhos; cada trilho move o outro se o circuito de detecção os mistura.
+2. Manter o 5 V em 5,3 V ou menos e o 3,3 V em 3,4 V ou menos. Se o SVR2 tiver de ficar perto do fim de curso para chegar a 3,3 V, pare: isso é um defeito a encontrar (seção 2.7), e girar mais leva o trilho para a janela de OVP quando as condições mudarem.
+3. Nunca testar o OVP girando os trimpots para cima com o scanner conectado: o limiar do 3,3 V pode chegar a 4,3 V, e o relatório 08 dá 4,6 V como máximo absoluto das FPGAs.
 
-## 9. Sources: how each was read, and what was not read
+## 9. Fontes: como cada uma foi lida, e o que não foi lido
 
-Read as raw extracted text (by me, complete): Mammano SEM-500 Topic 7 (11 pages); Jamerson and Hosseini SR-6 paper including Appendix I up to the truncation of the extraction near its end; Magnetics SR-4 (12 pages, tables skipped); ST AN1007 (6 pages); UC2838A/UC3838A datasheet; Metglas MAGAMP bulletin; Badcaps AXP thread; Badcaps CX600 thread; EEVblog thread first page view.
+Lidas como texto bruto extraído (por mim, completas): Mammano SEM-500 Topic 7 (11 páginas); artigo SR-6 de Jamerson e Hosseini, incluindo o Apêndice I até o corte da extração perto do fim; Magnetics SR-4 (12 páginas, tabelas puladas); ST AN1007 (6 páginas); datasheet UC2838A/UC3838A; boletim Metglas MAGAMP; tópico AXP do Badcaps; tópico CX600 do Badcaps; primeira visualização de página do tópico do EEVblog.
 
-Read through a model-written extraction ("summary" mode): all patents (US 6,501,666; 5,521,808; 6,147,476; 6,504,737); Toshiba catalogue (partial: reset-circuit and precaution pages were not in the extraction); TDK-Lambda blogs; Mean Well FAQ; Supermicro FAQ; DigiKey TechForum threads; Kollman Power Tip 38; Billings article; Goldwasser notes (first 100,000 of about 189,000 characters); TI LM358 datasheet (first 100,000 characters); TE HS datasheet; Riedon paper; PPT-125 datasheet; elektroda thread; All About Circuits threads; Badcaps "Excellent Power" thread; TI E2E thread.
+Lidas por meio de uma extração escrita por modelo (modo "resumo"): todas as patentes (US 6,501,666; 5,521,808; 6,147,476; 6,504,737); catálogo da Toshiba (parcial: as páginas de circuito de reset e de precauções não estavam na extração); blogs da TDK-Lambda; FAQ da Mean Well; FAQ da Supermicro; tópicos do DigiKey TechForum; Power Tip 38 de Kollman; artigo de Billings; notas de Goldwasser (primeiros 100.000 de cerca de 189.000 caracteres); datasheet TI LM358 (primeiros 100.000 caracteres); datasheet TE HS; artigo da Riedon; datasheet da PPT-125; tópico do elektroda; tópicos do All About Circuits; tópico "Excellent Power" do Badcaps; tópico do TI E2E.
 
-Not read or failed:
+Não lidas ou com falha:
 
-- Mean Well "No More Minimum Load Limit ... G3 Family" notice: page gone (title only). UNVERIFIED.
-- Jameco tech tip on minimum load (https://www.jameco.com/Jameco/workshop/techtip/fullload.html): fetch failed.
-- endless-sphere.com Mean Well NES schematic thread: blocked by bot protection. A reverse-engineered Mean Well schematic showing the OVP latch and the LM358 wiring would have been the best comparison; not obtained.
-- All About Circuits mag-amp thread, page 2.
-- mikrocontroller.net "Der magnetische Verstaerker": only page 3 of 4 opened; it is about mains-frequency transductors and was not relevant.
-- Tom's Hardware repair series (pages opened were about the 5 V standby rail, not the mag-amp); ON Semi TND359, Fairchild AN-4134, TI SLYT105, Power Integrations forum thread: opened and found not to cover mag-amps.
-- Vacuumschmelze application notes on mag-amp chokes: search returned only product pages; nothing read. Not found.
-- Conference papers cited by Jamerson (Lee/Chen/Jamerson APEC 1988 on extreme load conditions; Tedder 1988 on mag-amp limitations): not found online.
-- elforum.info and Svenska ElektronikForumet threads were not re-read; this report relies on reports 04 and 11 for them.
-- No schematic, service note or teardown of the PPQ-1003 mag-amp section was found.
+- Aviso da Mean Well "No More Minimum Load Limit ... G3 Family": página removida (só o título). NÃO VERIFICADO.
+- Dica técnica da Jameco sobre carga mínima (https://www.jameco.com/Jameco/workshop/techtip/fullload.html): captura falhou.
+- Tópico de esquema da Mean Well NES no endless-sphere.com: bloqueado por proteção contra robôs. Um esquema da Mean Well obtido por engenharia reversa mostrando a trava de OVP e a ligação do LM358 teria sido a melhor comparação; não obtido.
+- Tópico de mag-amp do All About Circuits, página 2.
+- mikrocontroller.net "Der magnetische Verstaerker": só a página 3 de 4 foi aberta; trata de transdutores na frequência da rede e não era relevante.
+- Série de consertos da Tom's Hardware (as páginas abertas tratavam do trilho de standby de 5 V, não do mag-amp); ON Semi TND359, Fairchild AN-4134, TI SLYT105, tópico do fórum da Power Integrations: abertos e vistos como não cobrindo mag-amps.
+- Notas de aplicação da Vacuumschmelze sobre indutores de mag-amp: a busca devolveu só páginas de produto; nada lido. Não encontrado.
+- Artigos de conferência citados por Jamerson (Lee/Chen/Jamerson APEC 1988 sobre condições extremas de carga; Tedder 1988 sobre limitações do mag-amp): não encontrados online.
+- Os tópicos do elforum.info e do Svenska ElektronikForumet não foram relidos; este relatório depende dos relatórios 04 e 11 para eles.
+- Nenhum esquema, nota de serviço ou desmontagem da seção mag-amp da PPQ-1003 foi encontrado.
 
-## 10. Search log (47 distinct queries)
+## 10. Registro de buscas (47 consultas distintas)
 
-English: Unitrode mag-amp seminar paper SLUP129; UC3838 application and light-load behaviour; Magnetics Inc. mag-amp design guide; Metglas MAGAMP application guide; Mean Well minimum load dummy load FAQ; Magnetics SR-4 bulletin; Toshiba amorphous MS/MT mag-amp notes; Vacuumschmelze 6025Z mag-amp chokes; ATX 3.3 V mag-amp low rail repair (Badcaps); ATX 3.3 V too high at no load; ON Semi ATX reference design mag-amp; Mean Well minimum load distributor notes; minimum load not met during board reset; forward converter multi-output cross regulation; OVP latch optocoupler versus SCR crowbar; LM358 on SMPS secondary with OVP/SCR; Mean Well G3 "no more minimum load"; mag-amp repair reports industrial multi-output; saturable reactor post-regulator failure modes; Lee/Chen/Jamerson extreme load paper; Fairchild mag-amp application notes; TI mag-amp reference designs; Mean Well multi-output schematics with mag-amp; OVP latch circuit explanations with LM358; Mean Well OVP trip after trimming; start-up overshoot tripping OVP with aged soft-start capacitor; ATX 3.3 V at 2.9 V with sense wire; LM358 as mag-amp error amplifier; Mean Well reverse-engineered schematics with LM358; preload resistor application notes (XP, Cosel, Artesyn); embedded board boot failure and minimum load; LM358 failure modes in power supplies; Tedder mag-amp limitations; Billings OVP crowbar; aluminium-housed resistor derating; amorphous core ageing; trimmer wiper faults; mag-amp bleeder/preload design guides; TL431 headroom on 3.3 V mag-amp circuits.
-Russian: three queries on the 3.3 V magnetic amplifier in ATX supplies (repair, forum reports, operating principle). Chinese: mag-amp 3.3 V output low, repair. German: Magnetverstaerker / Transduktor post-regulation and minimum load. Portuguese: amplificador magnetico em fonte ATX 3,3 V, conserto. Japanese: mag-amp 3.3 V minimum load and reset circuit. Polish: saturable choke 3.3 V ATX repair.
-The non-English searches produced one usable thread (elektroda.pl) and otherwise general articles or unrelated results.
+Inglês: artigo do seminário Unitrode sobre mag-amp SLUP129; aplicação do UC3838 e comportamento com carga leve; guia de projeto de mag-amp da Magnetics Inc.; guia de aplicação Metglas MAGAMP; FAQ da Mean Well sobre carga mínima e carga de teste; boletim SR-4 da Magnetics; notas de mag-amp MS/MT amorfos da Toshiba; indutores de mag-amp Vacuumschmelze 6025Z; conserto de trilho de 3,3 V mag-amp baixo em ATX (Badcaps); 3,3 V de ATX alto demais sem carga; projeto de referência ATX da ON Semi com mag-amp; notas de distribuidores Mean Well sobre carga mínima; carga mínima não atendida durante o reset da placa; regulação cruzada em conversor forward de várias saídas; trava de OVP com optoacoplador versus crowbar com SCR; LM358 no secundário de SMPS com OVP/SCR; Mean Well G3 "no more minimum load"; relatos de conserto de mag-amp em fontes industriais de várias saídas; modos de falha de pós-regulador por reator saturável; artigo de Lee/Chen/Jamerson sobre carga extrema; notas de aplicação de mag-amp da Fairchild; projetos de referência de mag-amp da TI; esquemas de fontes Mean Well de várias saídas com mag-amp; explicações de circuito de trava de OVP com LM358; disparo de OVP da Mean Well depois de ajuste; sobressinal de partida disparando OVP com capacitor de partida suave envelhecido; 3,3 V de ATX em 2,9 V com fio de sensoriamento; LM358 como amplificador de erro de mag-amp; esquemas da Mean Well obtidos por engenharia reversa com LM358; notas de aplicação sobre resistor de pré-carga (XP, Cosel, Artesyn); falha de boot de placa embarcada e carga mínima; modos de falha do LM358 em fontes; limitações de mag-amp de Tedder; crowbar de OVP de Billings; redução de potência de resistores com carcaça de alumínio; envelhecimento de núcleos amorfos; defeitos de cursor de trimpot; guias de projeto de sangria/pré-carga de mag-amp; folga do TL431 em circuitos mag-amp de 3,3 V.
+Russo: três consultas sobre o amplificador magnético de 3,3 V em fontes ATX (conserto, relatos de fórum, princípio de funcionamento). Chinês: saída de 3,3 V de mag-amp baixa, conserto. Alemão: Magnetverstaerker / Transduktor, pós-regulação e carga mínima. Português: amplificador magnetico em fonte ATX 3,3 V, conserto. Japonês: carga mínima e circuito de reset de mag-amp de 3,3 V. Polonês: indutor saturável de 3,3 V em ATX, conserto.
+As buscas em outras línguas que não o inglês produziram um tópico utilizável (elektroda.pl) e, fora isso, artigos gerais ou resultados sem relação.
