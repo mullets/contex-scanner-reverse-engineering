@@ -32,6 +32,7 @@ Every claim carries one of these labels, because a repair guide that mixes measu
 | [docs/en/hp815mfp-bench-checklist.md](docs/en/hp815mfp-bench-checklist.md) | Step-by-step bench plan (oscilloscope, FireWire on macOS and Linux) |
 | [docs/en/hp815mfp-updates-2026-12-05.md](docs/en/hp815mfp-updates-2026-12-05.md) | Latest: nameplate, panel LED names, DIP switch, firmware-to-component links |
 | [docs/en/cheap-psu-solution.md](docs/en/cheap-psu-solution.md) | Low-cost power (~R$ 120): ATX for 12 V only + adjustable buck modules for 5.3 V and 3.3 V, with fuse and TVS |
+| [docs/en/equivalents-and-errors.md](docs/en/equivalents-and-errors.md) | Equivalent scanners (Vidar Atlas 36 = Cougar 36) and everything known about both faults: PSU and FireWire Code 10 |
 | [docs/en/open-questions.md](docs/en/open-questions.md) | What is still unknown |
 | [design/psu-v2/](design/psu-v2/) | Design study for a replacement supply (24 V certified unit + custom board), paused behind cheap experiments |
 | [research/psu/](research/psu/) | Web research on the PPQ-1003D power supply: datasheets, repair reports, test plan, Brazilian sources |
