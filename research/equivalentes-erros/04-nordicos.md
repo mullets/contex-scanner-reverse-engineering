@@ -1,13 +1,15 @@
-# 04 - Nordic sources (Danish, Swedish, Norwegian, Finnish) + archived Contex (Allerød) support pages
+# 04 - Fontes nórdicas (dinamarquês, sueco, norueguês, finlandês) + páginas de suporte arquivadas da Contex (Allerød)
 
-Scope: Nordic forums and sites, plus the old Contex support site (contex.com / support.contex.com, 1998-2011) read through the Wayback Machine. Date of research: 2026-12-05.
+English version: [04-nordicos.en.md](04-nordicos.en.md)
 
-Labels: **FATO** = read on the page or document. **RELATO** = forum anecdote that was read. **NÃO VERIFICADO** = search snippet only, or my own deduction (marked "dedução").
+Escopo: fóruns e sites nórdicos, mais o antigo site de suporte da Contex (contex.com / support.contex.com, 1998-2011), lido pelo Wayback Machine. Data da pesquisa: 2026-12-05.
+
+Rótulos: **FATO** = lido na página ou no documento. **RELATO** = caso contado em fórum, que foi lido. **NÃO VERIFICADO** = só trecho de resultado de busca, ou dedução minha (marcada "dedução").
 
 ## Resumo (pt-BR)
 
 - **Os fóruns nórdicos não têm nada novo.** A busca interna do Elektronikforumet confirma que o único tópico sobre PPQ-1003D / cc800ps / Designjet-scanner é o já conhecido (t=64015). O termo "PPQ*" dá 26 resultados, todos nele. "contex" dá 1 resultado, sem relação. Os outros 30 tópicos do autor não trazem continuação. Em dinamarquês, norueguês e finlandês não achei nada.
-- **Detalhe do tópico sueco relido:** quem sugeriu o capacitor de partida do primário (Mathias@Åland) diz que o defeito típico desse capacitor é a fonte "deixar de partir depois de uma falta de energia, mesmo com os capacitores grandes bons". Isso se parece com o nosso sintoma de partida intermitente. É RELATO genérico, não é sobre a PPQ-1003D.
+- **Detalhe do tópico sueco relido:** quem sugeriu o capacitor de partida do primário (Mathias@Åland) diz que o defeito típico desse capacitor aparece assim: "nätdelen inte längre startar efter spänningsbortfall trots att de större kondingarna är OK" (a fonte deixa de partir depois de uma queda de energia, mesmo com os capacitores maiores bons). Isso se parece com o nosso sintoma de partida intermitente. É RELATO genérico, não é sobre a PPQ-1003D.
 - **Achado de equivalência:** no site da própria Contex, o Cougar 36 de catálogo (GB67D) tem **só USB 1.1 + SCSI**, sem FireWire. Os 36" com FireWire da Contex são a linha Tx: Cougar Tx 36 GK67D, Chameleon Tx 36 GL67D e Premier Tx 36 GM67D (FireWire + SCSI). Dedução: o GB67M da HP com placa IMDB01 é uma variante OEM. Os parentes de software mais próximos no lado FireWire são os Tx, não o GB67D.
 - **Guia Contex do painel (FAQ_oppanel.pdf, arquivado):** descreve a sequência de LEDs na partida (Init com todos os LEDs acesos → Power verde → Power + Wait → pronto). Também descreve o **modo Continuous Self-Test** (segurar Paper Forward + Paper Reverse durante o Init): o scanner reinicia sem parar até achar um erro, que aparece no WIDEsystem. E o **modo Firmware Boot** (segurar Power). Isso ajuda a ver se a placa principal termina o Init depois de religar o J18 e a forçar a falha intermitente. Ressalva: o guia lista os modelos Tx/Sx/XL, não o GB67.
 - **FAQ Contex #0286:** os drivers de barramento do Windows XP têm um bug. Desligar o cabo FireWire, gravar firmware ou rodar o ScanTest6 com WIDEsystem, JETimage, WIDEimage, WIDEmail **ou qualquer outro software de scanner** aberto pode exigir reiniciar o PC. Dedução: com o HP 3.0.1 e o WIDEsystem instalados juntos, isso é um caminho plausível para o dispositivo travar em erro.
@@ -18,101 +20,101 @@ Labels: **FATO** = read on the page or document. **RELATO** = forum anecdote tha
 
 ---
 
-## Fault 1: PSU start
+## Defeito 1: partida da fonte
 
-### 1.1 Swedish ElektronikForumet thread, re-read in full
-- URL: https://elektronikforumet.com/forum/viewtopic.php?t=64015 (page 1) and https://elektronikforumet.com/forum/viewtopic.php?t=64015&start=15 (page 2). 26 posts, 28 Jan-8 Feb 2013. Both pages re-read on 2026-12-05.
-- **FATO:** the content matches what is already summarised in `research/psu/11-threads-read-in-full.md` section B. Nothing was added to the thread after 8 Feb 2013. No fix and no outcome. https://elektronikforumet.com/forum/viewtopic.php?t=64015&start=15
-- **RELATO (nuance not recorded before):** Mathias@Åland (29 Jan 2013) says the small electrolytic beside the primary switching IC feeds the IC at start-up. When it degrades "the supply can't manage to start". It commonly gives up when it sits in a hot spot, "and the fault usually shows up as the supply no longer starting after a power interruption, although the larger capacitors are OK". He adds he has no experience of this exact unit. https://elektronikforumet.com/forum/viewtopic.php?t=64015
-  - NÃO VERIFICADO (dedução): our unit starts on a re-plug of J18 but not reliably from mains-on. This fits a marginal start-up (VCC hold-up) capacitor better than a dead one. This agrees with the earlier PSU reports. It is still untested on a PPQ-1003D.
-- **RELATO:** the poster says HP Sweden gave him the user manual but refused a schematic. HP would not sell to private persons and sent him to its repair shops. The HP contact guessed about 4000 SEK for a PSU swap with labour. https://elektronikforumet.com/forum/viewtopic.php?t=64015
-- **RELATO:** another member (bizon) says Mouser sold the PPQ-1003D for about 1000 SEK with VAT in 2013. A Swedish Mean Well distributor had quoted 2700 SEK. https://elektronikforumet.com/forum/viewtopic.php?t=64015
+### 1.1 Tópico sueco do ElektronikForumet, relido por inteiro
+- URL: https://elektronikforumet.com/forum/viewtopic.php?t=64015 (página 1) e https://elektronikforumet.com/forum/viewtopic.php?t=64015&start=15 (página 2). 26 posts, de 28 jan a 8 fev 2013. As duas páginas foram relidas em 2026-12-05.
+- **FATO:** o conteúdo bate com o que já está resumido em `research/psu/11-threads-read-in-full.md`, seção B. Nada foi acrescentado ao tópico depois de 8 fev 2013. Não há conserto nem desfecho. https://elektronikforumet.com/forum/viewtopic.php?t=64015&start=15
+- **RELATO (nuance que não tinha sido registrada antes):** Mathias@Åland (29 jan 2013) diz que o pequeno eletrolítico ao lado do CI chaveador do primário alimenta o CI na partida. Quando ele se degrada, "orkar inte agget starta" (a fonte não consegue partir). É comum ele ceder quando fica num ponto quente, "och felet brukar visa sig som att nätdelen inte längre startar efter spänningsbortfall trots att de större kondingarna är OK" (e o defeito costuma aparecer como a fonte deixar de partir depois de uma queda de energia, mesmo com os capacitores maiores bons). Ele acrescenta: "Har ingen erfarenhet av just detta agg" (não tenho experiência com esta fonte específica). https://elektronikforumet.com/forum/viewtopic.php?t=64015
+  - NÃO VERIFICADO (dedução): a nossa unidade parte quando o J18 é religado, mas não parte de forma confiável ao ligar a rede. Isso combina mais com um capacitor de partida (sustentação do VCC) no limite do que com um capacitor morto. Isso concorda com os relatórios anteriores sobre a fonte. Ainda não foi testado numa PPQ-1003D.
+- **RELATO:** o autor do tópico diz que a HP da Suécia lhe deu o manual do usuário, mas recusou o esquema. A HP não vendia para pessoa física e o mandou para as suas oficinas de reparo. O contato da HP estimou cerca de 4000 SEK para trocar a fonte, com mão de obra. https://elektronikforumet.com/forum/viewtopic.php?t=64015
+- **RELATO:** outro membro (bizon) diz que a Mouser vendia a PPQ-1003D por cerca de 1000 SEK com imposto (moms) em 2013. Um distribuidor sueco da Mean Well tinha cotado 2700 SEK. https://elektronikforumet.com/forum/viewtopic.php?t=64015
 
-### 1.2 Other threads on the same forum
-- **FATO:** the forum's own search for `PPQ*` returns 26 posts, all in t=64015. No second thread on this supply exists there. https://elektronikforumet.com/forum/search.php?keywords=PPQ*&terms=all&sr=posts
-- **FATO:** the search for `designjet` (topics) returns 4 topics. The only scanner one is t=64015. The others are a 2010 repair of an HP DesignJet 430 printer PSU in the "Senaste reparationen" mega-thread, a 2022 print-job request and a 2015 Windows thread. https://elektronikforumet.com/forum/search.php?keywords=designjet&terms=all&sr=posts
-- **FATO:** the search for `contex` returns 1 post, about ARM "context switch" (misspelt). It is not a scanner thread. https://elektronikforumet.com/forum/search.php?keywords=contex&sr=posts
-- **FATO:** the poster's 31 own topics include no follow-up on the PSU or the scanner. The one later topic close in time (t=64191, "Byta kondensator på chassikort", 5 Feb 2013) belongs to another member and is about a Kortek monitor chassis. https://elektronikforumet.com/forum/search.php?author_id=14225&sr=topics
+### 1.2 Outros tópicos no mesmo fórum
+- **FATO:** a busca do próprio fórum por `PPQ*` retorna 26 posts, todos no t=64015. Não existe ali um segundo tópico sobre esta fonte. https://elektronikforumet.com/forum/search.php?keywords=PPQ*&terms=all&sr=posts
+- **FATO:** a busca por `designjet` (tópicos) retorna 4 tópicos. O único sobre scanner é o t=64015. Os outros são: um reparo, de 2010, da fonte de uma impressora HP DesignJet 430 no megatópico "Senaste reparationen" (O último reparo); um pedido de impressão de 2022; e um tópico de Windows de 2015. https://elektronikforumet.com/forum/search.php?keywords=designjet&terms=all&sr=posts
+- **FATO:** a busca por `contex` retorna 1 post, sobre "context switch" de ARM (com erro de grafia). Não é um tópico de scanner. https://elektronikforumet.com/forum/search.php?keywords=contex&sr=posts
+- **FATO:** os 31 tópicos do próprio autor não incluem nenhuma continuação sobre a fonte ou o scanner. O único tópico posterior próximo no tempo (t=64191, "Byta kondensator på chassikort" (Trocar capacitor na placa do chassi), 5 fev 2013) é de outro membro e trata do chassi de um monitor Kortek. https://elektronikforumet.com/forum/search.php?author_id=14225&sr=topics
 
-### 1.3 Contex start-up behaviour (useful to tell PSU from main board)
-Source: Contex FAQ document "Scanner Operation - A guide to your scanner's panel indicator behavior" (FAQ_oppanel.pdf, 11 pages, archived Jan 2007). https://web.archive.org/web/20070118215206id_/http://support.contex.com/FAQ/FAQ_oppanel.pdf
-- **FATO:** the scope table covers model IDs GQ67D, GR67D, GM67D, GL67D, GK67D (25" FireWire/USB and 36" FireWire/SCSI), HA68A, GN67D, GP67D and GH67D. GB67D/GB67M is not listed.
-- **FATO:** the outlet switch at the back powers the scanner up in ON mode. The panel Power key then toggles ON/OFF (hold it down). The Power LED is green when ON and red when OFF. In OFF (red) the scanner can be woken by the WIDEsystem timer.
-- **FATO:** start-up phases. (1) Init sequence: ALL LEDs lit and panel input disabled. (2) Near the end of Init the Power LED turns green while the others stay lit; the panel is now enabled for Firmware Boot or Continuous Self-Test. (3) Self-adjustment: Power green and Wait yellow, the others off. (4) Ready: Power green only.
-- **FATO:** a flashing Diagnostics LED means the self-test found an error. Read it in WIDEsystem, Status tab. Diagnostics and Wait flashing together may mean the scan area needs cleaning and camera calibration. If it continues after maintenance there may be camera position errors that need service.
-- **FATO:** Continuous Test mode. During Init, press Paper Forward and Paper Reverse together. The scanner then "continuously reboots itself and performs its Init-Sequence each time". It stops when the test hits an error, which is reported through WIDEsystem. To abort, turn the outlet switch off and on.
-- **FATO:** Firmware Boot mode. Hold Power during the window in phase 2. The Power LED turns red and the others flash. It is meant for recovery from an interrupted firmware update.
-- NÃO VERIFICADO (dedução): (a) If the 815mfp panel follows this pattern, the LED stage reached after a mains-on vs after a J18 re-plug tells whether the logic board fails in Init or never gets valid rails. (b) Continuous Test mode is a cheap way to repeat many warm/cold Init cycles while logging rails. (c) The guide does not list GB67, and the HP panel may differ.
+### 1.3 Comportamento de partida da Contex (útil para separar fonte de placa principal)
+Fonte: documento de FAQ da Contex "Scanner Operation - A guide to your scanner's panel indicator behavior" (Operação do scanner - guia do comportamento dos indicadores do painel) (FAQ_oppanel.pdf, 11 páginas, arquivado em jan 2007). https://web.archive.org/web/20070118215206id_/http://support.contex.com/FAQ/FAQ_oppanel.pdf
+- **FATO:** a tabela de abrangência cobre os IDs de modelo GQ67D, GR67D, GM67D, GL67D, GK67D (25" FireWire/USB e 36" FireWire/SCSI), HA68A, GN67D, GP67D e GH67D. GB67D/GB67M não está na lista.
+- **FATO:** o interruptor de tomada na traseira liga o scanner no modo ON. Depois, a tecla Power do painel alterna entre ON e OFF (é preciso segurá-la). O LED Power fica verde em ON e vermelho em OFF. Em OFF (vermelho), o scanner pode ser acordado pelo temporizador do WIDEsystem.
+- **FATO:** fases da partida. (1) Sequência Init: TODOS os LEDs acesos e entrada do painel desativada. (2) Perto do fim do Init, o LED Power fica verde e os outros continuam acesos; o painel passa a aceitar Firmware Boot ou Continuous Self-Test. (3) Autoajuste: Power verde e Wait amarelo, os outros apagados. (4) Pronto: só o Power verde.
+- **FATO:** LED Diagnostics piscando significa que o autoteste achou um erro. Leia o erro no WIDEsystem, aba Status. Diagnostics e Wait piscando juntos podem indicar que a área de digitalização precisa de limpeza e de calibração das câmeras. Se continuar depois da manutenção, pode haver erros de posição das câmeras que exigem assistência técnica.
+- **FATO:** modo Continuous Test. Durante o Init, aperte Paper Forward e Paper Reverse juntos. O scanner então "continuously reboots itself and performs its Init-Sequence each time" (reinicia sem parar e executa a sua sequência Init a cada vez). Ele para quando o teste encontra um erro, que é informado pelo WIDEsystem. Para interromper, desligue e religue o interruptor de tomada.
+- **FATO:** modo Firmware Boot. Segure Power durante a janela da fase 2. O LED Power fica vermelho e os outros piscam. Serve para recuperar de uma atualização de firmware interrompida.
+- NÃO VERIFICADO (dedução): (a) Se o painel do 815mfp seguir este padrão, o estágio de LED alcançado depois de ligar a rede, comparado com o alcançado depois de religar o J18, mostra se a placa lógica falha no Init ou se nunca recebe trilhos válidos. (b) O modo Continuous Test é um jeito barato de repetir muitos ciclos de Init a quente e a frio enquanto se registram os trilhos. (c) O guia não lista o GB67, e o painel da HP pode ser diferente.
 
-### 1.4 Contex FAQ on "Power on or Reset has occurred"
-- **FATO:** FAQ #0269. When the Wait light flashes and the software reports "Power on or Reset has occurred", the usual cause is that the scanner could not self-adjust for over two hours, often because the insertion slot is raised for thick media. Suggested fixes: lower it and wait 2-10 minutes, reboot the scanner, or unplug for a few minutes to re-initialise. https://web.archive.org/web/20030606002220id_/http://contex.com/FAQs/0269.htm (read through a page summary)
-- NÃO VERIFICADO (dedução): if this message shows up on our unit, check the guide plate position before blaming the PSU.
+### 1.4 FAQ da Contex sobre "Power on or Reset has occurred"
+- **FATO:** FAQ #0269. Quando a luz Wait pisca e o software informa "Power on or Reset has occurred" (ocorreu ligação ou reset), a causa comum é que o scanner não conseguiu se autoajustar por mais de duas horas, muitas vezes porque a fenda de entrada está levantada para mídia grossa. Soluções sugeridas: baixá-la e esperar de 2 a 10 minutos, reiniciar o scanner, ou desligá-lo da tomada por alguns minutos para reinicializar. https://web.archive.org/web/20030606002220id_/http://contex.com/FAQs/0269.htm (lido por meio de um resumo da página)
+- NÃO VERIFICADO (dedução): se esta mensagem aparecer na nossa unidade, confira a posição da placa-guia antes de culpar a fonte.
 
-### 1.5 Contex service material
-- **FATO:** https://contex.com/support/service-information is still "Protected: Service Material", password only. Page metadata shows it was modified on 2026-10-19. https://contex.com/support/service-information
-- NÃO VERIFICADO (archive index only, pages not opened): the Wayback index of support.contex.com lists restricted pages named `restrictedsupport/technicalbulletins`, `restrictedsupport/errorcodelists`, `restrictedsupport/restrictedfirmware/firmwaretables.htm#60`, `restrictedsupport/servicemanuals/`, `restrictedsupport/sparepartslists/`, and a service-manual file `supportfiles/service_manuals/FSG_TSM_001(2.4).pdf`. They existed; I did not open or download them. Index query: https://web.archive.org/cdx/search/cdx?url=support.contex.com/*&output=txt&collapse=urlkey&fl=original&limit=5000
-
----
-
-## Fault 2: FireWire Code 10
-
-### 2.1 Which Contex models really have FireWire (equivalence matters for drivers)
-- **FATO:** Contex support page "COUGAR 36 Scanner", model ID **GB67D**: "36" wide format color/monochrome scanner. USB 1.1 and SCSI Interfaces." OS list: Windows Vista/2000/XP/2003 with USB 1.1, Windows Vista/2000/XP with SCSI, PowerPC Mac with USB 1.1. **No FireWire.** https://web.archive.org/web/20070425205503/http://support.contex.com/productsupport/cougar36/
-- **FATO:** Contex support page "COUGAR Tx 36", model ID **GK67D**: "Firewire and SCSI interfaces". Windows Vista/2000/XP/2003 Server with FireWire, PowerPC Mac 10.2.8-10.4 with FireWire. https://web.archive.org/web/20100118125531/http://support.contex.com/productsupport/cougartx36
-- **FATO:** the 2004 Contex technical overview lists the interfaces: Cougar 36" Tx, Chameleon Tx 36", Premier Tx 36" and Magnum XL 54" have FireWire + SCSI; Cougar/Chameleon 25", Sx 25", Hawk-Eye Cx 36" and Chroma/Crystal XL 42" have FireWire + USB2. It says "A FireWire card is supplied with the scanner". OS with FireWire: Windows ME, 2000, XP and Power Macintosh. https://web.archive.org/web/20040708112435id_/http://www.contex.com/cbl2004/technicaloverviews/TO_scannerline_2004.pdf
-- **FATO:** the 2003 press release on the Cougar Tx 36 calls FireWire the "Plug-and-Play (PnP) FireWire connection" and SCSI the alternative interface. https://web.archive.org/web/20040218225610id_/http://contex.com/pressroom/releases/2003/PR_march2003_COUGARTX36.htm
-- NÃO VERIFICADO (dedução): HP's GB67**M** (Cougar-class optics and FireWire IMDB01 board) does not match any Contex-branded catalogue model. Contex's own GB67D has no FireWire, so Contex driver packages for "Cougar 36" assume USB/SCSI. On the FireWire side, the closest relatives are GK67D/GL67D/GM67D. The device ID the HP unit reports in Device Manager is what decides which INF can bind.
-
-### 2.2 Contex FAQs on FireWire / STI under Windows
-- **FATO:** FAQ #0286 "WIDEsystem 2.0 XP troubleshooting": "WinXP has some problems in their bus drivers that can have unpleasant affects on scanning applications (especially, but not exclusively, WIDEsystem). The bug is seen when the scanner is rebooted or just unplugged while specific applications are running." The listed dangerous situations are firmware download, running ScanTest6, and unplugging the FireWire or USB cable. During these, WIDEsystem, JETimage, WIDEimage, WIDEmail and any third-party scanner application must be closed, "If you forget ... you may be required to reboot your PC." None of these can damage the scanner hardware. https://web.archive.org/web/20030621231014id_/http://www.contex.com/FAQs/0286.htm
-- **FATO:** FAQ #0291 "Hang-up problems with STI interface on Windows XP": after rebooting the scanner or installing a firmware upgrade, the scanner may hang or be marked "Unavailable" in Scanners and Cameras. Contex and Microsoft fixed this bug in the Windows Still Image driver layer, and the fix is in Windows XP Service Pack 1. Reboot after patching. https://web.archive.org/web/20030102010524id_/http://www.contex.com/FAQs/0291.htm
-- **FATO:** FAQ #0295: more than one FireWire scanner/device at once on Windows XP fails. This is a Windows XP problem described in Microsoft KB 329256, fixed in XP SP2 or by a Microsoft hotfix. https://web.archive.org/web/20030621234349id_/http://www.contex.com/FAQs/0295.htm
-- **FATO:** FAQ #0284 (WIDEsystem 1.x on XP) recommends: remove WIDEsystem from the Startup folder, disable one-touch button events in scanner properties, run WIDEsystem only for diagnostics and then exit it, and reboot the PC if a scanner is unplugged during use and applications hang. https://web.archive.org/web/20030621225924id_/http://www.contex.com/FAQs/0284.htm (read through a page summary)
-- NÃO VERIFICADO (dedução): our host runs Windows 2000 with both HP 3.0.1 and Contex WIDEsystem installed. These FAQs point at two checks. (1) Make sure only one scanner stack (HP or WIDEsystem) loads at boot; disable the other's tray/monitor. (2) Never hot-plug the 1394 cable or power-cycle the scanner while either application is open, then reboot the PC and re-test. The FAQs cover XP; whether Windows 2000 shares the STI/bus-driver bug is not stated.
-
-### 2.3 Installation order (confirmation of what is already known)
-- **FATO:** Contex "Scanner Installation - Quick Guide": install WIDEsystem *before* connecting the scanner or installing any scanner application. Windows then finds the drivers WIDEsystem installed. Click "Yes" at the "Digital Signature Not Found" dialog. With SCSI, connect with the PC off. WIDEsystem must always be installed before Scanner Maintenance, scan applications or firmware downloads. https://web.archive.org/web/20090218040205/http://support.contex.com/supportfiles/guides_quick/Installation-QuickGuide/scanner_software_installation.htm
-- This matches the known "install WIDEsystem first, else yellow icon" guidance. The new detail is the unsigned-driver prompt: on Windows 2000, a driver-signing policy set to "Block" would stop the INF from installing (dedução).
-
-### 2.4 Last Contex driver versions and OS limits
-- **FATO:** the WIDEsystemNET download page (Feb 2008 capture) lists version **3.4.8 (build 15137, February 2007)** for the whole Gx67D family, including GB67D, GK67D, GL67D, GM67D, GG67D and others. It adds "MS Vista support" and fixes. Earlier versions: 3.4.6 (Aug 2006) and 3.4.5 (Aug 2006). https://web.archive.org/web/20080209193708/http://support.contex.com/software/WIDEsystem/default.htm
-- **FATO:** the Contex OS compatibility chart says WIDEsystemNET supports Windows Vista, XP, 2000 and 2003 Server, "only 32 bit version supported" for Vista/XP. https://web.archive.org/web/20090214023913/http://support.contex.com/swcompatibility/default.htm
-
-### 2.5 A non-Windows test host
-- **FATO:** Contex's Mac compatibility table lists Cougar Tx 36, Chameleon Tx 36, Premier Tx 36 (and Sx 25, XL 42, Magnum XL 54, G600 models) on FireWire with PowerPC Macs, Mac OS X 10.2.8/10.3/10.4. It marks "Runs with Scanner Maintenance for Mac: Yes", with WIDEcapture 2.0 for Photoshop 7. https://web.archive.org/web/20090218061307/http://support.contex.com/maccompatibility/default.htm
-- NÃO VERIFICADO (dedução): if a PowerPC Mac with FireWire on 10.4 is available, Contex Scanner Maintenance for Mac would test the 1394 link and the scanner's self-test reporting without the Windows 1394/STI stack. The HP-OEM device may not be recognised by Contex Mac software. I found no source on this.
+### 1.5 Material de serviço da Contex
+- **FATO:** https://contex.com/support/service-information continua como "Protected: Service Material" (Protegido: material de serviço), só com senha. Os metadados da página mostram que ela foi modificada em 2026-10-19. https://contex.com/support/service-information
+- NÃO VERIFICADO (só índice do arquivo, páginas não abertas): o índice do Wayback para support.contex.com lista páginas restritas chamadas `restrictedsupport/technicalbulletins`, `restrictedsupport/errorcodelists`, `restrictedsupport/restrictedfirmware/firmwaretables.htm#60`, `restrictedsupport/servicemanuals/`, `restrictedsupport/sparepartslists/`, e um arquivo de manual de serviço `supportfiles/service_manuals/FSG_TSM_001(2.4).pdf`. Elas existiram; não abri nem baixei nenhuma. Consulta ao índice: https://web.archive.org/cdx/search/cdx?url=support.contex.com/*&output=txt&collapse=urlkey&fl=original&limit=5000
 
 ---
 
-## Other (camera/profile, equivalents, parts sources)
+## Defeito 2: FireWire Código 10
 
-### Camera / adjustment errors
-- **FATO:** FAQ #0270 "Error 30: Unable to Adjust Camera <x>". It is often caused by an unclean glass plate or white background plate. Steps: clean the scan area, reboot the scanner, run Scanner Maintenance. If it persists, remove loose objects from the optical path. If it still persists, lower the Original Guide Plate (insertion slot) on both sides. Last step: dealer service. Last reviewed 27 Feb 2006. https://web.archive.org/web/20080209111025id_/http://support.contex.com/FAQ/0270.htm
-- **FATO:** FAQ #0288: after upgrading a Cougar/Chameleon to firmware release 17 or later, "my scanner cannot adjust one or more cameras". Note the error message and contact the distributor, "as your scanner might need to be adjusted". https://web.archive.org/web/20030621231954id_/http://www.contex.com/FAQs/0288.htm
-- **FATO:** FAQ #0266 "Unable to stitch error" (flashing Diagnostics LED) is usually dirt on the glass or white background. Clean, run Scanner Maintenance, then call the distributor. https://web.archive.org/web/20030621220359id_/http://www.contex.com/FAQs/0266.htm (read through a page summary)
-- **FATO:** the quick guide says the scanner should be on for 1 hour before running maintenance, so the maintenance results are correct. https://web.archive.org/web/20090218040205/http://support.contex.com/supportfiles/guides_quick/Installation-QuickGuide/scanner_software_installation.htm
-- NÃO VERIFICADO (dedução): the firmware here is 6G_1094. Whether "release 17" in Contex numbering corresponds to it is unknown. If the camera error appeared after a firmware change, FAQ #0288 suggests a mechanical/camera re-adjustment, which is not a fault of the PSU or the 1394 board.
+### 2.1 Quais modelos Contex têm FireWire de fato (a equivalência importa para os drivers)
+- **FATO:** página de suporte da Contex "COUGAR 36 Scanner", ID de modelo **GB67D**: "36" wide format color/monochrome scanner. USB 1.1 and SCSI Interfaces." (scanner de grande formato de 36", colorido/monocromático. Interfaces USB 1.1 e SCSI.) Lista de sistemas: Windows Vista/2000/XP/2003 com USB 1.1, Windows Vista/2000/XP com SCSI, Mac PowerPC com USB 1.1. **Sem FireWire.** https://web.archive.org/web/20070425205503/http://support.contex.com/productsupport/cougar36/
+- **FATO:** página de suporte da Contex "COUGAR Tx 36", ID de modelo **GK67D**: "Firewire and SCSI interfaces" (interfaces FireWire e SCSI). Windows Vista/2000/XP/2003 Server com FireWire, Mac PowerPC 10.2.8-10.4 com FireWire. https://web.archive.org/web/20100118125531/http://support.contex.com/productsupport/cougartx36
+- **FATO:** a visão técnica geral da Contex de 2004 lista as interfaces: Cougar 36" Tx, Chameleon Tx 36", Premier Tx 36" e Magnum XL 54" têm FireWire + SCSI; Cougar/Chameleon 25", Sx 25", Hawk-Eye Cx 36" e Chroma/Crystal XL 42" têm FireWire + USB2. O documento diz "A FireWire card is supplied with the scanner" (uma placa FireWire é fornecida com o scanner). Sistemas com FireWire: Windows ME, 2000, XP e Power Macintosh. https://web.archive.org/web/20040708112435id_/http://www.contex.com/cbl2004/technicaloverviews/TO_scannerline_2004.pdf
+- **FATO:** o comunicado de imprensa de 2003 sobre o Cougar Tx 36 chama o FireWire de "Plug-and-Play (PnP) FireWire connection" (conexão FireWire Plug-and-Play (PnP)) e o SCSI de interface alternativa. https://web.archive.org/web/20040218225610id_/http://contex.com/pressroom/releases/2003/PR_march2003_COUGARTX36.htm
+- NÃO VERIFICADO (dedução): o GB67**M** da HP (óptica da classe Cougar e placa FireWire IMDB01) não corresponde a nenhum modelo de catálogo com a marca Contex. O GB67D da própria Contex não tem FireWire, então os pacotes de driver da Contex para o "Cougar 36" pressupõem USB/SCSI. No lado FireWire, os parentes mais próximos são GK67D/GL67D/GM67D. O ID de dispositivo que a unidade HP informa no Gerenciador de Dispositivos é o que decide qual INF pode se associar a ela.
 
-### Model ID table (equivalents, confirmed from Contex)
-- **FATO:** the WIDEsystemNET page lists: Magnum G600 GX67D; Chroma G600/HS 42 GS67D; Crystal G600/HS 42 GT67D; Premier G600 GW67D; Cougar G600 GU67D; Chameleon G600 GV67D; Hawk-Eye G36 HC68A; Toucan G25 GY67D; Hawk-Eye Cx 36 HA68A; Hawk-Eye Mx 36 HD68A; Magnum XL 54 GH67D; Chroma XL 42 GN67D; Crystal XL 42 GP67D; Cougar Sx 25 GQ67D; Chameleon Sx 25 GR67D; Chroma Tx 40 GE67D; Crystal Tx 40 GF67D; Cougar Tx 36 GK67D; Chameleon Tx 36 GL67D; Cougar 36 GB67D; Chameleon 36 GD67D; Cougar 25 GA67D; Chameleon 25 GC67D; Chameleon Premier 36 GG67D; Premier Tx 36 GM67D. https://web.archive.org/web/20080209193708/http://support.contex.com/software/WIDEsystem/default.htm
-- New compared with the brief: Chroma Tx 40 = GE67D, Crystal Tx 40 = GF67D, Chameleon Premier 36 = GG67D, Premier Tx 36 = GM67D, Magnum XL 54 = GH67D, plus the G600 IDs.
+### 2.2 FAQs da Contex sobre FireWire / STI no Windows
+- **FATO:** FAQ #0286 "WIDEsystem 2.0 XP troubleshooting" (solução de problemas do WIDEsystem 2.0 no XP): "WinXP has some problems in their bus drivers that can have unpleasant affects on scanning applications (especially, but not exclusively, WIDEsystem). The bug is seen when the scanner is rebooted or just unplugged while specific applications are running." (O WinXP tem alguns problemas nos seus drivers de barramento que podem ter efeitos desagradáveis sobre aplicativos de digitalização (especialmente, mas não só, o WIDEsystem). O bug aparece quando o scanner é reiniciado ou só desconectado enquanto certos aplicativos estão rodando.) As situações perigosas listadas são: gravação de firmware, execução do ScanTest6 e desconexão do cabo FireWire ou USB. Nesses momentos, WIDEsystem, JETimage, WIDEimage, WIDEmail e qualquer aplicativo de scanner de terceiros devem estar fechados: "If you forget ... you may be required to reboot your PC." (Se você esquecer ... pode ser preciso reiniciar o PC.) Nenhuma dessas situações pode danificar o hardware do scanner. https://web.archive.org/web/20030621231014id_/http://www.contex.com/FAQs/0286.htm
+- **FATO:** FAQ #0291 "Hang-up problems with STI interface on Windows XP" (problemas de travamento com a interface STI no Windows XP): depois de reiniciar o scanner ou instalar uma atualização de firmware, o scanner pode travar ou ser marcado como "Unavailable" (indisponível) em Scanners e Câmeras. A Contex e a Microsoft corrigiram esse bug na camada de drivers Still Image do Windows, e a correção está no Service Pack 1 do Windows XP. Reinicie depois de aplicar a correção. https://web.archive.org/web/20030102010524id_/http://www.contex.com/FAQs/0291.htm
+- **FATO:** FAQ #0295: mais de um scanner/dispositivo FireWire ao mesmo tempo no Windows XP falha. É um problema do Windows XP descrito no Microsoft KB 329256, corrigido no XP SP2 ou por um hotfix da Microsoft. https://web.archive.org/web/20030621234349id_/http://www.contex.com/FAQs/0295.htm
+- **FATO:** a FAQ #0284 (WIDEsystem 1.x no XP) recomenda: tirar o WIDEsystem da pasta Inicializar, desativar os eventos de botão de um toque nas propriedades do scanner, rodar o WIDEsystem só para diagnóstico e depois fechá-lo, e reiniciar o PC se um scanner for desconectado durante o uso e os aplicativos travarem. https://web.archive.org/web/20030621225924id_/http://www.contex.com/FAQs/0284.htm (lido por meio de um resumo da página)
+- NÃO VERIFICADO (dedução): o nosso computador roda Windows 2000 com o HP 3.0.1 e o Contex WIDEsystem instalados. Estas FAQs apontam para duas verificações. (1) Garantir que só uma pilha de scanner (HP ou WIDEsystem) carregue na inicialização; desativar o ícone de bandeja/monitor da outra. (2) Nunca conectar ou desconectar o cabo 1394 com o equipamento ligado, nem desligar e religar o scanner, com qualquer um dos dois aplicativos aberto; depois, reiniciar o PC e testar de novo. As FAQs tratam do XP; não está dito se o Windows 2000 tem o mesmo bug de STI/driver de barramento.
 
-### Parts sources (Nordic)
-- **RELATO:** Mouser (Swedish site) listed the PPQ-1003D at about 1000 SEK with VAT in Jan 2013; a Swedish Mean Well distributor quoted 2700 SEK. https://elektronikforumet.com/forum/viewtopic.php?t=64015
-- No Nordic second-hand listing of a Contex Cougar/Chameleon, HP 815mfp/4200/cc800ps scanner, or a PPQ-1003D was found on finn.no, blocket or tori.fi in the searches made. The only finn.no hit opened was an HP DesignJet T1700 printer, which is unrelated.
+### 2.3 Ordem de instalação (confirmação do que já se sabe)
+- **FATO:** "Scanner Installation - Quick Guide" (Instalação do scanner - guia rápido) da Contex: instalar o WIDEsystem *antes* de conectar o scanner ou de instalar qualquer aplicativo de scanner. O Windows então encontra os drivers que o WIDEsystem instalou. Clicar em "Yes" (Sim) na caixa "Digital Signature Not Found" (assinatura digital não encontrada). Com SCSI, conectar com o PC desligado. O WIDEsystem deve sempre ser instalado antes do Scanner Maintenance, dos aplicativos de digitalização ou da gravação de firmware. https://web.archive.org/web/20090218040205/http://support.contex.com/supportfiles/guides_quick/Installation-QuickGuide/scanner_software_installation.htm
+- Isso confirma a orientação já conhecida de "instalar o WIDEsystem primeiro, senão aparece o ícone amarelo". O detalhe novo é o aviso de driver sem assinatura: no Windows 2000, uma política de assinatura de driver em "Block" (Bloquear) impediria a instalação do INF (dedução).
+
+### 2.4 Últimas versões de driver da Contex e limites de sistema operacional
+- **FATO:** a página de download do WIDEsystemNET (captura de fev 2008) lista a versão **3.4.8 (build 15137, fevereiro de 2007)** para toda a família Gx67D, incluindo GB67D, GK67D, GL67D, GM67D, GG67D e outros. Ela acrescenta "MS Vista support" (suporte ao MS Vista) e correções. Versões anteriores: 3.4.6 (ago 2006) e 3.4.5 (ago 2006). https://web.archive.org/web/20080209193708/http://support.contex.com/software/WIDEsystem/default.htm
+- **FATO:** a tabela de compatibilidade de sistemas da Contex diz que o WIDEsystemNET suporta Windows Vista, XP, 2000 e 2003 Server, com "only 32 bit version supported" (só a versão de 32 bits é suportada) para Vista/XP. https://web.archive.org/web/20090214023913/http://support.contex.com/swcompatibility/default.htm
+
+### 2.5 Um computador de teste sem Windows
+- **FATO:** a tabela de compatibilidade Mac da Contex lista Cougar Tx 36, Chameleon Tx 36, Premier Tx 36 (e Sx 25, XL 42, Magnum XL 54, modelos G600) em FireWire com Macs PowerPC, Mac OS X 10.2.8/10.3/10.4. Ela marca "Runs with Scanner Maintenance for Mac: Yes" (funciona com o Scanner Maintenance para Mac: sim), com o WIDEcapture 2.0 para Photoshop 7. https://web.archive.org/web/20090218061307/http://support.contex.com/maccompatibility/default.htm
+- NÃO VERIFICADO (dedução): se houver um Mac PowerPC com FireWire no 10.4, o Contex Scanner Maintenance para Mac testaria o link 1394 e o relato do autoteste do scanner sem a pilha 1394/STI do Windows. O dispositivo OEM da HP pode não ser reconhecido pelo software Mac da Contex. Não achei fonte sobre isso.
 
 ---
 
-## Searches run
+## Outros (câmera/perfil, equivalentes, fontes de peças)
 
-Forum-internal (Svenska ElektronikForumet phpBB search, guest; a flood limit of about 20 s per search applied):
-- `PPQ*` (posts) - sv: 26 hits, all t=64015
-- `designjet` (topics, posts) - sv: 4 topics / 5 posts, only t=64015 relevant
-- `contex` (posts) - sv: 1 irrelevant hit
-- author_id=14225 topic list - sv: 31 topics, no follow-up
-- `cc800ps`, `815mfp`, `storformatsskanner`, `firewire skanner`: not run, because the forum was not reachable from the shell (proxy refusal) and the guest flood limit blocked repeated searches. A stealth-proxy retry was refused by policy and not pursued.
+### Erros de câmera / ajuste
+- **FATO:** FAQ #0270 "Error 30: Unable to Adjust Camera <x>" (Erro 30: não foi possível ajustar a câmera <x>). Muitas vezes é causado por vidro sujo ou placa de fundo branco suja. Passos: limpar a área de digitalização, reiniciar o scanner, rodar o Scanner Maintenance. Se persistir, retirar objetos soltos do caminho óptico. Se ainda persistir, baixar a Original Guide Plate (placa-guia do original, a fenda de entrada) dos dois lados. Último passo: assistência do revendedor. Última revisão em 27 fev 2006. https://web.archive.org/web/20080209111025id_/http://support.contex.com/FAQ/0270.htm
+- **FATO:** FAQ #0288: depois de atualizar um Cougar/Chameleon para o firmware release 17 ou posterior, "my scanner cannot adjust one or more cameras" (meu scanner não consegue ajustar uma ou mais câmeras). Anotar a mensagem de erro e contatar o distribuidor, "as your scanner might need to be adjusted" (pois o seu scanner pode precisar ser ajustado). https://web.archive.org/web/20030621231954id_/http://www.contex.com/FAQs/0288.htm
+- **FATO:** a FAQ #0266 "Unable to stitch error" (erro de impossibilidade de unir as imagens) (LED Diagnostics piscando) costuma ser sujeira no vidro ou no fundo branco. Limpar, rodar o Scanner Maintenance e depois chamar o distribuidor. https://web.archive.org/web/20030621220359id_/http://www.contex.com/FAQs/0266.htm (lido por meio de um resumo da página)
+- **FATO:** o guia rápido diz que o scanner deve ficar ligado por 1 hora antes de rodar a manutenção, para que os resultados da manutenção sejam corretos. https://web.archive.org/web/20090218040205/http://support.contex.com/supportfiles/guides_quick/Installation-QuickGuide/scanner_software_installation.htm
+- NÃO VERIFICADO (dedução): o firmware aqui é o 6G_1094. Não se sabe se o "release 17" da numeração Contex corresponde a ele. Se o erro de câmera apareceu depois de uma troca de firmware, a FAQ #0288 sugere um reajuste mecânico/de câmera, que não é defeito da fonte nem da placa 1394.
 
-Web search (Firecrawl and WebSearch):
+### Tabela de IDs de modelo (equivalentes, confirmados pela Contex)
+- **FATO:** a página do WIDEsystemNET lista: Magnum G600 GX67D; Chroma G600/HS 42 GS67D; Crystal G600/HS 42 GT67D; Premier G600 GW67D; Cougar G600 GU67D; Chameleon G600 GV67D; Hawk-Eye G36 HC68A; Toucan G25 GY67D; Hawk-Eye Cx 36 HA68A; Hawk-Eye Mx 36 HD68A; Magnum XL 54 GH67D; Chroma XL 42 GN67D; Crystal XL 42 GP67D; Cougar Sx 25 GQ67D; Chameleon Sx 25 GR67D; Chroma Tx 40 GE67D; Crystal Tx 40 GF67D; Cougar Tx 36 GK67D; Chameleon Tx 36 GL67D; Cougar 36 GB67D; Chameleon 36 GD67D; Cougar 25 GA67D; Chameleon 25 GC67D; Chameleon Premier 36 GG67D; Premier Tx 36 GM67D. https://web.archive.org/web/20080209193708/http://support.contex.com/software/WIDEsystem/default.htm
+- Novidades em relação ao brief: Chroma Tx 40 = GE67D, Crystal Tx 40 = GF67D, Chameleon Premier 36 = GG67D, Premier Tx 36 = GM67D, Magnum XL 54 = GH67D, mais os IDs G600.
+
+### Fontes de peças (nórdicas)
+- **RELATO:** a Mouser (site sueco) listava a PPQ-1003D a cerca de 1000 SEK com imposto em jan 2013; um distribuidor sueco da Mean Well cotou 2700 SEK. https://elektronikforumet.com/forum/viewtopic.php?t=64015
+- Nas buscas feitas, não foi encontrado em finn.no, blocket ou tori.fi nenhum anúncio nórdico de usado de Contex Cougar/Chameleon, de scanner HP 815mfp/4200/cc800ps ou de PPQ-1003D. O único resultado do finn.no que foi aberto era uma impressora HP DesignJet T1700, sem relação.
+
+---
+
+## Buscas feitas
+
+Internas do fórum (busca phpBB do Svenska ElektronikForumet, como visitante; havia um limite de frequência de cerca de 20 s por busca):
+- `PPQ*` (posts) - sv: 26 resultados, todos no t=64015
+- `designjet` (tópicos, posts) - sv: 4 tópicos / 5 posts, só o t=64015 relevante
+- `contex` (posts) - sv: 1 resultado irrelevante
+- lista de tópicos de author_id=14225 - sv: 31 tópicos, sem continuação
+- `cc800ps`, `815mfp`, `storformatsskanner`, `firewire skanner`: não feitas, porque o fórum não era acessível pelo shell (recusa do proxy) e o limite de frequência para visitantes bloqueou buscas repetidas. Uma nova tentativa com proxy stealth foi recusada pela política e não foi levada adiante.
+
+Busca na web (Firecrawl e WebSearch):
 - `site:elektronikforumet.com Contex scanner` - sv
 - `elektronikforumet PPQ-1003 OR "cc800ps" OR "815mfp" OR "Designjet 4200"` - sv/en
 - `"nätaggregat" "startar inte" skanner HP Designjet` - sv
@@ -137,14 +139,14 @@ Web search (Firecrawl and WebSearch):
 - `"Contex A/S" Allerød scanner service engineer former "Cougar" OR "Chameleon" OR "IMDB" firmware` - en
 
 Wayback Machine:
-- CDX index of `contex.com/*` (2003-2011) and `support.contex.com/*`; opened: FAQ index, FAQs 0263-0295 (most), 0270, 0274, 0281, 0307, FAQ_oppanel.pdf, product support pages for Cougar 36 and Cougar Tx 36, WIDEsystem download page, quick installation guide, OS compatibility chart, Mac compatibility page, 2004 technical overview PDF, 2004 replaceable-parts page, 2003 Cougar Tx 36 press release. Release-note pages for WIDEsystem were not captured (404 / empty).
+- Índice CDX de `contex.com/*` (2003-2011) e de `support.contex.com/*`; abertos: índice de FAQs, FAQs 0263-0295 (a maioria), 0270, 0274, 0281, 0307, FAQ_oppanel.pdf, páginas de suporte de produto do Cougar 36 e do Cougar Tx 36, página de download do WIDEsystem, guia rápido de instalação, tabela de compatibilidade de sistemas, página de compatibilidade Mac, PDF da visão técnica geral de 2004, página de peças substituíveis de 2004, comunicado de imprensa de 2003 do Cougar Tx 36. As páginas de notas de versão do WIDEsystem não foram capturadas (404 / vazias).
 
-## Not found
+## Não encontrado
 
-- Any Danish, Norwegian or Finnish forum thread on Contex wide-format scanners, the HP 815mfp/4200/cc800ps scanner, the PPQ-1003D, or FireWire Code 10 on a Contex/HP scanner. diskusjon.no hits were about DV cameras and VueScan, not scanners of this family.
-- Any second Swedish thread; any follow-up or fix by the 2013 poster.
-- Public blogs or pages by former Contex employees or Nordic technicians describing PSU or FireWire faults of the Cougar/Chameleon family. LinkedIn profiles were not searched individually, to avoid collecting personal data with no technical yield.
-- A Contex FAQ that mentions the power supply, PSU start-up, or the IMDB01/1394 board by name. The archived FAQs about FireWire are #0286, #0291 and #0295, all about Windows XP bus/STI drivers, not hardware.
-- Any Contex statement on the HP-OEM model ID GB67M.
-- Contex public pages listing PSU spare parts for the Gx67D family. The 2004 replaceable-parts page covers only glass, lamps, white background and dust filters, for XL 42 / Magnum XL 54 / Hawk-Eye.
-- Restricted Contex technical bulletins and error-code lists: they exist in the archive index but are login-only and were not opened.
+- Nenhum tópico de fórum dinamarquês, norueguês ou finlandês sobre scanners de grande formato Contex, sobre o scanner HP 815mfp/4200/cc800ps, sobre a PPQ-1003D ou sobre FireWire Código 10 num scanner Contex/HP. Os resultados do diskusjon.no eram sobre câmeras DV e VueScan, não sobre scanners desta família.
+- Nenhum segundo tópico sueco; nenhuma continuação ou conserto do autor de 2013.
+- Blogs ou páginas públicas de ex-funcionários da Contex ou de técnicos nórdicos descrevendo defeitos de fonte ou de FireWire da família Cougar/Chameleon. Perfis do LinkedIn não foram pesquisados um a um, para não coletar dados pessoais sem ganho técnico.
+- Uma FAQ da Contex que cite pelo nome a fonte, a partida da fonte ou a placa IMDB01/1394. As FAQs arquivadas sobre FireWire são a #0286, a #0291 e a #0295, todas sobre drivers de barramento/STI do Windows XP, não sobre hardware.
+- Qualquer declaração da Contex sobre o ID de modelo OEM da HP, GB67M.
+- Páginas públicas da Contex com peças de reposição de fonte para a família Gx67D. A página de peças substituíveis de 2004 cobre só vidro, lâmpadas, fundo branco e filtros de poeira, para XL 42 / Magnum XL 54 / Hawk-Eye.
+- Boletins técnicos e listas de códigos de erro restritos da Contex: existem no índice do arquivo, mas exigem login e não foram abertos.
