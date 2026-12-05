@@ -32,6 +32,7 @@ Every claim carries one of these labels, because a repair guide that mixes measu
 | [docs/en/hp815mfp-bench-checklist.md](docs/en/hp815mfp-bench-checklist.md) | Step-by-step bench plan (oscilloscope, FireWire on macOS and Linux) |
 | [docs/en/hp815mfp-updates-2026-12-05.md](docs/en/hp815mfp-updates-2026-12-05.md) | Latest: nameplate, panel LED names, DIP switch, firmware-to-component links |
 | [docs/en/open-questions.md](docs/en/open-questions.md) | What is still unknown |
+| [design/psu-v2/](design/psu-v2/) | Design study for a replacement supply (24 V certified unit + custom board), paused behind cheap experiments |
 | [research/psu/](research/psu/) | Web research on the PPQ-1003D power supply: datasheets, repair reports, test plan, Brazilian sources |
 | [models/](models/) | One folder per scanner model we own; the 815mfp is first |
 | [hardware/maps/](hardware/maps/) | Annotated board photos: test points, connectors, CPU pins |
