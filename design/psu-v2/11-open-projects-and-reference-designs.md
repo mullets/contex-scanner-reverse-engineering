@@ -1,52 +1,54 @@
-# 11 - Open projects and reference designs that already solve part of the problem
+# 11 - Projetos abertos e projetos de referência que já resolvem parte do problema
 
-Web search on 5 Dec 2026. Labels: VERIFIED (read on the page or in the search result text), UNVERIFIED (not opened or not confirmed). Nothing here was tested.
+English version: [11-open-projects-and-reference-designs.en.md](11-open-projects-and-reference-designs.en.md)
+
+Pesquisa na web em 5 dez. 2026. Rótulos: VERIFICADO (lido na página ou no texto do resultado de busca), NÃO VERIFICADO (não aberto ou não confirmado). Nada aqui foi testado.
 
 ## Resumo (pt-BR)
 
 - A comunidade de computadores antigos (Mac 68k, Amiga, Apple II, PC XT/AT) já resolveu o mesmo problema: trocar uma fonte multitrilho velha por uma fonte Mean Well comprada pronta, mais uma placa pequena de adaptação. É o caminho mais parecido com o nosso.
 - A TI tem projetos de referência abertos com a mesma arquitetura que escolhemos (entrada de 24 V, fusível eletrônico na entrada, conversores redutores, ordem de subida e aviso de falha de energia), mas com correntes menores (3 A).
 - Há um produto pronto, o PN Labs Power Pal (14,5-52 V para 12 / 5 / 3,3 V, até 160 W), que cobre quase tudo; falta confirmar se o 5 V ajusta para 5,3 V e se chega ao Brasil.
-- Nenhum projeto aberto achado entrega exatamente 5,3 V / 10 A + 3,3 V / 10 A + 12 V + 24 V. O que dá para aproveitar: a arquitetura dos projetos da TI e a solução "Mean Well + adaptador" dos computadores antigos.
+- Nenhum projeto aberto encontrado entrega exatamente 5,3 V / 10 A + 3,3 V / 10 A + 12 V + 24 V. O que dá para aproveitar: a arquitetura dos projetos da TI e a solução "Mean Well + adaptador" dos computadores antigos.
 
-## 1. Vintage-computer PSU replacements (closest in spirit)
+## 1. Substitutos de fonte para computadores antigos (os mais próximos em espírito)
 
-| Project | What it does | Files | Label |
+| Projeto | O que faz | Arquivos | Rótulo |
 |---|---|---|---|
-| CayMac "Power Up" IIsi / LC-style Mean Well PSU replacement | PCB kit that fits the original PSU housing and uses separate Mean Well IRM modules (e.g. IRM-60-5 for 5 V 10 A, IRM-10-12 for 12 V) plus a relay | Sold as PCB kits; design-file availability not checked | VERIFIED (tinkerdifferent.com build threads) |
-| Macintosh IIcx ATX PSU (PCBWay shared project, J. Lazarewicz, 2021) | Mean Well 12 V AC-DC + picoPSU adapted to the original 10-pin connector, inside the original housing | PCB orderable from PCBWay; schematic/Gerber download not stated; CC BY-NC | VERIFIED (pcbway.com project page) |
-| 68kmla thread "designing the ideal ATX power supply replacement for vintage Macs" | Discussion converging on: regulated 12 V supply + DC-DC converters for the other rails; notes on cross-regulation of ATX units under unbalanced 5 V/12 V load | Discussion only | VERIFIED (68kmla.org) |
-| ATX4VC (dekuNukem) | ATX 24-pin to fused +12/+5/+3.3 V and low-current -5/-12 V for vintage hardware | Open source per the project; sold on Tindie | VERIFIED (Tindie, Hackster) |
-| ATX2AT Smart Converter (Doc TB) | ATX to AT with current monitoring and programmable over-current reaction time | Open source per Hackaday article | VERIFIED (Hackaday) |
-| Amiga 500 replacement with Mean Well GP50A (techtravels.org) | Adds minimum-load resistors on +12 V and -12 V because the Mean Well unit needs them to stay in spec | Build article | VERIFIED |
+| CayMac "Power Up", substituto de fonte Mean Well para IIsi / estilo LC | Kit de PCB que cabe na carcaça da fonte original e usa módulos Mean Well IRM separados (ex.: IRM-60-5 para 5 V 10 A, IRM-10-12 para 12 V) mais um relé | Vendido como kit de PCB; disponibilidade dos arquivos de projeto não conferida | VERIFICADO (tópicos de montagem no tinkerdifferent.com) |
+| Fonte ATX para Macintosh IIcx (projeto compartilhado no PCBWay, J. Lazarewicz, 2021) | Fonte AC-DC Mean Well de 12 V + picoPSU adaptadas ao conector original de 10 pinos, dentro da carcaça original | PCB pode ser encomendada no PCBWay; download de esquema/Gerber não informado; CC BY-NC | VERIFICADO (página do projeto em pcbway.com) |
+| Tópico do 68kmla "designing the ideal ATX power supply replacement for vintage Macs" | Discussão que converge para: fonte regulada de 12 V + conversores DC-DC para os outros trilhos; notas sobre a regulação cruzada de fontes ATX com carga desbalanceada entre 5 V e 12 V | Só discussão | VERIFICADO (68kmla.org) |
+| ATX4VC (dekuNukem) | De ATX 24 pinos para +12/+5/+3,3 V com fusível e -5/-12 V de baixa corrente, para hardware antigo | Código aberto, segundo o projeto; vendido no Tindie | VERIFICADO (Tindie, Hackster) |
+| ATX2AT Smart Converter (Doc TB) | De ATX para AT com monitoração de corrente e tempo de reação a sobrecorrente programável | Código aberto, segundo artigo do Hackaday | VERIFICADO (Hackaday) |
+| Substituto para Amiga 500 com Mean Well GP50A (techtravels.org) | Acrescenta resistores de carga mínima em +12 V e -12 V, porque a unidade Mean Well precisa deles para ficar dentro da especificação | Artigo de montagem | VERIFICADO |
 
-Relevance: the "certified Mean Well unit + small adapter board in the original housing" pattern is proven many times. The Amiga build also shows the minimum-load issue we suspect on our PPQ.
+Relevância: o padrão "unidade Mean Well certificada + pequena placa adaptadora dentro da carcaça original" foi comprovado muitas vezes. A montagem do Amiga também mostra o problema de carga mínima que suspeitamos existir na nossa PPQ.
 
-## 2. TI reference designs with our architecture (24 V in, eFuse, bucks, sequencing)
+## 2. Projetos de referência da TI com a nossa arquitetura (entrada de 24 V, fusível eletrônico, conversores buck, sequenciamento)
 
-| Design | Content | Relevance | Label |
+| Projeto | Conteúdo | Relevância | Rótulo |
 |---|---|---|---|
-| TIDA-010009, 24-V input auxiliary supply for servo drives | Industrial eFuse at the input (programmable UV/OV, reverse polarity, short-circuit), LMR33630 sync buck 5 V / 3 A, TPS26630 eFuse on a 24 V / 2 A output, 3.3 / 2.5 / 1.2 V rails with 10 ms sequencing; 114 x 77.47 mm; design files published by TI | Same architecture as our board, lower current; eFuse + sequencing blocks reusable | VERIFIED (ti.com tool page and TIDUED0) |
-| TIDA-010011, power architecture for protection-relay processor module | 5/12/24 V input; TPS2660 eFuse on 24 V, TPS2595 eFuses, sequencer, TPS3705 power-fail supervisor, several buck converters and modules | Power-fail detection and eFuse layout examples | VERIFIED (ti.com, TIDUEL1) |
-| TIDA-010255 (TIDUF28) | 24 V ±20 % in, non-isolated 12 V, 5 V, 3.3 V point-of-load rails, reverse-polarity diode | Simple 24 V to 12/5/3.3 V example | VERIFIED |
-| TIDT398 | Automotive reference: 3.3 V and 5 V outputs, each to 20 A | High-current 3.3/5 V layout and parts | VERIFIED (title/description only) |
+| TIDA-010009, fonte auxiliar com entrada de 24 V para servoacionamentos | Fusível eletrônico industrial na entrada (UV/OV programáveis, polaridade reversa, curto-circuito), buck síncrono LMR33630 de 5 V / 3 A, fusível eletrônico TPS26630 numa saída de 24 V / 2 A, trilhos de 3,3 / 2,5 / 1,2 V com sequenciamento de 10 ms; 114 x 77,47 mm; arquivos de projeto publicados pela TI | Mesma arquitetura da nossa placa, com corrente menor; blocos de fusível eletrônico e de sequenciamento reaproveitáveis | VERIFICADO (página da ferramenta em ti.com e TIDUED0) |
+| TIDA-010011, arquitetura de alimentação para módulo processador de relé de proteção | Entrada de 5/12/24 V; fusível eletrônico TPS2660 no 24 V, fusíveis eletrônicos TPS2595, sequenciador, supervisor de falha de energia TPS3705, vários conversores buck e módulos | Exemplos de detecção de falha de energia e de layout de fusível eletrônico | VERIFICADO (ti.com, TIDUEL1) |
+| TIDA-010255 (TIDUF28) | Entrada de 24 V ±20 %, trilhos de ponto de carga não isolados de 12 V, 5 V e 3,3 V, diodo contra polaridade reversa | Exemplo simples de 24 V para 12/5/3,3 V | VERIFICADO |
+| TIDT398 | Referência automotiva: saídas de 3,3 V e 5 V, cada uma até 20 A | Layout e componentes para 3,3/5 V de alta corrente | VERIFICADO (somente título/descrição) |
 
-## 3. Open hobby boards (lower current, layout reference only)
+## 3. Placas abertas de hobby (corrente menor, só como referência de layout)
 
-| Project | Rails | Label |
+| Projeto | Trilhos | Rótulo |
 |---|---|---|
-| red-scorp/DC-DC (GitHub) | LM3150 buck modules: 3.3 V, 5 V, 12 V at 5 A (10 A peak), 40 x 24 mm; CAM, BOM and JLCPCB pick-and-place files | VERIFIED |
-| electronics-lab EL154163 | 18-24 V in, 3.3 / 5 / 12 V out, open hardware with Gerbers | VERIFIED (current not read) |
-| MUREX Power Board v2.0 (ROV) | 12 V / 5 V / 3.3 V, TPS568230-based, KiCad schematic PDF | VERIFIED |
-| Reddit r/arduino "Buck converter with 3 high-current outputs" | 13-24 V in; 12 V 4 A, 5 V 10 A, 3.3 V 8 A | VERIFIED (post text); design files not found |
+| red-scorp/DC-DC (GitHub) | Módulos buck LM3150: 3,3 V, 5 V, 12 V a 5 A (10 A de pico), 40 x 24 mm; arquivos CAM, BOM e pick-and-place da JLCPCB | VERIFICADO |
+| electronics-lab EL154163 | Entrada de 18-24 V, saída de 3,3 / 5 / 12 V, hardware aberto com Gerbers | VERIFICADO (corrente não lida) |
+| MUREX Power Board v2.0 (ROV) | 12 V / 5 V / 3,3 V, baseada no TPS568230, esquema em PDF do KiCad | VERIFICADO |
+| Reddit r/arduino "Buck converter with 3 high-current outputs" | Entrada de 13-24 V; 12 V 4 A, 5 V 10 A, 3,3 V 8 A | VERIFICADO (texto do post); arquivos de projeto não encontrados |
 
-## 4. Ready-made product worth checking
+## 4. Produto pronto que vale conferir
 
-- **PN Labs Power Pal**: 14.5-52 V input to 12 V, 5 V and 3.3 V outputs, 160 W continuous / 250 W peak, built-in protections and soft-start (RobotShop listing). With a 24 V Mean Well unit it would cover 12, 5 and 3.3 V; 24 V would come straight from the bus. UNVERIFIED: whether the 5 V output can be trimmed to 5.3 V, per-rail currents, sequencing/PG, and availability or import to Brazil.
-- DFRobot DFR1015 (selectable 3.3/5/9/12 V, 5 A max with heatsink): too small for the 10 A rails.
+- **PN Labs Power Pal**: entrada de 14,5-52 V para saídas de 12 V, 5 V e 3,3 V, 160 W contínuos / 250 W de pico, proteções embutidas e partida suave (anúncio na RobotShop). Com uma unidade Mean Well de 24 V, cobriria 12, 5 e 3,3 V; o 24 V viria direto do barramento. NÃO VERIFICADO: se a saída de 5 V pode ser ajustada para 5,3 V, as correntes por trilho, sequenciamento/PG, e disponibilidade ou importação para o Brasil.
+- DFRobot DFR1015 (3,3/5/9/12 V selecionável, 5 A no máximo com dissipador): pequeno demais para os trilhos de 10 A.
 
-## 5. What this means for our plan
+## 5. O que isso significa para o nosso plano
 
-1. The staged plan of report 10 is backed by what others did: certified Mean Well unit(s) plus a small adapter, before any custom high-current board.
-2. If a custom board is still needed, start from TIDA-010009 / TIDA-010011 blocks (input eFuse, sequencing, power-fail) and scale the 5.3 V and 3.3 V stages to 10 A with the parts from reports 03 and 04.
-3. The Power Pal is the one off-the-shelf product that could replace three of our four rails in one unit; check the 5.3 V trim and Brazilian availability before anything else.
+1. O plano em etapas do relatório 10 é sustentado pelo que outros fizeram: unidade(s) Mean Well certificada(s) mais um pequeno adaptador, antes de qualquer placa própria de alta corrente.
+2. Se uma placa própria ainda for necessária, partir dos blocos do TIDA-010009 / TIDA-010011 (fusível eletrônico na entrada, sequenciamento, falha de energia) e escalar os estágios de 5,3 V e 3,3 V para 10 A com os componentes dos relatórios 03 e 04.
+3. O Power Pal é o único produto de prateleira que poderia substituir três dos nossos quatro trilhos numa só unidade; conferir o ajuste para 5,3 V e a disponibilidade no Brasil antes de tudo.
