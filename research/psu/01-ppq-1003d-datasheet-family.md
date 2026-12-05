@@ -1,8 +1,10 @@
-# Mean Well PPQ-1003D and the PPQ-100 / PPQ-1003 family: datasheets, specs, EOL, siblings
+# Mean Well PPQ-1003D e a família PPQ-100 / PPQ-1003: datasheets, especificações, fim de vida, modelos irmãos
 
-Research date: 2026-12-05. Scope: the PSU itself (HP Designjet 815mfp / Contex scanner supply).
-Claim labels: **VERIFIED** = read on the fetched page/PDF; **REPORTED** = forum or distributor anecdote;
-**UNVERIFIED** = could not be opened or confirmed; **INFERENCE** = my reasoning, not a source statement.
+English version: [01-ppq-1003d-datasheet-family.en.md](01-ppq-1003d-datasheet-family.en.md)
+
+Data da pesquisa: 05/12/2026. Escopo: a fonte em si (fonte do HP Designjet 815mfp / scanner Contex).
+Rótulos das afirmações: **VERIFICADO** = lido na página/PDF obtido; **RELATO** = caso de fórum ou de distribuidor;
+**NÃO VERIFICADO** = não foi possível abrir ou confirmar; **DEDUÇÃO** = meu raciocínio, não uma afirmação da fonte.
 
 ## Resumo (pt-BR)
 
@@ -15,180 +17,180 @@ Claim labels: **VERIFIED** = read on the fetched page/PDF; **REPORTED** = forum 
 - A série está descontinuada (distribuidor: últimos pedidos até 30/09/2017). Não existe substituto direto com 3,3/5/+12/+24 V: a QP-150-3D sugerida por semelhança tem 5/3,3/24/−12 V, sem +12 V.
 - Não encontrei esquema, engenharia reversa, lista de componentes nem teardown do PPQ-1003 ou dos irmãos; nem o aviso de EOL da própria Mean Well, nem o número de arquivo UL específico do PPQ-1003.
 
-## 1. Datasheets located (all revisions found)
+## 1. Datasheets localizados (todas as revisões encontradas)
 
-| # | Document | Revision / date | Status | URL |
+| # | Documento | Revisão / data | Situação | URL |
 |---|----------|-----------------|--------|-----|
-| 1 | Mean Well PPQ-1003 series (A/B/C/D), 3 pages | File name PPQ-1003-SPEC 2012-02-21 | VERIFIED (text extracted from PDF) | https://allchip.ru/content/pdfs/271/8680669.pdf |
-| 2 | Mean Well PPQ-1003 series, 3 pages | File name PPQ-1003N-SPEC 2012-06-28 | VERIFIED (pages rendered and read) | https://www.tme.com/Document/9923497fe6210b96881b334ee8c3edb1/PPQ-1003-SPEC.PDF |
-| 3 | Mean Well PPQ-1003 series, 3 pages | PDF title "PPQ-1003-20150717" (2015-07-17) | VERIFIED (tables read; page-3 drawing only as text) | https://onlinecomponents.com/productfiles/mf-mw/581ppq-1003-spec.pdf |
-| 4 | CUI / V-Infinity VPPQ-1003D (rebrand of the same unit, 3.3/5/12/24 V), 2 pages | Undated; cites UL1950 / EN60950, so older than #1-#3 | VERIFIED | https://datasheetbank.com/pdf-view/VPPQ-1003D-CUI.pdf |
-| 5 | Mean Well PPQ-100 series (B/C/D, no 3.3 V rail), 2 pages | Dated 2003-03-21 | VERIFIED | https://www.dessy.ru/include/images/ware/pdf/p/ppq100.pdf |
-| 6 | Mean Well PPQ-100 series, 2 pages | Late revision (EN55032, 3-year warranty); no date read | VERIFIED | https://www.power-supplies-australia.com.au/sites/default/files/specifications/MEAN%20WELL%20PPQ-100%20DATA%20SHEET.pdf |
-| 7 | "PPQ-1003_12" copy on dtsheet | Unknown | UNVERIFIED (site blocks fetching) | https://dtsheet.com/model/3045834 |
-| 8 | Astrodyne-branded PPQ-1003 listing | Unknown | UNVERIFIED (download link redirects to a parts index) | https://www.electronicsdatasheets.com/manufacturers/astrodyne-tdi/parts/ppq1003d |
-| 9 | Other mirrors (eeworld, datasheets.com, Mean Well Australia 2024 copy of PPQ-100) | Unknown | UNVERIFIED (not opened) | https://en.eeworld.com.cn/datasheet/view/2564489.html ; https://www.datasheets.com/mean-well/ppq-1003c ; https://www.meanwellaustralia.com.au/sites/default/files/2024-09/MEAN%20WELL%20PPQ-100%20DATA%20SHEET.pdf |
+| 1 | Série Mean Well PPQ-1003 (A/B/C/D), 3 páginas | Nome do arquivo PPQ-1003-SPEC 2012-02-21 | VERIFICADO (texto extraído do PDF) | https://allchip.ru/content/pdfs/271/8680669.pdf |
+| 2 | Série Mean Well PPQ-1003, 3 páginas | Nome do arquivo PPQ-1003N-SPEC 2012-06-28 | VERIFICADO (páginas renderizadas e lidas) | https://www.tme.com/Document/9923497fe6210b96881b334ee8c3edb1/PPQ-1003-SPEC.PDF |
+| 3 | Série Mean Well PPQ-1003, 3 páginas | Título do PDF "PPQ-1003-20150717" (17/07/2015) | VERIFICADO (tabelas lidas; desenho da página 3 só como texto) | https://onlinecomponents.com/productfiles/mf-mw/581ppq-1003-spec.pdf |
+| 4 | CUI / V-Infinity VPPQ-1003D (mesma unidade com outra marca, 3,3/5/12/24 V), 2 páginas | Sem data; cita UL1950 / EN60950, portanto é mais antigo que #1-#3 | VERIFICADO | https://datasheetbank.com/pdf-view/VPPQ-1003D-CUI.pdf |
+| 5 | Série Mean Well PPQ-100 (B/C/D, sem trilho de 3,3 V), 2 páginas | Datado de 21/03/2003 | VERIFICADO | https://www.dessy.ru/include/images/ware/pdf/p/ppq100.pdf |
+| 6 | Série Mean Well PPQ-100, 2 páginas | Revisão tardia (EN55032, garantia de 3 anos); data não lida | VERIFICADO | https://www.power-supplies-australia.com.au/sites/default/files/specifications/MEAN%20WELL%20PPQ-100%20DATA%20SHEET.pdf |
+| 7 | Cópia "PPQ-1003_12" no dtsheet | Desconhecida | NÃO VERIFICADO (o site bloqueia a leitura) | https://dtsheet.com/model/3045834 |
+| 8 | Anúncio do PPQ-1003 com marca Astrodyne | Desconhecida | NÃO VERIFICADO (o link de download redireciona para um índice de peças) | https://www.electronicsdatasheets.com/manufacturers/astrodyne-tdi/parts/ppq1003d |
+| 9 | Outros espelhos (eeworld, datasheets.com, cópia de 2024 do PPQ-100 na Mean Well Australia) | Desconhecida | NÃO VERIFICADO (não abertos) | https://en.eeworld.com.cn/datasheet/view/2564489.html ; https://www.datasheets.com/mean-well/ppq-1003c ; https://www.meanwellaustralia.com.au/sites/default/files/2024-09/MEAN%20WELL%20PPQ-100%20DATA%20SHEET.pdf |
 
-Notes:
-- TME's product page for PPQ-1003D links document #2 and marks the product as withdrawn (VERIFIED): https://www.tme.com/us/en-us/details/ppq-1003d/open-frame-power-supplies/mean-well/
-- No datasheet contemporary with the scanner (2004-2006) under the Mean Well name was found. Document #4 is the closest proxy.
-- INFERENCE: the file name changing to "PPQ-1003N" in June 2012 together with efficiency rising from 72 % to 76.5 % and inrush from 40 A to 50 A suggests a redesign in 2012. A 2005 unit should be compared against #4 and #1, not #2/#3.
+Notas:
+- A página de produto da TME para o PPQ-1003D aponta para o documento #2 e marca o produto como retirado de linha (VERIFICADO): https://www.tme.com/us/en-us/details/ppq-1003d/open-frame-power-supplies/mean-well/
+- Não foi encontrado nenhum datasheet com a marca Mean Well contemporâneo do scanner (2004-2006). O documento #4 é a melhor aproximação.
+- DEDUÇÃO: a troca do nome do arquivo para "PPQ-1003N" em junho de 2012, junto com a eficiência subindo de 72 % para 76,5 % e a corrente de partida (inrush) de 40 A para 50 A, sugere um reprojeto em 2012. Uma unidade de 2005 deve ser comparada com #4 e #1, não com #2/#3.
 
-## 2. PPQ-1003D specifications by revision
+## 2. Especificações do PPQ-1003D por revisão
 
-Channel naming on all revisions: CH1/V1 = +3.3 V, CH2/V2 = +5 V, CH3/V3 = +12 V, CH4/V4 = +24 V. This matches the unit's own label (local photo `/home/claude/agents/fonte/t_7b8ee6e0.jpg`: "MODEL: PPQ-1003D ... V1 +3.3V, V2 +5V, V3 +12V, V4 +24V").
+Nomes dos canais em todas as revisões: CH1/V1 = +3,3 V, CH2/V2 = +5 V, CH3/V3 = +12 V, CH4/V4 = +24 V. Isso confere com a etiqueta da própria unidade (foto local `/home/claude/agents/fonte/t_7b8ee6e0.jpg`: "MODEL: PPQ-1003D ... V1 +3.3V, V2 +5V, V3 +12V, V4 +24V").
 
-| Parameter | CUI VPPQ-1003D (old, #4) | 2012-02-21 (#1) | 2012-06-28 "N" (#2) | 2015-07-17 (#3) |
+| Parâmetro | CUI VPPQ-1003D (antigo, #4) | 2012-02-21 (#1) | 2012-06-28 "N" (#2) | 2015-07-17 (#3) |
 |---|---|---|---|---|
-| Rated current 3.3 / 5 / 12 / 24 V | 10 / 10 / 2 / 0.3 A | same | same | same |
-| **Current range (min ~ max)** | 0~15 A / **2~15 A** / **0.2~3 A** / 0~1 A | same | same | same |
-| Rated power | 114.2 W | 114.2 W | 114.2 W | 114.2 W |
-| Ripple and noise (max, p-p) | 100 / 100 / 180 / 150 mV | 100 / 100 / 150 / 150 mV | 100 / 100 / 150 / 150 mV | 100 / 100 / 150 / 150 mV |
-| Adjust range | "+10 % / -5 %" (CH1, CH2) | 3.14~3.63 V; 4.75~5.5 V; 12 V and 24 V not adjustable | same | same |
-| Voltage tolerance | ±3 / ±3 / ±6 / ±6 % | ±3 / ±3 / ±6 / ±6 % | ±3 / ±3 / +7, -2 / ±6 % | ±3 / ±3 / +7, -2 / ±6 % |
-| Line regulation | ±1 / ±1 / ±2 / ±1 % | same | same | same |
-| Load regulation | ±2 / ±2 / ±6 / ±1 % | same | same | same |
-| Setup, rise time | 800 ms, 50 ms at full load | 800 ms, 50 ms | 800 ms, 50 ms | 800 ms, 50 ms |
-| Hold-up time | 16 ms at full load | 18 ms | 18 ms | 18 ms |
-| Efficiency (typ.) | 72 % | 72 % | 76.5 % | 76.5 % |
-| Inrush (cold start) | 40 A | 40 A | 50 A | 50 A |
-| AC current | 1.65 A/115 V, 0.85 A/230 V | same | same | same |
-| Leakage current | <1 mA / 240 VAC | same | same | same |
-| Overload | 105~135 %, **hiccup**, auto recovery | 105~135 % of rated power, **constant current limiting**, auto recovery | same as #1 | same as #1 |
-| Over-voltage | CH1 3.6~4.3 V; CH2 5.75~6.75 V (recovery not stated) | same thresholds; **output shuts down, AC must be cycled to recover** | same | same |
-| Over-temperature protection | none listed | none listed | none listed | none listed |
-| Switching frequency | PFC 67 kHz, PWM 134 kHz ("optional") | same | same | not readable in text extraction |
-| Working temperature | -10~+60 °C with derating | same | same | same |
-| Withstand voltage | I/P-O/P 3 kVAC, I/P-FG 1.5 kVAC, O/P-FG 0.5 kVAC | same | same | I/P-FG raised to 2 kVAC |
-| Safety standards | UL1950, TUV EN60950 | UL60950-1, TUV EN60950-1 | same | same |
-| EMC emission | CISPR22 / EN55022 Class B | EN55022 Class B, EN61000-3-2,-3 | same | EN55032 Class B |
-| MTBF | not given | 150.6 k h min, MIL-HDBK-217F, 25 °C | same | same |
-| Dimensions | 178 x 108 x 38 mm | 177.8 x 107.95 x 40 mm | same | same |
-| Weight / packing | 0.5 kg | 0.62 kg; 24 pcs / 15.5 kg | same | same |
-| Warranty | 2 years | 2 years | 2 years | not readable in text extraction |
+| Corrente nominal 3,3 / 5 / 12 / 24 V | 10 / 10 / 2 / 0,3 A | igual | igual | igual |
+| **Faixa de corrente (mín. ~ máx.)** | 0~15 A / **2~15 A** / **0,2~3 A** / 0~1 A | igual | igual | igual |
+| Potência nominal | 114,2 W | 114,2 W | 114,2 W | 114,2 W |
+| Ripple e ruído (máx., p-p) | 100 / 100 / 180 / 150 mV | 100 / 100 / 150 / 150 mV | 100 / 100 / 150 / 150 mV | 100 / 100 / 150 / 150 mV |
+| Faixa de ajuste | "+10 % / -5 %" (CH1, CH2) | 3,14~3,63 V; 4,75~5,5 V; 12 V e 24 V não ajustáveis | igual | igual |
+| Tolerância de tensão | ±3 / ±3 / ±6 / ±6 % | ±3 / ±3 / ±6 / ±6 % | ±3 / ±3 / +7, -2 / ±6 % | ±3 / ±3 / +7, -2 / ±6 % |
+| Regulação de linha | ±1 / ±1 / ±2 / ±1 % | igual | igual | igual |
+| Regulação de carga | ±2 / ±2 / ±6 / ±1 % | igual | igual | igual |
+| Setup, tempo de subida | 800 ms, 50 ms em plena carga | 800 ms, 50 ms | 800 ms, 50 ms | 800 ms, 50 ms |
+| Tempo de hold-up | 16 ms em plena carga | 18 ms | 18 ms | 18 ms |
+| Eficiência (típ.) | 72 % | 72 % | 76,5 % | 76,5 % |
+| Inrush (partida a frio) | 40 A | 40 A | 50 A | 50 A |
+| Corrente AC | 1,65 A/115 V, 0,85 A/230 V | igual | igual | igual |
+| Corrente de fuga | <1 mA / 240 VAC | igual | igual | igual |
+| Sobrecarga | 105~135 %, **hiccup**, recuperação automática | 105~135 % da potência nominal, **limitação de corrente constante**, recuperação automática | igual a #1 | igual a #1 |
+| Sobretensão | CH1 3,6~4,3 V; CH2 5,75~6,75 V (recuperação não informada) | mesmos limiares; **a saída desliga, é preciso religar o AC para recuperar** | igual | igual |
+| Proteção de sobretemperatura | nenhuma listada | nenhuma listada | nenhuma listada | nenhuma listada |
+| Frequência de chaveamento | PFC 67 kHz, PWM 134 kHz ("optional") | igual | igual | ilegível na extração de texto |
+| Temperatura de trabalho | -10~+60 °C com derating | igual | igual | igual |
+| Rigidez dielétrica | E/S 3 kVAC, E-FG 1,5 kVAC, S-FG 0,5 kVAC | igual | igual | E-FG elevado para 2 kVAC |
+| Normas de segurança | UL1950, TUV EN60950 | UL60950-1, TUV EN60950-1 | igual | igual |
+| Emissão EMC | CISPR22 / EN55022 Classe B | EN55022 Classe B, EN61000-3-2,-3 | igual | EN55032 Classe B |
+| MTBF | não informado | 150,6 mil h mín., MIL-HDBK-217F, 25 °C | igual | igual |
+| Dimensões | 178 x 108 x 38 mm | 177,8 x 107,95 x 40 mm | igual | igual |
+| Peso / embalagem | 0,5 kg | 0,62 kg; 24 pçs / 15,5 kg | igual | igual |
+| Garantia | 2 anos | 2 anos | 2 anos | ilegível na extração de texto |
 
-All cells VERIFIED against the document in the column header (URLs in section 1).
+(E = entrada, S = saída, FG = terra de carcaça.) Todas as células VERIFICADAS no documento indicado no cabeçalho da coluna (URLs na seção 1).
 
-Derating (VERIFIED, #2 and #3, same curve in #4):
-- With about 17 CFM forced air at 10 cm: 100 % load up to 50 °C, falling to roughly 80 % at 60 °C.
-- Natural convection: 70 % load up to 40 °C, 60 % at 50 °C, 50 % at 60 °C.
-- Input-voltage derating: 90 % load at 90 VAC, 100 % from 100 VAC upward.
-- The mechanical drawing in #2 shows a fan symbol with "18CFM min." next to the board.
+Derating (VERIFICADO, #2 e #3, mesma curva em #4):
+- Com cerca de 17 CFM de ar forçado a 10 cm: 100 % de carga até 50 °C, caindo para cerca de 80 % a 60 °C.
+- Convecção natural: 70 % de carga até 40 °C, 60 % a 50 °C, 50 % a 60 °C.
+- Derating por tensão de entrada: 90 % de carga a 90 VAC, 100 % a partir de 100 VAC.
+- O desenho mecânico de #2 mostra um símbolo de ventilador com "18CFM min." ao lado da placa.
 
-Datasheet notes (VERIFIED, #1-#3): parameters are taken at 230 VAC, rated load, 25 °C; ripple is measured with 20 MHz bandwidth on a 12-inch twisted pair with 0.1 uF and 47 uF across it; tolerance figure includes set-up, line and load regulation; heat sinks HS1 and HS2 must not be shorted together. The older CUI sheet adds that load regulation is measured from 20 % to 100 % load with the other outputs at 60 %, and that total load must stay within rated power.
+Notas do datasheet (VERIFICADO, #1-#3): os parâmetros são medidos a 230 VAC, carga nominal, 25 °C; o ripple é medido com banda de 20 MHz em um par trançado de 12 polegadas com 0,1 uF e 47 uF em paralelo; o número de tolerância inclui ajuste inicial, regulação de linha e de carga; os dissipadores HS1 e HS2 não podem ser curto-circuitados entre si. A folha antiga da CUI acrescenta que a regulação de carga é medida de 20 % a 100 % de carga com as outras saídas a 60 %, e que a carga total deve ficar dentro da potência nominal.
 
-### What this means for the fault (INFERENCE, clearly not a source statement)
+### O que isso significa para o defeito (DEDUÇÃO, claramente não é afirmação da fonte)
 
-- The +5 V rail is specified only from 2 A upward and the +12 V rail from 0.2 A. If the scanner draws less than that during the first moments of power-up, the supply is outside its specified operating area. Mean Well's FAQ (section 5) says that without the minimum load the output is unstable or out of tolerance. This should be measured, not assumed: +5 V and +12 V current at power-on.
-- The OVP latches until AC is cycled. A latched OVP would need the mains plug to be pulled, while the reported workaround is re-plugging the DC connector; so a latched OVP does not fit the symptom as described unless AC is also being cycled.
-- No capacitor-life statement exists in any PPQ datasheet revision.
+- O trilho de +5 V só é especificado a partir de 2 A e o de +12 V a partir de 0,2 A. Se o scanner consome menos que isso nos primeiros instantes da energização, a fonte está fora da sua área de operação especificada. O FAQ da Mean Well (seção 5) diz que, sem a carga mínima, a saída fica instável ou fora da tolerância. Isso deve ser medido, não presumido: corrente de +5 V e +12 V na energização.
+- A OVP trava até o AC ser religado. Uma OVP travada exigiria tirar o plugue da tomada, enquanto o contorno relatado é reconectar o conector DC; portanto, uma OVP travada não se encaixa no sintoma como descrito, a menos que o AC também esteja sendo religado.
+- Nenhuma revisão do datasheet PPQ traz declaração de vida útil dos capacitores.
 
-## 3. Connectors, trim pots, fuse, mounting (PPQ-1003, VERIFIED in #1 and #2; #3 tables agree)
+## 3. Conectores, trimpots, fusível, fixação (PPQ-1003, VERIFICADO em #1 e #2; as tabelas de #3 concordam)
 
-| Ref | Header on board | Pin assignment | Mating housing | Crimp terminal |
+| Ref. | Header na placa | Pinagem | Carcaça do par | Terminal de crimpagem |
 |---|---|---|---|---|
-| CN1 (AC in) | JST B3P-VH or equivalent | 1 = AC/L, 2 = no pin, 3 = AC/N | JST VHR or equivalent | JST SVH-21T-P1.1 or equivalent |
-| CN2 (DC out) | JST B5P-VH or equivalent | 1, 2, 3 = V2 (+5 V); 4 = V3 (+12 V); 5 = V4 (+24 V) | JST VHR or equivalent | JST SVH-21T-P1.1 or equivalent |
-| CN3 (DC out) | JST B8P-VH or equivalent | 1~3 = V1 (+3.3 V); 4~8 = COM | JST VHR or equivalent | JST SVH-21T-P1.1 or equivalent |
+| CN1 (entrada AC) | JST B3P-VH ou equivalente | 1 = AC/L, 2 = sem pino, 3 = AC/N | JST VHR ou equivalente | JST SVH-21T-P1.1 ou equivalente |
+| CN2 (saída DC) | JST B5P-VH ou equivalente | 1, 2, 3 = V2 (+5 V); 4 = V3 (+12 V); 5 = V4 (+24 V) | JST VHR ou equivalente | JST SVH-21T-P1.1 ou equivalente |
+| CN3 (saída DC) | JST B8P-VH ou equivalente | 1~3 = V1 (+3,3 V); 4~8 = COM | JST VHR ou equivalente | JST SVH-21T-P1.1 ou equivalente |
 
-- The datasheet gives the housing family only ("VHR"); the exact pole-count part numbers (for example VHR-5N, VHR-8N) are not printed there. UNVERIFIED by this research; take them from the JST VH catalogue.
-- Earth: a separate FG tab near CN1; mounting hole M1 is the safety ground (PPQ-100 sheet #6 states this explicitly and recommends bonding M1-M4 to chassis; VERIFIED for PPQ-100, drawing-only for PPQ-1003).
-- Trim pots: labelled only "+3.3V ADJ" (near CN3) and "+5V ADJ" (near CN2) on the drawing. The designators SVR1/SVR2 do not appear in any revision read. Which silk-screen designator maps to which rail must be read from the board. VERIFIED (absence), #1 and #2.
-- Fuse: FS1, drawn as "AC FUSE F4A/250V". VERIFIED, #2.
-- Mounting: 4 holes of 3.96 mm; hole pattern 165.1 x 95.25 mm; board 177.8 x 107.95 mm; height 40 mm plus 3 mm maximum lead protrusion below. VERIFIED, #2.
-- PPQ-100 (non-3.3 V sibling) differs: CN1 is a 5-pin B5P-VH (1 = FG, 3 = L, 5 = N); CN2 pins 1,2 = V2, 3 = NC, 4 = V3, 5 = V4; CN3 pins 1~4 = V1, 5~8 = COM. VERIFIED, #6. Do not mix the two pinouts.
+- O datasheet só informa a família da carcaça ("VHR"); os part numbers exatos por número de vias (por exemplo VHR-5N, VHR-8N) não estão impressos ali. NÃO VERIFICADO nesta pesquisa; pegá-los no catálogo JST VH.
+- Terra: uma aba FG separada perto de CN1; o furo de fixação M1 é o terra de segurança (a folha #6 do PPQ-100 diz isso explicitamente e recomenda ligar M1-M4 ao chassi; VERIFICADO para o PPQ-100, apenas pelo desenho para o PPQ-1003).
+- Trimpots: identificados no desenho apenas como "+3.3V ADJ" (perto de CN3) e "+5V ADJ" (perto de CN2). Os designadores SVR1/SVR2 não aparecem em nenhuma revisão lida. Qual designador de serigrafia corresponde a qual trilho deve ser lido na placa. VERIFICADO (ausência), #1 e #2.
+- Fusível: FS1, desenhado como "AC FUSE F4A/250V". VERIFICADO, #2.
+- Fixação: 4 furos de 3,96 mm; padrão de furos 165,1 x 95,25 mm; placa 177,8 x 107,95 mm; altura 40 mm mais no máximo 3 mm de terminais abaixo. VERIFICADO, #2.
+- O PPQ-100 (irmão sem 3,3 V) é diferente: CN1 é um B5P-VH de 5 pinos (1 = FG, 3 = L, 5 = N); CN2 pinos 1,2 = V2, 3 = NC, 4 = V3, 5 = V4; CN3 pinos 1~4 = V1, 5~8 = COM. VERIFICADO, #6. Não misturar as duas pinagens.
 
-## 4. Block diagram (PPQ-1003, VERIFIED from page 3 of #2; #1 text agrees)
+## 4. Diagrama de blocos (PPQ-1003, VERIFICADO na página 3 de #2; o texto de #1 concorda)
 
-Signal chain as drawn:
-1. Input, then EMI filter and rectifiers, with FG reference.
-2. PFC circuit, then power switching stage and main transformer.
-3. A block named "ACTIVE START CIRCUIT" fed from the rectified input and feeding the "PWM & PFC CONTROL" block (the single controller; on the real unit this is the FAN4803CP-2 seen in the local photo).
-4. Secondary side:
-   - V4 (+24 V): rectifiers and filter followed by a separate "REGULATOR" block (post-regulated).
-   - V3 (+12 V): rectifiers and filter only (cross-regulated, hence the ±6 % load regulation and the 0.2 A minimum load).
-   - +3.3 V: a block marked "MA & CONTROL" (magnetic amplifier post-regulator) followed by rectifiers and filter.
-   - +5 V: rectifiers and filter; this is the rail the main loop senses.
-5. A "DETECTION CIRCUIT" on +3.3 V / +5 V drives one optocoupler back to the controller (feedback).
-6. An "O.V.P." block drives a second optocoupler back to the controller (the latching over-voltage shutdown).
+Cadeia de sinal como desenhada:
+1. Entrada, depois filtro EMI e retificadores, com referência FG.
+2. Circuito PFC, depois estágio de chaveamento de potência e transformador principal.
+3. Um bloco chamado "ACTIVE START CIRCUIT" alimentado pela entrada retificada e alimentando o bloco "PWM & PFC CONTROL" (o controlador único; na unidade real é o FAN4803CP-2 visto na foto local).
+4. Lado secundário:
+   - V4 (+24 V): retificadores e filtro seguidos de um bloco "REGULATOR" separado (pós-regulado).
+   - V3 (+12 V): apenas retificadores e filtro (regulação cruzada, daí a regulação de carga de ±6 % e a carga mínima de 0,2 A).
+   - +3,3 V: um bloco marcado "MA & CONTROL" (pós-regulador de amplificador magnético) seguido de retificadores e filtro.
+   - +5 V: retificadores e filtro; é o trilho que a malha principal mede.
+5. Um "DETECTION CIRCUIT" em +3,3 V / +5 V aciona um optoacoplador de volta para o controlador (realimentação).
+6. Um bloco "O.V.P." aciona um segundo optoacoplador de volta para o controlador (o desligamento por sobretensão com trava).
 
-Consequences for the repair (INFERENCE): there are two optocouplers, one in the regulation loop and one in the OVP path; replacing "the optocoupler" should identify which one. The start circuit is an active one, so the start-up path contains semiconductors in addition to resistors and the controller's VCC capacitor.
+Consequências para o reparo (DEDUÇÃO): há dois optoacopladores, um na malha de regulação e outro no caminho da OVP; ao trocar "o optoacoplador" é preciso identificar qual deles. O circuito de partida é ativo, então o caminho de partida contém semicondutores além dos resistores e do capacitor de VCC do controlador.
 
-PPQ-100 block diagram (VERIFIED, #6): same structure without the mag-amp branch, single "fosc 70 kHz", regulators on V3 and V4.
+Diagrama de blocos do PPQ-100 (VERIFICADO, #6): mesma estrutura sem o ramo de amplificador magnético, "fosc 70 kHz" único, reguladores em V3 e V4.
 
-## 5. Mean Well application notes / FAQ / manuals that apply
+## 5. Notas de aplicação / FAQ / manuais da Mean Well que se aplicam
 
-| Topic | What the source says (paraphrased) | Status | URL |
+| Tema | O que a fonte diz (paráfrase) | Situação | URL |
 |---|---|---|---|
-| Minimum load | Multi-output models can require a minimum load per output; it is read from the "current range" row; without it the output can be unstable or outside tolerance. | VERIFIED | https://www.meanwell.com/qa.aspx?c=9 (Q3) |
-| Overload protection types and recovery | Defines foldback, constant-current, over-power, hiccup and shut-off; recovery is either automatic or by re-applying AC. | VERIFIED | https://www.meanwell.com/qa.aspx?c=9 (Q13) |
-| Shutdown that clears after power cycling | Attributed in general to overload or over-temperature protection. | VERIFIED | https://www.meanwell.com/qa.aspx?c=9 (Q4) |
-| Inrush | Large half-cycle current at every switch-on; rapid on/off cycling is discouraged. | VERIFIED | https://www.meanwell.com/qa.aspx?c=9 (Q6) |
-| MTBF vs life cycle | MTBF is a statistical figure (MIL-HDBK-217F); "life cycle" is estimated from electrolytic-capacitor temperature rise. No figure is given for PPQ. | VERIFIED | https://www.meanwell.com/qa.aspx?c=9 (Q10) |
-| Ripple measurement | 20 MHz bandwidth, short ground, 0.1 uF plus 47 uF at the test point. | VERIFIED | https://www.meanwell.com/qa.aspx?c=9 (Q14) |
-| Open-frame installation manual | Keep at least 5 mm insulation below the board and about 10 mm around; FG must be earthed; supplies above 120 W may need forced air; altitude derating. Dated 2023-11-21. PPQ is not in its family list but PPT is. | VERIFIED | https://www.meanwell.com/Upload/PDF/PCB_EN.pdf |
-| Lifetime and reliability article | Not available (page returns "content not found"). | UNVERIFIED | https://www.meanwell.com/newsInfo.aspx?c=5&i=739 |
-| Parallel operation, cross-regulation app note specific to PPQ | Nothing found. | not found | - |
+| Carga mínima | Modelos de múltiplas saídas podem exigir carga mínima por saída; ela é lida na linha "current range"; sem ela a saída pode ficar instável ou fora da tolerância. | VERIFICADO | https://www.meanwell.com/qa.aspx?c=9 (Q3) |
+| Tipos de proteção de sobrecarga e recuperação | Define foldback, corrente constante, sobrepotência, hiccup e desligamento; a recuperação é automática ou reaplicando o AC. | VERIFICADO | https://www.meanwell.com/qa.aspx?c=9 (Q13) |
+| Desligamento que some após religar | Atribuído, em geral, à proteção de sobrecarga ou de sobretemperatura. | VERIFICADO | https://www.meanwell.com/qa.aspx?c=9 (Q4) |
+| Inrush | Grande corrente de meio ciclo a cada ligação; ligar e desligar em sequência rápida é desaconselhado. | VERIFICADO | https://www.meanwell.com/qa.aspx?c=9 (Q6) |
+| MTBF x vida útil | MTBF é um número estatístico (MIL-HDBK-217F); a "vida útil" é estimada pela elevação de temperatura dos capacitores eletrolíticos. Nenhum número é dado para o PPQ. | VERIFICADO | https://www.meanwell.com/qa.aspx?c=9 (Q10) |
+| Medição de ripple | Banda de 20 MHz, terra curto, 0,1 uF mais 47 uF no ponto de teste. | VERIFICADO | https://www.meanwell.com/qa.aspx?c=9 (Q14) |
+| Manual de instalação de fontes abertas (open frame) | Manter pelo menos 5 mm de isolação abaixo da placa e cerca de 10 mm ao redor; o FG deve ser aterrado; fontes acima de 120 W podem precisar de ar forçado; derating por altitude. Datado de 21/11/2023. O PPQ não está na lista de famílias, mas o PPT está. | VERIFICADO | https://www.meanwell.com/Upload/PDF/PCB_EN.pdf |
+| Artigo sobre vida útil e confiabilidade | Indisponível (a página retorna "content not found"). | NÃO VERIFICADO | https://www.meanwell.com/newsInfo.aspx?c=5&i=739 |
+| Operação em paralelo, nota de aplicação de regulação cruzada específica do PPQ | Nada encontrado. | não encontrado | - |
 
-## 6. End of life and replacements
+## 6. Fim de vida e substitutos
 
-| Claim | Status | URL |
+| Afirmação | Situação | URL |
 |---|---|---|
-| PPQ-1003 is shown as a discontinued product by Mean Well Australia; variants listed there are A/B/C only; no alternative is named. | VERIFIED | https://www.meanwellaustralia.com.au/node/1851 |
-| A Mean Well authorized distributor lists PPQ-1003B as discontinued with final orders due by 2017-09-30. | VERIFIED (distributor page) | https://www.onlinecomponents.com/en/mean-well/ppq1003b-11952740.html |
-| The same distributor names QP-150-3B as the recommended replacement for PPQ-1003B. | VERIFIED (distributor page) | same URL |
-| TME marks PPQ-1003D as withdrawn from its offer. | VERIFIED | https://www.tme.com/us/en-us/details/ppq-1003d/open-frame-power-supplies/mean-well/ |
-| Mean Well's current "End of Life" and "Discontinued" lists (updated 2026-06-30) do not contain PPQ at all, because they only go back to 2024. | VERIFIED | https://www.meanwell.com/EndOfLife.aspx ; https://www.meanwell.com/DiscontinuedProducts.aspx |
-| Mean Well's product search returns no PPQ-1003 entry. | VERIFIED (empty result) | https://www.meanwell.com/webapp/product/search.aspx?prod=PPQ-1003 |
-| QP-150 series rails: QP-150-3D = 5 V 10 A, 3.3 V 10 A, +24 V 2.5 A, -12 V 0.6 A; QP-150B/-3B = 5 / 3.3 / +12 / -12 V. No QP-150 model offers +12 V and +24 V together with 3.3 V and 5 V. | VERIFIED | https://www.meanwellaustralia.com.au/products/QP-150 |
-| Therefore no single current Mean Well catalogue model was identified as a drop-in for the PPQ-1003D rail set (3.3 / 5 / +12 / +24 V). | INFERENCE from the row above; a full catalogue scan was not done | - |
-| Mean Well's own EOL notice for PPQ-1003 with its official replacement suggestion. | not found | - |
+| O PPQ-1003 aparece como produto descontinuado na Mean Well Australia; as variantes listadas lá são apenas A/B/C; nenhuma alternativa é indicada. | VERIFICADO | https://www.meanwellaustralia.com.au/node/1851 |
+| Um distribuidor autorizado da Mean Well lista o PPQ-1003B como descontinuado, com últimos pedidos até 30/09/2017. | VERIFICADO (página do distribuidor) | https://www.onlinecomponents.com/en/mean-well/ppq1003b-11952740.html |
+| O mesmo distribuidor indica a QP-150-3B como substituto recomendado do PPQ-1003B. | VERIFICADO (página do distribuidor) | mesma URL |
+| A TME marca o PPQ-1003D como retirado da sua oferta. | VERIFICADO | https://www.tme.com/us/en-us/details/ppq-1003d/open-frame-power-supplies/mean-well/ |
+| As listas atuais "End of Life" e "Discontinued" da Mean Well (atualizadas em 30/06/2026) não contêm nenhum PPQ, porque só voltam até 2024. | VERIFICADO | https://www.meanwell.com/EndOfLife.aspx ; https://www.meanwell.com/DiscontinuedProducts.aspx |
+| A busca de produtos da Mean Well não retorna nenhuma entrada PPQ-1003. | VERIFICADO (resultado vazio) | https://www.meanwell.com/webapp/product/search.aspx?prod=PPQ-1003 |
+| Trilhos da série QP-150: QP-150-3D = 5 V 10 A, 3,3 V 10 A, +24 V 2,5 A, -12 V 0,6 A; QP-150B/-3B = 5 / 3,3 / +12 / -12 V. Nenhum modelo QP-150 oferece +12 V e +24 V junto com 3,3 V e 5 V. | VERIFICADO | https://www.meanwellaustralia.com.au/products/QP-150 |
+| Portanto, nenhum modelo atual do catálogo Mean Well foi identificado como substituto direto para o conjunto de trilhos do PPQ-1003D (3,3 / 5 / +12 / +24 V). | DEDUÇÃO a partir da linha acima; não foi feita varredura completa do catálogo | - |
+| Aviso de EOL da própria Mean Well para o PPQ-1003 com sugestão oficial de substituto. | não encontrado | - |
 
-Sibling status: PPT-125 is still current (datasheet dated 2024-10-30) and PPS-125 is listed as discontinued by Mean Well Australia (search result title only, UNVERIFIED): https://www.meanwellaustralia.com.au/products/PPS-125
+Situação dos irmãos: o PPT-125 continua em linha (datasheet de 30/10/2024) e o PPS-125 aparece como descontinuado na Mean Well Australia (apenas título do resultado de busca, NÃO VERIFICADO): https://www.meanwellaustralia.com.au/products/PPS-125
 
-## 7. Safety-agency information
+## 7. Informações de certificação de segurança
 
-| Claim | Status | URL |
+| Afirmação | Situação | URL |
 |---|---|---|
-| Datasheets state UL60950-1 and TUV EN60950-1 approval (UL1950 / EN60950 on the older CUI sheet); the 2012 sheet shows PFC, cULus recognized, TUV, CB and CE marks. | VERIFIED | section 1, #2 and #4 |
-| Mean Well's UL recognized-component file for ITE/AV power supplies is QQJQ2.E183223. The current listing includes PPT-125 and PPS-125 models; PPQ models do not appear in it. | VERIFIED (third-party copy of a UL Product iQ printout, undated) | https://manuals.plus/m/9bf7e57940a80a194619cbfa0027679d76fa298a178eef60877bd0b7d5b8b85f |
-| That PPQ-1003 was covered by file E183223 while in production. | UNVERIFIED (plausible, not confirmed) | - |
-| TUV certificate number, CB report number. | not found | - |
+| Os datasheets declaram aprovação UL60950-1 e TUV EN60950-1 (UL1950 / EN60950 na folha antiga da CUI); a folha de 2012 mostra as marcas PFC, cULus recognized, TUV, CB e CE. | VERIFICADO | seção 1, #2 e #4 |
+| O arquivo UL de componente reconhecido da Mean Well para fontes ITE/AV é QQJQ2.E183223. A listagem atual inclui modelos PPT-125 e PPS-125; modelos PPQ não aparecem nela. | VERIFICADO (cópia de terceiros de uma impressão do UL Product iQ, sem data) | https://manuals.plus/m/9bf7e57940a80a194619cbfa0027679d76fa298a178eef60877bd0b7d5b8b85f |
+| Que o PPQ-1003 estava coberto pelo arquivo E183223 enquanto era fabricado. | NÃO VERIFICADO (plausível, não confirmado) | - |
+| Número do certificado TUV, número do relatório CB. | não encontrado | - |
 
-## 8. Teardowns, schematics, repair reports
+## 8. Teardowns, esquemas, relatos de reparo
 
-| Item | Finding | Status | URL |
+| Item | Achado | Situação | URL |
 |---|---|---|---|
-| Schematic or reverse-engineered schematic of PPQ-1003 / PPQ-100 | None found in English, German, Russian, Chinese, Portuguese or Spanish searches. | not found | - |
-| Component list / BOM | None found. | not found | - |
-| Teardown or board photos of PPQ-1003 | None found beyond distributor product photos. | not found | - |
-| Schematics of siblings PPT-125, PPS-125, PPD-100 | None found. No source confirms that these use FAN4803/ML4803; the current PPT-125 is a different, smaller board (127 x 76.2 mm, 100 kHz, hiccup OVP with auto recovery, 1 A minimum on CH1). | VERIFIED for the PPT-125 data; controller IC unconfirmed | https://www.power-supplies-australia.com.au/sites/default/files/specifications/MEAN%20WELL%20PPT-125%20DATA%20SHEET.pdf |
-| HP Designjet 815mfp service-forum thread | A service technician states that the power supply in these scanners has a bad reputation and advises replacing it first when the unit needs unplugging and re-plugging to start; in that thread the supply voltages nevertheless measured correct. | REPORTED | https://www.copytechnet.com/forum/tech-support/hp/70307-hp-designjet-815mfp-wide-format-scanner-won-t-turn-on-help |
-| Badcaps thread on used Mean Well enclosed supplies | Owner measured roughly doubled ESR on the small electrolytics (0.47, 10 and 47 uF) and recapped them; different model family, generic evidence only. | REPORTED | https://www.badcaps.net/forum/troubleshooting-hardware-devices-and-electronics-theory/general-electronics-technical-discussion/3153889-meanwell-switching-power-supplies-intermittent-every-capacitor-under-100uf |
-| Local photo of the actual unit | Label "PPQ-1003D"; controller marked FAN4803 (CP2); primary bulk capacitor is a Rubycon part marked 85 °C, 100 uF; silk-screen shows SCR1, RTH1, ZD8, CN1 "AC/N". No values were read beyond these. | VERIFIED (local image) | `/home/claude/agents/fonte/t_7b8ee6e0.jpg` |
+| Esquema ou esquema por engenharia reversa do PPQ-1003 / PPQ-100 | Nenhum encontrado em buscas em inglês, alemão, russo, chinês, português ou espanhol. | não encontrado | - |
+| Lista de componentes / BOM | Nenhuma encontrada. | não encontrado | - |
+| Teardown ou fotos da placa do PPQ-1003 | Nada além de fotos de produto de distribuidores. | não encontrado | - |
+| Esquemas dos irmãos PPT-125, PPS-125, PPD-100 | Nenhum encontrado. Nenhuma fonte confirma que eles usam FAN4803/ML4803; o PPT-125 atual é uma placa diferente e menor (127 x 76,2 mm, 100 kHz, OVP tipo hiccup com recuperação automática, 1 A mínimo em CH1). | VERIFICADO para os dados do PPT-125; CI controlador não confirmado | https://www.power-supplies-australia.com.au/sites/default/files/specifications/MEAN%20WELL%20PPT-125%20DATA%20SHEET.pdf |
+| Tópico de fórum de assistência técnica do HP Designjet 815mfp | Um técnico de assistência afirma que a fonte desses scanners tem má fama e aconselha trocá-la primeiro quando a unidade precisa ser desconectada e reconectada para partir; nesse tópico, porém, as tensões da fonte foram medidas corretas. | RELATO | https://www.copytechnet.com/forum/tech-support/hp/70307-hp-designjet-815mfp-wide-format-scanner-won-t-turn-on-help |
+| Tópico do Badcaps sobre fontes fechadas Mean Well usadas | O dono mediu ESR cerca de duas vezes maior nos eletrolíticos pequenos (0,47, 10 e 47 uF) e os trocou; outra família de modelos, só evidência genérica. | RELATO | https://www.badcaps.net/forum/troubleshooting-hardware-devices-and-electronics-theory/general-electronics-technical-discussion/3153889-meanwell-switching-power-supplies-intermittent-every-capacitor-under-100uf |
+| Foto local da unidade real | Etiqueta "PPQ-1003D"; controlador marcado FAN4803 (CP2); o capacitor principal do primário é uma peça Rubycon marcada 85 °C, 100 uF; a serigrafia mostra SCR1, RTH1, ZD8, CN1 "AC/N". Nenhum valor foi lido além desses. | VERIFICADO (imagem local) | `/home/claude/agents/fonte/t_7b8ee6e0.jpg` |
 
-## 9. PPQ-100 (non-3.3 V sibling) quick reference
+## 9. PPQ-100 (irmão sem 3,3 V): referência rápida
 
-VERIFIED from #5 (2003) and #6 (late revision):
-- PPQ-100D rails: 5 V 8 A, 24 V 2 A, 12 V 0.6 A, -12 V 0.6 A; minimum loads 2 A on CH1 and 0.3 A on CH2.
-- Setup 800 ms at 230 VAC and 1200 ms at 115 VAC; rise 50 ms; hold-up 16 ms (2003) or 24 ms (late).
-- Overload 105~135 %, auto recovery (late revision says hiccup); OVP on CH1 5.75~6.75 V, late revision says shut down and re-power to recover.
-- Only CH1 adjustable (4.75~5.5 V). MTBF 162.5 k h. Single oscillator at 70 kHz. Late revision: 3-year warranty.
+VERIFICADO em #5 (2003) e #6 (revisão tardia):
+- Trilhos do PPQ-100D: 5 V 8 A, 24 V 2 A, 12 V 0,6 A, -12 V 0,6 A; cargas mínimas de 2 A em CH1 e 0,3 A em CH2.
+- Setup de 800 ms a 230 VAC e 1200 ms a 115 VAC; subida de 50 ms; hold-up de 16 ms (2003) ou 24 ms (tardia).
+- Sobrecarga 105~135 %, recuperação automática (a revisão tardia diz hiccup); OVP em CH1 5,75~6,75 V, a revisão tardia diz desligar e religar a alimentação para recuperar.
+- Só CH1 é ajustável (4,75~5,5 V). MTBF 162,5 mil h. Oscilador único a 70 kHz. Revisão tardia: garantia de 3 anos.
 
-## Not found
+## Não encontrado
 
-- Any Mean Well-branded PPQ-1003 datasheet dated before 2012 (the unit is from about 2005). The CUI VPPQ-1003D sheet is the only older document.
-- Mean Well's own EOL / last-buy notice for PPQ-1003 and its official successor recommendation. The 2017-09-30 date comes from one distributor.
-- A drop-in replacement with +3.3 V, +5 V, +12 V and +24 V on one unit.
-- Schematic, reverse-engineered schematic, BOM, service manual or teardown for PPQ-1003, PPQ-100, PPT-125, PPS-125 or PPD-100.
-- Confirmation that sibling series use FAN4803 / ML4803.
-- The designators SVR1 / SVR2 in any datasheet (only "+3.3V ADJ" and "+5V ADJ").
-- Any capacitor-life or design-life statement for this model.
-- UL file confirmation specific to PPQ-1003, TUV certificate or CB report numbers.
-- Application notes on parallel use or cross regulation specific to this family; Mean Well FAQ category 10 was not opened.
-- Exact mating housing part numbers by pole count (the datasheet says only "JST VHR").
-- Sources that could not be opened: dtsheet.com copy (blocked), electronicsdatasheets.com download (redirect), sunpower-uk product page (404), Mean Well lifetime article (404), thomasnet news item (redirected to a generic page).
+- Qualquer datasheet do PPQ-1003 com a marca Mean Well anterior a 2012 (a unidade é de cerca de 2005). A folha CUI VPPQ-1003D é o único documento mais antigo.
+- O aviso de EOL / última compra da própria Mean Well para o PPQ-1003 e sua recomendação oficial de sucessor. A data de 30/09/2017 vem de um único distribuidor.
+- Um substituto direto com +3,3 V, +5 V, +12 V e +24 V numa só unidade.
+- Esquema, esquema por engenharia reversa, BOM, manual de serviço ou teardown do PPQ-1003, PPQ-100, PPT-125, PPS-125 ou PPD-100.
+- Confirmação de que as séries irmãs usam FAN4803 / ML4803.
+- Os designadores SVR1 / SVR2 em qualquer datasheet (só "+3.3V ADJ" e "+5V ADJ").
+- Qualquer declaração de vida útil de capacitores ou de vida de projeto para este modelo.
+- Confirmação de arquivo UL específico do PPQ-1003, números de certificado TUV ou relatório CB.
+- Notas de aplicação sobre uso em paralelo ou regulação cruzada específicas desta família; a categoria 10 do FAQ da Mean Well não foi aberta.
+- Part numbers exatos das carcaças do par por número de vias (o datasheet diz apenas "JST VHR").
+- Fontes que não puderam ser abertas: cópia do dtsheet.com (bloqueada), download do electronicsdatasheets.com (redirecionamento), página de produto da sunpower-uk (404), artigo de vida útil da Mean Well (404), notícia do thomasnet (redirecionada para uma página genérica).
 
-## Method
+## Método
 
-About 25 distinct web searches (English, German, Russian, Chinese, Portuguese, Spanish) plus direct reading of the PDFs and pages listed above. Direct downloads with curl were blocked by the session's network policy, so documents were read through the scraping tool; PDF #2 was rendered to images and read visually, PDF #1 by text extraction.
+Cerca de 25 buscas distintas na web (inglês, alemão, russo, chinês, português, espanhol) mais a leitura direta dos PDFs e páginas listados acima. Downloads diretos com curl foram bloqueados pela política de rede da sessão, então os documentos foram lidos pela ferramenta de scraping; o PDF #2 foi renderizado em imagens e lido visualmente, o PDF #1 por extração de texto.
