@@ -68,6 +68,21 @@ Os fusíveis são **provisórios**. Ajuste-os depois de medir a corrente real de
 - A ordem de subida dos trilhos muda em relação à fonte original. Se a placa não resetar direito, esse é o primeiro suspeito.
 - O tipo de placa LME ou LMF ainda é desconhecido. No LMF, o 3,3 V da placa principal vem da LMF.
 
+## Fontes prontas avaliadas (05/12/2026)
+
+Pesquisa em lojas brasileiras (Magalu, KaBuM!, Mercado Livre). Nenhuma fonte pronta saiu mais barata que os módulos.
+
+| Trilho | Fonte pronta | Preço | Comparação |
+|---|---|---|---|
+| 5,3 V | Colmeia 5 V 10 A com trimpot (faixa típica ±10%, chega a 5,5 V) | R$ 84,55 | módulo: R$ 49,90 |
+| 5,3 V | Mean Well LRS-50-5 | R$ 150,14 | módulo: R$ 49,90 |
+| 3,3 V | Nenhuma fonte 3,3 V barata encontrada no Brasil (a LRS-50-3.3 custa cerca de US$ 14 fora, sem oferta nacional achada) | — | módulo: R$ 49,90 |
+| 12 V | Colmeia 12 V 10 A | R$ 36 a 49 | ATX: R$ 0 |
+| 24 V | Colmeia 24 V 5 A | R$ 60,43 | conversor: R$ 0 |
+| 5/12/24 V | Mean Well RT-65 (três saídas; a RT-65C custa R$ 252,36 no Mercado Livre) | ~R$ 250 | sem 3,3 V; 5 V só 4 A |
+
+Achado barato a investigar: fonte Cisco "Fontek" 5 V 10 A usada, R$ 29,08. Não se sabe se o 5 V ajusta até 5,3 V.
+
 ## Alternativas, se esta falhar
 
 - Fonte Mean Well LRS-75-24 (R$ 195,28) no lugar da ATX e do conversor, alimentando os módulos. Só serve se o consumo total ficar abaixo de 75 W.

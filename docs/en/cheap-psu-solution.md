@@ -68,6 +68,21 @@ Fuse values are **provisional**. Resize after measuring real current per rail (g
 - Rail rise order differs from the original supply. If the board does not reset cleanly, that is the first suspect.
 - LME vs LMF board type is still unknown. On LMF, the main board's 3.3 V comes from the LMF.
 
+## Ready-made supplies evaluated (5 Dec 2026)
+
+Searched Brazilian stores (Magalu, KaBuM!, Mercado Livre). No ready-made supply came out cheaper than the modules.
+
+| Rail | Ready-made supply | Price | Compared with |
+|---|---|---|---|
+| 5.3 V | Generic 5 V 10 A enclosed supply with trimmer (typical ±10%, reaches 5.5 V) | R$ 84.55 | module: R$ 49.90 |
+| 5.3 V | Mean Well LRS-50-5 | R$ 150.14 | module: R$ 49.90 |
+| 3.3 V | No cheap 3.3 V supply found in Brazil (LRS-50-3.3 is about US$ 14 abroad, no local offer found) | — | module: R$ 49.90 |
+| 12 V | Generic 12 V 10 A | R$ 36 to 49 | ATX: R$ 0 |
+| 24 V | Generic 24 V 5 A | R$ 60.43 | converter: R$ 0 |
+| 5/12/24 V | Mean Well RT-65 (triple output; RT-65C is R$ 252.36 on Mercado Livre) | ~R$ 250 | no 3.3 V; 5 V only 4 A |
+
+Cheap lead to check: used Cisco "Fontek" 5 V 10 A supply, R$ 29.08. Unknown whether its 5 V trims up to 5.3 V.
+
 ## Fallbacks if this fails
 
 - Mean Well LRS-75-24 (R$ 195.28) replacing the ATX and the converter, feeding the modules. Only if total draw stays below 75 W.
