@@ -34,17 +34,15 @@ Rótulos: **FATO** = lido em documento, datasheet ou foto citados; **NÃO VERIFI
 Fonte: Contex FSG/MTM/001, Fig. 11-6 "COUGAR 36, Secondary Wiring" (página 188 do PDF) e Fig. 11-10 "CHROMA Tx 40, CRYSTAL Tx 40, Secondary Wiring" (página 192 do PDF) em `/mnt/user-data/uploads/6f9300da-cougar_36.pdf` (mesmo texto do man.txt). Fiação primária: Fig. 11-9 (página 191 do PDF). O GB67M é uma unidade OEM HP da plataforma Cougar 36 (`docs/en/hp815mfp-updates-2026-12-05.md` §1, DEDUÇÃO lá). O 815mfp usa uma IMDB, que o manual lista para os modelos Tx (§3.9). As duas figuras concordam em tudo o que segue.
 
 ```
- MAINS: Power entry -> RFI filter -> LME J1 ("POWER INLET ... TO SMPS") -> SMPS CN1 (AC/L, AC/N)
-        + FG/earth lead from the SMPS corner by CN1 to chassis earth          [Fig. 11-9, Fig. 3-3]
+ REDE: Entrada de energia -> filtro de RFI -> J1 da LME ("POWER INLET ... TO SMPS") -> CN1 da SMPS (AC/L, AC/N)
+       + fio FG/terra do canto da SMPS junto ao CN1 até o terra do chassi      [Fig. 11-9, Fig. 3-3]
 
- LOW VOLTAGE (one bundle, about 13 conductors, drawn as a thick multi-wire line):
-   SMPS CN3 (8) + CN2 (5) ──► over the LME ──► LME J10 (6-pin tap, wires fan into pins 1..6)
-                                              └──► continues along the chassis ──► SUC J18 (8-pin)
-                                                                                 └─ branch near J18 ──► IMx J2 (4-pin)
-   LME J7 ──► fan (via an inline connector) ; LME J7 also carries the NTC sensor (fan speed)
+ BAIXA TENSÃO (um feixe, cerca de 13 condutores, desenhado como linha grossa de vários fios):
+   CN3 (8) + CN2 (5) da SMPS ──► por cima da LME ──► J10 da LME (derivação de 6 pinos, fios se abrem nos pinos 1..6)
+                                                  └──► segue pelo chassi ──► J18 da SUC (8 pinos)
+                                                                           └─ ramal perto do J18 ──► J2 da IMx (4 pinos)
+   J7 da LME ──► ventilador (por um conector em linha) ; o J7 da LME também leva o sensor NTC (velocidade do ventilador)
 ```
-
-(Legenda do diagrama acima: MAINS = rede elétrica: entrada de energia -> filtro de RFI -> J1 da LME ("POWER INLET ... TO SMPS") -> CN1 da SMPS (AC/L, AC/N), mais o fio FG/terra do canto da SMPS junto ao CN1 até o terra do chassi. LOW VOLTAGE = baixa tensão: um feixe de cerca de 13 condutores, desenhado como uma linha grossa de vários fios; CN3 (8) + CN2 (5) da SMPS passam por cima da LME até o J10 da LME (derivação de 6 pinos, os fios se abrem nos pinos 1..6), seguem pelo chassi até o J18 da SUC (8 pinos), com um ramal perto do J18 até o J2 da IMx (4 pinos). J7 da LME vai ao ventilador (por um conector em linha); o J7 da LME também leva o sensor NTC (velocidade do ventilador).)
 
 | Observação | Rótulo | Fonte |
 |---|---|---|
