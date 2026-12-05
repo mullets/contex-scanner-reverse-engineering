@@ -1,217 +1,219 @@
-# 07 - Start-up, minimum load and protection behaviour (Mean Well PPQ-1003D feeding a scanner main board)
+# 07 - Partida, carga mínima e comportamento das proteções (Mean Well PPQ-1003D alimentando a placa principal de um scanner)
+
+English version: [07-startup-minload-protections.en.md](07-startup-minload-protections.en.md)
 
 ## Resumo (pt-BR)
 
-- A folha de dados da PPQ-1003D confirma carga mínima de 2 A no +5 V e 0,2 A no +12 V; a proteção de sobrecarga é por **corrente constante com retorno automático** (não é "hiccup"), e a de sobretensão (3,3 V e 5 V) **desliga as saídas até religar a rede**.
-- Consequência lógica: se o defeito some ao reconectar apenas o conector DC, com a rede ligada, um travamento de OVP é improvável, porque tirar a carga não rearma um latch que exige desligar a rede. Isso é inferência, a confirmar no osciloscópio.
+- O datasheet da PPQ-1003D confirma carga mínima de 2 A no +5 V e 0,2 A no +12 V; a proteção de sobrecarga é por **corrente constante com retorno automático** (não é "hiccup"), e a de sobretensão (3,3 V e 5 V) **desliga as saídas até religar a rede**.
+- Consequência lógica: se o defeito some ao reconectar apenas o conector DC, com a rede ligada, um travamento de OVP é improvável, porque tirar a carga não rearma uma trava que exige desligar a rede. Isso é dedução, a confirmar no osciloscópio.
 - As hipóteses mais fortes são: (a) a placa do scanner puxa menos de 2 A no +5 V enquanto está em reset, deixando a fonte fora da faixa garantida e os trilhos de 12 V/24 V fora de tolerância; (b) rampa lenta ou não monotônica (a fonte especifica 50 ms de subida, contra 0,1 a 20 ms de uma ATX), que o circuito de reset da placa não tolera; (c) contato ruim em terminais estanhados (Mini-Fit e também o JST VH da própria fonte).
 - 4,95 V e 5,10 V estão ambos dentro de ±3 %; medições únicas com multímetro não distinguem nada. O sinal da diferença (tensão menor com a placa parada) não combina com queda em contato.
 - Capacitores eletrolíticos envelhecidos (ESR alto, pior a frio) e o capacitor de VCC do FAN4803 podem causar tentativas repetidas de partida; isso aparece como dente de serra nas saídas.
 - Reconectar o conector com a fonte ligada é arriscado: contatos estanhados não devem abrir/fechar corrente, a ordem dos pinos não é controlada e há sobretensão por ressonância.
 - O plano de teste no final usa 4 canais no lado da placa, disparo único na subida do +5 V, e a mesma captura com a fonte ATX como referência.
 
-## 0. How to read this file
+## 0. Como ler este arquivo
 
-Labels:
+Rótulos:
 
-- **VERIFIED**: read on a page fetched in this session. Two sources were read as full text (PPQ-1003 datasheet PDF, the TDK-Lambda/Power Electronic Tips article). The others were read through a fetch tool that returns an extraction of the page, so wording details may be lost; numbers quoted here were in those extractions.
-- **REPORTED**: seen only in a search result or stated by a source I did not open.
-- **UNVERIFIED / INFERENCE**: my own engineering reasoning, not found in a source. Treat as hypothesis.
+- **VERIFICADO**: lido numa página baixada nesta sessão. Duas fontes foram lidas em texto completo (PDF do datasheet da PPQ-1003, o artigo TDK-Lambda/Power Electronic Tips). As outras foram lidas por uma ferramenta de download que devolve uma extração da página, então detalhes de redação podem ter se perdido; os números citados aqui estavam nessas extrações.
+- **RELATO**: visto apenas num resultado de busca ou afirmado por uma fonte que não abri.
+- **NÃO VERIFICADO / DEDUÇÃO**: raciocínio de engenharia meu, não encontrado em fonte. Trate como hipótese.
 
-"General" sections are theory valid for any multi-output off-line supply. Section 1 and section 7 are the only places with statements about this specific model or this specific symptom.
+As seções "Geral" são teoria válida para qualquer fonte off-line de várias saídas. As seções 1 e 7 são os únicos lugares com afirmações sobre este modelo específico ou este sintoma específico.
 
-## 1. Model-specific facts (PPQ-1003D)
+## 1. Fatos específicos do modelo (PPQ-1003D)
 
-Source: Mean Well PPQ-1003 series specification, file title "PPQ-1003-20150717", <https://media.onlinecomponents.com/productfiles/mf-mw/581ppq-1003-spec.pdf> (read in full).
+Fonte: especificação da série Mean Well PPQ-1003, título do arquivo "PPQ-1003-20150717", <https://media.onlinecomponents.com/productfiles/mf-mw/581ppq-1003-spec.pdf> (lido por inteiro).
 
-| Item | Value | Label |
+| Item | Valor | Rótulo |
 |---|---|---|
-| CH1 3.3 V | rated 10 A, range 0 to 15 A, tolerance ±3 %, adj. 3.14 to 3.63 V | VERIFIED |
-| CH2 5 V | rated 10 A, range **2** to 15 A, tolerance ±3 % (4.85 to 5.15 V), adj. 4.75 to 5.5 V | VERIFIED |
-| CH3 12 V | rated 2 A, range **0.2** to 3 A, load regulation ±6 %; tolerance printed as "+7,0, -2.0%" (most likely +7.0 / -2.0 %, i.e. 11.76 to 12.84 V) | VERIFIED (tolerance reading is my interpretation of a garbled cell) |
-| CH4 24 V | rated 0.3 A, range 0 to 1 A, tolerance ±6 % | VERIFIED |
-| Set-up / rise | 800 ms / 50 ms, stated at full load | VERIFIED |
-| Overload | 105 to 135 % of rated power, **constant current limiting, auto-recovery** | VERIFIED |
-| Over-voltage | CH1 3.6 to 4.3 V, CH2 5.75 to 6.75 V; shuts the outputs down, re-power on to recover | VERIFIED |
-| DC connectors on the supply | JST VH headers (mating housing VHR, terminal SVH-21T-P1.1); 5 V on pins 1-3 of one header, 3.3 V on pins 1-3 and COM on pins 4-8 of the other | VERIFIED |
-| Power-good output | none listed | VERIFIED (absence) |
-| Rated power, cooling | 114.2 W with 17 CFM forced air; 70 % with natural convection up to 40 °C | VERIFIED |
+| CH1 3,3 V | nominal 10 A, faixa de 0 a 15 A, tolerância ±3 %, ajuste de 3,14 a 3,63 V | VERIFICADO |
+| CH2 5 V | nominal 10 A, faixa de **2** a 15 A, tolerância ±3 % (4,85 a 5,15 V), ajuste de 4,75 a 5,5 V | VERIFICADO |
+| CH3 12 V | nominal 2 A, faixa de **0,2** a 3 A, regulação de carga ±6 %; tolerância impressa como "+7,0, -2.0%" (muito provavelmente +7,0 / -2,0 %, ou seja, 11,76 a 12,84 V) | VERIFICADO (a leitura da tolerância é minha interpretação de uma célula truncada) |
+| CH4 24 V | nominal 0,3 A, faixa de 0 a 1 A, tolerância ±6 % | VERIFICADO |
+| Estabelecimento / subida | 800 ms / 50 ms, declarados a plena carga | VERIFICADO |
+| Sobrecarga | 105 a 135 % da potência nominal, **limitação por corrente constante, recuperação automática** | VERIFICADO |
+| Sobretensão | CH1 3,6 a 4,3 V, CH2 5,75 a 6,75 V; desliga as saídas, religar a alimentação para recuperar | VERIFICADO |
+| Conectores DC na fonte | barras de pinos JST VH (carcaça de encaixe VHR, terminal SVH-21T-P1.1); 5 V nos pinos 1-3 de uma barra, 3,3 V nos pinos 1-3 e COM nos pinos 4-8 da outra | VERIFICADO |
+| Saída de power-good | nenhuma listada | VERIFICADO (ausência) |
+| Potência nominal, resfriamento | 114,2 W com ar forçado de 17 CFM; 70 % com convecção natural até 40 °C | VERIFICADO |
 
-Notes that follow from the table:
+Notas que decorrem da tabela:
 
-- The datasheet names no hiccup mode for overload. A repetitive start/stop pattern on this unit would therefore point to something other than the documented overload protection, such as a controller supply (VCC) problem. INFERENCE.
-- The supply's own DC connectors are JST VH, so the Molex Mini-Fit 2x4 is on the harness or scanner side. There are at least two mated contact sets in series per rail, and both deserve the millivolt-drop test of section 5. INFERENCE.
-- Both spot readings (4.95 V failed, 5.10 V good) sit inside the ±3 % band, so neither is a fault indication by itself. VERIFIED band, INFERENCE conclusion.
-- A different product, the PPQ-100 (B/C/D), has hiccup overload protection and different rails; do not mix the two datasheets. VERIFIED at <https://www.meanwellaustralia.com.au/sites/default/files/2024-09/MEAN%20WELL%20PPQ-100%20DATA%20SHEET.pdf>.
+- O datasheet não cita modo hiccup para sobrecarga. Um padrão repetitivo de liga/desliga nesta unidade apontaria, portanto, para outra coisa que não a proteção de sobrecarga documentada, como um problema na alimentação do controlador (VCC). DEDUÇÃO.
+- Os conectores DC da própria fonte são JST VH, então o Molex Mini-Fit 2x4 está no chicote ou no lado do scanner. Há pelo menos dois conjuntos de contatos encaixados em série por trilho, e os dois merecem o teste de queda em milivolts da seção 5. DEDUÇÃO.
+- As duas leituras pontuais (4,95 V na falha, 5,10 V no sucesso) ficam dentro da faixa de ±3 %, então nenhuma delas é indicação de defeito por si só. Faixa VERIFICADA, conclusão por DEDUÇÃO.
+- Um produto diferente, a PPQ-100 (B/C/D), tem proteção de sobrecarga por hiccup e trilhos diferentes; não misture os dois datasheets. VERIFICADO em <https://www.meanwellaustralia.com.au/sites/default/files/2024-09/MEAN%20WELL%20PPQ-100%20DATA%20SHEET.pdf>.
 
-Controller (FAN4803, Fairchild/onsemi datasheet, <https://www.mouser.co.uk/ds/2/308/FAN4803-1122286.pdf>), all VERIFIED via extraction:
+Controlador (FAN4803, datasheet Fairchild/onsemi, <https://www.mouser.co.uk/ds/2/308/FAN4803-1122286.pdf>), tudo VERIFICADO por extração:
 
-- PFC and PWM sections both start when VCC reaches about 12 V (11.5 to 12.5 V) and stop at about 9.1 V; hysteresis about 2.9 V.
-- VCC over-voltage comparator at about 16.2 V stops the PFC drive and is self-resetting, not latching. VCC is used as a proxy for the PFC bus (about 15 V on VCC for 400 V).
-- PWM current limit ("DC ILIMIT") is pulse-by-pulse at about 1.5 V; no hiccup timer is described.
-- The "-2" version runs the PWM stage at twice the PFC frequency (134 kHz against 67 kHz).
-- The datasheet's example schematic has secondary rectifiers plus an output inductor, which looks like a forward stage. The datasheet does not name the topology, and I have no schematic of the PPQ-1003, so the topology of this unit is UNVERIFIED.
+- As seções de PFC e PWM partem ambas quando VCC chega a cerca de 12 V (11,5 a 12,5 V) e param em cerca de 9,1 V; histerese de cerca de 2,9 V.
+- Comparador de sobretensão de VCC em cerca de 16,2 V para o acionamento do PFC e se rearma sozinho, não trava. VCC é usado como indicador indireto do barramento do PFC (cerca de 15 V em VCC para 400 V).
+- O limite de corrente do PWM ("DC ILIMIT") é pulso a pulso, em cerca de 1,5 V; nenhum temporizador de hiccup é descrito.
+- A versão "-2" roda o estágio PWM com o dobro da frequência do PFC (134 kHz contra 67 kHz).
+- O esquema de exemplo do datasheet tem retificadores no secundário mais um indutor de saída, o que parece um estágio forward. O datasheet não nomeia a topologia, e não tenho esquema da PPQ-1003, então a topologia desta unidade é NÃO VERIFICADA.
 
-How Mean Well implements the latching output OVP in this unit (secondary SCR, opto to primary latch, etc.) is UNVERIFIED; the FAN4803 itself has no latching output OVP.
+Como a Mean Well implementa a OVP de saída com trava nesta unidade (SCR no secundário, opto para uma trava no primário etc.) é NÃO VERIFICADO; o próprio FAN4803 não tem OVP de saída com trava.
 
-## 2. General: minimum load and cross regulation
+## 2. Geral: carga mínima e regulação cruzada
 
-- Mean Well's FAQ says multi-output units carry a per-channel minimum load, listed as the lower end of "current range", and that without it the output can be unstable or leave its tolerance band. VERIFIED: <https://www.meanwell.com/qa.aspx?c=9> (Q3).
-- TDK-Lambda's explanation (read in full): only the main channel is sensed and fed back through the optocoupler; the others are "semi-regulated". With little load on the main channel the converter's pulse width becomes very narrow and the auxiliary rails fall, the more so when those rails are loaded; their example is a 12 V rail sagging to about 8 V. The opposite load pattern (main fully loaded, auxiliaries empty) pushes a 12 V rail above 14 V. VERIFIED: <https://www.powerelectronictips.com/helpful-tips-about-minimum-load-cross-regulation-specs/>. The same article on TDK-Lambda's own blog is REPORTED: <https://www.us.lambda.tdk.com/resources/blogs/20120409.html>.
-- Same source: running below minimum load does not normally damage the supply but "can stress the user's equipment". VERIFIED, same URL.
-- Leakage inductance is the usual root of poor cross regulation in multi-output flybacks; an unloaded output next to a fully loaded one tends to rise. Remedies are preloads, post regulators or active shunts, at a cost in efficiency. VERIFIED: Power Integrations circuit idea <https://www.power.com/sites/default/files/documents/circuit-idea_20031104.pdf>; TI Power Tips (Brian King) <https://www.ti.com/lit/pdf/ssztcw3>, where a simulated output at 10 mA rises markedly against a sibling at 1 A.
-- A classic Unitrode design review adds that changing the load on one flyback output shifts the other through leakage-inductance energy. VERIFIED: <https://edgeworker.ti.com/lit/pdf/slup072>.
-- In forward converters the equivalent effect is an output inductor going discontinuous at light load, letting that output climb toward the peak secondary voltage. UNVERIFIED in this session (my search for a primary source did not return one I could open); standard textbook material.
+- O FAQ da Mean Well diz que unidades de várias saídas têm uma carga mínima por canal, listada como o limite inferior de "current range", e que sem ela a saída pode ficar instável ou sair da sua faixa de tolerância. VERIFICADO: <https://www.meanwell.com/qa.aspx?c=9> (Q3).
+- Explicação da TDK-Lambda (lida por inteiro): só o canal principal é medido e realimentado pelo optoacoplador; os outros são "semirregulados". Com pouca carga no canal principal, a largura de pulso do conversor fica muito estreita e os trilhos auxiliares caem, mais ainda quando esses trilhos estão carregados; o exemplo deles é um trilho de 12 V caindo para cerca de 8 V. O padrão de carga oposto (principal com plena carga, auxiliares vazios) empurra um trilho de 12 V acima de 14 V. VERIFICADO: <https://www.powerelectronictips.com/helpful-tips-about-minimum-load-cross-regulation-specs/>. O mesmo artigo no blog da própria TDK-Lambda é RELATO: <https://www.us.lambda.tdk.com/resources/blogs/20120409.html>.
+- Mesma fonte: operar abaixo da carga mínima normalmente não danifica a fonte, mas "can stress the user's equipment". VERIFICADO, mesma URL.
+- A indutância de dispersão é a raiz usual da regulação cruzada ruim em flybacks de várias saídas; uma saída sem carga ao lado de uma com plena carga tende a subir. Os remédios são pré-cargas, pós-reguladores ou shunts ativos, ao custo de eficiência. VERIFICADO: ideia de circuito da Power Integrations <https://www.power.com/sites/default/files/documents/circuit-idea_20031104.pdf>; TI Power Tips (Brian King) <https://www.ti.com/lit/pdf/ssztcw3>, em que uma saída simulada com 10 mA sobe bastante em relação a uma irmã com 1 A.
+- Uma revisão de projeto clássica da Unitrode acrescenta que mudar a carga numa saída do flyback desloca a outra pela energia da indutância de dispersão. VERIFICADO: <https://edgeworker.ti.com/lit/pdf/slup072>.
+- Em conversores forward, o efeito equivalente é um indutor de saída entrando em modo descontínuo com carga leve, deixando aquela saída subir em direção à tensão de pico do secundário. NÃO VERIFICADO nesta sessão (minha busca por uma fonte primária não devolveu uma que eu conseguisse abrir); é material padrão de livro-texto.
 
-What this means during the load's own start-up (INFERENCE, general):
+O que isso significa durante a própria partida da carga (DEDUÇÃO, geral):
 
-1. A digital board held in reset, or with its downstream converters not yet enabled, may draw far less than its running current. If that is below the supply's minimum, the supply is outside its guaranteed band for exactly the interval in which the board's supervisors decide whether power is good.
-2. Which rail misbehaves depends on which one is sensed. Loaded auxiliaries sag when the sensed rail is light; unloaded auxiliaries rise when the sensed rail is heavy.
-3. A large load step (board leaving reset, motors or lamp enabling) moves the semi-regulated rails in the other direction within milliseconds.
+1. Uma placa digital mantida em reset, ou com seus conversores a jusante ainda não habilitados, pode puxar bem menos do que a corrente em funcionamento. Se isso estiver abaixo do mínimo da fonte, a fonte fica fora da sua faixa garantida justamente no intervalo em que os supervisores da placa decidem se a alimentação está boa.
+2. Qual trilho se comporta mal depende de qual é medido. Auxiliares carregados caem quando o trilho medido está leve; auxiliares sem carga sobem quando o trilho medido está pesado.
+3. Um degrau grande de carga (placa saindo do reset, motores ou lâmpada sendo ligados) move os trilhos semirregulados no outro sentido em milissegundos.
 
-## 3. General: start-up into difficult loads, protection types, latch versus auto-recovery
+## 3. Geral: partida com cargas difíceis, tipos de proteção, trava contra recuperação automática
 
-Protection types:
+Tipos de proteção:
 
-- Mean Well lists foldback, constant-current, over-power, hiccup and shut-off overload protection, and two recovery styles: automatic, or manual re-application of AC. VERIFIED: <https://www.meanwell.com/qa.aspx?c=9> (Q13).
-- Mean Well states that motors, lamps and highly capacitive loads draw a turn-on surge that can make start-up fail, and recommends constant-current-limiting supplies for them. VERIFIED: <https://www.meanwell.com/qa.aspx?c=10> (Q9).
-- Hiccup mode means the unit switches off, waits, and retries until the overload is gone, with no manual reset; this is the contrast with latching. VERIFIED: <https://forum.digikey.com/t/what-is-hiccup-mode-hiccup-protection/4212>; a Mean Well distributor describes the retry interval as roughly one second: <https://www.power-supplies-australia.com.au/blog/mean-well-power-supply-hiccup-mode>.
+- A Mean Well lista proteção de sobrecarga por foldback, corrente constante, sobrepotência, hiccup e desligamento, e dois estilos de recuperação: automática, ou reaplicação manual da CA. VERIFICADO: <https://www.meanwell.com/qa.aspx?c=9> (Q13).
+- A Mean Well afirma que motores, lâmpadas e cargas muito capacitivas puxam um surto ao ligar que pode fazer a partida falhar, e recomenda fontes com limitação por corrente constante para elas. VERIFICADO: <https://www.meanwell.com/qa.aspx?c=10> (Q9).
+- Modo hiccup significa que a unidade desliga, espera e tenta de novo até a sobrecarga sumir, sem reset manual; esse é o contraste com a trava. VERIFICADO: <https://forum.digikey.com/t/what-is-hiccup-mode-hiccup-protection/4212>; um distribuidor da Mean Well descreve o intervalo entre tentativas como cerca de um segundo: <https://www.power-supplies-australia.com.au/blog/mean-well-power-supply-hiccup-mode>.
 
-Downstream converters as loads:
+Conversores a jusante como cargas:
 
-- Mean Well's FAQ on DC-DC LED drivers describes the constant-power trap: a boost-type driver starts at about half the rated voltage and then needs about twice the rated current; if the source cannot give it, the driver never starts. VERIFIED: <https://www.meanwell.com/qa.aspx?c=10> (Q20). The same logic applies to point-of-load regulators on a logic board (INFERENCE).
-- TDK-Lambda's white paper on non-linear loads: inrush during the supply's own soft-start is short and harmless, whereas a discharged capacitor bank connected to an already regulated output is the hard case; in their example relay contact bounce made the supply restart three times. VERIFIED: <https://emea.lambda.tdk.com/at/KB/How-to-handle-non-linear-loads-on-a-power-supply.pdf>.
+- O FAQ da Mean Well sobre drivers de LED DC-DC descreve a armadilha da potência constante: um driver tipo boost parte com cerca de metade da tensão nominal e então precisa de cerca do dobro da corrente nominal; se a fonte não consegue fornecer, o driver nunca parte. VERIFICADO: <https://www.meanwell.com/qa.aspx?c=10> (Q20). A mesma lógica vale para reguladores de ponto de carga numa placa lógica (DEDUÇÃO).
+- White paper da TDK-Lambda sobre cargas não lineares: a corrente de inrush durante o próprio soft-start da fonte é curta e inofensiva, enquanto um banco de capacitores descarregado ligado a uma saída já regulada é o caso difícil; no exemplo deles, o repique de contato de um relé fez a fonte reiniciar três vezes. VERIFICADO: <https://emea.lambda.tdk.com/at/KB/How-to-handle-non-linear-loads-on-a-power-supply.pdf>.
 
-Controller supply (VCC) hiccup, which is not an overload protection:
+Hiccup da alimentação do controlador (VCC), que não é uma proteção de sobrecarga:
 
-- TI's troubleshooting note for off-line controllers: the IC starts when VDD passes its turn-on threshold and stops when VDD sags to the turn-off threshold; if the auxiliary winding has not taken over by then, the unit cycles. More VDD capacitance, less output capacitance, or a faster output rise all help. Full load in constant-current mode is called the hardest start-up case. VERIFIED: <https://ti.com/lit/SLUA783>.
-- Applied to a FAN4803 design, the cycle would run between roughly 12 V and 9.1 V on VCC. INFERENCE from the datasheet thresholds in section 1.
+- Nota de diagnóstico da TI para controladores off-line: o CI parte quando VDD passa o limiar de ligar e para quando VDD cai até o limiar de desligar; se o enrolamento auxiliar ainda não assumiu até lá, a unidade cicla. Mais capacitância em VDD, menos capacitância de saída ou uma subida mais rápida da saída ajudam. Plena carga em modo de corrente constante é chamada de caso de partida mais difícil. VERIFICADO: <https://ti.com/lit/SLUA783>.
+- Aplicado a um projeto com FAN4803, o ciclo ficaria entre cerca de 12 V e 9,1 V em VCC. DEDUÇÃO a partir dos limiares do datasheet na seção 1.
 
-Over-voltage latch:
+Trava de sobretensão:
 
-- Latching OVP stays off until input power is removed and re-applied. VERIFIED for Flex design note 012: <https://flex.com/downloads/dn012-ouput-overvoltage-protection>; TDK's FAQ on an external latch-type OVP says the input must be dropped briefly to release it and warns that input chatter at turn-on can cause false trips: <https://product.tdk.com/de/contact/faq/power-supplies-0047.html>.
-- TDK lists typical OVP triggers: output trimmed too high, open sense lines, or voltage fed back from outside. VERIFIED: <https://product.tdk.com/en/contact/faq/power-supplies-0094.html>.
-- Billings' Switchmode Power Supply Handbook has a chapter on turn-on overshoot: the output can exceed its set point before the loop takes control, even with soft start, through "race conditions in the control circuit". VERIFIED (excerpt only): <https://www.globalspec.com/reference/78996/203279/chapter-10-turn-on-voltage-overshoot-prevention>. That overshoot is larger at light load is common knowledge but UNVERIFIED here.
+- A OVP com trava fica desligada até a alimentação de entrada ser removida e reaplicada. VERIFICADO na nota de projeto 012 da Flex: <https://flex.com/downloads/dn012-ouput-overvoltage-protection>; o FAQ da TDK sobre uma OVP externa tipo trava diz que a entrada precisa ser derrubada por um instante para liberá-la e avisa que oscilação da entrada ao ligar pode causar disparos falsos: <https://product.tdk.com/de/contact/faq/power-supplies-0047.html>.
+- A TDK lista gatilhos típicos de OVP: saída ajustada alta demais, linhas de medição abertas, ou tensão injetada de fora. VERIFICADO: <https://product.tdk.com/en/contact/faq/power-supplies-0094.html>.
+- O Switchmode Power Supply Handbook de Billings tem um capítulo sobre sobressinal ao ligar: a saída pode passar do ponto de ajuste antes de a malha assumir o controle, mesmo com soft-start, por "race conditions in the control circuit". VERIFICADO (só trecho): <https://www.globalspec.com/reference/78996/203279/chapter-10-turn-on-voltage-overshoot-prevention>. Que esse sobressinal é maior com carga leve é conhecimento comum, mas NÃO VERIFICADO aqui.
 
-Would re-plugging the DC side clear an OVP latch? (INFERENCE)
+Reconectar o lado DC liberaria uma trava de OVP? (DEDUÇÃO)
 
-- A latch that the datasheet says needs "re-power on" holds its state from energy on the AC side (primary VCC kept alive by the start-up resistor, or a secondary SCR held by a still-powered rail). Removing the load does not remove that energy. So with AC left on, re-plugging the DC connector should not bring the outputs back.
-- Therefore: if the scanner comes alive after DC re-plugging alone, with AC never interrupted, a latched OVP is an unlikely cause. If the outputs are found at 0 V and only an AC off/on restores them, OVP latch becomes the lead suspect.
-- Exception to keep in mind: if the mains switch is on the scanner and the person also cycles it while re-plugging, the two actions are confounded. The test matrix in section 8 separates them.
+- Uma trava que o datasheet diz precisar de "re-power on" mantém seu estado com energia do lado CA (VCC do primário mantido vivo pelo resistor de partida, ou um SCR no secundário segurado por um trilho ainda alimentado). Tirar a carga não remove essa energia. Então, com a CA ligada, reconectar o conector DC não deveria trazer as saídas de volta.
+- Portanto: se o scanner volta a funcionar só com a reconexão DC, sem a CA ter sido interrompida, uma OVP travada é causa improvável. Se as saídas forem encontradas em 0 V e só um desliga/liga da CA as restaurar, a trava de OVP vira a principal suspeita.
+- Exceção a ter em mente: se a chave da rede fica no scanner e a pessoa também a aciona enquanto reconecta, as duas ações se confundem. A matriz de teste da seção 8 as separa.
 
-Why hot-plugging the DC connector can make a marginal system start (INFERENCE unless marked):
+Por que reconectar o conector DC com a fonte ligada pode fazer um sistema marginal partir (DEDUÇÃO, salvo indicação):
 
-- The supply is already regulated and its soft-start is over, so the board sees a fast edge instead of a 50 ms ramp. A board that mis-resets on a slow or non-monotonic ramp may reset correctly on a fast one.
-- The discharged board capacitance is a large momentary load. That satisfies the minimum load for an instant, and the TDK white paper shows such switched capacitance can even force the supply to restart (VERIFIED above).
-- Contact bounce gives several power cycles in a few milliseconds; one of them may fall in the window the reset circuit likes.
-- Fresh wipe on the terminals lowers contact resistance for a while (section 5).
+- A fonte já está regulada e o soft-start dela já terminou, então a placa vê uma borda rápida em vez de uma rampa de 50 ms. Uma placa que faz reset errado numa rampa lenta ou não monotônica pode fazer reset certo numa rápida.
+- A capacitância descarregada da placa é uma carga momentânea grande. Isso satisfaz a carga mínima por um instante, e o white paper da TDK mostra que essa capacitância chaveada pode até forçar a fonte a reiniciar (VERIFICADO acima).
+- O repique dos contatos dá vários ciclos de liga/desliga em poucos milissegundos; um deles pode cair na janela que o circuito de reset aceita.
+- A raspagem nova nos terminais reduz a resistência de contato por um tempo (seção 5).
 
-## 4. General: non-monotonic ramps, soft start, aged capacitors
+## 4. Geral: rampas não monotônicas, soft-start, capacitores envelhecidos
 
-- Analog Devices on power-on reset: supply ramps should be monotonic; dips near a POR threshold cause failures, and because thresholds spread by 20 % or more between parts, the same ramp can work on one unit and fail on another. Ramps as slow as about 100 ms can also be a problem. Residual charge that keeps the rail above the lower POR threshold prevents a proper reset on the next attempt. VERIFIED: <https://www.analog.com/en/resources/analog-dialogue/articles/powering-ics-on-and-off.html>.
-- The residual-charge point matters for retries: a quick off/on may fail where a longer off time works. INFERENCE.
-- Reference for what the scanner board accepts from the PC supply: the Intel ATX12V design guide requires each output to rise in 0.1 to 20 ms, with a smooth positive slope from 10 % to 90 %, turn-on overshoot under 10 %, and a PWR_OK signal delayed 100 to 500 ms after the rails are good. VERIFIED: <https://www.manualsdir.com/manuals/128310/intel-atx12v.html?page=25> and <https://www.manualslib.com/manual/77811/Intel-Atx12v.html?page=23>.
-- Comparison (INFERENCE): the PPQ-1003D's 50 ms rise is 2.5 times slower than the slowest ATX-compliant ramp and has no monotonicity guarantee and no power-good line. A board designed around ATX-like power may depend on properties the open-frame unit never promised.
-- Electrolytic capacitors: Rubycon's technical notes say end of life shows as falling capacitance and rising tan delta/ESR, driven mainly by electrolyte loss through the seal and accelerated by heat (life roughly doubles per 10 °C cooler); at low temperature capacitance drops and ESR rises further. VERIFIED: <https://www.mouser.com/pdfDocs/al-technical-note_en.pdf>.
-- Effects of aged capacitors on start-up (INFERENCE): high ESR on the output capacitors adds ripple and step-shaped glitches to the ramp and changes loop damping, which can add overshoot or ringing. A dried VCC capacitor stores too little energy to carry the controller from the start threshold to the point where the auxiliary winding feeds it, giving the VCC cycling of section 3. Both are worse cold, which fits "fails at first power-on, works after several tries" as the parts warm slightly. The unit runs at 70 % rating without forced air (section 1), so capacitor temperature history is relevant.
+- Analog Devices sobre power-on reset: as rampas de alimentação devem ser monotônicas; quedas perto de um limiar de POR causam falhas, e como os limiares variam 20 % ou mais entre peças, a mesma rampa pode funcionar numa unidade e falhar noutra. Rampas lentas, de cerca de 100 ms, também podem ser um problema. Carga residual que mantém o trilho acima do limiar inferior de POR impede um reset adequado na tentativa seguinte. VERIFICADO: <https://www.analog.com/en/resources/analog-dialogue/articles/powering-ics-on-and-off.html>.
+- O ponto da carga residual importa nas novas tentativas: um desliga/liga rápido pode falhar onde um tempo desligado mais longo funciona. DEDUÇÃO.
+- Referência do que a placa do scanner aceita da fonte de PC: o guia de projeto Intel ATX12V exige que cada saída suba em 0,1 a 20 ms, com inclinação positiva suave de 10 % a 90 %, sobressinal ao ligar abaixo de 10 %, e um sinal PWR_OK atrasado 100 a 500 ms depois de os trilhos estarem bons. VERIFICADO: <https://www.manualsdir.com/manuals/128310/intel-atx12v.html?page=25> e <https://www.manualslib.com/manual/77811/Intel-Atx12v.html?page=23>.
+- Comparação (DEDUÇÃO): a subida de 50 ms da PPQ-1003D é 2,5 vezes mais lenta que a rampa ATX mais lenta permitida e não tem garantia de monotonicidade nem linha de power-good. Uma placa projetada para alimentação tipo ATX pode depender de propriedades que a unidade de quadro aberto nunca prometeu.
+- Capacitores eletrolíticos: as notas técnicas da Rubycon dizem que o fim de vida aparece como capacitância caindo e tan delta/ESR subindo, causados principalmente por perda de eletrólito pela vedação e acelerados pelo calor (a vida cerca de dobra a cada 10 °C a menos); em temperatura baixa, a capacitância cai e a ESR sobe ainda mais. VERIFICADO: <https://www.mouser.com/pdfDocs/al-technical-note_en.pdf>.
+- Efeitos de capacitores envelhecidos na partida (DEDUÇÃO): ESR alta nos capacitores de saída acrescenta ripple e falhas em forma de degrau na rampa e muda o amortecimento da malha, o que pode acrescentar sobressinal ou oscilação. Um capacitor de VCC seco armazena energia de menos para levar o controlador do limiar de partida até o ponto em que o enrolamento auxiliar o alimenta, dando o ciclo de VCC da seção 3. Os dois pioram a frio, o que combina com "falha na primeira energização, funciona depois de várias tentativas", conforme as peças esquentam um pouco. A unidade trabalha a 70 % do nominal sem ar forçado (seção 1), então o histórico de temperatura dos capacitores é relevante.
 
-## 5. General: Mini-Fit Jr contacts, fretting, millivolt drop
+## 5. Geral: contatos Mini-Fit Jr, fretting, queda em milivolts
 
-Molex product specification PS-5556-001 (Mini-Fit Jr), VERIFIED: <https://www.farnell.com/datasheets/328793.pdf>:
+Especificação de produto Molex PS-5556-001 (Mini-Fit Jr), VERIFICADO: <https://www.farnell.com/datasheets/328793.pdf>:
 
-- Contact resistance 10 mΩ maximum when new, 20 mΩ maximum after durability and environmental tests.
-- Durability test is only 30 mating cycles.
-- Current rating for 7 to 10 circuits: 7 A per circuit with 16 or 18 AWG and brass terminals (6 A phosphor bronze), 5 A with 20 AWG, 4 A with 22 AWG; the criterion is a 30 °C temperature rise.
-- Low-level resistance test: 20 mV maximum, 100 mA, wire resistance subtracted.
+- Resistência de contato de 10 mΩ máxima quando novo, 20 mΩ máxima após os testes de durabilidade e ambientais.
+- O teste de durabilidade é de apenas 30 ciclos de encaixe.
+- Corrente nominal para 7 a 10 circuitos: 7 A por circuito com fio 16 ou 18 AWG e terminais de latão (6 A de bronze fosforoso), 5 A com 20 AWG, 4 A com 22 AWG; o critério é uma elevação de temperatura de 30 °C.
+- Teste de resistência em baixo nível: 20 mV máximo, 100 mA, descontada a resistência do fio.
 
-Tin plating behaviour:
+Comportamento do estanhado:
 
-- Fretting corrosion is described as the main degradation mechanism of tin-plated connectors: micro-motion from vibration or thermal cycling breaks the oxide, fresh tin re-oxidises, debris builds up, and resistance climbs from about a milliohm to tens of milliohms, ohms, or open. Short high-resistance spikes appear before the average changes. VERIFIED: <https://www.connectorsupplier.com/?p=7033>.
-- AMP's "Tin Commandments": at least 100 g normal force, wipe on engagement to break oxide, lubricate when stability is not assured, wear becomes a concern at around 50 cycles, and tin contacts should not make or break current because tin is not arc resistant. VERIFIED: <https://www.mikrocontroller.net/attachment/388232/Amp_-_Zinnkontakte_sncomrep.pdf>.
-- That re-mating temporarily restores a fretted tin contact follows from the wipe mechanism but was not stated in a source I read. INFERENCE.
+- A corrosão por fretting é descrita como o principal mecanismo de degradação de conectores estanhados: micromovimentos por vibração ou ciclagem térmica quebram o óxido, o estanho novo reoxida, os detritos se acumulam, e a resistência sobe de cerca de um miliohm para dezenas de miliohms, ohms, ou circuito aberto. Picos curtos de resistência alta aparecem antes de a média mudar. VERIFICADO: <https://www.connectorsupplier.com/?p=7033>.
+- "Tin Commandments" da AMP: pelo menos 100 g de força normal, raspagem no encaixe para quebrar o óxido, lubrificar quando a estabilidade não for garantida, o desgaste vira preocupação por volta de 50 ciclos, e contatos de estanho não devem abrir nem fechar corrente, porque o estanho não resiste a arco. VERIFICADO: <https://www.mikrocontroller.net/attachment/388232/Amp_-_Zinnkontakte_sncomrep.pdf>.
+- Que reencaixar restaura temporariamente um contato de estanho com fretting decorre do mecanismo de raspagem, mas não estava afirmado numa fonte que li. DEDUÇÃO.
 
-Arithmetic for this case (INFERENCE):
+Contas para este caso (DEDUÇÃO):
 
-- At 20 mΩ, 5 A through one contact drops 100 mV. Supply and return paths add up, and the JST VH set at the supply adds again.
-- A 2x4 Mini-Fit carrying 10 A on one rail needs at least two pins per rail to stay inside the 7 A rating; a single relaxed pin overloads its neighbour.
-- However, the reported readings go the wrong way for a simple contact drop: a dead board draws less current, so a resistive drop would be smaller and the voltage higher. The lower reading on failed starts points more toward a regulation/load-state effect than toward contact resistance, unless the contact is so bad that the board browns out during inrush. Where the meter probes were placed (supply side or board side) decides this.
+- Com 20 mΩ, 5 A num contato derrubam 100 mV. Os caminhos de ida e de retorno se somam, e o conjunto JST VH na fonte soma de novo.
+- Um Mini-Fit 2x4 levando 10 A num trilho precisa de pelo menos dois pinos por trilho para ficar dentro dos 7 A nominais; um único pino frouxo sobrecarrega o vizinho.
+- Porém, as leituras relatadas vão no sentido errado para uma simples queda no contato: uma placa parada puxa menos corrente, então uma queda resistiva seria menor e a tensão, maior. A leitura menor nas partidas com falha aponta mais para um efeito de regulação/estado da carga do que para resistência de contato, a menos que o contato esteja tão ruim que a placa sofra subtensão durante a corrente de inrush. Onde as pontas do multímetro foram colocadas (lado da fonte ou lado da placa) decide isso.
 
-How to measure millivolt drop per contact:
+Como medir a queda em milivolts por contato:
 
-1. Run the scanner (or a resistor load) so a known steady current flows; measure the current with a clamp or series shunt.
-2. Measure DC millivolts from the wire crimp barrel on one side to the PCB pin or crimp on the other side of the same contact, back-probing without unplugging. Do it for each power pin and each COM pin.
-3. R = V / I. Compare with 10 mΩ (new) and 20 mΩ (aged limit). Pins of the same rail should read alike; an outlier is the bad one.
-4. Repeat while gently flexing the harness. A reading that jumps indicates a relaxed or fretted terminal.
-5. Do the same across the JST VH headers on the supply.
+1. Faça o scanner funcionar (ou uma carga resistiva) para que passe uma corrente estável conhecida; meça a corrente com um alicate ou um shunt em série.
+2. Meça milivolts DC do barril de crimpagem do fio de um lado até o pino da placa ou a crimpagem do outro lado do mesmo contato, medindo por trás sem desconectar. Faça isso em cada pino de alimentação e em cada pino COM.
+3. R = V / I. Compare com 10 mΩ (novo) e 20 mΩ (limite envelhecido). Pinos do mesmo trilho devem marcar parecido; o que destoar é o ruim.
+4. Repita mexendo suavemente no chicote. Uma leitura que salta indica um terminal frouxo ou com fretting.
+5. Faça o mesmo nas barras de pinos JST VH da fonte.
 
-## 6. General: risks of hot-plugging the DC connector
+## 6. Geral: riscos de reconectar o conector DC com a fonte ligada
 
-- TI application note SLUAAL8: plugging a live source into a board forms an RLC circuit from cable inductance and input capacitance, producing spikes and ringing that can exceed pin ratings; longer leads make it worse, and only series resistance (snubber) or clamps (TVS/Zener) tame it. VERIFIED: <https://ti.com/lit/pdf/sluaal8>.
-- Analog Devices: recommended supply sequences should be respected; signals or rails present on an unpowered IC can turn on protection structures and drive large currents through other pins, with possible damage. VERIFIED: <https://www.analog.com/en/resources/analog-dialogue/articles/powering-ics-on-and-off.html>.
-- A Mini-Fit housing has no staggered pins, so the order in which 3.3 V, 5 V, 12 V, 24 V and COM make contact during a live insertion is random. A rail arriving before ground, or 12 V/24 V before the logic rails, is exactly the sequence violation above. INFERENCE.
-- Arcing at tin terminals erodes the plating (Tin Commandments, VERIFIED above), so each live re-plug makes the contact worse; 30 cycles is the tested durability (Molex, VERIFIED above).
-- On the supply side, a discharged capacitor bank switched onto a regulated output can push the supply into its protection and make it restart (TDK white paper, VERIFIED above). With a latching OVP, any overshoot during the recovery from that step is a possible trip source. INFERENCE.
+- Nota de aplicação TI SLUAAL8: ligar uma fonte energizada numa placa forma um circuito RLC entre a indutância do cabo e a capacitância de entrada, gerando picos e oscilação que podem passar dos limites dos pinos; cabos mais longos pioram, e só resistência em série (snubber) ou grampeadores (TVS/Zener) controlam. VERIFICADO: <https://ti.com/lit/pdf/sluaal8>.
+- Analog Devices: as sequências de alimentação recomendadas devem ser respeitadas; sinais ou trilhos presentes num CI sem alimentação podem ligar estruturas de proteção e fazer correntes grandes passarem por outros pinos, com possível dano. VERIFICADO: <https://www.analog.com/en/resources/analog-dialogue/articles/powering-ics-on-and-off.html>.
+- Uma carcaça Mini-Fit não tem pinos escalonados, então a ordem em que 3,3 V, 5 V, 12 V, 24 V e COM fazem contato durante uma inserção com a fonte ligada é aleatória. Um trilho chegando antes do terra, ou 12 V/24 V antes dos trilhos lógicos, é exatamente a violação de sequência acima. DEDUÇÃO.
+- Arco nos terminais de estanho desgasta o revestimento (Tin Commandments, VERIFICADO acima), então cada reconexão com a fonte ligada piora o contato; 30 ciclos é a durabilidade testada (Molex, VERIFICADO acima).
+- No lado da fonte, um banco de capacitores descarregado chaveado numa saída regulada pode levar a fonte à proteção e fazê-la reiniciar (white paper da TDK, VERIFICADO acima). Com uma OVP de trava, qualquer sobressinal durante a recuperação desse degrau é uma possível fonte de disparo. DEDUÇÃO.
 
-Practical consequence: stop using live re-plugging as the workaround. If a restart is needed, switch AC off, wait for the rails to decay to near 0 V, then switch on.
+Consequência prática: pare de usar a reconexão com a fonte ligada como contorno. Se for preciso reiniciar, desligue a CA, espere os trilhos caírem para perto de 0 V e então ligue.
 
-## 7. Candidate mechanisms for this symptom (INFERENCE, ranked by fit to the evidence so far)
+## 7. Mecanismos candidatos para este sintoma (DEDUÇÃO, ordenados pelo encaixe com as evidências até agora)
 
-| # | Mechanism | Fits | Does not fit / open point |
+| # | Mecanismo | Encaixa | Não encaixa / ponto em aberto |
 |---|---|---|---|
-| 1 | 5 V below its 2 A minimum while the board is in reset, so semi-regulated rails are out of band at the moment the board checks them | ATX works; datasheet minimum loads; hot-plug gives a momentary load | Needs the board's idle current on 5 V; unknown |
-| 2 | Slow or non-monotonic ramp that the board's reset circuit mishandles | 50 ms rise against 0.1 to 20 ms on ATX; no power-good; hot-plug gives a fast edge | Needs scope proof |
-| 3 | Load-side reset/sequencing sensitivity (relative order of 3.3 V, 5 V, 12 V) | ATX has defined timing and PWR_OK | May be the same thing as 2 seen from the board |
-| 4 | Aged capacitors: VCC cycling or ragged ramp, worse cold | "Several tries" pattern | Would normally also fail without re-plugging, by simple waiting |
-| 5 | Connector contact (Mini-Fit and JST VH) | Re-plugging helps; tin terminals; cycle count already high | Voltage reading goes the wrong way; ATX test may have used the same Mini-Fit on the board side |
-| 6 | OVP latch from start-up overshoot | Latch exists; light load raises overshoot risk | DC re-plug alone should not clear it; 4.95 V present on a failed start means the supply was not latched off at that moment |
+| 1 | 5 V abaixo do mínimo de 2 A enquanto a placa está em reset, então os trilhos semirregulados ficam fora da faixa no momento em que a placa os verifica | A ATX funciona; cargas mínimas do datasheet; a reconexão a quente dá uma carga momentânea | Precisa da corrente em repouso da placa no 5 V; desconhecida |
+| 2 | Rampa lenta ou não monotônica que o circuito de reset da placa trata mal | Subida de 50 ms contra 0,1 a 20 ms na ATX; sem power-good; a reconexão a quente dá uma borda rápida | Precisa de prova no osciloscópio |
+| 3 | Sensibilidade a reset/sequenciamento no lado da carga (ordem relativa de 3,3 V, 5 V, 12 V) | A ATX tem temporização definida e PWR_OK | Pode ser a mesma coisa que o 2, vista pela placa |
+| 4 | Capacitores envelhecidos: ciclagem de VCC ou rampa irregular, pior a frio | Padrão de "várias tentativas" | Normalmente falharia também sem reconexão, só esperando |
+| 5 | Contato do conector (Mini-Fit e JST VH) | Reconectar ajuda; terminais de estanho; contagem de ciclos já alta | Leitura de tensão vai no sentido errado; o teste com a ATX pode ter usado o mesmo Mini-Fit no lado da placa |
+| 6 | Trava de OVP por sobressinal na partida | A trava existe; carga leve aumenta o risco de sobressinal | Só a reconexão DC não deveria liberá-la; 4,95 V presentes numa partida com falha significam que a fonte não estava travada desligada naquele momento |
 
-Point 6 deserves emphasis: a reading of 4.95 V on +5 V during a failed start means the supply was running. A latched OVP would show about 0 V. So at least that one failed start was not an OVP latch. (Based on a single reported reading.)
+O ponto 6 merece destaque: uma leitura de 4,95 V no +5 V durante uma partida com falha significa que a fonte estava funcionando. Uma OVP travada mostraria cerca de 0 V. Então, pelo menos aquela partida com falha não foi uma trava de OVP. (Com base numa única leitura relatada.)
 
-## 8. Oscilloscope test plan
+## 8. Plano de teste com osciloscópio
 
-Common set-up:
+Montagem comum:
 
-- Probe only the secondary (DC) side with a grounded scope. The primary of this supply sits at rectified mains and about 380 to 400 V on the PFC bus. Row H below needs an isolated differential probe; skip it without one.
-- 10:1 probes, shortest ground lead (spring clip), 20 MHz bandwidth limit, DC coupling, peak-detect or high-resolution acquisition, longest memory depth.
-- Probe at the scanner board side of the Mini-Fit unless the row says otherwise. All grounds to the board COM pin.
-- Single-shot trigger, 10 to 20 % pre-trigger. Record at least 10 cold starts (unit off for 10 minutes or more) and save every failed one plus two good ones.
-- First capture the same channels with the ATX supply. That is the reference for ramp shape, rail order and timing that the board is known to accept.
-- Pass limits from the datasheet: 5 V 4.85 to 5.15 V; 3.3 V 3.20 to 3.40 V; 12 V about 11.76 to 12.84 V; 24 V 22.56 to 25.44 V; OVP zones 5.75 V and 3.6 V upward.
+- Meça apenas o lado secundário (DC) com um osciloscópio aterrado. O primário desta fonte fica na rede retificada e em cerca de 380 a 400 V no barramento do PFC. A linha H abaixo precisa de uma ponta diferencial isolada; pule-a se não tiver uma.
+- Pontas 10:1, fio de terra mais curto (mola), limite de banda de 20 MHz, acoplamento DC, aquisição em detecção de pico ou alta resolução, maior profundidade de memória.
+- Meça no lado da placa do scanner do Mini-Fit, salvo quando a linha disser outra coisa. Todos os terras no pino COM da placa.
+- Disparo único, 10 a 20 % de pré-disparo. Registre pelo menos 10 partidas a frio (unidade desligada por 10 minutos ou mais) e salve toda partida com falha mais duas boas.
+- Primeiro capture os mesmos canais com a fonte ATX. Essa é a referência de forma de rampa, ordem dos trilhos e temporização que a placa sabidamente aceita.
+- Limites de aprovação do datasheet: 5 V 4,85 a 5,15 V; 3,3 V 3,20 a 3,40 V; 12 V cerca de 11,76 a 12,84 V; 24 V 22,56 a 25,44 V; zonas de OVP de 5,75 V e 3,6 V para cima.
 
-Bench matrix before the scope work (separates latch from the rest):
+Matriz de bancada antes do trabalho com o osciloscópio (separa a trava do resto):
 
-| Action after a failed start | Outputs come back? | Meaning |
+| Ação após uma partida com falha | As saídas voltam? | Significado |
 |---|---|---|
-| Measure rails at the supply header, touch nothing | all about 0 V | supply is off: latch (OVP) or not starting |
-| Measure rails at the supply header, touch nothing | rails present and in band | supply runs; fault is ramp, cross regulation, contact or board reset |
-| Cycle AC only, DC connector untouched, 30 s off | starts | latch or reset-timing; not contact |
-| Re-plug DC only, AC never interrupted | starts | not an OVP latch; ramp/min-load/contact/board |
-| Leave everything alone for 1 to 2 minutes | starts by itself | retry cycling (VCC hiccup) or thermal/capacitor effect |
+| Medir os trilhos na barra de pinos da fonte, sem tocar em nada | todos em cerca de 0 V | a fonte está desligada: trava (OVP) ou não está partindo |
+| Medir os trilhos na barra de pinos da fonte, sem tocar em nada | trilhos presentes e na faixa | a fonte funciona; o defeito é rampa, regulação cruzada, contato ou reset da placa |
+| Ciclar só a CA, conector DC intocado, 30 s desligada | parte | trava ou temporização de reset; não é contato |
+| Reconectar só o DC, CA nunca interrompida | parte | não é trava de OVP; rampa/carga mínima/contato/placa |
+| Deixar tudo quieto por 1 a 2 minutos | parte sozinha | ciclagem de tentativas (hiccup de VCC) ou efeito térmico/de capacitor |
 
-Scope plan:
+Plano do osciloscópio:
 
-| Row | Mechanism tested | Channels (probe point) | Trigger | Timebase | Signature that confirms it | Signature that excludes it | Cross-check |
+| Linha | Mecanismo testado | Canais (ponto de medição) | Disparo | Base de tempo | Assinatura que confirma | Assinatura que exclui | Verificação cruzada |
 |---|---|---|---|---|---|---|---|
-| A | Baseline, all mechanisms | CH1 +5 V, CH2 +3.3 V, CH3 +12 V, CH4 +24 V (25 V on screen needs 5 V/div) | Single, CH1 rising, 1 V | 200 ms/div, then zoom to 10 ms/div | Any difference between failed and good starts, and against the ATX capture | Failed and good starts identical on all four rails: problem is not on the rails | Overlay with ATX reference |
-| B | OVP latch | CH1 +5 V, CH2 +3.3 V, CH3 +12 V; peak detect on | Single, CH1 rising 1 V; second run: CH1 rising at 5.6 V and CH2 rising at 3.55 V to catch only overshoots | 20 ms/div for the edge; 500 ms/div to see the aftermath | Peak above 5.75 V on 5 V or 3.6 V on 3.3 V, then all rails fall to 0 V together and stay there until AC is cycled | Rails remain in band on a failed start; or outputs return with DC re-plug alone | Repeat with a 2.2 Ω 25 W resistor on 5 V (about 2.3 A): overshoot should shrink |
-| C | UVLO / VCC hiccup (secondary view) | CH1 +5 V, CH2 +12 V | Auto, roll mode; or single on CH1 rising 0.5 V | 500 ms/div to 1 s/div, 10 s window | Repeating sawtooth: rails climb part-way, collapse, try again at a steady period (tenths of a second to seconds) | One clean rise and a flat line afterwards | Count attempts; warm the supply with a hair dryer (not hot) and see if cold starts improve; ESR-test output and VCC capacitors with power off and discharged |
-| D | Slow or non-monotonic ramp | CH1 +5 V, CH2 +3.3 V, CH3 board reset line or supervisor output if accessible | Single, CH1 rising 0.5 V | 10 ms/div (5 ms/div for detail) | Plateau, dip or step between 10 % and 90 %; 10 to 90 % time well above 20 ms; reset released before rails are in band; 3.3 V/5 V order different from ATX | Smooth monotonic rise on failed starts, same rail order as ATX | Measure 10 to 90 % with cursors on five good and five failed starts |
-| E | Cross-regulation / minimum load | CH1 +5 V, CH2 +12 V, CH3 +24 V, CH4 current on the 5 V wire (clamp probe) or voltage across a 10 mΩ shunt | Single, CH1 rising 1 V | 100 ms/div, 2 s window | 5 V current stays under 2 A while the board waits; 12 V or 24 V outside band or drifting in that interval; rails snap into band when current rises | 5 V current above 2 A within the rise time and all rails in band | Add preloads: 2.2 Ω 25 W on 5 V and 56 Ω 5 W on 12 V (about 0.21 A). If failures stop over 20 cold starts, this row is confirmed |
-| F | Connector contact | CH1 +5 V at supply header pin, CH2 +5 V at scanner board pin; math CH1 minus CH2. Then the same for COM (supply COM against board COM) | Normal mode, CH2 falling at 4.6 V (dropout); or math trace above 150 mV | 1 ms/div for glitches; 200 ms/div for start-up | Math trace shows steps, spikes or more than about 20 mV per ampere per contact pair; dropouts on the board side that are absent on the supply side; changes when the harness is flexed | Both sides track within a few tens of millivolts during inrush and while flexing | DC millivolt-drop method of section 5 on every pin; inspect terminals for dark fretting marks, heat discoloration, spread sockets |
-| G | Load-side reset problem | CH1 +5 V, CH2 +3.3 V (board side), CH3 reset line, CH4 a downstream regulator output or the CPU clock | Single, CH1 rising 1 V | 50 ms/div, then zoom | Rails clean, monotonic and in band, yet reset never releases, releases too early, or the downstream regulator stays off; behaviour differs from the ATX capture only in timing | Reset and downstream rails behave the same on failed and good starts | Hold the board in reset by hand (if a reset pin exists) and release 1 s after power: if it then always boots, the board needs a supervisor or power-good delay |
-| H | VCC hiccup, primary confirmation (optional, differential probe only) | CH1 FAN4803 VCC to primary ground through an isolated differential probe; CH2 +5 V | Single, CH2 rising 0.5 V, or roll mode | 200 ms/div | VCC ramps to about 12 V, sags to about 9 V, repeats; outputs follow each attempt | VCC rises once to 12 V or more and stays between about 12 V and 16 V | Replace the VCC electrolytic and repeat |
-| I | Hot-plug event itself (one capture only, to document the risk) | CH1 +5 V, CH2 +3.3 V, CH3 +12 V at the board | Single, CH1 rising 1 V | 100 µs/div to 1 ms/div | Bounce (several edges within milliseconds), ringing above the rail, rails arriving in random order | n/a | Compare edge speed with rows A and D: if only a fast edge boots the board, rows D and G are the cause |
+| A | Referência, todos os mecanismos | CH1 +5 V, CH2 +3,3 V, CH3 +12 V, CH4 +24 V (25 V na tela exige 5 V/div) | Único, CH1 subindo, 1 V | 200 ms/div, depois zoom para 10 ms/div | Qualquer diferença entre partidas com falha e boas, e em relação à captura da ATX | Partidas com falha e boas idênticas nos quatro trilhos: o problema não está nos trilhos | Sobrepor com a referência ATX |
+| B | Trava de OVP | CH1 +5 V, CH2 +3,3 V, CH3 +12 V; detecção de pico ligada | Único, CH1 subindo 1 V; segunda rodada: CH1 subindo em 5,6 V e CH2 subindo em 3,55 V, para pegar só sobressinais | 20 ms/div para a borda; 500 ms/div para ver o que vem depois | Pico acima de 5,75 V no 5 V ou 3,6 V no 3,3 V, e então todos os trilhos caem juntos a 0 V e ficam lá até a CA ser ciclada | Trilhos ficam na faixa numa partida com falha; ou as saídas voltam só com a reconexão DC | Repetir com um resistor de 2,2 Ω 25 W no 5 V (cerca de 2,3 A): o sobressinal deve diminuir |
+| C | UVLO / hiccup de VCC (visão pelo secundário) | CH1 +5 V, CH2 +12 V | Auto, modo rolagem; ou único no CH1 subindo 0,5 V | 500 ms/div a 1 s/div, janela de 10 s | Dente de serra repetitivo: trilhos sobem parte do caminho, desabam, tentam de novo num período constante (décimos de segundo a segundos) | Uma subida limpa e uma linha reta depois | Contar as tentativas; aquecer a fonte com um secador de cabelo (sem deixar quente) e ver se as partidas a frio melhoram; testar a ESR dos capacitores de saída e de VCC com a fonte desligada e descarregada |
+| D | Rampa lenta ou não monotônica | CH1 +5 V, CH2 +3,3 V, CH3 linha de reset da placa ou saída do supervisor, se acessível | Único, CH1 subindo 0,5 V | 10 ms/div (5 ms/div para detalhe) | Patamar, queda ou degrau entre 10 % e 90 %; tempo de 10 a 90 % bem acima de 20 ms; reset liberado antes de os trilhos estarem na faixa; ordem de 3,3 V/5 V diferente da ATX | Subida suave e monotônica nas partidas com falha, mesma ordem de trilhos da ATX | Medir 10 a 90 % com cursores em cinco partidas boas e cinco com falha |
+| E | Regulação cruzada / carga mínima | CH1 +5 V, CH2 +12 V, CH3 +24 V, CH4 corrente no fio de 5 V (ponta de alicate) ou tensão sobre um shunt de 10 mΩ | Único, CH1 subindo 1 V | 100 ms/div, janela de 2 s | Corrente de 5 V fica abaixo de 2 A enquanto a placa espera; 12 V ou 24 V fora da faixa ou derivando nesse intervalo; trilhos entram na faixa de repente quando a corrente sobe | Corrente de 5 V acima de 2 A dentro do tempo de subida e todos os trilhos na faixa | Acrescentar pré-cargas: 2,2 Ω 25 W no 5 V e 56 Ω 5 W no 12 V (cerca de 0,21 A). Se as falhas pararem em 20 partidas a frio, esta linha está confirmada |
+| F | Contato do conector | CH1 +5 V no pino da barra da fonte, CH2 +5 V no pino da placa do scanner; função matemática CH1 menos CH2. Depois o mesmo para COM (COM da fonte contra COM da placa) | Modo normal, CH2 descendo em 4,6 V (queda); ou traço matemático acima de 150 mV | 1 ms/div para falhas rápidas; 200 ms/div para a partida | O traço matemático mostra degraus, picos ou mais de cerca de 20 mV por ampère por par de contatos; quedas no lado da placa que não aparecem no lado da fonte; mudanças quando se mexe no chicote | Os dois lados acompanham com diferença de poucas dezenas de milivolts durante o inrush e ao mexer | Método de queda DC em milivolts da seção 5 em todos os pinos; inspecionar os terminais em busca de marcas escuras de fretting, descoloração por calor, soquetes abertos |
+| G | Problema de reset no lado da carga | CH1 +5 V, CH2 +3,3 V (lado da placa), CH3 linha de reset, CH4 saída de um regulador a jusante ou o clock da CPU | Único, CH1 subindo 1 V | 50 ms/div, depois zoom | Trilhos limpos, monotônicos e na faixa, e mesmo assim o reset nunca é liberado, é liberado cedo demais, ou o regulador a jusante fica desligado; o comportamento difere da captura da ATX só na temporização | Reset e trilhos a jusante se comportam igual nas partidas com falha e boas | Segurar a placa em reset à mão (se houver um pino de reset) e liberar 1 s depois da alimentação: se aí ela sempre inicializar, a placa precisa de um supervisor ou de um atraso de power-good |
+| H | Hiccup de VCC, confirmação no primário (opcional, só com ponta diferencial) | CH1 VCC do FAN4803 contra o terra do primário por uma ponta diferencial isolada; CH2 +5 V | Único, CH2 subindo 0,5 V, ou modo rolagem | 200 ms/div | VCC sobe até cerca de 12 V, cai até cerca de 9 V, repete; as saídas acompanham cada tentativa | VCC sobe uma vez a 12 V ou mais e fica entre cerca de 12 V e 16 V | Trocar o eletrolítico de VCC e repetir |
+| I | O próprio evento de reconexão a quente (uma captura só, para documentar o risco) | CH1 +5 V, CH2 +3,3 V, CH3 +12 V na placa | Único, CH1 subindo 1 V | 100 µs/div a 1 ms/div | Repique (várias bordas em milissegundos), oscilação acima do trilho, trilhos chegando em ordem aleatória | n/a | Comparar a velocidade da borda com as linhas A e D: se só uma borda rápida faz a placa inicializar, as linhas D e G são a causa |
 
-Decision order after the captures (INFERENCE):
+Ordem de decisão depois das capturas (DEDUÇÃO):
 
-1. Rails at 0 V after a failure and overshoot seen in row B: OVP latch. Remedy direction: preload on 5 V, check trim-pot settings, check output capacitors.
-2. Sawtooth in row C: controller supply or output capacitors. Remedy direction: replace electrolytics (VCC first).
-3. Row E confirmed: permanent preload resistors or a supply without minimum load.
-4. Row F confirmed: new terminals and housing, correct pin count per rail, no more live re-plugging.
-5. Rows D or G confirmed with clean supply behaviour: add a reset supervisor or a delayed enable on the board, or use a supply with a defined ramp and power-good.
+1. Trilhos em 0 V depois de uma falha e sobressinal visto na linha B: trava de OVP. Direção do remédio: pré-carga no 5 V, verificar o ajuste dos trimpots, verificar os capacitores de saída.
+2. Dente de serra na linha C: alimentação do controlador ou capacitores de saída. Direção do remédio: trocar os eletrolíticos (VCC primeiro).
+3. Linha E confirmada: resistores de pré-carga permanentes ou uma fonte sem carga mínima.
+4. Linha F confirmada: terminais e carcaça novos, número correto de pinos por trilho, nada mais de reconexão com a fonte ligada.
+5. Linhas D ou G confirmadas com comportamento limpo da fonte: acrescentar um supervisor de reset ou um enable atrasado na placa, ou usar uma fonte com rampa definida e power-good.
 
-## Appendix: searches run (22)
+## Apêndice: buscas feitas (22)
 
-Mean Well minimum load FAQ; PPQ-100 datasheet; PPQ-1003D datasheet; multi-output flyback cross regulation and leakage inductance; Mean Well capacitive/motor load start-up; FAN4803 datasheet; Molex Mini-Fit Jr product specification; TDK-Lambda minimum load and cross regulation; non-monotonic ramp and power-on reset; electrolytic ageing and start-up failure; constant-power loads and foldback; fretting corrosion of tin contacts; hot-plug overshoot; OVP latch and start-up overshoot; Power Integrations multi-output preload; forward converter coupled inductor cross regulation; VCC bootstrap capacitor hiccup; electrolytic end-of-life and cold ESR; ATX PWR_OK and rise time; Molex/AMP tin guidelines; Mean Well OVP "re-power on"; start-up overshoot at light load.
+FAQ de carga mínima da Mean Well; datasheet da PPQ-100; datasheet da PPQ-1003D; regulação cruzada e indutância de dispersão em flyback de várias saídas; partida com carga capacitiva/motor na Mean Well; datasheet do FAN4803; especificação de produto Molex Mini-Fit Jr; carga mínima e regulação cruzada na TDK-Lambda; rampa não monotônica e power-on reset; envelhecimento de eletrolíticos e falha de partida; cargas de potência constante e foldback; corrosão por fretting de contatos de estanho; sobressinal na reconexão a quente; trava de OVP e sobressinal na partida; pré-carga em várias saídas da Power Integrations; regulação cruzada com indutor acoplado em conversor forward; hiccup do capacitor de bootstrap de VCC; fim de vida de eletrolíticos e ESR a frio; PWR_OK e tempo de subida na ATX; diretrizes de estanho Molex/AMP; OVP da Mean Well "re-power on"; sobressinal na partida com carga leve.
 
-Sources searched for but not opened or not found: a primary source for discontinuous-mode output rise in multi-output forward converters; a Mean Well document describing how the PPQ-1003 OVP latch is built; the TDK-Lambda blog copy of the minimum-load article (identical text read elsewhere).
+Fontes procuradas mas não abertas ou não encontradas: uma fonte primária para a subida da saída em modo descontínuo em conversores forward de várias saídas; um documento da Mean Well descrevendo como a trava de OVP da PPQ-1003 é construída; a cópia no blog da TDK-Lambda do artigo sobre carga mínima (texto idêntico lido em outro lugar).

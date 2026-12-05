@@ -1,7 +1,9 @@
-# 06 — Isolated feedback loop (optocoupler + TL431-type reference): ageing, diagnosis, correct replacement
+# 06 — Malha de realimentação isolada (optoacoplador + referência tipo TL431): envelhecimento, diagnóstico, troca correta
 
-Scope: Mean Well PPQ-1003D (3.3 V / 5 V regulated, 12 V / 24 V auxiliary, FAN4803CP-2), intermittent start.
-Research date: 2026-12-05. About 30 web searches; every source listed below was fetched and read unless marked otherwise.
+English version: [06-optocoupler-tl431-feedback.en.md](06-optocoupler-tl431-feedback.en.md)
+
+Escopo: Mean Well PPQ-1003D (3,3 V / 5 V regulados, 12 V / 24 V auxiliares, FAN4803CP-2), partida intermitente.
+Data da pesquisa: 2026-12-05. Cerca de 30 buscas na web; todas as fontes listadas abaixo foram baixadas e lidas, salvo indicação em contrário.
 
 ## Resumo (pt-BR)
 
@@ -13,251 +15,251 @@ Research date: 2026-12-05. About 30 web searches; every source listed below was 
 6. Bancada, passo a passo: (a) fonte desligada e capacitores descarregados; (b) teste de diodo no LED do opto (um sentido conduz, o outro não); (c) opto fora da placa: 5 V + ~750 Ω no LED (≈5 mA), 5 V no coletor com resistor de 100 Ω em série, medir IC e calcular CTR = IC/IF, comparar com a faixa da letra; (d) referência fora da placa: catodo ligado ao pino REF, 1 kΩ até 12 V, deve marcar ≈2,5 V (TL431) ou ≈1,24 V (TLV431, usar 5 V); (e) fonte montada, com carga mínima nas saídas de 3,3 V e 5 V, osciloscópio em 3,3 V e 5 V na partida (disparo único) para ver sobressinal; (f) degrau de carga e contagem das oscilações: nenhuma ou uma é bom, três ou mais indica margem de fase baixa.
 7. SVR1/SVR2: as saídas de 3,3 V e 5 V vêm do mesmo transformador e, muito provavelmente, de uma malha com realimentação ponderada; ajustar uma mexe na outra e aproxima as duas dos limites de sobretensão. Ajuste pouco, com carga, medindo as duas.
 
-## Legend
+## Legenda
 
-- **VERIFIED** — read on the fetched page/document.
-- **REPORTED** — anecdote (forum, blog comment); read on the fetched page, but the underlying fact is one person's account.
-- **UNVERIFIED** — not confirmed by a fetched source.
-- **INFERENCE** — my own reasoning from verified facts; not stated by a source.
+- **VERIFICADO** — lido na página/documento baixado.
+- **RELATO** — caso isolado (fórum, comentário de blog); lido na página baixada, mas o fato em si é o relato de uma pessoa.
+- **NÃO VERIFICADO** — não confirmado por uma fonte baixada.
+- **DEDUÇÃO** — raciocínio meu a partir de fatos verificados; nenhuma fonte afirma isso.
 
 ---
 
-## 1. What the PPQ-1003D documents say (context for everything below)
+## 1. O que os documentos da PPQ-1003D dizem (contexto para tudo o que vem abaixo)
 
-| Item | Value | Status | Source |
+| Item | Valor | Status | Fonte |
 |---|---|---|---|
-| Outputs | 3.3 V/10 A, 5 V/10 A, 12 V/2 A, 24 V/0.3 A | VERIFIED | Mean Well PPQ-1003 spec, https://media.onlinecomponents.com/productfiles/mf-mw/581ppq-1003-spec.pdf |
-| Adjust range | about 3.14–3.63 V and 4.75–5.5 V; block diagram shows "+3.3V ADJ" and "+5V ADJ" | VERIFIED (column alignment in the PDF text was ambiguous) | same |
-| OVP | CH1 3.6–4.3 V, CH2 5.75–6.75 V; shuts the output down, needs re-power to recover | VERIFIED | same |
-| Overload | 105–135 % rated power, constant-current limiting, auto recovery | VERIFIED | same |
-| Which trimmer is SVR1 and which is SVR2 | not stated in the text I could read | UNVERIFIED | same |
-| Minimum load per channel | not found in the text I could read | UNVERIFIED | same |
+| Saídas | 3,3 V/10 A, 5 V/10 A, 12 V/2 A, 24 V/0,3 A | VERIFICADO | Especificação Mean Well PPQ-1003, https://media.onlinecomponents.com/productfiles/mf-mw/581ppq-1003-spec.pdf |
+| Faixa de ajuste | cerca de 3,14–3,63 V e 4,75–5,5 V; o diagrama de blocos mostra "+3.3V ADJ" e "+5V ADJ" | VERIFICADO (o alinhamento das colunas no texto do PDF era ambíguo) | mesma |
+| OVP | CH1 3,6–4,3 V, CH2 5,75–6,75 V; desliga a saída, precisa religar a alimentação para voltar | VERIFICADO | mesma |
+| Sobrecarga | 105–135 % da potência nominal, limitação por corrente constante, recuperação automática | VERIFICADO | mesma |
+| Qual trimpot é SVR1 e qual é SVR2 | não consta no texto que consegui ler | NÃO VERIFICADO | mesma |
+| Carga mínima por canal | não encontrada no texto que consegui ler | NÃO VERIFICADO | mesma |
 
-FAN4803 feedback path (Fairchild FAN4803 datasheet, https://www.mouser.co.uk/ds/2/308/FAN4803-1122286.pdf), all VERIFIED:
+Caminho de realimentação do FAN4803 (datasheet Fairchild FAN4803, https://www.mouser.co.uk/ds/2/308/FAN4803-1122286.pdf), tudo VERIFICADO:
 
-- Pin 5 (VDC) is the PWM voltage feedback input and is normally tied to the optocoupler collector. Inside, it goes to the 5 V reference through 26 kΩ and to ground through 40 kΩ.
-- The PWM is peak-current-mode: the ILIMIT ramp, offset by 1.2 V, is compared with the opto feedback voltage. DC ILIMIT threshold is 1.5 V typical.
-- The -2 version runs the PFC at 67 kHz and the PWM at 134 kHz.
-- VCC UVLO: turn-on 12 V typical, turn-off 9.1 V. VCC OVP (which doubles as PFC OVP) is 16.3 V typical.
-- The datasheet does not say what the chip does when PWM feedback is lost.
+- O pino 5 (VDC) é a entrada de realimentação de tensão do PWM e normalmente vai ligado ao coletor do optoacoplador. Internamente, ele vai à referência de 5 V por 26 kΩ e ao terra por 40 kΩ.
+- O PWM é de modo corrente de pico: a rampa de ILIMIT, deslocada de 1,2 V, é comparada com a tensão de realimentação do opto. O limiar CC de ILIMIT é 1,5 V típico.
+- A versão -2 roda o PFC a 67 kHz e o PWM a 134 kHz.
+- UVLO de VCC: liga em 12 V típico, desliga em 9,1 V. A OVP de VCC (que também serve de OVP do PFC) é 16,3 V típico.
+- O datasheet não diz o que o chip faz quando a realimentação do PWM se perde.
 
-INFERENCE: since the opto transistor pulls VDC down to reduce duty, an opto that cannot sink enough current leaves VDC high and the outputs rise until the secondary OVP latches. A VCC electrolytic that is tired can also stop the chip from crossing the 12 V turn-on threshold cleanly; that produces intermittent start with no feedback fault at all.
+DEDUÇÃO: como o transistor do opto puxa VDC para baixo para reduzir o ciclo de trabalho, um opto que não consegue drenar corrente suficiente deixa VDC alto, e as saídas sobem até a OVP do secundário travar. Um eletrolítico de VCC cansado também pode impedir que o chip cruze de forma limpa o limiar de 12 V para ligar; isso produz partida intermitente sem nenhuma falha na realimentação.
 
 ---
 
-## 2. Optocoupler ageing: what the manufacturers measured
+## 2. Envelhecimento do optoacoplador: o que os fabricantes mediram
 
-| Claim | Status | Source |
+| Afirmação | Status | Fonte |
 |---|---|---|
-| Thermal and electrical stress on the LED junction lowers light output over time, and CTR follows. | VERIFIED | Broadcom white paper AV02-3401EN, "Calculate Reliable LED Lifetime Performance in Optocouplers", https://docs.broadcom.com/doc/AV02-3401EN |
-| HTOL at 125 °C and 20 mA continuous; worked example shows CTR at 99.2 % after 1,000 h. Black model with 0.43 eV activation energy and N = 2; 20 mA/125 °C stress versus 5 mA/60 °C field use gives an acceleration factor near 184.7, so 1,000 stress hours map to roughly 21 years. | VERIFIED | same |
-| Typical-operation projection: under 10 % CTR loss after 30 field years (Broadcom's own LED types). | VERIFIED | same |
-| Three levers for longer LED life: lower forward current, lower duty cycle, lower ambient temperature. | VERIFIED | same |
-| Stress test of 1000 h at 110 °C and 30 mA; with EA = 0.7 eV and N = 2, field use at 5 mA / 80 °C / 100 % duty gives an acceleration factor of 218, about 25 years. Average CTR degradation over that span is at most 5 %; lower 2σ bound stays at or above 87 % of initial. | VERIFIED | Würth Elektronik ANO006, "Lifetime of Optocouplers", https://www.we-online.com/components/media/o303314v410%20ANO006b%20EN.pdf |
-| Degradation is attributed to the LED; the phototransistor contributes little. Degradation falls with lower temperature and lower LED current (current term squared). | VERIFIED | same |
-| Design guidance: allow about 20 % extra CTR reduction for ageing over ten years (factor 0.8), plus a tolerance factor of about 0.75 and the temperature factor from the normalized curves. | VERIFIED | Vishay Application Note 45, "How to Use Optocoupler Normalized Curves", https://www.vishay.com/docs/83706/applicationnote45.pdf |
-| Worked example in a switching design assumes CTR falls to 50 % after about 88,000 h (44,000 h at 50 % working ratio); temperature factor 0.75 at 70 °C; degradation grows with IF, so keep IF low. | VERIFIED | Toshiba application note, "Basic Characteristics and Application Circuit Design of Transistor Output Photocouplers", https://toshiba.semicon-storage.com/info/docget.jsp?did=13438 |
-| No fixed failure threshold: lifetime is the time until CTR has dropped by whatever the circuit can tolerate; IF and ambient temperature are the main drivers. | VERIFIED | Renesas R08AN0015EJ0100, "Lifetime of Optocoupler/Photocoupler", https://renesas.com/en/document/apn/lifetime-optocouplerphotocoupler |
-| The input LED side is the lifetime-critical side; lifetime depends on IF, long-term temperature and LED degradation. | VERIFIED | Vishay "Optocouplers FAQs", https://www.vishay.com/docs/84360/optocouplersfaqs.pdf |
-| In a feedback loop at low LED current and moderate ambient, LED degradation is treated as negligible. | VERIFIED | E. Falco (Würth), "Effect of Optocoupler Parameter Variations on the Control Loop of a Power Supply", https://eepower.com/technical-articles/effect-of-optocoupler-parameter-variations-on-the-control-loop-of-a-power-supply/ |
+| Estresse térmico e elétrico na junção do LED reduz a emissão de luz com o tempo, e o CTR acompanha. | VERIFICADO | White paper Broadcom AV02-3401EN, "Calculate Reliable LED Lifetime Performance in Optocouplers", https://docs.broadcom.com/doc/AV02-3401EN |
+| HTOL a 125 °C e 20 mA contínuos; o exemplo resolvido mostra CTR em 99,2 % após 1.000 h. Modelo de Black com energia de ativação de 0,43 eV e N = 2; estresse a 20 mA/125 °C contra uso em campo a 5 mA/60 °C dá fator de aceleração perto de 184,7, então 1.000 horas de estresse correspondem a cerca de 21 anos. | VERIFICADO | mesma |
+| Projeção em operação típica: menos de 10 % de perda de CTR após 30 anos em campo (tipos de LED da própria Broadcom). | VERIFICADO | mesma |
+| Três alavancas para vida mais longa do LED: corrente direta menor, ciclo de trabalho menor, temperatura ambiente menor. | VERIFICADO | mesma |
+| Teste de estresse de 1000 h a 110 °C e 30 mA; com EA = 0,7 eV e N = 2, uso em campo a 5 mA / 80 °C / 100 % de ciclo dá fator de aceleração de 218, cerca de 25 anos. A degradação média de CTR nesse período é no máximo 5 %; o limite inferior de 2σ fica em 87 % do inicial ou acima. | VERIFICADO | Würth Elektronik ANO006, "Lifetime of Optocouplers", https://www.we-online.com/components/media/o303314v410%20ANO006b%20EN.pdf |
+| A degradação é atribuída ao LED; o fototransistor contribui pouco. A degradação cai com temperatura menor e corrente de LED menor (termo de corrente ao quadrado). | VERIFICADO | mesma |
+| Orientação de projeto: reservar cerca de 20 % de redução extra de CTR para envelhecimento em dez anos (fator 0,8), mais um fator de tolerância de cerca de 0,75 e o fator de temperatura das curvas normalizadas. | VERIFICADO | Vishay Application Note 45, "How to Use Optocoupler Normalized Curves", https://www.vishay.com/docs/83706/applicationnote45.pdf |
+| Exemplo resolvido num projeto chaveado supõe que o CTR cai a 50 % após cerca de 88.000 h (44.000 h com 50 % de tempo em operação); fator de temperatura 0,75 a 70 °C; a degradação cresce com IF, então mantenha IF baixo. | VERIFICADO | Nota de aplicação Toshiba, "Basic Characteristics and Application Circuit Design of Transistor Output Photocouplers", https://toshiba.semicon-storage.com/info/docget.jsp?did=13438 |
+| Não há limiar fixo de falha: a vida útil é o tempo até o CTR cair o quanto o circuito tolera; IF e temperatura ambiente são os fatores principais. | VERIFICADO | Renesas R08AN0015EJ0100, "Lifetime of Optocoupler/Photocoupler", https://renesas.com/en/document/apn/lifetime-optocouplerphotocoupler |
+| O lado do LED de entrada é o lado crítico para a vida útil; a vida depende de IF, da temperatura de longo prazo e da degradação do LED. | VERIFICADO | Vishay "Optocouplers FAQs", https://www.vishay.com/docs/84360/optocouplersfaqs.pdf |
+| Numa malha de realimentação com corrente de LED baixa e ambiente moderado, a degradação do LED é tratada como desprezível. | VERIFICADO | E. Falco (Würth), "Effect of Optocoupler Parameter Variations on the Control Loop of a Power Supply", https://eepower.com/technical-articles/effect-of-optocoupler-parameter-variations-on-the-control-loop-of-a-power-supply/ |
 
-Reading for this repair (INFERENCE): a feedback opto in an off-line supply runs at a few mA or less. On the manufacturers' data, twenty years at that current costs somewhere between a few percent and 20 % of CTR, unless the part sits in a hot spot. None of the sources above documents a 2005-era PC817-class part specifically; older or lower-grade LEDs may be worse, but I found no measured data for that (UNVERIFIED).
-
----
-
-## 3. How much CTR loss a loop tolerates
-
-Two separate limits exist.
-
-**3a. Static limit (can the loop still regulate at all?)**
-
-- Brian King (TI), "Make sure your optocoupler is properly biased", https://ti.com/lit/pdf/SSZTCW5 — VERIFIED: the feedback network must be able to drive the controller's feedback pin over its full range with worst-case tolerances. His example takes the minimum CTR of an "A"-grade 817 (80 %), applies about 0.7 for 85 °C, and gets 56 %. If the opto is current-starved, the output keeps climbing until enough LED current flows, which shows up as output over-voltage and is more likely when hot.
-- onsemi seminar "The TL431 in the Control of Switching Power Supplies" (TND381, https://onsemi.com/pub/Collateral/TND381-D.PDF; same slides as "FB2 - The TL431 in Switching Power Supplies", https://dtsheet.com/doc/1621842/fb2---the-tl431-in-switching-power-supplies) — VERIFIED: the LED series resistor has an upper limit set by output voltage, LED drop, the TL431's 2.5 V minimum cathode voltage, the pull-up and the minimum CTR. Example: 5 V output, CTRmin 0.3, 20 kΩ pull-up gives RLED,max ≤ 857 Ω.
-
-INFERENCE: static regulation survives a CTR drop as long as CTR × (maximum LED current the TL431 can pull through the series resistor) still exceeds the collector current needed to pull the controller pin to its minimum-duty level. Designs done with worst-case numbers (minimum of the rank × temperature × ageing) therefore carry a margin of roughly a factor of two against the nominal part. The actual margin in the PPQ-1003D is unknown without its schematic (UNVERIFIED).
-
-**3b. Dynamic limit (loop gain and stability)**
-
-- TND381 — VERIFIED: mid-band gain is CTR × Rpullup / RLED, so CTR moves the gain and the crossover frequency directly. Target about 60° of phase margin and never less than 45°.
-- C. Basso, "Dealing with Low-Current Optocouplers", Electronic Design 2009, https://www.electronicdesign.com/markets/article/21191374/dealing-with-low-current-optocouplers — VERIFIED: a CTR fall from 120 % to 30 % is 12 dB and moves crossover down by four (1 kHz to 250 Hz in his example). CTR itself falls at low LED current: 60–120 % at a few mA becomes under 30 % at 300 µA.
-- Falco (eepower article above) — VERIFIED: minimum and maximum bin samples moved crossover between about 1.1 kHz and 2.2 kHz around a 2 kHz target, and phase margin stayed between 68° and 79°. Higher CTR also goes with higher output capacitance, so the opto pole moves down (24.4 kHz for the low sample, 12.5 kHz for the high sample).
-
-Reading (INFERENCE): a lower CTR makes the loop slower and usually more damped, with larger start-up overshoot and worse transient droop. A higher CTR makes it faster and eats phase margin. So ageing by itself rarely causes oscillation; a wrong replacement rank can.
+Leitura para este reparo (DEDUÇÃO): um opto de realimentação numa fonte off-line trabalha com poucos mA ou menos. Pelos dados dos fabricantes, vinte anos nessa corrente custam entre alguns por cento e 20 % do CTR, a menos que a peça fique num ponto quente. Nenhuma das fontes acima documenta especificamente uma peça da classe PC817 da época de 2005; LEDs mais antigos ou de qualidade inferior podem ser piores, mas não encontrei dados medidos sobre isso (NÃO VERIFICADO).
 
 ---
 
-## 4. Symptoms: degraded opto versus failed electrolytics
+## 3. Quanta perda de CTR uma malha tolera
 
-| Symptom | Feedback opto / reference | Electrolytics | Source and status |
+Existem dois limites separados.
+
+**3a. Limite estático (a malha ainda consegue regular?)**
+
+- Brian King (TI), "Make sure your optocoupler is properly biased", https://ti.com/lit/pdf/SSZTCW5 — VERIFICADO: a rede de realimentação precisa conseguir excursionar o pino de realimentação do controlador por toda a faixa, com tolerâncias de pior caso. O exemplo dele pega o CTR mínimo de um 817 de grau "A" (80 %), aplica cerca de 0,7 para 85 °C e chega a 56 %. Se o opto não tiver corrente suficiente, a saída continua subindo até passar corrente de LED suficiente, o que aparece como sobretensão na saída e é mais provável a quente.
+- Seminário onsemi "The TL431 in the Control of Switching Power Supplies" (TND381, https://onsemi.com/pub/Collateral/TND381-D.PDF; mesmos slides de "FB2 - The TL431 in Switching Power Supplies", https://dtsheet.com/doc/1621842/fb2---the-tl431-in-switching-power-supplies) — VERIFICADO: o resistor em série com o LED tem um limite superior definido pela tensão de saída, pela queda no LED, pela tensão mínima de catodo de 2,5 V do TL431, pelo pull-up e pelo CTR mínimo. Exemplo: saída de 5 V, CTRmin 0,3, pull-up de 20 kΩ dá RLED,max ≤ 857 Ω.
+
+DEDUÇÃO: a regulação estática sobrevive a uma queda de CTR enquanto CTR × (corrente máxima de LED que o TL431 consegue puxar pelo resistor em série) ainda superar a corrente de coletor necessária para puxar o pino do controlador até o nível de ciclo mínimo. Projetos feitos com números de pior caso (mínimo da faixa × temperatura × envelhecimento) carregam, portanto, uma margem de cerca de duas vezes em relação à peça nominal. A margem real na PPQ-1003D é desconhecida sem o esquema dela (NÃO VERIFICADO).
+
+**3b. Limite dinâmico (ganho da malha e estabilidade)**
+
+- TND381 — VERIFICADO: o ganho na banda média é CTR × Rpullup / RLED, então o CTR muda diretamente o ganho e a frequência de cruzamento. Alvo de cerca de 60° de margem de fase e nunca menos de 45°.
+- C. Basso, "Dealing with Low-Current Optocouplers", Electronic Design 2009, https://www.electronicdesign.com/markets/article/21191374/dealing-with-low-current-optocouplers — VERIFICADO: uma queda de CTR de 120 % para 30 % equivale a 12 dB e divide a frequência de cruzamento por quatro (de 1 kHz para 250 Hz no exemplo dele). O próprio CTR cai com corrente de LED baixa: 60–120 % com alguns mA vira menos de 30 % com 300 µA.
+- Falco (artigo da eepower acima) — VERIFICADO: amostras do mínimo e do máximo da faixa moveram o cruzamento entre cerca de 1,1 kHz e 2,2 kHz em torno de um alvo de 2 kHz, e a margem de fase ficou entre 68° e 79°. CTR mais alto também vem com capacitância de saída maior, então o polo do opto desce (24,4 kHz na amostra baixa, 12,5 kHz na amostra alta).
+
+Leitura (DEDUÇÃO): um CTR menor deixa a malha mais lenta e geralmente mais amortecida, com sobressinal maior na partida e queda transitória pior. Um CTR maior a deixa mais rápida e consome margem de fase. Portanto, o envelhecimento por si só raramente causa oscilação; uma peça de reposição com faixa errada pode causar.
+
+---
+
+## 4. Sintomas: opto degradado contra eletrolíticos com defeito
+
+| Sintoma | Opto / referência da realimentação | Eletrolíticos | Fonte e status |
 |---|---|---|---|
-| Output too high, trimmer has little or no effect | Weak opto can let the output go high; check the opto and nearby parts | — | VERIFIED, S. Goldwasser, "Notes on the Troubleshooting and Repair of Small Switchmode Power Supplies", https://repairfaq.org/sam/smpsfaq.htm |
-| Runaway / OVP trip | Open opto LED side can cause runaway; removing the TL431 leaves no regulation | Slew-rate-limiting (soft-start) capacitors feeding the regulator can cause start-up overshoot or over-voltage trips; substitution is the only reliable test | VERIFIED, same |
-| No start | Shorted opto can prevent start; shorted TL431 turns the supply off or gives greatly reduced output | Bad controller Vcc capacitor: short burst of output, then nothing; supply slow to come alive | VERIFIED, same |
-| Cycling / hiccup | Over-voltage trip on an underloaded supply can cycle with nothing faulty | Start-up electrolytic open or changed value | VERIFIED, same |
-| Mains-frequency ripple, poor regulation | — | Dried main filter capacitors | VERIFIED, same |
-| Start-up shutdown or latch during load transients | CTR above 200 % can trigger the controller's shutdown latch (TOPSwitch-specific) | Soft-start capacitor of 4.7–47 µF across the shunt reference limits turn-on overshoot | VERIFIED, Power Integrations AN-14, "TOPSwitch Tips, Techniques, and Troubleshooting Guide", https://www.thierry-lequeu.fr/data/TOPSWITCH/AN14.pdf |
-| Oscillation, low gain/phase margin | Uncontrolled CTR; AN-14 recommends 50–200 % graded parts | — | VERIFIED, same |
-| Temperature-dependent or random shutdown, ticking | Listed as signs of intermittent degradation; part can pass a diode test and still lack output current | — | VERIFIED as stated on page, but the page is an unsigned general article: https://macmyths.com/optocoupler-failure-possible-effects-symptoms-and-safe-testing/ |
+| Saída alta demais, trimpot com pouco ou nenhum efeito | Opto fraco pode deixar a saída subir; verifique o opto e as peças próximas | — | VERIFICADO, S. Goldwasser, "Notes on the Troubleshooting and Repair of Small Switchmode Power Supplies", https://repairfaq.org/sam/smpsfaq.htm |
+| Disparada / disparo da OVP | LED do opto aberto pode causar disparada; retirar o TL431 deixa sem regulação | Capacitores de limitação de taxa de subida (soft-start) que alimentam o regulador podem causar sobressinal na partida ou disparo por sobretensão; substituir é o único teste confiável | VERIFICADO, mesma |
+| Não parte | Opto em curto pode impedir a partida; TL431 em curto desliga a fonte ou dá saída muito reduzida | Capacitor de Vcc do controlador ruim: um pulso curto de saída e depois nada; fonte demora a ligar | VERIFICADO, mesma |
+| Ciclagem / hiccup | Disparo por sobretensão numa fonte com pouca carga pode ciclar sem nada com defeito | Eletrolítico de partida aberto ou com valor alterado | VERIFICADO, mesma |
+| Ripple na frequência da rede, regulação ruim | — | Capacitores de filtro principal secos | VERIFICADO, mesma |
+| Desligamento na partida ou trava durante transientes de carga | CTR acima de 200 % pode acionar a trava de desligamento do controlador (específico do TOPSwitch) | Capacitor de soft-start de 4,7–47 µF sobre a referência shunt limita o sobressinal ao ligar | VERIFICADO, Power Integrations AN-14, "TOPSwitch Tips, Techniques, and Troubleshooting Guide", https://www.thierry-lequeu.fr/data/TOPSWITCH/AN14.pdf |
+| Oscilação, margem de ganho/fase baixa | CTR não controlado; a AN-14 recomenda peças classificadas em 50–200 % | — | VERIFICADO, mesma |
+| Desligamento dependente da temperatura ou aleatório, tique-taque | Listados como sinais de degradação intermitente; a peça pode passar no teste de diodo e mesmo assim não ter corrente de saída | — | VERIFICADO conforme escrito na página, mas a página é um artigo genérico sem autoria: https://macmyths.com/optocoupler-failure-possible-effects-symptoms-and-safe-testing/ |
 
-Minimum load: many supplies need roughly 5–20 % load on the main output or they regulate poorly or over-voltage (VERIFIED, repairfaq). Test the PPQ with loads on both 3.3 V and 5 V.
+Carga mínima: muitas fontes precisam de cerca de 5–20 % de carga na saída principal, senão regulam mal ou entram em sobretensão (VERIFICADO, repairfaq). Teste a PPQ com carga tanto em 3,3 V quanto em 5 V.
 
-Reading for an intermittent start with latching OVP (INFERENCE), in order of likelihood based on the sources above: (1) electrolytics — controller Vcc capacitor, any soft-start capacitor at the reference, output capacitors; (2) solder joints around the opto and reference; (3) a weak opto; (4) the reference. The owner's plan to replace opto and reference is cheap and reasonable, but it should not be the only action.
+Leitura para uma partida intermitente com OVP de trava (DEDUÇÃO), em ordem de probabilidade, com base nas fontes acima: (1) eletrolíticos — capacitor de Vcc do controlador, qualquer capacitor de soft-start na referência, capacitores de saída; (2) soldas em volta do opto e da referência; (3) um opto fraco; (4) a referência. O plano do dono de trocar opto e referência é barato e razoável, mas não deve ser a única ação.
 
 ---
 
-## 5. CTR ranks, and why the replacement must match
+## 5. Faixas de CTR, e por que a reposição precisa ser igual
 
-| Part | Rank and CTR | Test condition | Status / source |
+| Peça | Faixa e CTR | Condição de teste | Status / fonte |
 |---|---|---|---|
-| Sharp PC817X | A 80–160 %, B 130–260 %, C 200–400 %, D 300–600 %, unranked 50–600 % (ranges derived from IC limits of 4–8, 6.5–13, 10–20, 15–30 mA) | IF 5 mA, VCE 5 V, 25 °C | VERIFIED, Sharp PC817X datasheet, https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8886/PC817X.pdf |
-| Everlight EL817 | L 50–100, A 80–160, B 130–260, C 200–400, D 300–600, none 50–600 | IF 5 mA, VCE 5 V | VERIFIED, Everlight EL817 datasheet, https://www.mouser.com/datasheet/2/143/EL817M_EL817S-1165962.pdf |
-| Lite-On LTV-817 | L 50–100, A 80–160, B 130–260, C 200–400, D 300–600, no bin 50–600 | IF 5 mA, VCE 5 V | VERIFIED, Lite-On LTV-8x7 datasheet Rev. U, https://www.tme.eu/Document/e5b4af2b19ab34bc5c7ad5f0378d6a5b/LTV-8X7%20series%20Rev.U.pdf |
-| Toshiba (transistor-output TLP family) | Free 50–600, GB 100–600, GR 100–300, BL 200–600 | IF 5 mA, VCE 5 V | VERIFIED, Toshiba application note (section 2) |
-| Vishay SFH615A | -1 40–80, -2 63–125, -3 100–200, -4 160–320 | IF 10 mA, VCE 5 V | VERIFIED, Vishay SFH615A datasheet, https://www.mouser.com/datasheet/2/427/sfh615a-1767026.pdf |
-| Vishay CNY17F | -1 40–80, -2 63–125, -3 100–200, -4 160–320 | IF 10 mA, VCE 5 V | VERIFIED, Vishay CNY17F datasheet, https://www.mouser.com/datasheet/2/427/cny17f-107298.pdf |
-| Vishay 4N35/36/37 | 100 % (single value, most likely the minimum); no rank system; has a base pin | IF 10 mA, VCE 10 V | VERIFIED (min/typ column unclear), Vishay 4N35 datasheet, https://www.vishay.com/docs/83717/4n35x.pdf |
+| Sharp PC817X | A 80–160 %, B 130–260 %, C 200–400 %, D 300–600 %, sem faixa 50–600 % (faixas derivadas dos limites de IC de 4–8, 6,5–13, 10–20, 15–30 mA) | IF 5 mA, VCE 5 V, 25 °C | VERIFICADO, datasheet Sharp PC817X, https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8886/PC817X.pdf |
+| Everlight EL817 | L 50–100, A 80–160, B 130–260, C 200–400, D 300–600, nenhuma 50–600 | IF 5 mA, VCE 5 V | VERIFICADO, datasheet Everlight EL817, https://www.mouser.com/datasheet/2/143/EL817M_EL817S-1165962.pdf |
+| Lite-On LTV-817 | L 50–100, A 80–160, B 130–260, C 200–400, D 300–600, sem classe 50–600 | IF 5 mA, VCE 5 V | VERIFICADO, datasheet Lite-On LTV-8x7 Rev. U, https://www.tme.eu/Document/e5b4af2b19ab34bc5c7ad5f0378d6a5b/LTV-8X7%20series%20Rev.U.pdf |
+| Toshiba (família TLP com saída a transistor) | Livre 50–600, GB 100–600, GR 100–300, BL 200–600 | IF 5 mA, VCE 5 V | VERIFICADO, nota de aplicação Toshiba (seção 2) |
+| Vishay SFH615A | -1 40–80, -2 63–125, -3 100–200, -4 160–320 | IF 10 mA, VCE 5 V | VERIFICADO, datasheet Vishay SFH615A, https://www.mouser.com/datasheet/2/427/sfh615a-1767026.pdf |
+| Vishay CNY17F | -1 40–80, -2 63–125, -3 100–200, -4 160–320 | IF 10 mA, VCE 5 V | VERIFICADO, datasheet Vishay CNY17F, https://www.mouser.com/datasheet/2/427/cny17f-107298.pdf |
+| Vishay 4N35/36/37 | 100 % (valor único, muito provavelmente o mínimo); sem sistema de faixas; tem pino de base | IF 10 mA, VCE 10 V | VERIFICADO (coluna mín./típ. pouco clara), datasheet Vishay 4N35, https://www.vishay.com/docs/83717/4n35x.pdf |
 
-Other PC817X data, VERIFIED on the Sharp datasheet: VF 1.2 V typical / 1.4 V maximum at 20 mA; IF maximum 50 mA; VCEO 80 V (35 V on parts from date code P7, July 2002, onward); ICEO 100 nA maximum; cut-off frequency 80 kHz typical.
+Outros dados do PC817X, VERIFICADOS no datasheet da Sharp: VF 1,2 V típico / 1,4 V máximo a 20 mA; IF máximo 50 mA; VCEO 80 V (35 V em peças a partir do código de data P7, julho de 2002); ICEO 100 nA máximo; frequência de corte 80 kHz típica.
 
-Why the rank matters:
+Por que a faixa importa:
 
-- Vishay FAQ (VERIFIED): parts are sorted into bins with a minimum and maximum CTR at a stated current because LED output and transistor sensitivity vary.
-- TND381 and Falco (VERIFIED): CTR sets the mid-band gain of the compensator, and the opto's output capacitance sets a pole; both shift with the bin.
-- Power Integrations AN-14 (VERIFIED): generic 4N25/4N26-type parts are not recommended because their CTR is uncontrolled.
-- Toshiba note (VERIFIED): switching time rises with CTR, so a lower rank is preferred when speed matters.
-- Lite-On/DigiKey note (VERIFIED): an order without a rank suffix can be filled with any rank; the rank code is on the top marking. Source: https://forum.digikey.com/t/lite-on-ltv-817-series-ctr-and-part-markings/7880
-- REPORTED: Jestine Yong advised a reader with 817B and 817C parts in a Dell supply to use the same version because the gain differs (comment thread at https://jestineyong.com/problem-in-optoisolator-ic/). EEVblog posters disagreed on how critical CTR is: one said it changes loop gain and stability, another that the high-gain loop hides it (https://eevblog.com/forum/projects/how-critical-is-optocouplers-ctr-parameter-in-smps-feedback).
+- FAQ da Vishay (VERIFICADO): as peças são separadas em classes com CTR mínimo e máximo a uma corrente especificada, porque a emissão do LED e a sensibilidade do transistor variam.
+- TND381 e Falco (VERIFICADO): o CTR define o ganho na banda média do compensador, e a capacitância de saída do opto define um polo; os dois mudam com a classe.
+- Power Integrations AN-14 (VERIFICADO): peças genéricas tipo 4N25/4N26 não são recomendadas porque o CTR delas não é controlado.
+- Nota da Toshiba (VERIFICADO): o tempo de comutação aumenta com o CTR, então uma faixa menor é preferível quando a velocidade importa.
+- Nota Lite-On/DigiKey (VERIFICADO): um pedido sem sufixo de faixa pode ser atendido com qualquer faixa; o código da faixa está na marcação de cima. Fonte: https://forum.digikey.com/t/lite-on-ltv-817-series-ctr-and-part-markings/7880
+- RELATO: Jestine Yong aconselhou um leitor com peças 817B e 817C numa fonte Dell a usar a mesma versão, porque o ganho é diferente (fio de comentários em https://jestineyong.com/problem-in-optoisolator-ic/). Participantes do EEVblog discordaram sobre quão crítico é o CTR: um disse que ele muda o ganho e a estabilidade da malha, outro que a malha de alto ganho esconde isso (https://eevblog.com/forum/projects/how-critical-is-optocouplers-ctr-parameter-in-smps-feedback).
 
-Practical rule (INFERENCE from the above): read the letter on the old part and buy the same family and letter from an authorised distributor. If the old part is unranked, measure its CTR (section 6) and choose the rank whose range contains the value a healthy part would have had, not the highest rank available. A rank change from A to C can double or triple loop gain (6–10 dB), which is the same order as the whole phase-margin budget in the sources above.
+Regra prática (DEDUÇÃO a partir do acima): leia a letra na peça antiga e compre a mesma família e a mesma letra de um distribuidor autorizado. Se a peça antiga não tiver faixa, meça o CTR dela (seção 6) e escolha a faixa cujo intervalo contém o valor que uma peça saudável teria, não a faixa mais alta disponível. Uma mudança de faixa de A para C pode dobrar ou triplicar o ganho da malha (6–10 dB), o que é da mesma ordem de todo o orçamento de margem de fase nas fontes acima.
 
 ---
 
-## 6. Tests
+## 6. Testes
 
-### 6a. In circuit, supply off and discharged
+### 6a. Na placa, fonte desligada e descarregada
 
-- Diode test across the LED pins in both directions: conducts one way only (VERIFIED as a method on the macmyths page; repairfaq describes the same idea). This proves the junction, nothing more.
-- Repairfaq (VERIFIED): a bench check does not catch a weak opto; substituting a known-good part is the better test.
-- REPORTED: a Toshiba LCD TV supply went into OVP at every switch-on; touching a meter to the feedback opto output made it work, and resoldering the opto cured it for years (mkarcher, VOGONS thread "Dead Compaq Deskpro XE 450 AT PSU", https://www.vogons.org/viewtopic.php?p=1242807). Reflow the opto, reference and divider joints before judging the parts.
+- Teste de diodo nos pinos do LED, nos dois sentidos: conduz em um sentido só (VERIFICADO como método na página macmyths; o repairfaq descreve a mesma ideia). Isso prova a junção, nada mais.
+- Repairfaq (VERIFICADO): um teste de bancada não pega um opto fraco; substituir por uma peça sabidamente boa é o teste melhor.
+- RELATO: uma fonte de TV LCD Toshiba entrava em OVP toda vez que era ligada; encostar um multímetro na saída do opto de realimentação a fazia funcionar, e ressoldar o opto resolveu por anos (mkarcher, fio do VOGONS "Dead Compaq Deskpro XE 450 AT PSU", https://www.vogons.org/viewtopic.php?p=1242807). Refaça as soldas do opto, da referência e do divisor antes de julgar as peças.
 
-### 6b. Out of circuit CTR test (two supplies and resistors)
+### 6b. Teste de CTR fora da placa (duas fontes e resistores)
 
-This procedure is my construction (INFERENCE) built on the datasheet test condition IF = 5 mA, VCE = 5 V (VERIFIED, Sharp/Everlight/Lite-On) and the definition CTR = IC / IF × 100 % (VERIFIED, Vishay FAQ).
+Este procedimento é construção minha (DEDUÇÃO), baseada na condição de teste do datasheet IF = 5 mA, VCE = 5 V (VERIFICADO, Sharp/Everlight/Lite-On) e na definição CTR = IC / IF × 100 % (VERIFICADO, FAQ da Vishay).
 
-1. LED side: 5 V bench supply, series resistor about 750 Ω, to pin 1 (anode); pin 2 to the supply negative. With VF near 1.2 V this gives roughly 5 mA. Measure the voltage across the resistor and compute the real IF.
-2. Transistor side: second 5 V supply (or the same one; isolation is not needed for the test), positive through a 100 Ω sense resistor to pin 4 (collector), pin 3 (emitter) to negative. IC = voltage across the 100 Ω ÷ 100.
-3. CTR = IC ÷ IF. Expected IC at IF = 5 mA: rank A 4–8 mA, B 6.5–13 mA, C 10–20 mA, D 15–30 mA (VERIFIED, Sharp). The 100 Ω drops 0.4–3 V at those currents, so VCE is somewhat below 5 V; for a closer match raise the second supply so that VCE reads 5 V.
-4. Repeat at about 1 mA (3.9 kΩ on 5 V), which is closer to where a feedback loop actually runs. CTR is lower there (VERIFIED in general by Basso and Toshiba; SFH615A-2 is specified at 22 % minimum at 1 mA against 63 % at 10 mA).
-5. Compare old and new parts side by side under identical conditions. A part reading below the minimum of its marked rank is degraded. Vishay AN45 allows 20 % for ten-year ageing, so a 2005 part reading within about 20–30 % below a same-rank new part is ageing normally and is probably not the fault (INFERENCE).
-6. Warm the part with a hair dryer and repeat: CTR falls with temperature (factor 0.75 at 70 °C, VERIFIED, Toshiba).
+1. Lado do LED: fonte de bancada de 5 V, resistor em série de cerca de 750 Ω, ao pino 1 (anodo); pino 2 ao negativo da fonte. Com VF perto de 1,2 V, isso dá cerca de 5 mA. Meça a tensão sobre o resistor e calcule o IF real.
+2. Lado do transistor: segunda fonte de 5 V (ou a mesma; isolação não é necessária para o teste), positivo por um resistor de medição de 100 Ω ao pino 4 (coletor), pino 3 (emissor) ao negativo. IC = tensão sobre o 100 Ω ÷ 100.
+3. CTR = IC ÷ IF. IC esperado com IF = 5 mA: faixa A 4–8 mA, B 6,5–13 mA, C 10–20 mA, D 15–30 mA (VERIFICADO, Sharp). O 100 Ω derruba 0,4–3 V nessas correntes, então VCE fica um pouco abaixo de 5 V; para uma correspondência mais próxima, suba a segunda fonte até VCE marcar 5 V.
+4. Repita com cerca de 1 mA (3,9 kΩ em 5 V), que é mais perto de onde uma malha de realimentação realmente trabalha. O CTR é menor ali (VERIFICADO em geral por Basso e Toshiba; o SFH615A-2 é especificado com 22 % mínimo a 1 mA contra 63 % a 10 mA).
+5. Compare a peça velha e a nova lado a lado, em condições idênticas. Uma peça que marca abaixo do mínimo da sua faixa marcada está degradada. A Vishay AN45 reserva 20 % para envelhecimento de dez anos, então uma peça de 2005 que marca até cerca de 20–30 % abaixo de uma peça nova da mesma faixa está envelhecendo normalmente e provavelmente não é o defeito (DEDUÇÃO).
+6. Aqueça a peça com um secador de cabelo e repita: o CTR cai com a temperatura (fator 0,75 a 70 °C, VERIFICADO, Toshiba).
 
-### 6c. Reference (TL431 / TLV431)
+### 6c. Referência (TL431 / TLV431)
 
-Datasheet facts, VERIFIED:
+Fatos dos datasheets, VERIFICADOS:
 
 | | TL431 | TLV431 |
 |---|---|---|
-| Vref | 2.495 V typical | 1.24 V |
-| Grades | standard 2 % (2.440–2.550 V), A 1 % (2.470–2.520 V), B 0.5 % (2.483–2.507 V) | TLV431 1.5 %, A 1 %, B 0.5 % |
-| Minimum cathode current for regulation | 0.4 mA typical, 1 mA maximum (0.6–0.7 mA for A/B) | 55 µA typical, 80–100 µA maximum |
-| Cathode voltage | 36 V recommended, 37 V absolute | 6 V recommended, 7 V absolute |
-| Cathode current | 1–100 mA recommended | 15 mA recommended, 20 mA absolute |
-| Reference input current | 2 µA typical, 4 µA maximum | — |
-| Source | TI TL431 datasheet, https://www.ti.com/lit/gpn/tl431 | TI TLV431 datasheet, https://www.ti.com/lit/gpn/TLV431 |
+| Vref | 2,495 V típico | 1,24 V |
+| Graus | padrão 2 % (2,440–2,550 V), A 1 % (2,470–2,520 V), B 0,5 % (2,483–2,507 V) | TLV431 1,5 %, A 1 %, B 0,5 % |
+| Corrente mínima de catodo para regulação | 0,4 mA típica, 1 mA máxima (0,6–0,7 mA para A/B) | 55 µA típica, 80–100 µA máxima |
+| Tensão de catodo | 36 V recomendado, 37 V absoluto | 6 V recomendado, 7 V absoluto |
+| Corrente de catodo | 1–100 mA recomendado | 15 mA recomendado, 20 mA absoluto |
+| Corrente da entrada de referência | 2 µA típica, 4 µA máxima | — |
+| Fonte | Datasheet TI TL431, https://www.ti.com/lit/gpn/tl431 | Datasheet TI TLV431, https://www.ti.com/lit/gpn/TLV431 |
 
-- TI SLLA618, "Optimization of a Shunt Reference for Flyback Converters", https://ti.com/lit/pdf/slla618 — VERIFIED: a shunt reference needs its minimum cathode current to work properly; with a resistor across the opto LED, Rbias = (minimum LED forward drop) ÷ IKA(min). TL431 1 mA, TLVH432 100 µA at 1.24 V, ATL431 35 µA.
-- TND381 — VERIFIED: below 1 mA the TL431's open-loop gain suffers (10 dB difference between 1.3 mA and 300 µA); a 1 kΩ resistor across the LED is the usual bias. That resistor is part of the loop gain; keep its value.
-- TL431 datasheet — VERIFIED: stable with no cathode capacitor; with capacitance there are forbidden regions shown in stability-boundary charts. Do not add a capacitor from cathode to anode that the original lacks.
+- TI SLLA618, "Optimization of a Shunt Reference for Flyback Converters", https://ti.com/lit/pdf/slla618 — VERIFICADO: uma referência shunt precisa da sua corrente mínima de catodo para funcionar direito; com um resistor sobre o LED do opto, Rbias = (queda direta mínima do LED) ÷ IKA(min). TL431 1 mA, TLVH432 100 µA a 1,24 V, ATL431 35 µA.
+- TND381 — VERIFICADO: abaixo de 1 mA o ganho em malha aberta do TL431 piora (10 dB de diferença entre 1,3 mA e 300 µA); um resistor de 1 kΩ sobre o LED é a polarização usual. Esse resistor faz parte do ganho da malha; mantenha o valor.
+- Datasheet do TL431 — VERIFICADO: estável sem capacitor no catodo; com capacitância há regiões proibidas, mostradas nos gráficos de limite de estabilidade. Não acrescente um capacitor de catodo para anodo que o original não tem.
 
-Why TL431 and TLV431 are not interchangeable (INFERENCE from the table): different reference voltage changes the output by a factor of two, and a TLV431 fitted where the cathode can see more than 6–7 V will be destroyed. Also, 3.3 V − 1.0 V (LED) − 2.5 V (TL431 minimum cathode voltage) is negative, so a TL431 cannot drive an opto LED powered from the 3.3 V rail; the PPQ-1003D must either feed the LED from the 5 V rail or higher, or use a 1.24 V-type reference. Read the marking (431, AZ431, KA431, TL431A, TLV431, 432 and so on) and identify the pinout before ordering; "432" variants have a different pinout.
+Por que TL431 e TLV431 não são intercambiáveis (DEDUÇÃO a partir da tabela): a tensão de referência diferente muda a saída por um fator de dois, e um TLV431 montado onde o catodo pode ver mais de 6–7 V será destruído. Além disso, 3,3 V − 1,0 V (LED) − 2,5 V (tensão mínima de catodo do TL431) é negativo, então um TL431 não consegue acionar um LED de opto alimentado pelo trilho de 3,3 V; a PPQ-1003D precisa alimentar o LED pelo trilho de 5 V ou mais alto, ou usar uma referência do tipo 1,24 V. Leia a marcação (431, AZ431, KA431, TL431A, TLV431, 432 e assim por diante) e identifique a pinagem antes de encomendar; as variantes "432" têm pinagem diferente.
 
-Failure modes:
+Modos de falha:
 
-- VERIFIED (repairfaq): a shorted TL431 turns the supply off or gives greatly reduced output; an absent one leaves no regulation. Test for shorts, but substitution is best.
-- REPORTED: one poster says the part typically fails open and suggests temporarily substituting a forward-biased LED to see whether the rest of the loop responds (dannyf, AllAboutCircuits, https://forum.allaboutcircuits.com/threads/how-to-quick-test-a-tl-431-shunt-regulator.131264/). Another repair site says it cannot be judged with a meter and should simply be replaced (https://www.electronicsrepairfaq.com/?p=527).
-- REPORTED / worked measurement: Tom's Hardware's Antec repair measured the reference pin at 2.74 V and the cathode at 2.05 V and concluded the part was fully on and healthy (D. Sauvageau, https://www.tomshardware.com/reviews/antec-aria-ar300-power-supply-repair,4258-7.html).
+- VERIFICADO (repairfaq): um TL431 em curto desliga a fonte ou dá saída muito reduzida; sem ele, não há regulação. Teste se há curto, mas substituir é o melhor.
+- RELATO: um participante diz que a peça normalmente falha aberta e sugere substituir temporariamente por um LED polarizado diretamente para ver se o resto da malha responde (dannyf, AllAboutCircuits, https://forum.allaboutcircuits.com/threads/how-to-quick-test-a-tl-431-shunt-regulator.131264/). Outro site de reparo diz que ela não pode ser avaliada com multímetro e deve simplesmente ser trocada (https://www.electronicsrepairfaq.com/?p=527).
+- RELATO / medição detalhada: o reparo de uma Antec no Tom's Hardware mediu o pino de referência em 2,74 V e o catodo em 2,05 V e concluiu que a peça estava totalmente conduzindo e saudável (D. Sauvageau, https://www.tomshardware.com/reviews/antec-aria-ar300-power-supply-repair,4258-7.html).
 
-Out-of-circuit test (INFERENCE built on the datasheet test condition VKA = Vref): tie REF to cathode, anode to negative, cathode through 1 kΩ to +12 V (about 9.5 mA). A TL431 must read within its grade limits around 2.495 V. For a TLV431 use +5 V and 1 kΩ and expect about 1.24 V. In-circuit, running and regulating: the REF pin sits at Vref and the cathode sits somewhere between about 2.5 V and (rail − LED drop). REF at Vref with the cathode stuck high or low points to the reference or the opto LED path.
-
----
-
-## 7. Compensation network: leave the values alone
-
-- TND381 (VERIFIED): the LED series resistor sets mid-band gain when the "fast lane" is present; the bias resistor and the LED dynamic resistance (about 158 Ω at 300 µA, 38 Ω at 1 mA for an SFH615A) also enter the gain; the opto capacitance (about 2 nF, pole near 4 kHz with a 20 kΩ pull-up) adds to the pole capacitor.
-- Basso 2009 (VERIFIED): the opto pole moves with the pull-up (10 kHz at 4.7 kΩ, 4 kHz at 15 kΩ for an SFH615A-2).
-- AN-14 (VERIFIED): a soft-start electrolytic across the shunt element limits turn-on overshoot and barely affects the running loop.
-
-Consequences (INFERENCE): changing the LED resistor, the bias resistor, the divider or the R-C between cathode and REF moves gain or phase. Replace compensation parts only with identical values (film/ceramic of the same value and at least the same voltage). The one part worth checking is any electrolytic connected to the reference or opto LED: if it has dried out, soft-start is lost and the output overshoots at switch-on, which would trip the PPQ's latching OVP now and then.
+Teste fora da placa (DEDUÇÃO baseada na condição de teste do datasheet VKA = Vref): ligue REF ao catodo, anodo ao negativo, catodo por 1 kΩ a +12 V (cerca de 9,5 mA). Um TL431 precisa marcar dentro dos limites do seu grau, em torno de 2,495 V. Para um TLV431, use +5 V e 1 kΩ e espere cerca de 1,24 V. Na placa, funcionando e regulando: o pino REF fica em Vref e o catodo fica em algum ponto entre cerca de 2,5 V e (trilho − queda do LED). REF em Vref com o catodo preso alto ou baixo aponta para a referência ou para o caminho do LED do opto.
 
 ---
 
-## 8. Crude stability check with a scope (no network analyser)
+## 7. Rede de compensação: não mexa nos valores
 
-- TI SLVA381B, "Simplifying Stability Checks" (J. Stevens), https://ti.com/lit/pdf/slva381 — VERIFIED: apply a load step and count the oscillatory peaks. Table: about 54° or more of phase margin gives no ringing; 50° one peak; 45.7° one and a half; 40.6° two; 34.7° three; 27.8° four; 19.4° six; 9.1° seventeen. The lab example used a 50 % load step. The report warns that interpretation needs judgement.
-- Analog Devices (Maxim AN3443), "Line and Load Transient Testing for Power Supplies", https://www.analog.com/en/resources/technical-articles/line-and-load-transient-testing-for-power-supplies.html — VERIFIED: overshoot and ringing grow as phase margin falls, with sustained oscillation near zero margin; the load is switched with an n-channel MOSFET placed right at the output capacitor; the step must be fast compared with the loop bandwidth; after a step the output recovers 63 % of the deviation in one time constant, 1/(2π·fc).
+- TND381 (VERIFICADO): o resistor em série com o LED define o ganho na banda média quando a "via rápida" está presente; o resistor de polarização e a resistência dinâmica do LED (cerca de 158 Ω a 300 µA, 38 Ω a 1 mA para um SFH615A) também entram no ganho; a capacitância do opto (cerca de 2 nF, polo perto de 4 kHz com pull-up de 20 kΩ) soma-se ao capacitor do polo.
+- Basso 2009 (VERIFICADO): o polo do opto se move com o pull-up (10 kHz com 4,7 kΩ, 4 kHz com 15 kΩ para um SFH615A-2).
+- AN-14 (VERIFICADO): um eletrolítico de soft-start sobre o elemento shunt limita o sobressinal ao ligar e quase não afeta a malha em funcionamento.
 
-Procedure for this supply (INFERENCE):
-
-1. Fixed base load on 3.3 V and 5 V (for example 1–2 A each), light loads on 12 V and 24 V.
-2. Switch an extra resistor (adding roughly 30–50 % of rated current) on the 5 V rail with a logic-level MOSFET driven by a square wave of a few hertz to a few tens of hertz. Keep the wiring short.
-3. Scope AC-coupled on the stepped rail, 50–100 mV/div, 20 MHz bandwidth limit, timebase 200 µs–2 ms/div, trigger on the gate drive. Probe with the short ground spring at the output terminals.
-4. Count peaks after each edge. None or one: fine. Two: marginal. Three or more, or a ring that grows with load or temperature: do not put the supply back in service; recheck the opto rank and the output capacitors (their ESR is part of the loop).
-5. Repeat on the 3.3 V rail, and watch the other three rails during each step to see cross-regulation.
-6. Record a single-shot capture of 3.3 V and 5 V at mains switch-on, cold and warm, at light and heavy load. Compare the overshoot peak with the OVP bands (3.6–4.3 V and 5.75–6.75 V). Do this before and after the part swap so the effect of the repair is visible.
-
-Safety (INFERENCE): the FAN4803's VDC pin and the opto transistor are on the primary, mains-referenced side. Probe them only with an isolation transformer feeding the supply or with a differential probe; never connect the scope earth clip to primary ground.
+Consequências (DEDUÇÃO): mudar o resistor do LED, o resistor de polarização, o divisor ou o R-C entre catodo e REF altera ganho ou fase. Troque peças da compensação apenas por valores idênticos (filme/cerâmico do mesmo valor e pelo menos a mesma tensão). A única peça que vale verificar é qualquer eletrolítico ligado à referência ou ao LED do opto: se ele secou, o soft-start se perde e a saída tem sobressinal ao ligar, o que dispararia de vez em quando a OVP de trava da PPQ.
 
 ---
 
-## 9. Two sensed rails: weighted feedback, SVR1/SVR2 and cross regulation
+## 8. Verificação grosseira de estabilidade com osciloscópio (sem analisador de rede)
 
-- onsemi TND351, "Multi-Output Flyback Off-Line Power Supply", https://www.onsemi.com/pub/Collateral/TND351-D.PDF — VERIFIED: each sensed output feeds the reference node through its own resistor; the shares are weights that sum to one (examples 0.9/0.1 and 0.7/0.3). Rn = (Voutn − Vref) / (Wn · i0), R0 = Vref / i0. With combined feedback neither output is as tightly held as a singly sensed one. Transformer construction and stacked windings decide cross regulation.
-- R. Kollman (TI), "Power Tip 70: Use weighted feedback in multiple-output supplies to meet regulation specs", https://www.eenewseurope.com/en/power-tip-70-use-weighted-feedback-in-multiple-output-supplies-to-meet-regulation-specs/ — VERIFIED: in a 3.3 V / 5 V flyback, sensing only 3.3 V left ±12 % on 5 V; sensing only 5 V pushed 3.3 V to ±10 %. Weighting splits the error, and the resistor ratio follows the ratio of allowed variations.
-- PPQ-1003 spec (VERIFIED): 3.3 V and 5 V tolerance ±3 %; 12 V +7/−2 %; 24 V ±6 %.
+- TI SLVA381B, "Simplifying Stability Checks" (J. Stevens), https://ti.com/lit/pdf/slva381 — VERIFICADO: aplique um degrau de carga e conte os picos de oscilação. Tabela: cerca de 54° ou mais de margem de fase não dá oscilação; 50°, um pico; 45,7°, um e meio; 40,6°, dois; 34,7°, três; 27,8°, quatro; 19,4°, seis; 9,1°, dezessete. O exemplo de laboratório usou um degrau de 50 % da carga. O relatório avisa que a interpretação exige julgamento.
+- Analog Devices (Maxim AN3443), "Line and Load Transient Testing for Power Supplies", https://www.analog.com/en/resources/technical-articles/line-and-load-transient-testing-for-power-supplies.html — VERIFICADO: sobressinal e oscilação crescem conforme a margem de fase cai, com oscilação sustentada perto de margem zero; a carga é chaveada por um MOSFET canal N colocado junto ao capacitor de saída; o degrau precisa ser rápido em relação à banda da malha; depois de um degrau, a saída recupera 63 % do desvio em uma constante de tempo, 1/(2π·fc).
 
-Whether the PPQ-1003D uses weighted sensing, or regulates one rail in the main loop and trims the other with a post-regulator (magnetic amplifier or similar), is UNVERIFIED; no schematic was found. Trace the board: two resistors (each possibly with a trimmer) from 3.3 V and 5 V into one reference pin means weighted feedback; a second reference with its own control element means post-regulation.
+Procedimento para esta fonte (DEDUÇÃO):
 
-If it is weighted (INFERENCE):
+1. Carga base fixa em 3,3 V e 5 V (por exemplo, 1–2 A em cada), cargas leves em 12 V e 24 V.
+2. Chaveie um resistor extra (acrescentando cerca de 30–50 % da corrente nominal) no trilho de 5 V com um MOSFET de nível lógico acionado por uma onda quadrada de alguns hertz a algumas dezenas de hertz. Mantenha a fiação curta.
+3. Osciloscópio em acoplamento AC no trilho com o degrau, 50–100 mV/div, limite de banda de 20 MHz, base de tempo de 200 µs–2 ms/div, disparo no sinal de portão. Meça com a mola curta de terra nos terminais de saída.
+4. Conte os picos após cada borda. Nenhum ou um: bom. Dois: marginal. Três ou mais, ou uma oscilação que cresce com carga ou temperatura: não coloque a fonte de volta em uso; verifique de novo a faixa do opto e os capacitores de saída (a ESR deles faz parte da malha).
+5. Repita no trilho de 3,3 V e observe os outros três trilhos durante cada degrau para ver a regulação cruzada.
+6. Grave uma captura em disparo único de 3,3 V e 5 V ao ligar a rede, a frio e a quente, com carga leve e pesada. Compare o pico de sobressinal com as faixas da OVP (3,6–4,3 V e 5,75–6,75 V). Faça isso antes e depois da troca das peças, para que o efeito do reparo fique visível.
 
-- Each trimmer changes the weight and the set-point of both rails. Turning the "5 V" trimmer moves 3.3 V too, in the same direction, and moves 12 V and 24 V with them.
-- The loop holds a weighted sum, so loading one rail heavily makes it sag and the other rise. Adjust with representative loads on both, and check the extremes (one rail loaded, the other light).
-- The trimmers are in the divider, so large changes also shift loop gain slightly and bring a rail nearer its OVP band. Mark the original positions, move in small steps, and keep 3.3 V well under 3.6 V and 5 V well under 5.75 V under all load combinations.
-- Trimmer wipers of this age are a known intermittent-contact risk (UNVERIFIED for this model): an open wiper in the upper divider leg removes feedback from that rail. Measure the trimmers and clean or replace them with the same value.
+Segurança (DEDUÇÃO): o pino VDC do FAN4803 e o transistor do opto ficam no primário, referenciado à rede. Meça neles apenas com um transformador isolador alimentando a fonte ou com uma ponta diferencial; nunca ligue a garra de terra do osciloscópio ao terra do primário.
 
 ---
 
-## 10. Repair reports collected
+## 9. Dois trilhos medidos: realimentação ponderada, SVR1/SVR2 e regulação cruzada
 
-| Report | Outcome | Status / source |
+- onsemi TND351, "Multi-Output Flyback Off-Line Power Supply", https://www.onsemi.com/pub/Collateral/TND351-D.PDF — VERIFICADO: cada saída medida alimenta o nó da referência por seu próprio resistor; as parcelas são pesos que somam um (exemplos 0,9/0,1 e 0,7/0,3). Rn = (Voutn − Vref) / (Wn · i0), R0 = Vref / i0. Com realimentação combinada, nenhuma das saídas fica tão firme quanto uma saída medida sozinha. A construção do transformador e os enrolamentos empilhados decidem a regulação cruzada.
+- R. Kollman (TI), "Power Tip 70: Use weighted feedback in multiple-output supplies to meet regulation specs", https://www.eenewseurope.com/en/power-tip-70-use-weighted-feedback-in-multiple-output-supplies-to-meet-regulation-specs/ — VERIFICADO: num flyback de 3,3 V / 5 V, medir só 3,3 V deixou ±12 % em 5 V; medir só 5 V empurrou 3,3 V para ±10 %. A ponderação divide o erro, e a razão dos resistores segue a razão das variações permitidas.
+- Especificação da PPQ-1003 (VERIFICADO): tolerância de 3,3 V e 5 V ±3 %; 12 V +7/−2 %; 24 V ±6 %.
+
+Se a PPQ-1003D usa medição ponderada, ou regula um trilho na malha principal e ajusta o outro com um pós-regulador (amplificador magnético ou similar), é NÃO VERIFICADO; nenhum esquema foi encontrado. Siga as trilhas da placa: dois resistores (cada um possivelmente com um trimpot) de 3,3 V e 5 V entrando num único pino de referência indica realimentação ponderada; uma segunda referência com seu próprio elemento de controle indica pós-regulação.
+
+Se for ponderada (DEDUÇÃO):
+
+- Cada trimpot muda o peso e o ponto de ajuste dos dois trilhos. Girar o trimpot de "5 V" move também o 3,3 V, no mesmo sentido, e leva junto o 12 V e o 24 V.
+- A malha mantém uma soma ponderada, então carregar muito um trilho faz ele cair e o outro subir. Ajuste com cargas representativas nos dois e confira os extremos (um trilho carregado, o outro leve).
+- Os trimpots estão no divisor, então mudanças grandes também alteram um pouco o ganho da malha e aproximam um trilho da sua faixa de OVP. Marque as posições originais, mova em passos pequenos e mantenha 3,3 V bem abaixo de 3,6 V e 5 V bem abaixo de 5,75 V em todas as combinações de carga.
+- Cursores de trimpot desta idade são um risco conhecido de contato intermitente (NÃO VERIFICADO para este modelo): um cursor aberto no ramo superior do divisor retira a realimentação daquele trilho. Meça os trimpots e limpe-os ou troque-os pelo mesmo valor.
+
+---
+
+## 10. Relatos de reparo reunidos
+
+| Relato | Resultado | Status / fonte |
 |---|---|---|
-| Toshiba LCD TV supply latched in OVP at every power-on; fault was a bad joint at the feedback opto, cured by resoldering | Fixed | REPORTED, mkarcher, https://www.vogons.org/viewtopic.php?p=1242807 |
-| 3D-printer 12 V supply, unstable about 10 V, would not start under load; EL817 and then TL431 replaced | No change; fault elsewhere (thread unresolved) | REPORTED, "Faulty SMPSU", sci.electronics.repair, https://groups.google.com/g/sci.electronics.repair/c/MV1AAqqGSxI |
-| LG TV with blinking standby; opto suspected; real cause was a 47 µF tantalum on the main board | Fixed by the capacitor | REPORTED, badcaps "Which optocoupler to buy?", https://www.badcaps.net/forum/troubleshooting-hardware-devices-and-electronics-theory/troubleshooting-power-supplies-and-power-supply-design/47508-which-optocoupler-to-buy |
-| LG LGP32-08H supply: slow or failed start when cold, started when warmed with a heat gun; capacitors suspected; separate over-voltage case traced toward a feedback zener | Outcome not clearly stated | REPORTED, badcaps, https://www.badcaps.net/forum/troubleshooting-hardware-devices-and-electronics-theory/troubleshooting-tvs-and-video-sources/55152-lg-psu-eay40504401-lgp32-08h-repair?p=1342672 |
-| Supply in restart cycle; MOSFETs and three PC817-type optos replaced; ran, then relapsed in days | Not fixed by optos | REPORTED, comment on https://jestineyong.com/problem-in-optoisolator-ic/ |
-| "Marginal" NEC 2561 opto blamed for over-voltage shutdown | No outcome posted | REPORTED, same page |
-| Compaq AT supply dead with a single tick; opto LEDs tested good; started working after rework with no part found | Unexplained (joint or capacitor reforming suspected) | REPORTED, VOGONS thread above |
-| 12 V supply dead; opto and reference only inspected; fault was a shorted small transistor, electrolytics renewed | Fixed, opto not involved | REPORTED, gecoz, element14, https://community.element14.com/challenges-projects/project14/restoration-repair/b/blog/posts/fix-that-power-supply-or-bin-it---part-2-troubleshoot-and-repair |
+| Fonte de TV LCD Toshiba travava em OVP a cada vez que era ligada; o defeito era uma solda ruim no opto de realimentação, resolvido ressoldando | Consertada | RELATO, mkarcher, https://www.vogons.org/viewtopic.php?p=1242807 |
+| Fonte de 12 V de impressora 3D, instável em cerca de 10 V, não partia com carga; EL817 e depois TL431 trocados | Sem mudança; defeito em outro lugar (fio sem conclusão) | RELATO, "Faulty SMPSU", sci.electronics.repair, https://groups.google.com/g/sci.electronics.repair/c/MV1AAqqGSxI |
+| TV LG com standby piscando; opto suspeito; a causa real era um tântalo de 47 µF na placa principal | Consertada pelo capacitor | RELATO, badcaps "Which optocoupler to buy?", https://www.badcaps.net/forum/troubleshooting-hardware-devices-and-electronics-theory/troubleshooting-power-supplies-and-power-supply-design/47508-which-optocoupler-to-buy |
+| Fonte LG LGP32-08H: partida lenta ou falha a frio, partia quando aquecida com soprador térmico; capacitores suspeitos; um caso separado de sobretensão foi rastreado até um zener da realimentação | Resultado não declarado com clareza | RELATO, badcaps, https://www.badcaps.net/forum/troubleshooting-hardware-devices-and-electronics-theory/troubleshooting-tvs-and-video-sources/55152-lg-psu-eay40504401-lgp32-08h-repair?p=1342672 |
+| Fonte em ciclo de reinício; MOSFETs e três optos tipo PC817 trocados; funcionou e voltou a falhar em dias | Não consertada pelos optos | RELATO, comentário em https://jestineyong.com/problem-in-optoisolator-ic/ |
+| Opto NEC 2561 "marginal" responsabilizado por desligamento por sobretensão | Nenhum resultado publicado | RELATO, mesma página |
+| Fonte AT Compaq morta com um único tique; LEDs dos optos testaram bons; voltou a funcionar após retrabalho sem nenhuma peça identificada | Sem explicação (suspeita de solda ou de reformação de capacitor) | RELATO, fio do VOGONS acima |
+| Fonte de 12 V morta; opto e referência apenas inspecionados; o defeito era um transistor pequeno em curto, eletrolíticos renovados | Consertada, opto não envolvido | RELATO, gecoz, element14, https://community.element14.com/challenges-projects/project14/restoration-repair/b/blog/posts/fix-that-power-supply-or-bin-it---part-2-troubleshoot-and-repair |
 
-I did not find a documented case where a measured low-CTR optocoupler, replaced by a same-rank part, cured an intermittent start. The closest match to the PPQ symptom is the solder-joint case. This absence is a finding, not proof that it never happens.
+Não encontrei nenhum caso documentado em que um optoacoplador com CTR baixo medido, trocado por uma peça da mesma faixa, tenha curado uma partida intermitente. O caso mais parecido com o sintoma da PPQ é o da solda. Essa ausência é um achado, não prova de que isso nunca acontece.
 
 ---
 
-## 11. Replacement checklist
+## 11. Lista de verificação da troca
 
-1. Photograph the board; note opto marking (family, rank letter, date code) and reference marking and package.
-2. Buy the same opto family and rank, and the same reference type in equal or tighter grade, from an authorised distributor (counterfeit risk is UNVERIFIED but commonly raised).
-3. Keep creepage: same package and lead spacing across the isolation barrier; do not bridge the slot with flux residue.
-4. Reflow the joints of the divider, trimmers, reference, opto and the controller's VDC pin.
-5. Replace or measure the electrolytics near the feedback parts and the FAN4803 VCC capacitor.
-6. Measure the old opto and reference out of circuit (section 6) and keep the numbers: they tell whether the swap addressed a real fault.
-7. First power-up with dummy loads on 3.3 V and 5 V and a series lamp; repairfaq warns outputs can overshoot at reduced line and some designs will not start on a slow ramp.
-8. Capture start-up and load-step waveforms (section 8) and compare with the pre-repair captures.
+1. Fotografe a placa; anote a marcação do opto (família, letra da faixa, código de data) e a marcação e o encapsulamento da referência.
+2. Compre a mesma família e faixa de opto, e o mesmo tipo de referência em grau igual ou mais apertado, de um distribuidor autorizado (o risco de falsificação é NÃO VERIFICADO, mas é levantado com frequência).
+3. Mantenha a distância de escoamento: mesmo encapsulamento e mesmo espaçamento de terminais através da barreira de isolação; não feche a fenda com resíduo de fluxo.
+4. Refaça as soldas do divisor, dos trimpots, da referência, do opto e do pino VDC do controlador.
+5. Troque ou meça os eletrolíticos perto das peças de realimentação e o capacitor de VCC do FAN4803.
+6. Meça o opto e a referência antigos fora da placa (seção 6) e guarde os números: eles dizem se a troca atacou um defeito real.
+7. Primeira energização com cargas de teste em 3,3 V e 5 V e uma lâmpada em série; o repairfaq avisa que as saídas podem ter sobressinal com tensão de rede reduzida e que alguns projetos não partem com uma rampa lenta.
+8. Capture as formas de onda da partida e do degrau de carga (seção 8) e compare com as capturas de antes do reparo.
 
-## 12. Gaps
+## 12. Lacunas
 
-- No schematic of the PPQ-1003D feedback section; reference type, opto rank, sensing scheme and the SVR1/SVR2 assignment are all unconfirmed.
-- Ridley Engineering's TL431 article was searched for but not retrieved; nothing here is attributed to it.
-- Basso's book was not consulted; only his onsemi seminar and the 2009 Electronic Design article.
-- No reliability study specific to early-2000s PC817-class parts was found.
-- repairfaq.org: only the first 100,000 characters of the page were read.
+- Nenhum esquema da seção de realimentação da PPQ-1003D; o tipo de referência, a faixa do opto, o esquema de medição e a atribuição de SVR1/SVR2 estão todos sem confirmação.
+- O artigo da Ridley Engineering sobre o TL431 foi procurado, mas não obtido; nada aqui é atribuído a ele.
+- O livro do Basso não foi consultado; apenas o seminário dele na onsemi e o artigo de 2009 na Electronic Design.
+- Não foi encontrado nenhum estudo de confiabilidade específico para peças da classe PC817 do início dos anos 2000.
+- repairfaq.org: só os primeiros 100.000 caracteres da página foram lidos.
