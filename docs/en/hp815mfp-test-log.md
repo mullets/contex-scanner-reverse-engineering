@@ -19,6 +19,7 @@ Append new sessions at the bottom. Record the date, what you did, what you measu
 | 11 | J12 voltages | 0 V, 0 V, −5.6 V (scanner on) | MEASURED |
 | 12 | Photos of PSU, main board, IM boards | Used for component list and annotated maps | FACT |
 | 14 | Scan-dump with the scanner off | Gives the same 30-141 and guide-plate warning: **row 9 is a program artefact, not a real error** (reported 5 Dec) | REPORTED |
+| 15 | White iMac Core 2 Duo, native FireWire (not VIA) | System Report → FireWire lists the scanner: Config ROM is read on a non-VIA controller too. SBP-2 login not yet checked (`ioreg` pending) | REPORTED |
 | 13 | Camera error and Code 10 with each supply | Both errors occur **with the original PSU and with the ATX** (reported 5 Dec) | REPORTED |
 
 Interpretation so far:
