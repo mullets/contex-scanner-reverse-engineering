@@ -1,8 +1,8 @@
-# Power supply research: Mean Well PPQ-1003D (5 Dec 2026)
-
-Ten web-research reports on the scanner's power supply. Each starts with a pt-BR summary and gives a source URL per claim, labelled VERIFIED (read on the page), REPORTED (forum anecdote) or UNVERIFIED. Nothing here was measured on our unit; the causes below are candidates, not conclusions.
+# Pesquisa da fonte / Power supply research: Mean Well PPQ-1003D (5 dez 2026)
 
 Dez relatórios de pesquisa sobre a fonte do scanner. Cada um começa com resumo em pt-BR e traz o link de cada afirmação. Nada aqui foi medido na nossa unidade; as causas abaixo são candidatas, não conclusões.
+
+Ten web-research reports on the scanner's power supply. Each starts with a pt-BR summary and gives a source URL per claim, labelled VERIFIED (read on the page), REPORTED (forum anecdote) or UNVERIFIED. Nothing here was measured on our unit; the causes below are candidates, not conclusions.
 
 | # | Report | Subject |
 |---|---|---|
@@ -16,42 +16,6 @@ Dez relatórios de pesquisa sobre a fonte do scanner. Cada um começa com resumo
 | 08 | [load-requirements-and-ripple-measurement](08-load-requirements-and-ripple-measurement.md) | What the board needs; how to measure ripple; pass/fail table |
 | 09 | [replacement-options-brazil](09-replacement-options-brazil.md) | Fallback supplies available in Brazil |
 | 10 | [firewire-and-supply-noise](10-firewire-and-supply-noise.md) | Evidence for and against "PSU noise breaks FireWire" |
-
-## Synthesis (EN)
-
-**Documented facts about the PSU**
-- Minimum load: 2 A on +5 V, 0.2 A on +12 V. Below it, Mean Well says outputs may be unstable or out of tolerance.
-- Over-voltage protection (3.6-4.3 V on the 3.3 V rail, 5.75-6.75 V on the 5 V rail) latches until AC is cycled. Overload recovers by itself (hiccup on the older datasheet, constant current on newer ones).
-- Set-up 800 ms, rise 50 ms. Ripple spec 100 mVpp (3.3/5 V), 150 mVpp (12/24 V), measured by Mean Well with 20 MHz limit, 12" twisted pair, 0.1 µF + 47 µF at the point.
-- PSU connectors are JST VH 3.96 mm (CN2 5-pin, CN3 8-pin). The Mini-Fit is on the scanner board (J18), so there are two sets of contacts in series. Pin numbering differs between the datasheet and the service manual: confirm with a meter.
-- Block diagram: active start circuit, mag-amp on 3.3 V, two optocouplers (feedback and OVP). Photos show U1/U2 (DIP-4) and reference SHR1 (TO-92), markings unreadable. A sibling unit in a forum thread carried PC123 and HA17358A (REPORTED).
-- Service manual section 3.3: 3.3 V ±0.1, 5.3 V +0/-0.1, trimmers SVR1 (5.3 V) and SVR2 (3.3 V), fuse F4A.
-- FAN4803: starts at 12 V VCC, stops at 9.1 V, start-up current 0.2 mA typ. No PFC-OK gating and no PWM soft-start. -1 and -2 differ in PWM frequency and are not interchangeable. The IC is obsolete.
-- The product is discontinued and has no drop-in replacement.
-
-**Reports on the same fault**
-- Another HP 815mfp (copytechnet) only started after re-plugging the main-board supply; the technician there calls these PSUs notoriously bad. No part identified. (REPORTED)
-- A PPQ-1003D from an HP cc800ps (Swedish forum): outputs cycle, no visible fault, unresolved. (REPORTED)
-- Most-cited culprits for start faults across brands: controller VCC electrolytic, secondary electrolytics, a protection circuit latching. Start-up resistors measured good in the two Mean Well cases that checked. Recapping did not cure the fault in two reports. (REPORTED)
-
-**Candidate mechanisms for our unit (none proven)**
-1. Weak VCC capacitor / start-up path of the FAN4803 giving hiccup starts.
-2. +5 V below its 2 A minimum load while the board is still in reset, so regulation is poor during the critical moment.
-3. Non-monotonic ramp or dip during start (aged output capacitors). The nominal 50 ms ramp is within the FPGAs' 100 ms limit, so only a step or setback would matter.
-4. Start-up overshoot tripping the OVP latch. Weakened by the 4.95 V reading on a failed start (the PSU was running) and by the fact that re-plugging the DC side cannot clear a primary latch; not excluded.
-5. Contact resistance (JST VH + Mini-Fit). Weakened: the reading goes the wrong way for a resistive drop.
-6. Board-side reset sensitivity (reset generator not identified; firmware has no watchdog).
-
-**FireWire and the PSU**: neither proven nor refuted. The config ROM reads on three PCs, which suggests PHY, cable and ports work at the basic level. Code 10 only says a driver refused to start; the real status code is exposed only on Windows 8 or later. Decisive test: Linux with verbose FireWire logging, then A-B-A with a clean supply.
-
-**What this changes in the plan**
-- Before anything: re-measure 3.3 V and 5.3 V at the board (a Nov 2024 forum post by the owner records 3.3 V at 2.9 V and 5 V at 5.5 V before trimming).
-- Scope captures on bad starts must also check for a peak above 5.75 V on 5 V and above 3.6 V on 3.3 V (OVP), and for steps or setbacks on the ramp.
-- Measure the scanner's real current per rail (decides the minimum-load question and any replacement supply).
-- Replace both optocouplers with the same part and CTR rank, and read the reference marking before ordering (TL431 and TLV431 are not interchangeable). Do not expect the opto swap alone to cure the fault.
-- Inspect and re-terminate the JST VH side as well as the Mini-Fit.
-- Probing FAN4803 pin 7 (VCC) is a **primary-side** measurement: isolation transformer mandatory, or skip it and infer from the secondary.
-- The purchase list cannot be final until the output capacitors, U1/U2 and SHR1 are read on the bench.
 
 ## Síntese (pt-BR)
 
@@ -89,9 +53,45 @@ Dez relatórios de pesquisa sobre a fonte do scanner. Cada um começa com resumo
 - Medir o pino 7 do FAN4803 é medida no **primário**: só com transformador de isolamento, ou não medir.
 - A lista de compra só fecha depois de ler os capacitores de saída, U1/U2 e SHR1 na bancada.
 
+## Synthesis (EN)
+
+**Documented facts about the PSU**
+- Minimum load: 2 A on +5 V, 0.2 A on +12 V. Below it, Mean Well says outputs may be unstable or out of tolerance.
+- Over-voltage protection (3.6-4.3 V on the 3.3 V rail, 5.75-6.75 V on the 5 V rail) latches until AC is cycled. Overload recovers by itself (hiccup on the older datasheet, constant current on newer ones).
+- Set-up 800 ms, rise 50 ms. Ripple spec 100 mVpp (3.3/5 V), 150 mVpp (12/24 V), measured by Mean Well with 20 MHz limit, 12" twisted pair, 0.1 µF + 47 µF at the point.
+- PSU connectors are JST VH 3.96 mm (CN2 5-pin, CN3 8-pin). The Mini-Fit is on the scanner board (J18), so there are two sets of contacts in series. Pin numbering differs between the datasheet and the service manual: confirm with a meter.
+- Block diagram: active start circuit, mag-amp on 3.3 V, two optocouplers (feedback and OVP). Photos show U1/U2 (DIP-4) and reference SHR1 (TO-92), markings unreadable. A sibling unit in a forum thread carried PC123 and HA17358A (REPORTED).
+- Service manual section 3.3: 3.3 V ±0.1, 5.3 V +0/-0.1, trimmers SVR1 (5.3 V) and SVR2 (3.3 V), fuse F4A.
+- FAN4803: starts at 12 V VCC, stops at 9.1 V, start-up current 0.2 mA typ. No PFC-OK gating and no PWM soft-start. -1 and -2 differ in PWM frequency and are not interchangeable. The IC is obsolete.
+- The product is discontinued and has no drop-in replacement.
+
+**Reports on the same fault**
+- Another HP 815mfp (copytechnet) only started after re-plugging the main-board supply; the technician there calls these PSUs notoriously bad. No part identified. (REPORTED)
+- A PPQ-1003D from an HP cc800ps (Swedish forum): outputs cycle, no visible fault, unresolved. (REPORTED)
+- Most-cited culprits for start faults across brands: controller VCC electrolytic, secondary electrolytics, a protection circuit latching. Start-up resistors measured good in the two Mean Well cases that checked. Recapping did not cure the fault in two reports. (REPORTED)
+
+**Candidate mechanisms for our unit (none proven)**
+1. Weak VCC capacitor / start-up path of the FAN4803 giving hiccup starts.
+2. +5 V below its 2 A minimum load while the board is still in reset, so regulation is poor during the critical moment.
+3. Non-monotonic ramp or dip during start (aged output capacitors). The nominal 50 ms ramp is within the FPGAs' 100 ms limit, so only a step or setback would matter.
+4. Start-up overshoot tripping the OVP latch. Weakened by the 4.95 V reading on a failed start (the PSU was running) and by the fact that re-plugging the DC side cannot clear a primary latch; not excluded.
+5. Contact resistance (JST VH + Mini-Fit). Weakened: the reading goes the wrong way for a resistive drop.
+6. Board-side reset sensitivity (reset generator not identified; firmware has no watchdog).
+
+**FireWire and the PSU**: neither proven nor refuted. The config ROM reads on three PCs, which suggests PHY, cable and ports work at the basic level. Code 10 only says a driver refused to start; the real status code is exposed only on Windows 8 or later. Decisive test: Linux with verbose FireWire logging, then A-B-A with a clean supply.
+
+**What this changes in the plan**
+- Before anything: re-measure 3.3 V and 5.3 V at the board (a Nov 2024 forum post by the owner records 3.3 V at 2.9 V and 5 V at 5.5 V before trimming).
+- Scope captures on bad starts must also check for a peak above 5.75 V on 5 V and above 3.6 V on 3.3 V (OVP), and for steps or setbacks on the ramp.
+- Measure the scanner's real current per rail (decides the minimum-load question and any replacement supply).
+- Replace both optocouplers with the same part and CTR rank, and read the reference marking before ordering (TL431 and TLV431 are not interchangeable). Do not expect the opto swap alone to cure the fault.
+- Inspect and re-terminate the JST VH side as well as the Mini-Fit.
+- Probing FAN4803 pin 7 (VCC) is a **primary-side** measurement: isolation transformer mandatory, or skip it and infer from the secondary.
+- The purchase list cannot be final until the output capacitors, U1/U2 and SHR1 are read on the bench.
+
 ---
 
-# Round 2 (5 Dec 2026, afternoon): deeper reading / Segunda rodada
+# Segunda rodada / Round 2 (5 dez 2026, tarde)
 
 | # | Report | Subject |
 |---|---|---|
@@ -100,16 +100,6 @@ Dez relatórios de pesquisa sobre a fonte do scanner. Cada um começa com resumo
 | 13 | [controller-startup-deep-dive](13-controller-startup-deep-dive.md) | Start-up failures in the whole combo-controller family |
 | 14 | [magamp-minload-ovp-deep-dive](14-magamp-minload-ovp-deep-dive.md) | Mag-amp on 3.3 V, minimum load, OVP; dummy-load experiment |
 | 15 | [photo-inventory-and-part-datasheets](15-photo-inventory-and-part-datasheets.md) | What our photos show; part datasheets; 13 photos still needed |
-
-## What round 2 changes (EN)
-
-- **A recap alone is unlikely to be the cure.** A Jan 2026 forum thread by the owner records the re-plug symptom persisting after a professional PSU recap and an interface-board swap (REPORTED, to be confirmed by the owner). Our photos show a repair-shop sticker, hand-reworked joints with burnt flux (including a DIP-8, probably the controller) and one non-matching capacitor. Across the controller family, no report confirmed the VCC electrolytic as the culprit; confirmed culprits were PFC divider resistors under conductive glue, a shorted 15 V zener, a secondary electrolytic, a 3.3 V regulator resistor and the IC itself.
-- **Board identity**: PCB marked PPQ-1003-R4, design date 2001-11-02, stamp 0309 (suggests 2003). (VERIFIED in photo; year is a DEDUCTION.)
-- **Start circuit, from a Romanian forum thread on the same board (REPORTED, not our unit)**: 15 kΩ from the rectified line into a 2SC4242 series regulator with a 13.6 V base zener, then a winding on the PFC choke takes over; VCC about 14.6 V running. Small electrolytics there: 2 x 1 µF/50 V, 4.7 µF/50 V, 470 µF/25 V. OVP optocoupler fires a BT169D thyristor (our SCR1 reads "?T169D"). Optocouplers PC123S x2, TL431 + 2SA1020 on the 3.3 V regulator. INFERENCE by the agent: the start voltage sits only about 0.5 V above the controller's worst-case turn-on threshold, so drift in the zener, the 15 kΩ resistor or the transistor could make starting marginal.
-- **A Spanish repair shop** lists random or temperature-dependent start as a typical PPQ-1003-R4 fault in HP 815mfp units; no part named. Another technician's unit ran its fan and lamp once the main-board connector was unplugged.
-- **Minimum load gains weight.** The 3.3 V output is a mag-amp post-regulator, which can only subtract voltage. With +5 V under its 2 A minimum the transformer pulse narrows and 3.3 V loses headroom; two documented cases of digital loads failing to start for this reason. A 3.3 V rail at 2.9 V cannot be the trimmer alone (its range starts at 3.14 V).
-- **Cheap decisive test before opening the PSU**: add a dummy load in parallel with the scanner: 2.5 Ω / 25 W on the 5.3 V rail (2.12 A, 11.2 W) and 56 Ω / 5 W on 12 V, a few minutes at a time. If the original PSU then starts every time, the cause is minimum load.
-- **Parts list**: still open. 13 specific re-photos are listed in report 15.
 
 ## O que a segunda rodada muda (pt-BR)
 
@@ -120,3 +110,13 @@ Dez relatórios de pesquisa sobre a fonte do scanner. Cada um começa com resumo
 - **Carga mínima ganha peso.** O 3,3 V é regulado por amplificador magnético, que só reduz tensão. Com o +5 V abaixo de 2 A, o 3,3 V perde folga; há dois casos documentados de carga digital que não parte por isso. 3,3 V em 2,9 V não é só trimpot (a faixa começa em 3,14 V).
 - **Teste barato e decisivo antes de abrir a fonte**: carga de teste em paralelo com o scanner: 2,5 Ω / 25 W no trilho de 5,3 V (2,12 A; 11,2 W) e 56 Ω / 5 W no 12 V, poucos minutos por vez. Se a fonte original passar a partir sempre, a causa é carga mínima.
 - **Lista de peças**: ainda aberta. O relatório 15 lista 13 fotos a refazer.
+
+## What round 2 changes (EN)
+
+- **A recap alone is unlikely to be the cure.** A Jan 2026 forum thread by the owner records the re-plug symptom persisting after a professional PSU recap and an interface-board swap (REPORTED, to be confirmed by the owner). Our photos show a repair-shop sticker, hand-reworked joints with burnt flux (including a DIP-8, probably the controller) and one non-matching capacitor. Across the controller family, no report confirmed the VCC electrolytic as the culprit; confirmed culprits were PFC divider resistors under conductive glue, a shorted 15 V zener, a secondary electrolytic, a 3.3 V regulator resistor and the IC itself.
+- **Board identity**: PCB marked PPQ-1003-R4, design date 2001-11-02, stamp 0309 (suggests 2003). (VERIFIED in photo; year is a DEDUCTION.)
+- **Start circuit, from a Romanian forum thread on the same board (REPORTED, not our unit)**: 15 kΩ from the rectified line into a 2SC4242 series regulator with a 13.6 V base zener, then a winding on the PFC choke takes over; VCC about 14.6 V running. Small electrolytics there: 2 x 1 µF/50 V, 4.7 µF/50 V, 470 µF/25 V. OVP optocoupler fires a BT169D thyristor (our SCR1 reads "?T169D"). Optocouplers PC123S x2, TL431 + 2SA1020 on the 3.3 V regulator. INFERENCE by the agent: the start voltage sits only about 0.5 V above the controller's worst-case turn-on threshold, so drift in the zener, the 15 kΩ resistor or the transistor could make starting marginal.
+- **A Spanish repair shop** lists random or temperature-dependent start as a typical PPQ-1003-R4 fault in HP 815mfp units; no part named. Another technician's unit ran its fan and lamp once the main-board connector was unplugged.
+- **Minimum load gains weight.** The 3.3 V output is a mag-amp post-regulator, which can only subtract voltage. With +5 V under its 2 A minimum the transformer pulse narrows and 3.3 V loses headroom; two documented cases of digital loads failing to start for this reason. A 3.3 V rail at 2.9 V cannot be the trimmer alone (its range starts at 3.14 V).
+- **Cheap decisive test before opening the PSU**: add a dummy load in parallel with the scanner: 2.5 Ω / 25 W on the 5.3 V rail (2.12 A, 11.2 W) and 56 Ω / 5 W on 12 V, a few minutes at a time. If the original PSU then starts every time, the cause is minimum load.
+- **Parts list**: still open. 13 specific re-photos are listed in report 15.

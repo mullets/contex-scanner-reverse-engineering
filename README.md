@@ -1,64 +1,63 @@
-# Contex / HP wide-format scanners: reverse engineering and repair notes
+# Scanners de grande formato Contex / HP: engenharia reversa e notas de reparo
 
-Open notes, measurements and tools from repairing and reverse engineering Contex-built wide-format scanners, starting with the **HP Designjet 815mfp scanner** (the Contex Cougar/Chameleon family, board `SUCF01`, firmware `6G_1094`).
+Notas abertas, medições e ferramentas do reparo e da engenharia reversa de scanners de grande formato fabricados pela Contex, começando pelo **scanner HP Designjet 815mfp** (família Contex Cougar/Chameleon, placa `SUCF01`, firmware `6G_1094`).
 
-Portuguese version: [README.pt-BR.md](README.pt-BR.md)
+English version: [README.en.md](README.en.md)
 
-## Why this exists
+## Por que isto existe
 
-These scanners are 20 years old, the manufacturer has no practical support path for them, and the people who own them (here: a heritage-archive nonprofit digitizing architectural drawings in São Paulo, Brazil) cannot buy a replacement board or a service manual with schematics. When one fails, the only options are scrap, or learn how it works. This repository is the "learn how it works" option, written down so the next owner does not start from zero.
+Estes scanners têm 20 anos, o fabricante não tem caminho prático de suporte e quem os possui (aqui: uma instituição sem fins lucrativos de acervos de arquitetura, em São Paulo) não consegue comprar placa de reposição nem manual de serviço com esquemas. Quando um quebra, ou vai para o lixo, ou alguém aprende como ele funciona. Este repositório é a opção "aprender como funciona", escrita para o próximo dono não começar do zero.
 
-Support status, model family and manufacturing years are collected in [docs/en/models-and-support.md](docs/en/models-and-support.md). Short version: some of it is documented by the vendor, some is reported by the owner and not independently verified, and each statement is labelled.
+Situação de suporte, família de modelos e anos de fabricação estão em [docs/pt-BR/modelos-e-suporte.md](docs/pt-BR/modelos-e-suporte.md). Parte é documentada pelo fabricante, parte é relato do dono e não foi verificada de forma independente; cada afirmação tem um rótulo.
 
-## How to read the notes
+## Como ler
 
-Every claim carries one of these labels, because a repair guide that mixes measurements with guesses is worse than none:
-
-| Label | Meaning |
+| Rótulo | Significado |
 |---|---|
-| **FACT** | Read in a photo, in the manual, or in the firmware code, with the source or address given |
-| **MEASURED** | A multimeter or oscilloscope reading on the real unit, with date |
-| **REPORTED** | Said by the owner or a third party; not checked |
-| **DEDUCTION** | An inference. Marked so nobody builds on it by accident |
-| **UNVERIFIED** | A thing we looked for and did not confirm |
+| **FATO** | Lido em foto, no manual ou no código do firmware, com fonte ou endereço |
+| **MEDIDO** | Leitura de multímetro ou osciloscópio na máquina real, com data |
+| **RELATO** | Dito pelo dono ou por terceiro; não conferido |
+| **DEDUÇÃO** | Inferência. Marcada para ninguém construir em cima por engano |
+| **NÃO VERIFICADO** | Procuramos e não confirmamos |
 
-## Contents
+## Conteúdo
 
-| Path | What is in it |
+| Caminho | O que tem |
 |---|---|
-| [docs/en/models-and-support.md](docs/en/models-and-support.md) | Model family, similar models, years, support situation |
-| [docs/en/hp815mfp-findings.md](docs/en/hp815mfp-findings.md) | What we know about the 815mfp: hardware, power, panel LEDs, FireWire, serial console, firmware |
-| [docs/en/hp815mfp-test-log.md](docs/en/hp815mfp-test-log.md) | Everything tested so far, with results |
-| [docs/en/hp815mfp-bench-checklist.md](docs/en/hp815mfp-bench-checklist.md) | Step-by-step bench plan (oscilloscope, FireWire on macOS and Linux) |
-| [docs/en/hp815mfp-updates-2026-12-05.md](docs/en/hp815mfp-updates-2026-12-05.md) | Latest: nameplate, panel LED names, DIP switch, firmware-to-component links |
-| [docs/en/open-questions.md](docs/en/open-questions.md) | What is still unknown |
-| [design/psu-v2/](design/psu-v2/) | Design study for a replacement supply (24 V certified unit + custom board), paused behind cheap experiments |
-| [research/psu/](research/psu/) | Web research on the PPQ-1003D power supply: datasheets, repair reports, test plan, Brazilian sources |
-| [models/](models/) | One folder per scanner model we own; the 815mfp is first |
-| [hardware/maps/](hardware/maps/) | Annotated board photos: test points, connectors, CPU pins |
-| [tools/](tools/) | Firmware analysis scripts, FPGA image parser, an ESP32 power-rail monitor, map generator |
-| [analysis/pt-BR-raw/](analysis/pt-BR-raw/) | Detailed firmware notes (error table, console commands, I/O map, modules, component list). **Portuguese only for now** |
-| [checksums/](checksums/) | SHA-256 of the proprietary files we worked from, so results are reproducible without redistributing them |
-| [backups/](backups/) | Where scanner parameter backups go (kept private, see below) |
+| [docs/pt-BR/modelos-e-suporte.md](docs/pt-BR/modelos-e-suporte.md) | Família, modelos parecidos, anos, suporte |
+| [docs/pt-BR/hp815mfp-achados.md](docs/pt-BR/hp815mfp-achados.md) | O que sabemos do 815mfp: hardware, fonte, LEDs, FireWire, console serial, firmware |
+| [docs/pt-BR/hp815mfp-registro-de-testes.md](docs/pt-BR/hp815mfp-registro-de-testes.md) | Tudo que foi testado, com resultados |
+| [docs/pt-BR/hp815mfp-roteiro-de-bancada.md](docs/pt-BR/hp815mfp-roteiro-de-bancada.md) | Passo a passo de bancada (osciloscópio, FireWire no macOS e Linux) |
+| [docs/pt-BR/hp815mfp-atualizacoes-2026-12-05.md](docs/pt-BR/hp815mfp-atualizacoes-2026-12-05.md) | Mais recente: etiqueta, nomes dos LEDs, chave de configuração, ligação firmware ↔ componentes |
+| [docs/pt-BR/solucao-barata-fonte.md](docs/pt-BR/solucao-barata-fonte.md) | Solução barata de alimentação (~R$ 120): ATX só no 12 V + módulos redutores ajustáveis para 5,3 V e 3,3 V, com fusível e TVS |
+| [docs/pt-BR/perguntas-em-aberto.md](docs/pt-BR/perguntas-em-aberto.md) | O que ainda não sabemos |
+| [design/psu-v2/](design/psu-v2/) | Estudo de uma fonte nova (fonte certificada de 24 V + placa própria), pausado até os testes baratos |
+| [research/psu/](research/psu/) | Pesquisa sobre a fonte PPQ-1003D: folhas de dados, relatos de reparo, plano de teste, compra no Brasil |
+| [models/](models/) | Uma pasta por modelo que possuímos; o 815mfp é o primeiro |
+| [hardware/maps/](hardware/maps/) | Fotos anotadas: pontos de teste, conectores, pinos da CPU |
+| [tools/](tools/) | Scripts de análise de firmware, leitor de FPGA, monitor de trilhos com ESP32, gerador de mapas |
+| [analysis/pt-BR-raw/](analysis/pt-BR-raw/) | Notas detalhadas do firmware (tabela de erros, comandos, mapa de E/S, módulos, componentes). **Só em português por enquanto** |
+| [checksums/](checksums/) | SHA-256 dos arquivos proprietários usados, para reproduzir sem redistribuí-los |
+| [backups/](backups/) | Onde ficam os backups de parâmetros do scanner (privados) |
 
-## What is deliberately not in this repository
+## O que de propósito não está aqui
 
-Firmware images, the vendor installers, the FPGA configuration files, the service manual PDFs and anything extracted from them are **copyrighted by their owners** and are not redistributed here. `checksums/SHA256SUMS-proprietary.txt` lists exactly which files we used. Scanner parameter backups (`backup.pmb` and similar) contain the serial number and the factory calibration of one specific machine, so they are git-ignored by default. See [NOTICE.md](NOTICE.md).
+Imagens de firmware, instaladores do fabricante, arquivos de FPGA, PDFs de manual de serviço e qualquer coisa extraída deles são **protegidos por direitos autorais** e não são redistribuídos. `checksums/SHA256SUMS-proprietary.txt` lista exatamente os arquivos usados. Backups de parâmetros (`backup.pmb` etc.) trazem número de série e calibração de fábrica de uma máquina específica e ficam fora do git por padrão. Veja [NOTICE.md](NOTICE.md).
 
-## Safety
+## Segurança
 
-The scanner's power supply has a ~400 V primary side. Measure only the secondary side, and only with an isolation transformer if you ever have to probe the primary. Do not run write, erase or calibration commands on the scanner while the cause of the fault is unknown: some of them erase factory data that cannot be recreated.
+A fonte tem primário de ~400 V. Meça só o secundário e, se precisar tocar no primário, só com transformador de isolamento. Não rode comandos de escrita, apagar ou calibrar enquanto a causa da falha for desconhecida: alguns apagam dados de fábrica que não se recriam.
 
-## Status
+## Situação
 
-Work in progress. The 815mfp does not start reliably and its FireWire link fails with Windows Code 10; the cause is not yet isolated. The bench plan for the next session is in [docs/en/hp815mfp-bench-checklist.md](docs/en/hp815mfp-bench-checklist.md). Results go into the test log.
+Em andamento. O 815mfp não parte de forma confiável e o FireWire dá Código 10 no Windows; a causa ainda não foi isolada. O plano da próxima sessão está em [docs/pt-BR/hp815mfp-roteiro-de-bancada.md](docs/pt-BR/hp815mfp-roteiro-de-bancada.md).
 
-## Contributing
+## Contribuir
 
-If you own a Cougar, Chameleon, Hawk-Eye or HD Ultra scanner, photos of your boards, firmware version strings (`hello`, `show status` on the serial console) and measurements are the most useful contribution. Open an issue and label what you measured and what you guessed.
+Se você tem um Cougar, Chameleon, Hawk-Eye ou HD Ultra, fotos das placas, versões de firmware (`hello`, `show status` no console serial) e medições ajudam muito. Abra uma issue e diga o que mediu e o que foi palpite.
 
-## License
+## Licença
 
-Code: MIT ([LICENSE-CODE](LICENSE-CODE)). Text, tables and annotated images: CC BY 4.0 ([LICENSE-DOCS](LICENSE-DOCS)). The owner can change this before publishing.
+Código: MIT ([LICENSE-CODE](LICENSE-CODE)). Textos, tabelas e imagens anotadas: CC BY 4.0 ([LICENSE-DOCS](LICENSE-DOCS)). O dono pode mudar isso antes de publicar.
 
-HP, Designjet, Contex and other names are trademarks of their owners. This project is not affiliated with or endorsed by them.
+HP, Designjet, Contex e outros nomes são marcas de seus donos. Este projeto não é afiliado a eles nem endossado por eles.

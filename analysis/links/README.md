@@ -1,4 +1,4 @@
-# Firmware-to-hardware links / Ligação firmware ↔ hardware
+# Ligação firmware ↔ hardware / Firmware-to-hardware links
 
 Static analysis of firmware 6G_1094 linked to the SUCF01 board (5 Dec 2026). Each file starts with a pt-BR summary. Labels: FACT, DEDUCTION, UNVERIFIED. Nothing was run on the scanner.
 Análise estática do firmware 6G_1094 ligada à placa SUCF01 (5/dez/2026). Cada arquivo começa com um resumo em pt-BR. Nada foi executado no scanner.

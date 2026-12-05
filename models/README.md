@@ -1,4 +1,4 @@
-# Models / Modelos
+# Modelos / Models
 
 One folder per scanner we own and reverse engineer. Copy `_template.md` for a new one.
 Uma pasta por scanner que possuímos e estudamos. Copie `_template.md` para um novo.

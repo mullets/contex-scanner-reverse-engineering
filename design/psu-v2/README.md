@@ -1,4 +1,4 @@
-# New power supply (psu-v2): design study, 5 Dec 2026
+# Fonte nova (psu-v2) / New power supply: estudo de projeto, 5 dez 2026
 
 Status: **design study, paused at gate 0.** Nothing here has been built, simulated or ordered. The critical review (report 10) recommends running cheap experiments first; the custom board is only worth building if they show the scanner needs what it adds.
 
@@ -18,7 +18,15 @@ Situação: **estudo de projeto, pausado no portão 0.** Nada foi montado, simul
 | 10 | [alternatives-and-critical-review](10-alternatives-and-critical-review.md) | Verdict: not now; experiments first; risk register |
 | 11 | [open-projects-and-reference-designs](11-open-projects-and-reference-designs.md) | Vintage-computer PSU replacements, TI TIDA designs, PN Labs Power Pal |
 
-## Staged plan with decision gates / Plano em etapas
+## Resumo (pt-BR)
+
+- **Caminho atual (05/12): a solução barata** em [docs/pt-BR/solucao-barata-fonte.md](../../docs/pt-BR/solucao-barata-fonte.md), ATX só no 12 V + módulos redutores ajustáveis (~R$ 120). Esta placa fica em pausa.
+- Arquitetura estudada: fonte certificada Mean Well de 24 V (HRP-150-24, R$ 539,78 em estoque na Mean Well Brasil) + placa própria com 5,3 V/10 A (LTC3833), 3,3 V/10 A (LT8648S), 12 V (LM76003) e 24 V direto do barramento por fusível eletrônico; sequenciador ADM1186-1, proteção de sobretensão por trilho com crowbar, travas de defeito e botão de reinício.
+- Custo estimado da placa: ~US$ 1.200 entregue para 5 unidades, mais equipamento de teste. Muito acima das alternativas prontas (R$ 496 a 2.200).
+- A revisão crítica recomenda não fazer a placa agora: primeiro medir correntes, contar falhas, testar carga mínima e rodar o scanner com fontes prontas. Projetos de computadores antigos já usam "Mean Well + adaptador" com sucesso.
+- Antes de qualquer esquema há 14 contradições entre relatórios para resolver (listadas abaixo).
+
+## Plano em etapas / Staged plan with decision gates
 
 | Gate | Experiment | Cost | Decision |
 |---|---|---|---|
@@ -43,10 +51,3 @@ Situação: **estudo de projeto, pausado no portão 0.** Nada foi montado, simul
 - Reset output (06): optional and unconnected by default; never wire it to CPU pin 110 (RESET is active high).
 - Lamp/motor board type (LME vs LMF) unknown: on LMF models the main board's 3.3 V comes from the LMF board (01). Read the board marking before layout.
 - 12 V tolerance: manual table +1/-0 V, Fig. 3-1 ±0.5 V; design targets ~12.5 V at the load (05).
-
-## Resumo (pt-BR)
-
-- Arquitetura estudada: fonte certificada Mean Well de 24 V (HRP-150-24, R$ 539,78 em estoque na Mean Well Brasil) + placa própria com 5,3 V/10 A (LTC3833), 3,3 V/10 A (LT8648S), 12 V (LM76003) e 24 V direto do barramento por fusível eletrônico; sequenciador ADM1186-1, proteção de sobretensão por trilho com crowbar, travas de defeito e botão de reinício.
-- Custo estimado da placa: ~US$ 1.200 entregue para 5 unidades, mais equipamento de teste. Muito acima das alternativas prontas (R$ 496 a 2.200).
-- A revisão crítica recomenda não fazer a placa agora: primeiro medir correntes, contar falhas, testar carga mínima e rodar o scanner com fontes prontas. Projetos de computadores antigos já usam "Mean Well + adaptador" com sucesso.
-- Antes de qualquer esquema há 14 contradições entre relatórios para resolver (listadas acima).

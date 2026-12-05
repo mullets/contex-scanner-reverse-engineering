@@ -1,4 +1,4 @@
-# HP Designjet 815mfp scanner / scanner HP Designjet 815mfp
+# Scanner HP Designjet 815mfp / HP Designjet 815mfp scanner
 
 | Field | Value | Label |
 |---|---|---|

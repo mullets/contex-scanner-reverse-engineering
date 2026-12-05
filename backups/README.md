@@ -1,4 +1,4 @@
-# Backups (private) / Backups (privados)
+# Backups (privados) / Backups (private)
 
 **EN.** Put scanner parameter backups here (`backup.pmb`, SafeRam dumps, calibration files, console logs that show the serial number). Everything in this folder except this README is ignored by git on purpose: it identifies one machine and holds its factory calibration, which cannot be recreated if lost. Keep **two copies on two devices** and record their SHA-256 in `checksums/SHA256SUMS-backups.txt` (that list is safe to commit).
 
