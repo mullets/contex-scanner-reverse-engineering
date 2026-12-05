@@ -18,6 +18,7 @@ Acrescente sessões novas no fim. Anote data, o que fez, o que mediu e o que foi
 | 10 | FireWire em 3 PCs, 2 placas IM, 2 portas, 2 cabos | Windows dá o nome; Código 10; também em modo boot; D4 da interface pisca | MEDIDO |
 | 11 | Tensões no J12 | 0 V, 0 V, −5,6 V (scanner ligado) | MEDIDO |
 | 12 | Fotos da fonte, placa principal, placas IM | Usadas na lista de componentes e nos mapas | FATO |
+| 14 | Scan-dump sem o scanner ligado | Dá o mesmo 30-141 e o aviso da placa-guia: **a linha 9 é artefato do programa, não erro real** (informado em 5/dez) | RELATO |
 | 13 | Erro de câmera e Código 10 com cada fonte | Os dois erros aparecem **com a fonte original e com a ATX** (informado em 5/dez) | RELATO |
 
 Interpretação até agora:

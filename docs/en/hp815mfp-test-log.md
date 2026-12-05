@@ -18,6 +18,7 @@ Append new sessions at the bottom. Record the date, what you did, what you measu
 | 10 | FireWire on 3 PCs, 2 IM boards, 2 ports, 2 cables | Windows names the device; Code 10; also in boot mode; D4 on the interface blinks | MEASURED |
 | 11 | J12 voltages | 0 V, 0 V, −5.6 V (scanner on) | MEASURED |
 | 12 | Photos of PSU, main board, IM boards | Used for component list and annotated maps | FACT |
+| 14 | Scan-dump with the scanner off | Gives the same 30-141 and guide-plate warning: **row 9 is a program artefact, not a real error** (reported 5 Dec) | REPORTED |
 | 13 | Camera error and Code 10 with each supply | Both errors occur **with the original PSU and with the ATX** (reported 5 Dec) | REPORTED |
 
 Interpretation so far:
