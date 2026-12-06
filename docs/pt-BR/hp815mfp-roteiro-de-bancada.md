@@ -76,7 +76,7 @@ Repita o profiler depois de desligar e ligar o scanner com o cabo conectado. Esp
 
 ## Bloco 6: Linux live (só se o Mac enumerar ou ficar ambíguo)
 
-MacBook2,1 (2006) branco tem EFI de 32 bits: use imagem i386 (Ubuntu 16.04 i386) ou DVD. Confirme antes a porta FireWire de 6 pinos.
+O Mac do teste é o **iMac branco** (confirmado em 6/dez). Os iMacs brancos Intel têm EFI de 32 bits: use imagem i386 (Ubuntu 16.04 i386) em DVD ou pendrive, ou boot legado pelo Boot Camp (segure Option ao ligar). O live não traz `sg3-utils`: rode `sudo apt install sg3-utils lsscsi` com internet antes de ligar o scanner, ou leve os .deb num pendrive. Confirme antes a porta FireWire de 6 pinos.
 
 ```
 sudo modprobe firewire-ohci; sudo modprobe firewire-sbp2

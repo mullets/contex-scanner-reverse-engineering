@@ -27,7 +27,7 @@ Legenda: **F** = FATO (fonte entre parênteses) · **D** = DEDUÇÃO · **NV** =
 **Conflitos entre fontes (resolvidos aqui):**
 - O rel. 15 lista `show lm` e `adjmethod` como "só leitura". **Não são.** Vale a lista branca: `show lm` conversa com a placa LM e `adjmethod` grava.
 - A troca dos cabos J13↔J14 está no roteiro (Bloco 4), mas o rel. 15 adverte que a correção pode gravar um perfil. **Fica para depois do backup.**
-- O roteiro cita um MacBook2,1 e o registro de testes cita um iMac branco Core 2 Duo. **Confira o modelo** em "Sobre este Mac". Se for de 2006, o EFI é de 32 bits e o Linux tem de ser i386.
+- Mac do teste: **iMac branco** (confirmado pelo Rafael em 6/dez). Os iMacs brancos Intel têm EFI de 32 bits: o Linux tem de ser i386, ou dar boot em modo legado pelo Boot Camp (tecla Option).
 - No macOS, a falta de login SBP-2 é o esperado (F, rel. 34). O "passo 0" do `kit-xp-imac.md` está desatualizado.
 
 ---
@@ -36,7 +36,7 @@ Legenda: **F** = FATO (fonte entre parênteses) · **D** = DEDUÇÃO · **NV** =
 
 Pontos de partida:
 - Numa partida falha, +5 = 4,95 V. A ATX parte sempre, mesmo com +5 = 4,65 V e +3 = 3,16 V (F, registro de testes, linhas 2 e 3). Então não é um limiar de tensão (D).
-- No teste com a ATX, os plugues VH originais do chicote foram alimentados por pinos de jumper (F, foto 7a04b9bd, rel. 12). Logo, o lado do J18 era o mesmo nos dois casos. O contato do J18 pesa menos; o contato do CN2/CN3 da PPQ continua suspeito (D). Confirmar com o Rafael (T1).
+- No teste com a ATX, os plugues VH originais do chicote foram alimentados por pinos de jumper (F, foto 7a04b9bd, rel. 12). Logo, o lado do J18 era o mesmo nos dois casos. O contato do J18 pesa menos; o contato do CN2/CN3 da PPQ continua suspeito (D). **Confirmado pelo Rafael em 6/dez (T1): a ATX alimentou os plugues originais do chicote.** Com o mesmo J18, a ATX parte sempre e a PPQ não: a causa fica na PPQ (subida ou CN2/CN3) ou na reação da placa à subida dela, não no J18 (D).
 
 | Nó | Teste | Resultado → o que significa | Próximo passo | Custo · tempo · risco |
 |---|---|---|---|---|

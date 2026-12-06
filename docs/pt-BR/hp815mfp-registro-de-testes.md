@@ -27,6 +27,7 @@ Acrescente sessões novas no fim. Anote data, o que fez, o que mediu e o que foi
 Interpretação até agora:
 
 - A fonte original participa da partida difícil (a ATX faz partir). Mecanismo desconhecido. Um simples limiar de 5 V é improvável.
+- (6/dez, informado pelo Rafael) No teste da linha 3, a ATX alimentou os **plugues originais do chicote**: o J18 era o mesmo nos dois casos. A partida difícil fica na PPQ (forma da subida ou conectores CN2/CN3) ou na reação da placa a essa subida, não no contato do J18. O Mac do teste é o iMac branco.
 - 30-141 aponta para perfil de luz (vidro, lâmpada, calibração) mais que câmera morta, mas a classe do LED precisa ser confirmada.
 - A falha de FireWire é comum a todos os PCs e placas IM, então está no lado do scanner (placa principal, J21, estado do firmware) ou na pilha SBP-2 do Windows. O teste Mac/Linux separa os dois.
 - (5/dez) Como os dois erros aparecem com duas fontes diferentes, uma dentro e outra fora da faixa, a fonte (nível ou ripple) fica improvável como causa deles. A partida difícil continua sendo um problema separado, da PPQ.
