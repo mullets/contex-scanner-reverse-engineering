@@ -10,10 +10,21 @@ Objetivo: ver se o scanner funciona num controlador FireWire Texas Instruments (
 | 1 | Windows XP com Service Pack 3, 32 bits | SP3 | já instalado (conferir com `winver`) | Se ainda estiver no SP2: instalar o Boot Camp 2.1 **antes** do SP3 (exigência da Apple). |
 | 2 | Boot Camp, drivers do Windows XP | 2.1 | https://support.apple.com/kb/DL830 | Só se faltar driver no XP. O FireWire usa o driver da própria Microsoft (1394 OHCI) e não depende do Boot Camp. |
 | 3 | Boot Camp, atualização | 2.2 | https://support.apple.com/en-kz/106439 | Opcional; exige o 2.1 instalado. |
-| 4 | Contex **WIDEsystem** | 3.9.1, build 38072 (abril/2011) | https://s3.eu-central-1.amazonaws.com/contexwebsite/supportfiles/software/widesystem/WIDEsystem391-38072.exe | Página: https://contex.com/support/g600-series/ (lista Windows XP 32 bits). Notas da versão: https://s3.eu-central-1.amazonaws.com/contexwebsite/supportfiles/software/widesystem/Release%20Notes/Version%203.9.1%20Build%2038072.pdf |
+| 4 | Contex **WIDEsystem** | 3.9.1, build 38072 (abril/2011) | https://s3.eu-central-1.amazonaws.com/contexwebsite/supportfiles/software/widesystem/WIDEsystem391-38072.zip | Página: https://contex.com/support/g600-series/ (lista Windows XP 32 bits). Notas da versão: https://s3.eu-central-1.amazonaws.com/contexwebsite/supportfiles/software/widesystem/Release%20Notes/Version%203.9.1%20Build%2038072.pdf |
 | 5 | Driver do scanner, escolhido à mão | — | Gerenciador de Dispositivos | Ver o passo a passo abaixo. |
 
-Alternativa mais antiga, se a 3.9.1 não instalar no XP: WIDEsystem 3.6.3, build 26795 (janeiro/2009), da página da família Tx: https://s3.eu-central-1.amazonaws.com/contexwebsite/supportfiles/software/widesystem/WIDEsystem363-26795.exe
+Alternativa mais antiga, se a 3.9.1 não instalar no XP: WIDEsystem 3.6.3, build 26795 (janeiro/2009), da página da família Tx: https://s3.eu-central-1.amazonaws.com/contexwebsite/supportfiles/software/widesystem/WIDEsystem363-26795.zip
+
+## Correções da madrugada de 6/dez (relatórios 01, 02 e 03 em research/noite-2026-12-06)
+
+- **Use o .zip.** Os links .exe das páginas da Contex dão erro 403; os .zip funcionam.
+- **Plano B:** WIDEsystem 4.3.1 (build 50307, jan/2013, ainda lista XP 32 bits); o banco de drivers mostra "HP Scanner (1394)" no `ctxwia.inf` 4.4.0.49877 de 2013, com o ID de hardware `SBP2\HP______&SCANNER_________&CMDSETID104D8`. Risco: a partir da 4.0 a Contex avisa que scanners sem suporte podem ser recusados pelo programa.
+- **Antes de instalar, anote os IDs de hardware** do dispositivo no Gerenciador (Propriedades → Detalhes).
+- **Trabalhe como Administrador** (no caso publicado de XP, as contas sem direito de administrador impediram a instalação).
+- **Ordem recomendada pela HP:** instalar o software antes de ligar o scanner.
+- **O que decide:** não basta o scanner aparecer na lista. O teste real é o login SBP-2 (sem Code 10 no Gerenciador, ou o bloco SBP-2 no `ioreg` do macOS).
+- **Diagnóstico extra:** o `devcon stack` (Microsoft, KB 311272) mostra filtros e driver de cada dispositivo, antes de apagar qualquer coisa no registro.
+- **Teste opcional depois:** Nextimage 1.7.0 sem chave (modo de teste), só depois que o WIDEsystem enxergar o scanner.
 
 ## Passo a passo do driver (método publicado no Copytechnet para o 815mfp/4200)
 

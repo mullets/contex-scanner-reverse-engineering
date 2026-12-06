@@ -1,4 +1,4 @@
-# Esquema da fonte psu-v2 em KiCad (v1 rascunho, 5/dez/2026)
+# Esquema da fonte psu-v2 em KiCad (v2 rascunho, 6/dez/2026)
 
 **Não fabricar.** A pinagem dos conectores é provisória e os valores ainda precisam ser conferidos contra os datasheets.
 
@@ -9,11 +9,39 @@
 | `psu-v2.kicad_pro` + `psu-v2.kicad_sch` | Projeto e folha raiz (abre no KiCad 7 ou mais novo) |
 | `psu-v2-A.kicad_sch` … `psu-v2-I.kicad_sch` | Uma folha A3 por bloco (A entrada, B 3,3 V, C 5,3 V, D 12 V, E 24 V, F comparadores, G crowbars, H trava, I saídas) |
 | `psu-v2.pdf` | As 10 páginas em PDF |
-| `psu-v2-bom.csv` | Lista de materiais (199 peças, 108 linhas) |
+| `psu-v2-bom.csv` | Lista de materiais (210 peças, 110 linhas) |
+| `pincheck.py` | Confere, peça por peça, se os números de pino do símbolo batem com os pads do footprint |
 | `psu-v2.net` | Netlist exportada pelo KiCad |
 | `gen.py`, `libtools.py` | Script que gera tudo. Para mudar um valor, edite `gen.py` e rode `python3 gen.py` (precisa das bibliotecas oficiais do KiCad em `/usr/share/kicad/symbols`) |
 
 Todas as ligações são feitas por rótulos globais nos pinos. Só foram usados símbolos das bibliotecas oficiais do KiCad, para não haver pinagem desenhada à mão.
+
+
+## v2 (madrugada de 6/dez): correções das revisões
+
+Duas revisões independentes (relatórios 09 e 10 em `research/noite-2026-12-06/`) acharam erros graves na v1, todos corrigidos:
+
+| Problema na v1 | Gravidade | Correção na v2 |
+|---|---|---|
+| MOSFETs desenhados com símbolo de 3 pinos em footprint de 5 pads (PowerPAK/TDSON): gate, dreno e fonte caíam em pads de fonte | Crítico: nenhum conversor funcionaria | Símbolos oficiais de 5 pinos (1–3 S, 4 G, 5 D): CSD18563Q5A nos LM3150, BSC014N06NS na entrada, BSC100N06LS3 G no 24 V |
+| BAT54 com símbolo de diodo genérico (1=K, 2=A) em SOT-23 (1=A, 3=K): os 8 diodos ficavam abertos e a trava nunca armava | Crítico | Símbolo com a pinagem do SOT-23 (1=A, 2=NC, 3=K) |
+| Zeners BZX84 com o mesmo erro | Médio | Símbolo BZX84Cxx oficial |
+| Capacitor de saída do LM2936 cerâmico (o datasheet exige ESR 0,3–8 Ω); sem footprint | Maior | Tântalo 10 µF; SOT-223 |
+| RESTART pelo diodo deixava o SHDN do LTC4365 em ~0,6 V (garantido só abaixo de 0,4 V) | Maior | MOSFET Q46 no lugar do diodo |
+| Trava cortava a entrada pelo caminho lento do LTC4365 | Maior | Trava também força o pino OV (D22 + R121), corte em microssegundos |
+| TPS3808G50 vigiando o próprio AUX5: no pior caso nunca sai do reset | Maior | TPS3808G01 com divisor 100k/10k (~4,46 V) |
+| Trava não desligava os conversores | Moderado | Q47–Q49 puxam os EN dos dois LM3150 e do LMR33630 |
+| Resistor de gate dos SCRs (100 Ω) carregava o comparador | Maior | 1 kΩ |
+| AO3400A (30 V) na descarga do 24 V | Moderado | 2N7002 (60 V) com 220 Ω |
+| Cff 560 pF (calculado pela TI para 6 V de entrada) | Valor | 150 pF C0G (3,3 V) e 270 pF C0G (5,3 V) |
+| Indutor XAL1010-362 não existe | Valor | XAL1010-332MED (3,3 µH, Isat 27 A) |
+| Soft-start 68 nF | Valor | 150 nF |
+| 2 capacitores de saída sem ESR definido | Valor | 3 por saída (6TPE220MI no 3,3 V; T520D227M010ATE018 no 5,3 V) + 100 µF/50 V de amortecimento na entrada de cada conversor |
+| Ron 182k (260 kHz) no 5,3 V | Valor | 191k (250 kHz) |
+
+A verificação automática `pincheck.py` agora passa em todas as peças, menos o pino 3 do LM4040, que fica sem ligação de propósito.
+
+Ainda faltam (propostas prontas no relatório 11): trava de sobrecorrente por shunt + INA180 e ordem de subida em cascata. A referência do LM3150 varia ±2 % na temperatura, então o 5,3 V precisa de ajuste fino de bancada (relatório 09).
 
 ## Arquitetura
 
