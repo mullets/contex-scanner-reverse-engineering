@@ -20,6 +20,7 @@ Acrescente sessões novas no fim. Anote data, o que fez, o que mediu e o que foi
 | 12 | Fotos da fonte, placa principal, placas IM | Usadas na lista de componentes e nos mapas | FATO |
 | 14 | Scan-dump sem o scanner ligado | Dá o mesmo 30-141 e o aviso da placa-guia: **a linha 9 é artefato do programa, não erro real** (informado em 5/dez) | RELATO |
 | 16 | Placa principal e fonte | Duas placas principais testadas; a fonte original já foi a um técnico (recap parcial) e nada mudou. Osciloscópio próprio (modelo chinês simples) chega na semana de 7/dez | RELATO |
+| 17 | Chip FireWire do lado do computador | PC com Code 10: controlador **VIA**. iMac branco Core 2 Duo: FireWire nativo **Texas Instruments**, e lá o scanner aparece na lista de dispositivos (linha 15). Ainda não testado: Windows no iMac (Boot Camp) e `ioreg` do SBP-2 | RELATO |
 | 15 | iMac branco Core 2 Duo, FireWire nativo (não VIA) | O Relatório do Sistema → FireWire mostra o scanner: a Config ROM é lida também fora da placa VIA. Login SBP-2 ainda não verificado (falta `ioreg`) | RELATO |
 | 13 | Erro de câmera e Código 10 com cada fonte | Os dois erros aparecem **com a fonte original e com a ATX** (informado em 5/dez) | RELATO |
 
