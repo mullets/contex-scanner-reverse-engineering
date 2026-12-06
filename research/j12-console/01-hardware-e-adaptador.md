@@ -79,6 +79,8 @@ Resultado esperado pela hipótese: um pino a 0 Ω, um a ~5 kΩ e um alto. O pino
 
 ### Passo 2: continuidade até o IC48 (desligado)
 
+> **Por que não dá para seguir a trilha pela foto (5/dez).** Nas fotos da face de cima, o trecho entre o J12 e o IC48 fica escondido pelo corpo do J5 e pelas redes de resistores ao lado dele. Nenhuma trilha aparece, então o caminho está nas camadas internas ou no verso. Não existe foto do verso da SUCF01. Por isso a continuidade com o multímetro é o único jeito confiável. Para usar o PCB Retrace no futuro: placa fora do scanner, fotos das duas faces, de cima e retas, com luz do dia, sem flash e com uma régua na borda.
+
 Use a agulha só no "pé" do terminal do IC48 (passo 0,65 mm). Não force: escorregar entre dois terminais sem energia não causa dano, mas dá leitura falsa.
 
 1. Ache o pino 18 do IC48 (0 Ω até o GND3). Isso orienta o chip (seção 1.1).
