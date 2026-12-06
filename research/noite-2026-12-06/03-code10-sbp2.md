@@ -169,3 +169,6 @@ Do repositório (já tinham as KBs 894480, 811048, 904412, 319274, 2970191, o bu
 - `/home/claude/repo/docs/pt-BR/hp815mfp-registro-de-testes.md`
 - `/home/claude/repo/docs/pt-BR/hp815mfp-atualizacoes-2026-12-05.md`
 - `/home/claude/repo/docs/pt-BR/hp815mfp-achados.md`
+
+
+> **Correção (relatório 34, onda 2):** o macOS só faz o login SBP-2 quando um driver pede, e para scanner não há driver. Por isso o `ioreg` no iMac nunca vai mostrar login. O que vale olhar é se o nó do scanner some e volta a cada ~20 s (rodar `ioreg` três vezes, com 10 s entre elas): isso confirma o laço de reset do firmware.
