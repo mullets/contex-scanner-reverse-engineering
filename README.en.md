@@ -37,6 +37,7 @@ Every claim carries one of these labels, because a repair guide that mixes measu
 | [research/j12-console/](research/j12-console/README.md) | Serial console on J12: wiring, adapter, safe commands and logging tool |
 | [research/projetos-abertos/hackaday.md](research/projetos-abertos/hackaday.md) | Similar projects on hackaday.io: FireWire on Raspberry Pi, Mean Well carrier boards |
 | [research/projetos-abertos/catalogo.md](research/projetos-abertos/catalogo.md) | Catalogue of 43 tools, connectors (Flux MCP, KiCad, SPICE) and reference designs (Portuguese) |
+| [research/foruns](research/foruns/README.md) | Forum research (Copytechnet, Elforum, Elektroda): similar cases, refurbished LPS PSU, Hawk = HC68A (Portuguese) |
 | [docs/en/open-questions.md](docs/en/open-questions.md) | What is still unknown |
 | [design/psu-v2/](design/psu-v2/) | Design study for a replacement supply (24 V certified unit + custom board), paused behind cheap experiments |
 | [research/psu/](research/psu/) | Web research on the PPQ-1003D power supply: datasheets, repair reports, test plan, Brazilian sources |
