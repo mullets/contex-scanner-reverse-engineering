@@ -36,6 +36,7 @@ Situação de suporte, família de modelos e anos de fabricação estão em [doc
 | [research/projetos-abertos/hackaday.md](research/projetos-abertos/hackaday.md) | Projetos parecidos no hackaday.io: FireWire no Raspberry Pi, placas com fontes Mean Well |
 | [research/projetos-abertos/catalogo.md](research/projetos-abertos/catalogo.md) | Catálogo de 43 ferramentas, conectores (Flux MCP, KiCad, SPICE) e projetos de referência |
 | [research/foruns](research/foruns/README.md) | Pesquisa em fóruns (Copytechnet, Elforum, Elektroda): casos parecidos, fonte recondicionada LPS, Hawk = HC68A |
+| [docs/pt-BR/sem-firewire.md](docs/pt-BR/sem-firewire.md) | Como tirar a FireWire do caminho: posições SCSI vazias na IMDB01, estação dedicada, peças na LPS |
 | [docs/pt-BR/perguntas-em-aberto.md](docs/pt-BR/perguntas-em-aberto.md) | O que ainda não sabemos |
 | [design/psu-v2/](design/psu-v2/) | Estudo de uma fonte nova (fonte certificada de 24 V + placa própria), pausado até os testes baratos |
 | [research/psu/](research/psu/) | Pesquisa sobre a fonte PPQ-1003D: folhas de dados, relatos de reparo, plano de teste, compra no Brasil |
