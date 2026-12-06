@@ -15,7 +15,8 @@ Bring: oscilloscope with 10x probes and a short ground spring, multimeter, a Mac
 - Opened PSU: unplug, wait 5 min, discharge the primary capacitor with a 10 kΩ 5 W resistor, confirm 0 V.
 - One instrument at a time: oscilloscope tests with the Mac disconnected, Mac tests with the scope disconnected. Connect FireWire with everything off.
 - An autotransformer does not isolate. Use an isolation transformer if the primary must be probed.
-- **Never power the main board without the original SKD panel connected** (night report 69, 6 Dec). The firmware compares the ID switch read from the panel with the stored one and, if they differ, writes default values, which erases stitching and calibration. Do not use another scanner's panel either. Still being confirmed (report 79).
+- **Never power the main board without the original SKD panel connected** (night report 69, 6 Dec). The firmware compares the ID switch read from the panel with the stored one and, if they differ, writes default values, which erases stitching and calibration. Do not use another scanner's panel either. **Confirmed in the firmware (report 79):** error 147 does not prevent the write. A panel with a bad contact has the same effect, including when J18 is re-seated. At every start-up, check the console line "Switches: KBD: 1Bh". If another value, error 147 or "Using stored KBD switch setting" appears, power off and check the panel cable. Silent console = nothing written; once "keyboard switch has changed" appears, it is too late.
+- Before each session, save the output of `show pmb` and `show saferam` (whitelisted commands) as text. This does not replace the double backup.
 - J12 console: record the whole start-up **before** typing anything. Errors and the identification lines ("Hardware: SU..", "Switches: KBD..", "Smart card scanner type:", IM board) only appear at start-up. Expected: SUCF, KBD 1Bh, 1840, IMDB (reports 56, 57, 59).
 
 ## Block 1: observe (15 min)

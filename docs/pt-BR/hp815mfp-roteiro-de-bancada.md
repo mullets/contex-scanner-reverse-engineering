@@ -15,7 +15,8 @@ Levar: osciloscópio com pontas 10x e mola de terra curta, multímetro, Mac com 
 - Fonte aberta: tire da tomada, espere 5 min, descarregue o capacitor primário com resistor de 10 kΩ 5 W, confirme 0 V.
 - Um instrumento por vez: testes de osciloscópio com o Mac desconectado, testes do Mac sem osciloscópio. Conecte o FireWire com tudo desligado.
 - Autotransformador não isola. Se precisar tocar no primário, transformador de isolamento.
-- **Nunca ligue a placa principal sem o painel SKD original conectado** (relatório 69 da noite de 6/dez). O firmware compara a chave de ID lida do painel com a guardada e, se forem diferentes, grava valores padrão, o que apaga stitching e calibração. Também não use o painel de outro scanner. Ainda em confirmação (relatório 79).
+- **Nunca ligue a placa principal sem o painel SKD original conectado** (relatório 69 da noite de 6/dez). O firmware compara a chave de ID lida do painel com a guardada e, se forem diferentes, grava valores padrão, o que apaga stitching e calibração. Também não use o painel de outro scanner. **Confirmado no firmware (relatório 79):** o erro 147 não impede a gravação. Painel com mau contato tem o mesmo efeito, inclusive nos reencaixes do J18. Em toda partida, confira no console a linha "Switches: KBD: 1Bh". Se aparecer outro valor, o erro 147 ou "Using stored KBD switch setting", desligue e confira o cabo do painel. Console mudo = nada gravado; quando a mensagem "keyboard switch has changed" aparece, já é tarde.
+- Antes de cada sessão, salve como texto a saída de `show pmb` e `show saferam` (comandos da lista branca). Não substitui o backup duplo.
 - Console J12: grave a partida inteira **antes** de digitar qualquer coisa. Os erros e as linhas de identificação ("Hardware: SU..", "Switches: KBD..", "Smart card scanner type:", placa IM) só aparecem na partida. Esperado: SUCF, KBD 1Bh, 1840, IMDB (relatórios 56, 57, 59).
 
 ## Bloco 1: observar (15 min)
