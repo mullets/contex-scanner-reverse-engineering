@@ -1,6 +1,8 @@
 # Fonte nova (psu-v2): estudo de projeto, 5/dez/2026
 
-Situação: **estudo de projeto, pausado no portão 0.** Nada foi montado, simulado ou encomendado. A revisão crítica (relatório 10) recomenda fazer primeiro os testes baratos; a placa própria só vale se eles mostrarem que o scanner precisa do que ela acrescenta.
+Situação (5/dez, noite): **esquema retomado no Flux**, com as contradições fechadas no [relatório 12](12-decisoes.md). Encomendar placa continua dependendo dos portões abaixo.
+
+Situação anterior: **estudo de projeto, pausado no portão 0.** Nada foi montado, simulado ou encomendado. A revisão crítica (relatório 10) recomenda fazer primeiro os testes baratos; a placa própria só vale se eles mostrarem que o scanner precisa do que ela acrescenta.
 
 **Caminho atual (05/12): a solução barata** em [docs/pt-BR/solucao-barata-fonte.md](../../docs/pt-BR/solucao-barata-fonte.md), ATX só no 12 V + módulos redutores ajustáveis (~R$ 120). Esta placa fica em pausa.
 
@@ -26,6 +28,7 @@ Situação: **estudo de projeto, pausado no portão 0.** Nada foi montado, simul
 | 09 | [plano de testes e partida](09-test-and-bring-up-plan.md) | Primeira energização, testes de carga, ligação em etapas ao scanner |
 | 10 | [alternativas e revisão crítica](10-alternatives-and-critical-review.md) | Veredito: agora não; testes primeiro; registro de riscos |
 | 11 | [projetos abertos e referências](11-open-projects-and-reference-designs.md) | Substitutos de fontes de computadores antigos, projetos TI TIDA, PN Labs Power Pal |
+| 12 | [decisões](12-decisoes.md) | As 14 contradições fechadas; esquema destravado (5/dez) |
 
 ## Plano em etapas, com portões de decisão
 
