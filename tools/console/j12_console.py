@@ -77,6 +77,13 @@ DESTAQUES = [
     ("REBOOT", r"REBOOTING|REQUESTING DOWNLOAD", True),
     ("DESPEJO CPU", r"Current CS:EIP", False),
     ("IM board NOT", r"IM board NOT", False),
+    # relatório 59 (noite 2026-12-06): erros antigos recarregados da flash no boot
+    ("ERROS ANTIGOS", r"Setting old errors", False),
+    ("SEM ERROS", r"No errors detected", False),
+    # relatório 57: linhas de identificação a conferir (esperado SUCF, KBD 1Bh, 1840, IMDB)
+    ("HW SU", r"Hardware:\s*SU", False),
+    ("CHAVES KBD", r"Switches:\s*KBD", False),
+    ("SMART CARD", r"Smart card scanner type", False),
 ]
 
 # Comandos conhecidos que gravam, apagam, calibram, movem ou reiniciam.
