@@ -29,6 +29,7 @@ Situação anterior: **estudo de projeto, pausado no portão 0.** Nada foi monta
 | 10 | [alternativas e revisão crítica](10-alternatives-and-critical-review.md) | Veredito: agora não; testes primeiro; registro de riscos |
 | 11 | [projetos abertos e referências](11-open-projects-and-reference-designs.md) | Substitutos de fontes de computadores antigos, projetos TI TIDA, PN Labs Power Pal |
 | 12 | [decisões](12-decisoes.md) | As 14 contradições fechadas; esquema destravado (5/dez) |
+| 13 | [lições do Hackaday e conectores](13-licoes-hackaday-e-conectores.md) | 6 projetos de fonte revistos; conectores Mini-Fit Jr. provisórios |
 
 ## Plano em etapas, com portões de decisão
 
