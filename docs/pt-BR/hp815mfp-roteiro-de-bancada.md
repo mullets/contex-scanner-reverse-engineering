@@ -15,6 +15,8 @@ Levar: osciloscópio com pontas 10x e mola de terra curta, multímetro, Mac com 
 - Fonte aberta: tire da tomada, espere 5 min, descarregue o capacitor primário com resistor de 10 kΩ 5 W, confirme 0 V.
 - Um instrumento por vez: testes de osciloscópio com o Mac desconectado, testes do Mac sem osciloscópio. Conecte o FireWire com tudo desligado.
 - Autotransformador não isola. Se precisar tocar no primário, transformador de isolamento.
+- **Nunca ligue a placa principal sem o painel SKD original conectado** (relatório 69 da noite de 6/dez). O firmware compara a chave de ID lida do painel com a guardada e, se forem diferentes, grava valores padrão, o que apaga stitching e calibração. Também não use o painel de outro scanner. Ainda em confirmação (relatório 79).
+- Console J12: grave a partida inteira **antes** de digitar qualquer coisa. Os erros e as linhas de identificação ("Hardware: SU..", "Switches: KBD..", "Smart card scanner type:", placa IM) só aparecem na partida. Esperado: SUCF, KBD 1Bh, 1840, IMDB (relatórios 56, 57, 59).
 
 ## Bloco 1: observar (15 min)
 
@@ -66,11 +68,10 @@ Repita o profiler depois de desligar e ligar o scanner com o cabo conectado. Esp
 |---|---|
 | Nada aparece | Sem nó remoto: cabo, PHY, placa IM ou scanner |
 | Aparece com os valores certos | PHY, link e ROM bons; o Código 10 está acima disso |
-| Aparece e mostra SBP-LUN | Login SBP-2 concluído (DEDUÇÃO, não verificada) |
-| Aparece sem LUN | ROM lida, login falhou (firmware/câmera) |
+| Some e volta a cada ~20 s (rode o `ioreg` 3 vezes, com 10 s entre elas) | O scanner provoca bus reset sozinho por falta de comando: laço de reset do firmware confirmado |
 | Valores errados ou ROM instável | Defeito de ROM ou firmware |
 
-O macOS não mostra o INQUIRY SCSI; só o Linux diz se o login funciona.
+**Correção (relatório 34, 6/dez):** o macOS só faz o login SBP-2 quando um driver pede, e para scanner não há driver. Por isso a falta de LUN no `ioreg` não quer dizer nada. Só o Linux diz se o login funciona.
 
 ## Bloco 6: Linux live (só se o Mac enumerar ou ficar ambíguo)
 
@@ -83,7 +84,9 @@ sudo dmesg > fw_dmesg.txt
 ls /sys/bus/firewire/devices/
 sudo xxd /sys/bus/firewire/devices/fw1/config_rom | head -20
 lsscsi -g
+sudo sg_inq /dev/sgN; sudo sg_turs /dev/sgN; sudo sg_requests /dev/sgN   # só leitura
 ```
+`sg_requests` com **sense key 4** (erro de hardware), mesmo com login e `sg_inq` bons, confirma a H4: o scanner está travado em erro e o Código 10 vem dele, não do PC (relatório 03 §4.6). Rode junto com o console J12 gravando.
 Login OK com `/dev/sgN` = scanner bom, problema é o Windows. Enumera mas o login falha = estado do scanner ou SBP-2. Não enumera = hardware. **Nada de WRITE BUFFER nem SEND DIAGNOSTIC.**
 
 ## Como decidir
