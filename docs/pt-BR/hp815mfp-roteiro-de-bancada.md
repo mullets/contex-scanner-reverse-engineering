@@ -38,7 +38,7 @@ Registre por partida: subida 10-90 % do 5V_CAM, atraso de +3 e +5 em relação a
 
 Critérios heurísticos (ajuste depois de ver as boas): partida ruim tem degrau, platô ou recuo maior que ~100 mV na subida; queda pós-nominal maior que ~3 % (~150 mV no +5); ordem de trilhos diferente; subida bem mais lenta. Compare ruim com bom: diferença clara importa mais que valor absoluto.
 
-Opcional: RESET da CPU (o RESET do 386EX é ativo **alto**). A tabela do datasheet dá RESET = 110 e CLK2 = 115, mas a figura do mesmo arquivo desloca tudo em 1: confirme por continuidade (Vcc e Vss devem bater com os da placa; CLK2 deve ir ao oscilador de 50 MHz). O canto do pino 1 do IC2 foi inferido, não visto. Não encoste a ponta nos pinos de passo 0,635 mm; meça num capacitor, resistor ou via da trilha.
+Opcional: RESET da CPU (o RESET do 386EX é ativo **alto**). **RESET = 110, CLK2 = 115** (relatório 82, datasheet Intel 272420-007, fig. 2 e tab. 1: as duas batem; o deslocamento vinha de um erro na conversão do PDF para texto). Confira por continuidade, placa desligada: no lado 100–132, só 100, 116 e 130 vão à terra e só 109, 121 e 127 ao trilho de alimentação; CLK2 vai ao oscilador de 50 MHz. Leitura: alto válido a partir de 4,2 V, baixo até 0,8 V. Valor entre 0,8 e 4,2 V com a placa ligada já é suspeito. O canto do pino 1 do IC2 foi inferido, não visto. Não encoste a ponta nos pinos de passo 0,635 mm; meça num capacitor, resistor ou via da trilha.
 
 Opcional: carga mínima da fonte, com a fonte **fora** do scanner: 2,5 Ω 25 W no 5 V e 56 Ω 10 W no 12 V, poucos minutos por vez.
 

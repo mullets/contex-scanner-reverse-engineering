@@ -38,7 +38,7 @@ Log per start: rise time 10-90 % of 5V_CAM, delay of +3 and +5 relative to 5V_CA
 
 Heuristic criteria (adjust after seeing the good ones): a bad start shows a step, plateau or setback larger than ~100 mV on the ramp; a post-nominal dip larger than ~3 % (~150 mV on +5); a different rail order; a much slower ramp. Compare bad against good: a clear difference matters more than the absolute value.
 
-Optional: CPU RESET (386EX RESET is active **high**). The datasheet pin table says RESET = 110 and CLK2 = 115, but the figure in the same file shifts everything by one: confirm by continuity (Vcc and Vss pins must match the board's Vcc/Vss; CLK2 must go to the 50 MHz oscillator). The pin-1 corner of IC2 was inferred, not seen. Do not probe the 0.635 mm pitch pins directly; measure on a capacitor, resistor or via of the trace.
+Optional: CPU RESET (386EX RESET is active **high**). **RESET = 110, CLK2 = 115** (report 82, Intel datasheet 272420-007, fig. 2 and table 1 agree; the one-pin shift came from a PDF-to-text conversion error). Confirm by continuity with the board off: on the 100–132 side, only 100, 116 and 130 go to ground and only 109, 121 and 127 to the supply rail; CLK2 goes to the 50 MHz oscillator. Valid high from 4.2 V, valid low up to 0.8 V. A reading between 0.8 and 4.2 V with the board powered is suspicious in itself. The pin-1 corner of IC2 was inferred, not seen. Do not probe the 0.635 mm pitch pins directly; measure on a capacitor, resistor or via of the trace.
 
 Optional: PSU minimum load, with the PSU **outside** the scanner: 2.5 Ω 25 W on 5 V and 56 Ω 10 W on 12 V, a few minutes at a time.
 
