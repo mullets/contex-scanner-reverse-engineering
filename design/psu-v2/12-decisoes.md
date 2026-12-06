@@ -16,7 +16,7 @@ As 14 contradições listadas no README foram fechadas aqui. Fica valendo o que 
 | 10 | Conversor de 12 para 24 V | Não existe. O 24 V sai direto do barramento por fusível eletrônico (TPS26600). | DECIDIDO |
 | 11 | Proteções (06 contra 01) | Vale o 06: descarga de ~11 ms, trava na primeira sobrecorrente, tempo mínimo desligado de 1,03 s, subtensão do 24 V abaixo do limiar do barramento. | DECIDIDO |
 | 12 | Saída de reset | Footprint opcional, não montado por padrão. Nunca ligar ao pino 110 da CPU (RESET ativo em nível alto). | DECIDIDO |
-| 13 | Placa de lâmpada LME ou LMF | Ler a marcação da placa da lâmpada/motor (OD-3). Afeta por onde o 3,3 V chega à SUC, portanto o chicote e o layout, não o esquema. | PENDENTE |
+| 13 | Placa de lâmpada LME ou LMF; chicote | O Rafael vai refazer o chicote de energia (e os das câmeras, no 815mfp e no Hawk). A placa nova sai com conectores padrão de mercado, um por destino, e o chicote é feito sob medida. Ainda é preciso ler a marcação LME/LMF (OD-3) para saber se o 3,3 V da SUC passa pela placa da lâmpada. | DECIDIDO (conectores) / PENDENTE (OD-3) |
 | 14 | Tolerância do 12 V | Ponto de ajuste 12,40 V, janela 12,20–12,60 V: atende às duas leituras do manual. | DECIDIDO |
 
 ## O que ainda falta medir (não trava o esquema)
