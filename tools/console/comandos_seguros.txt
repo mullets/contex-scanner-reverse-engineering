@@ -43,17 +43,17 @@ show max move speed # [C] #86 conf A; [V] 0x4AA7C-0x4AADC: velocidade máxima gr
 show setresolution  # [C] #89 conf B; [V] 0x4AF7C-0x4B09C chama 0x79E8C, que só lê um byte (mov al,[0x1a2f4])
 show scsi ids       # [C] #14 conf B; [V] 0x474EC-0x475EC: só imprime [0x48690] e [0x48691], sem chamadas
 show scsi status    # [C] #73; [02] seção 2.1 e 3.2; [V] 0x4A48C -> 0x54FEC -> pfi +0x10 (0xB1E0C): só printf do estado do FireWire (agente, login, Bus ID, node ID, EUI-64, contadores). Rodar 3 vezes: sem cabo, com cabo, depois do Código 10
-show keys           # [C] #127 conf A; [V] 0x4D26C-0x4D2CC: teclas do painel ("Real keys")
+show keys           # [C] #127 conf A; [V] 0x4D26C-0x4D2CC: teclas do painel ("Real keys"). ATENÇÃO (relatório 56): zera o registro de teclas apertadas; rodar só depois de anotar o que interessa
 lines               # [C] #137 conf A; [V] 0x4E1FC-0x4E25C: "Lines in scan %d"
 
 # ---------------------------------------------------------------------------------------------
 # FORA DA LISTA de propósito (comentados; não descomente sem revisar o tratador):
 # show jam              lê a porta de hardware 0x8080 (leitura de registrador pode ter efeito)
 # show paper jam timeout lê a porta de hardware 0x250
-# pcd status            lê as portas de hardware 0x220, 0x230, 0x2F0
+# pcd status            lê as portas de hardware 0x220, 0x230, 0x2F0 (relatório 56: segunda rodada)
 # show lm               manda um pedido pelo enlace serial da placa LM [04]
-# show hol              chama o leitor de argumentos e 0x5004C, não rastreado
-# show readjust         chama 0xA699C, não rastreado
+# show hol              relatório 56: só imprime "NO HOLLERITH from this scanner" (inofensivo, inútil)
+# show readjust         CANDIDATO (relatório 56): nenhuma escrita achada; imprime ganhos/offsets/DACs das câmeras. Fica comentado até revisão humana
 # show dummy            0xA9B1C escreve em porta e em RAM (0x572C4) [04: captura linhas]
 # (show scsi status foi incluído acima: rastreado no relatório 02, só printf do objeto pfi)
 # adjmethod             o tratador grava [0x5DCCD]: muda o método de ajuste
