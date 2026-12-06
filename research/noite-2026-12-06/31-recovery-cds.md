@@ -1,0 +1,60 @@
+# 31 — CDs de recuperação do PC do painel (HP80_CD1 / HP80_CD2)
+
+## Resumo
+- A CAMP já tem as duas imagens ISO (HP80_CD1 e HP80_CD2). Elas restauram o PC da tela de toque (Advantech PPC-153T) com Windows 2000 e o software HP/Contex.
+- Ninguém descreve em público **o que tem dentro** das ISOs (tipo de imagem, lista de arquivos). Não consegui baixar para olhar: a rede desta sessão bloqueia o Dropbox. O primeiro passo é abrir as ISOs no Mac, sem gravar nada (roteiro abaixo, 15 min).
+- Para tirar o INF e o driver do scanner existem dois caminhos: (a) se a imagem for aberta ou um formato conhecido, extrair direto; (b) restaurar numa máquina virtual sem rede e sem scanner, e copiar os arquivos. O caminho (b) sempre funciona (relato do Kiran Otter).
+- Atenção: os CDs **não resolvem o Code 10 sozinhos**. O mesmo scanner já dava Code 10 no PC de painel original, com Windows 2000 (post da HP Community, nov/2024).
+
+## Achados
+
+### 1. O que são os CDs
+- **FATO.** São 2 ISOs, uma por CD, que restauram o PC da tela de toque ao estado de fábrica com Windows 2000. Fonte: Copytechnet, tópico 90383, post de pgodfrey (mar/2022). https://www.copytechnet.com/forum/tech-support/hp/90383-hp-designjet-4000-scanner-recovery-system-software
+- **FATO.** Há CDs físicos de 2004 e de 2005 com o título "HP DESIGNJET 815MFP / HP DESIGNJET SCANNER 4200 SYSTEM RECOVERY CD-ROM" (usuário wav, out/2023). Mesma fonte, página 2.
+- **FATO.** O Rafael recebeu os links em 20/nov/2024 e confirmou que funcionam. Mesma fonte, página 2. (Os links não são repetidos aqui, regra 5.)
+- **FATO.** Kiran Otter: dá para restaurar a imagem num disco vazio de **outro PC**, e ele já fez numa **máquina virtual**. O PC precisa ter driver de Windows 2000 para a placa FireWire. Mesma fonte, post #10 (ago/2020).
+- **FATO.** As versões do software do sistema citadas pela HP vão de 2.1 a 6.0 (relatório 21). **NÃO VERIFICADO:** qual versão está nas ISOs da CAMP. A HP diz que a 3.0.1 tem uma falha de "scanner not found" e sugere um CD anterior a ela (relatório 21, c00264132).
+- **NÃO VERIFICADO.** O formato interno (Norton Ghost, PowerQuest DriveImage, cópia de arquivos com instalação automática, etc.). Nenhuma fonte pública diz. Tentei baixar as ISOs para conferir: o proxy desta sessão recusou o Dropbox (HTTP 403). Não forcei.
+
+### 2. Em que hardware a imagem foi feita
+- **FATO.** O PC do painel é a peça HP **Q1278-60008**, "modelo PPC-153T": computador + tela de toque, com disco, CD e disquete. Fonte: LPS Computer (vende recondicionado por US$ 491). https://www.lpscomputer.com/products/q1278-60008-designjet-815mfp-4200-scanner-pc-touch-screen
+- **FATO.** O PPC-153T é um painel Advantech de 15" com CPU Intel soquete 370, BIOS Award, chipset Intel, IDE PCI (dois conectores), disco de 2,5", um slot PCI/ISA e Ethernet 10/100. Fontes: manual Advantech (ManualsLib, p. 23) https://www.manualslib.com/manual/3393345/Advantech-Ppc-153t.html?page=23 e loja Advantech https://buy.advantech.eu/PPC-153T-308/PPC-153T/PPC-153T/system-308.htm
+- **FATO (repositório).** A placa FireWire desse PC é PCI, VIA VT6306, de 2005 (foto; `docs/pt-BR/hp815mfp-atualizacoes-2026-12-05.md` §4). Ela ocupa o único slot.
+- **NÃO VERIFICADO.** O modelo exato do chipset Intel. Um anúncio no eBay cita a placa-mãe PCM-9571, mas não conferi.
+- **DEDUÇÃO.** A imagem traz drivers de vídeo, rede e tela de toque desse painel, e a pilha FireWire padrão do Windows 2000 (o VT6306 usa o driver OHCI genérico da Microsoft, relatório 27). Então o disco precisa ser IDE comum (ou emulado como IDE). Num PC moderno com SATA em modo AHCI, o Windows 2000 costuma travar na partida (tela azul de disco). Em máquina virtual com controlador IDE isso não acontece.
+
+### 3. Onde está o INF do scanner
+- **FATO (repositório).** O ID de hardware que o INF da Contex/HP espera é `SBP2\HP______&SCANNER_________&CMDSETID104D8`, no arquivo `ctxwia.inf` ("HP Scanner (1394)") (`docs/pt-BR/kit-xp-imac.md`; relatório 02).
+- **DEDUÇÃO.** No Windows 2000 não existe "DriverStore". Depois de instalado, o INF fica copiado como `C:\WINNT\inf\oemN.inf` (mais um `.pnf`), e o driver em `C:\WINNT\system32\drivers\`. O registro do Windows 2000 fica em `C:\WINNT\setupapi.log`. O original costuma estar também numa pasta do programa (Program Files).
+- **DEDUÇÃO.** Procurar o texto `CMDSETID104D8` acha o INF certo em segundos, qualquer que seja o nome do arquivo.
+
+### 4. Cuidados
+- **FATO.** A HP manda não formatar o disco do PC do painel e não mexer na segunda partição (`D:\Images`) (c00700927, relatório 21). Se a CAMP tiver o disco original, fazer uma imagem dele inteira antes de qualquer coisa.
+- **FATO.** Se o CD de recuperação não der partida, a HP manda ver se há senha na BIOS (c00046654, relatório 21).
+- **FATO.** O disco de 2,5" desse PC costuma falhar por calor (Kiran, 2014, tópico 90383).
+- **FATO.** O software usa um usuário padrão "BCC" sem direito de administrador (c01371327; relatório 01 A3/A4).
+- **DEDUÇÃO.** Os pacotes de sistema da HP podiam atualizar o firmware do scanner a partir do painel (relatório 21). **Não ligar o scanner** à máquina restaurada até saber se há rotina de firmware automática. Nosso firmware é 6G_1094; não arriscar troca.
+- **DEDUÇÃO.** Windows 2000 sem atualizações: **nunca** ligar à internet. Rede só se for isolada.
+- **FATO (repositório).** O Code 10 já aparecia no PC de painel original com Windows 2000 (`research/psu/10-firewire-and-supply-noise.md`, post HP Community de 19/nov/2024). Então restaurar o painel não é a cura do Code 10. Serve para (1) ter o driver e o INF certos e (2) comparar com uma placa FireWire TI.
+
+## O que isso muda para a CAMP
+
+1. **Abrir as ISOs sem restaurar (Mac ou Linux, 15 min, custo zero).** Só leitura:
+   - Conferir o tamanho e o tipo: `file HP80_CD1.iso` e `hdiutil imageinfo` (Mac).
+   - Listar o conteúdo: dar dois cliques na ISO (o Mac monta como CD), ou `7z l HP80_CD1.iso`, ou `isoinfo -l -i HP80_CD1.iso`.
+   - Teste rápido: `grep -a -c CMDSETID104D8 HP80_CD1.iso HP80_CD2.iso`. Se der mais que zero, o INF está aberto dentro da ISO e dá para extrair direto.
+   - O que procurar na lista: arquivos `.GHO`/`.GHS` (Ghost), `.PQI`/`.002` (PowerQuest), `.TIB` (Acronis), pastas `I386` e `$OEM$` (instalação automática), ou pastas com `.inf`. Anotar e trazer a lista (sem número de série) para o repositório.
+2. **Se for Ghost ou PowerQuest:** procurar no próprio CD o programa de explorar imagem (o Ghost tinha o "Ghost Explorer"). **NÃO VERIFICADO** se vem no CD; não baixar de sites duvidosos.
+3. **Caminho que sempre funciona: restaurar numa VM (1–2 h).** VirtualBox ou QEMU no Mac/PC, disco virtual de 20 GB, controlador IDE, sem rede, sem USB, sem scanner. Dar partida pela ISO 1 e seguir. Depois, desligar a VM e abrir o disco virtual (7-Zip lê VDI/VHD) para copiar: `C:\WINNT\inf\oem*.inf`, os `.sys` citados no INF, `C:\WINNT\setupapi.log`, a pasta do programa HP/Contex, e a versão do sistema mostrada na área de trabalho.
+4. **Usar o que sair daí:** comparar o INF do painel com o `ctxwia.inf` do WIDEsystem 3.9.1 (mesmo ID? mesmo driver?). Esse INF vira o "pacote certo" para o XP do iMac e para os testes dos temas 30, 35 e 37.
+5. **Só depois, se quiser uma estação Windows 2000 real:** PC antigo com IDE (ou SATA em modo IDE na BIOS) e placa FireWire com chip TI que tenha driver de Windows 2000. Não usar a placa VIA.
+6. **Guardar as ISOs** no QNAP com hash (sha256) e não publicar em lugar nenhum (regra 5).
+
+## Fontes
+- Copytechnet, tópico 90383, páginas 1 e 2: https://www.copytechnet.com/forum/tech-support/hp/90383-hp-designjet-4000-scanner-recovery-system-software e .../page2
+- LPS Computer, Q1278-60008 (PPC-153T): https://www.lpscomputer.com/products/q1278-60008-designjet-815mfp-4200-scanner-pc-touch-screen
+- Advantech PPC-153T, manual (ManualsLib p. 23): https://www.manualslib.com/manual/3393345/Advantech-Ppc-153t.html?page=23
+- Advantech eStore, PPC-153T: https://buy.advantech.eu/PPC-153T-308/PPC-153T/PPC-153T/system-308.htm
+- Manual de serviço HP CC800ps/815mfp/4200 (só a parte que o leitor de PDF extraiu; traz uma tabela de erros de BIOS da tela de toque, sem procedimento de recuperação): https://cdn.shopify.com/s/files/1/1083/1086/files/cc800ps_cc815mfp_4200_Service_Manuals.pdf
+- Documentos HP já citados no relatório 21: c00700927, c00046654, c00264132, c01371327
+- Repositório: `docs/pt-BR/hp815mfp-atualizacoes-2026-12-05.md` §4; `docs/pt-BR/kit-xp-imac.md`; `research/psu/10-firewire-and-supply-noise.md`; relatórios 01, 02, 21, 27 desta pasta
