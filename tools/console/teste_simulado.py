@@ -49,7 +49,7 @@ def teste_logica():
             "casamento por prefixo como no firmware")
     confere(A("selftest noerr", lista, True)[0] == jc.CONFIRMAR_PROIBIDO, "selftest proibido")
     confere(A("set trace level 3", lista, True)[0] == jc.CONFIRMAR_PROIBIDO, "set ... proibido")
-    confere(A("show readjust", lista, True)[0] == jc.CONFIRMAR, "desconhecido: só reconfirma")
+    confere(A("pcd status", lista, True)[0] == jc.CONFIRMAR, "desconhecido: só reconfirma")
     confere(A("", lista, True)[0] == jc.RECUSADO, "linha vazia sempre recusada")
     confere(A("12", lista, False)[0] == jc.RECUSADO, "dígito (menu de testes) recusado")
     confere(A("+", lista, True)[0] == jc.CONFIRMAR_PROIBIDO, "'+' exige frase de backup")
@@ -171,12 +171,12 @@ def teste_interativo(pasta):
     con.iniciar_leitura()
     respostas[:] = ["backup duplo feito", "delete saferam now"]       # frase errada
     confere(con.enviar("delete saferam now") is False, "frase de backup errada cancela")
-    respostas[:] = ["show readjust 2"]                               # redigitou diferente
-    confere(con.enviar("show readjust") is False, "texto redigitado diferente cancela")
+    respostas[:] = ["pcd status 2"]                               # redigitou diferente
+    confere(con.enviar("pcd status") is False, "texto redigitado diferente cancela")
     confere(ler_tudo(mestre) == b"", "nada saiu depois dos cancelamentos")
-    respostas[:] = ["show readjust"]
-    confere(con.enviar("show readjust") is True, "desconhecido sai após redigitar")
-    confere(ler_tudo(mestre) == b"show readjust\r", "texto exato enviado")
+    respostas[:] = ["pcd status"]
+    confere(con.enviar("pcd status") is True, "desconhecido sai após redigitar")
+    confere(ler_tudo(mestre) == b"pcd status\r", "texto exato enviado")
     con.fechar()
     os.close(mestre)
     os.close(escravo)
