@@ -15,6 +15,8 @@ Bring: oscilloscope with 10x probes and a short ground spring, multimeter, a Mac
 - Opened PSU: unplug, wait 5 min, discharge the primary capacitor with a 10 kΩ 5 W resistor, confirm 0 V.
 - One instrument at a time: oscilloscope tests with the Mac disconnected, Mac tests with the scope disconnected. Connect FireWire with everything off.
 - An autotransformer does not isolate. Use an isolation transformer if the primary must be probed.
+- **Never power the main board without the original SKD panel connected** (night report 69, 6 Dec). The firmware compares the ID switch read from the panel with the stored one and, if they differ, writes default values, which erases stitching and calibration. Do not use another scanner's panel either. Still being confirmed (report 79).
+- J12 console: record the whole start-up **before** typing anything. Errors and the identification lines ("Hardware: SU..", "Switches: KBD..", "Smart card scanner type:", IM board) only appear at start-up. Expected: SUCF, KBD 1Bh, 1840, IMDB (reports 56, 57, 59).
 
 ## Block 1: observe (15 min)
 
@@ -66,11 +68,10 @@ Repeat the profiler after power-cycling the scanner with the cable connected. Ex
 |---|---|
 | Nothing appears | No remote node: cable, PHY, IM board or scanner |
 | Appears with the right values | PHY, link and ROM are good; Code 10 is above that layer |
-| Appears and shows an SBP-LUN | SBP-2 login completed (DEDUCTION, unverified) |
-| Appears without LUN | ROM read, login failed (firmware/camera state) |
+| Disappears and returns every ~20 s (run `ioreg` 3 times, 10 s apart) | The scanner issues bus resets on its own for lack of commands: firmware reset loop confirmed |
 | Wrong values or unstable ROM | ROM or firmware defect |
 
-macOS does not show the SCSI INQUIRY; only Linux tells whether login works.
+**Correction (report 34, 6 Dec):** macOS only performs the SBP-2 login when a driver asks for it, and there is no driver for a scanner. A missing LUN in `ioreg` therefore means nothing. Only Linux tells whether login works.
 
 ## Block 6: Linux live (only if the Mac enumerates or is ambiguous)
 
@@ -83,7 +84,9 @@ sudo dmesg > fw_dmesg.txt
 ls /sys/bus/firewire/devices/
 sudo xxd /sys/bus/firewire/devices/fw1/config_rom | head -20
 lsscsi -g
+sudo sg_inq /dev/sgN; sudo sg_turs /dev/sgN; sudo sg_requests /dev/sgN   # read-only
 ```
+`sg_requests` returning **sense key 4** (hardware error) while login and `sg_inq` succeed confirms H4: the scanner is latched in an error and Code 10 comes from it, not from the PC (report 03 §4.6). Run it while the J12 console is recording.
 Login OK with a `/dev/sgN` = scanner fine, problem is Windows. Enumerates but login fails = scanner state or SBP-2. Does not enumerate = hardware. **No WRITE BUFFER or SEND DIAGNOSTIC.**
 
 ## Decision table
