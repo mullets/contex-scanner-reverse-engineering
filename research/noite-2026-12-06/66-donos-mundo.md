@@ -66,3 +66,8 @@ Pesquisa de 6/dez/2026 (madrugada). Só leitura. Ninguém foi contatado, nada fo
 - Reprotec Ltd: https://www.reprotec-ltd.com/contex
 - PlotterPRO, vídeo de 2009: https://www.youtube.com/watch?v=Y-n3OwLbgJ8
 - r/sysadmin 2021: https://www.reddit.com/r/sysadmin/comments/mbn3w4/contex_large_format_scanner_software_alternatives/
+
+## Conferência das fotos do anúncio eBay 257196652734 (sessão principal, 06/12/2026, pelo Chrome do usuário)
+- **FATO (foto 2):** a etiqueta no verso da placa diz "1394VS — Made in Taiwan".
+- **FATO (fotos 1 e 3):** 3 portas no espelho, conector de força de 4 pinos na placa e um único chip grande QFP. O texto do chip está quase todo coberto por um adesivo "yes — It runs with NetWare".
+- **NÃO VERIFICADO:** o fabricante do chip. A lateral do chip aparece, mas não dá para ler na resolução das fotos. Não dá para dizer se é TI, VIA ou NEC. Para saber, seria preciso pedir ao vendedor uma foto do chip sem o adesivo.
