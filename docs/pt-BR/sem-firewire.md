@@ -19,5 +19,5 @@ Rótulos: **FATO** (foto, documento, página), **DEDUÇÃO**, **NÃO VERIFICADO*
 2. **SCSI pela própria placa (médio prazo).** Conseguir uma IMDA de um Contex/Vidar Tx com SCSI montado, ou identificar o chip do IC3 e montar o J5. Do lado do PC, uma placa SCSI PCIe. Continua sendo tecnologia antiga, mas tira o chip FireWire do caminho. Compatibilidade da IMDA com a SUCF01 NÃO VERIFICADA.
 3. **Placa de interface própria USB ou rede (longo prazo).** Substituir a IMDB01 por uma placa nova ligada no mesmo conector da SUC. Exige descobrir o barramento entre SUC e IMD (analisador lógico) e imitar o que o firmware espera do TSB43AA82. São meses de trabalho; só faz sentido depois do log do J12.
 
-## Peças prontas na LPS Computer (EUA), conferido em 5/dez
+## Peças prontas na LPS Computer (EUA), conferido em 5/dez (decisão: não comprar da LPS)
 Fonte Q1278-60001/60072 US$ 80,96 (em estoque); placa principal Q1278-60002 US$ 89,10 (em estoque); placa de câmera Q1261-60013 US$ 44,96 (em estoque); placa de interface FireWire Q1278-60015 US$ 159,55 (esgotada); PC com tela de toque original do 815mfp Q1278-60008 US$ 491,36 (em estoque). https://www.lpscomputer.com/collections/designjet-815mfp-800-copier-5500mfp-4200-scanner-parts

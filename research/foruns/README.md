@@ -2,7 +2,7 @@
 
 Pesquisa feita pelo Rafael em outra conversa e guardada aqui sem mudanças no conteúdo (seções abaixo da linha). Conferências desta conversa, em 5/dez:
 
-- **LPS Computer, fonte recondicionada: CONFERIDO.** Página do produto "HP Designjet 815mfp, 4200 Scanner, CC800 Copier Power Supply", peça Q1278-60072 (o endereço usa Q1278-60001). US$ 80,96, recondicionada e testada ligada, sem devolução da peça velha, garantia de 12 meses e devolução em 30 dias. A página não diz se há estoque nem se envia para fora dos EUA. Fonte: https://www.lpscomputer.com/collections/designjet-815mfp-800-copier-5500mfp-4200-scanner-parts/products/q1278-60001-designjet-815mfp-scanner-power-supply
+- **LPS Computer, fonte recondicionada: CONFERIDO.** Página do produto "HP Designjet 815mfp, 4200 Scanner, CC800 Copier Power Supply", peça Q1278-60072 (o endereço usa Q1278-60001). US$ 80,96, recondicionada e testada ligada, sem devolução da peça velha, garantia de 12 meses e devolução em 30 dias. A página não diz se há estoque nem se envia para fora dos EUA. Fonte: https://www.lpscomputer.com/collections/designjet-815mfp-800-copier-5500mfp-4200-scanner-parts/products/q1278-60001-designjet-815mfp-scanner-power-supply. **Decisão (5/dez): não seguir com a LPS.**
 - **Hawk-Eye G36 = Vidar Nova 36e, código HC68A.** Os 5 primeiros caracteres do número de série identificam o modelo na Contex, então HC68A é o código que falta no e-mail para a Contex Scanner Parts.
 
 ---
