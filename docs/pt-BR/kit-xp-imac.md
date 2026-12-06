@@ -6,7 +6,7 @@ Objetivo: ver se o scanner funciona num controlador FireWire Texas Instruments (
 
 | # | O quê | Versão | Link | Observação |
 |---|---|---|---|---|
-| 0 | Teste no macOS antes de reiniciar no XP | — | `ioreg -l \| grep -i -B2 -A12 sbp2` no Terminal | Mostra se o scanner faz login SBP-2 no chip TI. Apagar o número de série antes de compartilhar a saída. |
+| 0 | Teste no macOS antes de reiniciar no XP | — | `system_profiler SPFireWireDataType` e `ioreg -r -c IOFireWireDevice -l -w0`, 3 vezes com 10 s entre elas | Mostra se o scanner aparece com os valores certos e se some e volta a cada ~20 s. **Correção (relatório 34):** o macOS não faz login SBP-2 sem driver, então a falta de login no `ioreg` é o esperado e não diz nada. Apagar o número de série antes de compartilhar a saída. |
 | 1 | Windows XP com Service Pack 3, 32 bits | SP3 | já instalado (conferir com `winver`) | Se ainda estiver no SP2: instalar o Boot Camp 2.1 **antes** do SP3 (exigência da Apple). |
 | 2 | Boot Camp, drivers do Windows XP | 2.1 | https://support.apple.com/kb/DL830 | Só se faltar driver no XP. O FireWire usa o driver da própria Microsoft (1394 OHCI) e não depende do Boot Camp. |
 | 3 | Boot Camp, atualização | 2.2 | https://support.apple.com/en-kz/106439 | Opcional; exige o 2.1 instalado. |
@@ -22,7 +22,7 @@ Alternativa mais antiga, se a 3.9.1 não instalar no XP: WIDEsystem 3.6.3, build
 - **Antes de instalar, anote os IDs de hardware** do dispositivo no Gerenciador (Propriedades → Detalhes).
 - **Trabalhe como Administrador** (no caso publicado de XP, as contas sem direito de administrador impediram a instalação).
 - **Ordem recomendada pela HP:** instalar o software antes de ligar o scanner.
-- **O que decide:** não basta o scanner aparecer na lista. O teste real é o login SBP-2 (sem Code 10 no Gerenciador, ou o bloco SBP-2 no `ioreg` do macOS).
+- **O que decide:** não basta o scanner aparecer na lista. O teste real é o login SBP-2 (sem Code 10 no Gerenciador, ou `sg_inq` funcionando no Linux; o `ioreg` do macOS não mostra login, ver passo 0).
 - **Diagnóstico extra:** o `devcon stack` (Microsoft, KB 311272) mostra filtros e driver de cada dispositivo, antes de apagar qualquer coisa no registro.
 - **Teste opcional depois:** Nextimage 1.7.0 sem chave (modo de teste), só depois que o WIDEsystem enxergar o scanner.
 

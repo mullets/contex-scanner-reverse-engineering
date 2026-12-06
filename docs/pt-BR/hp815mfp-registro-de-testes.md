@@ -33,7 +33,7 @@ Interpretação até agora:
 
 ## Sessão 2: prevista para seg. 7/dez/2026
 
-Veja [hp815mfp-roteiro-de-bancada.md](hp815mfp-roteiro-de-bancada.md). Resultados entram aqui.
+Veja [hp815mfp-arvore-de-decisao.md](hp815mfp-arvore-de-decisao.md) (ordem dos testes) e [hp815mfp-roteiro-de-bancada.md](hp815mfp-roteiro-de-bancada.md) (detalhes). Resultados entram aqui.
 
 ## Ferramentas feitas para os testes
 
