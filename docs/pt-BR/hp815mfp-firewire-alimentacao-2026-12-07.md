@@ -135,6 +135,8 @@ Somente após conferir a identificação do chip e o mapa de E/S já documentado
 
 ## 7. CRC e critérios de conclusão
 
+**Verificação offline executada em 7/dez:** a [ferramenta de CRC](../../tools/firewire/CRC-LEIAME.md) recalculou os quatro blocos completos do log público: raiz 0F09, unidade EB10, folhas FAD7/B260, todos conferem. O cabeçalho foi marcado como incompleto, sem fabricar os campos GUID omitidos. Sete testes automatizados passaram, incluindo corrupção e separação de snapshots. Isso valida essa análise de arquivo; não é teste físico nem diagnóstico do Código 10.
+
 Preservar o dump binário da Config ROM visto pelo **host** e calcular o CRC em ferramenta offline, incluindo todos os quadlets cobertos pelo comprimento. Os logs públicos omitem 0Ch/10h (GUID); por isso não permitem reproduzir integralmente o CRC do cabeçalho alegado. É possível verificar blocos cujos dados estejam completos. Não completar GUID omitido com zeros e apresentar como CRC real.
 
 A análise estática anterior usa o pacote `6G_1094`, enquanto os logs identificam Executable `1335`. Falta demonstrar a relação/identidade do binário analisado com a imagem instalada antes de atribuir à rotina instalada todos os detalhes inferidos.

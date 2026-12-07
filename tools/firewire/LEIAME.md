@@ -27,3 +27,7 @@ gcc -arch i386 -Wall -o sbp2_leitura sbp2_leitura.c -framework IOKit -framework 
 | chave 0x0 e TEST UNIT READY GOOD | scanner pronto: o problema fica no driver/Windows |
 
 Estado: escrito em 7/dez/2026 sem compilar (não há macOS 10.6 no ambiente de desenvolvimento). Os nomes vêm do IOFireWireSBP2Lib.h do SDK 10.6; se o gcc reclamar de algum, corrigir pelo header em `/System/Library/Frameworks/IOKit.framework/Headers/sbp2/`.
+# Verificação offline da Config ROM
+
+O novo [verificador de CRC](CRC-LEIAME.md) trabalha apenas com arquivos salvos e foi executado no log público de 7/dez: os quatro blocos completos conferem; o cabeçalho fica inconclusivo porque o GUID foi omitido. A ferramenta não toca no scanner. Os programas de acesso ao hardware descritos abaixo são outra categoria de teste.
+
