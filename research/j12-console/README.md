@@ -1,5 +1,7 @@
 # Console serial pelo J12 (5/dez/2026)
 
+> **Atualização 7/dez:** J12 confirmado e funcionando como console RS-232 a 111607 baud, 8N1. Pino 3 TX, pino 1 GND, pino 2 RX conforme ligação registrada; confirmar orientação física. Hipóteses anteriores abaixo são históricas. Ver [resumo da bancada](../../docs/pt-BR/hp815mfp-resumo-2026-12-07.md) e [ferramenta atualizada](../../tools/console/README.md).
+
 Estudo para ler o console do firmware pelo conector J12 da placa SUCF01. Nada foi ligado nem executado no scanner ainda. Rótulos: FATO, DEDUÇÃO, NÃO VERIFICADO.
 
 | # | Documento | Assunto |

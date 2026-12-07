@@ -1,5 +1,7 @@
 # HP Designjet 815mfp: test log
 
+> **7 Dec update:** the translated entries below are historical and incomplete. Full later session results and logs are in the [Portuguese test log](../pt-BR/hp815mfp-registro-de-testes.md) and [session summary](../pt-BR/hp815mfp-resumo-2026-12-07.md). Use the [current bench plan](../pt-BR/hp815mfp-firewire-alimentacao-2026-12-07.md). No new hardware results were added by the documentation review.
+
 Append new sessions at the bottom. Record the date, what you did, what you measured and what you only guessed.
 
 ## Session 1: 4 Dec 2026 (owner at the bench, analysis in parallel)

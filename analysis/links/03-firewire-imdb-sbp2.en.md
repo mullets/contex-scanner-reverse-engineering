@@ -1,5 +1,7 @@
 # 03 - FireWire interface (IMDB01 / TSB43AA82) and the SBP-2 path in firmware 6G_1094
 
+> **7 Dec review:** static analysis of package `6G_1094`, not a verified dump of the installed Executable 1335. See the [current review](../../docs/pt-BR/hp815mfp-firewire-alimentacao-2026-12-07.md). A cleared interrupt snapshot does not prove absence of earlier writes; firmware clears flags. Management-agent offsets use quadlets. The complete bus-info CRC needs the GUID quadlets omitted in public logs. Installed-code identity and host-side effects remain unproven.
+
 Versão em português (principal): [03-firewire-imdb-sbp2.md](03-firewire-imdb-sbp2.md)
 
 ## Resumo (pt-BR)

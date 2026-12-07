@@ -1,6 +1,8 @@
 # Scanners de grande formato Contex / HP: engenharia reversa e notas de reparo
 
-Notas abertas, medições e ferramentas do reparo e da engenharia reversa de scanners de grande formato fabricados pela Contex, começando pelo **scanner HP Designjet 815mfp** (família Contex Cougar/Chameleon, placa `SUCF01`, firmware `6G_1094`).
+> **Antes de trocar placas ou firmware:** o boot pode restaurar parâmetros automaticamente por incompatibilidade de formato do PMB ou mudança de ID do painel. Preservar calibração e usar o painel original; não basta evitar comandos de escrita.
+
+Notas abertas, medições e ferramentas do reparo e da engenharia reversa de scanners de grande formato fabricados pela Contex, começando pelo **scanner HP Designjet 815mfp** (família Contex Cougar/Chameleon, placas `SUCF00`/`SUCF01`; análise inicial do pacote `6G_1094`, Executable `1335` observado no console em 7/dez).
 
 English version: [README.en.md](README.en.md)
 
@@ -24,12 +26,13 @@ Situação de suporte, família de modelos e anos de fabricação estão em [doc
 
 | Caminho | O que tem |
 |---|---|
+| [docs/pt-BR/hp815mfp-firewire-alimentacao-2026-12-07.md](docs/pt-BR/hp815mfp-firewire-alimentacao-2026-12-07.md) | Revisão atual: documentação TI, fonte, reset, limites do DSO152 e testes A–B–A; ainda não executados |
 | [docs/pt-BR/modelos-e-suporte.md](docs/pt-BR/modelos-e-suporte.md) | Família, modelos parecidos, anos, suporte |
 | [docs/pt-BR/hp815mfp-achados.md](docs/pt-BR/hp815mfp-achados.md) | O que sabemos do 815mfp: hardware, fonte, LEDs, FireWire, console serial, firmware |
 | [docs/pt-BR/hp815mfp-registro-de-testes.md](docs/pt-BR/hp815mfp-registro-de-testes.md) | Tudo que foi testado, com resultados |
 | [docs/pt-BR/hp815mfp-roteiro-de-bancada.md](docs/pt-BR/hp815mfp-roteiro-de-bancada.md) | Passo a passo de bancada (osciloscópio, FireWire no macOS e Linux) |
-| [docs/pt-BR/hp815mfp-atualizacoes-2026-12-05.md](docs/pt-BR/hp815mfp-atualizacoes-2026-12-05.md) | Mais recente: etiqueta, nomes dos LEDs, chave de configuração, ligação firmware ↔ componentes |
-| [docs/pt-BR/solucao-barata-fonte.md](docs/pt-BR/solucao-barata-fonte.md) | Solução barata de alimentação (~R$ 120): ATX só no 12 V + módulos redutores ajustáveis para 5,3 V e 3,3 V, com fusível e TVS |
+| [docs/pt-BR/hp815mfp-atualizacoes-2026-12-05.md](docs/pt-BR/hp815mfp-atualizacoes-2026-12-05.md) | Atualização de 5/dez: etiqueta, nomes dos LEDs, chave de configuração, ligação firmware ↔ componentes |
+| [docs/pt-BR/solucao-barata-fonte.md](docs/pt-BR/solucao-barata-fonte.md) | Proposta não validada, com proteção em revisão (~R$ 120 antes da revisão): ATX só no 12 V + módulos redutores ajustáveis para 5,3 V e 3,3 V, com fusível e TVS |
 | [docs/pt-BR/equivalentes-e-erros.md](docs/pt-BR/equivalentes-e-erros.md) | Parentes do scanner (família Tx com FireWire; o Cougar 36 não é equivalente) e tudo que se sabe sobre os dois erros: fonte e FireWire Código 10 |
 | [research/equivalentes-erros/](research/equivalentes-erros/README.md) | Busca em dez idiomas sobre os dois erros: síntese e plano de bancada |
 | [research/j12-console/](research/j12-console/README.md) | Console serial pelo J12: ligação, adaptador, comandos seguros e programa de log |
@@ -59,7 +62,7 @@ A fonte tem primário de ~400 V. Meça só o secundário e, se precisar tocar no
 
 ## Situação
 
-Em andamento. O 815mfp não parte de forma confiável e o FireWire dá Código 10 no Windows; a causa ainda não foi isolada. O plano da próxima sessão está em [docs/pt-BR/hp815mfp-roteiro-de-bancada.md](docs/pt-BR/hp815mfp-roteiro-de-bancada.md).
+Em andamento. O 815mfp não parte de forma confiável e o FireWire dá Código 10 no Windows; a causa ainda não foi isolada. O console J12 funciona (RS-232, 111607 baud); as câmeras carregam com a placa própria, mas há erro de stitching. O firmware regravou o PMB ao encontrar outro formato. Prioridade: [testes controlados de alimentação, reset e login FireWire](docs/pt-BR/hp815mfp-firewire-alimentacao-2026-12-07.md). A causa do Código 10 e eventual dano permanente continuam em aberto.
 
 ## Contribuir
 

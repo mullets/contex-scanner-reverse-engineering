@@ -14,9 +14,9 @@ O passo a passo de bancada está em [`research/j12-console/03-procedimento-de-ba
 ## Avisos de segurança (leia antes)
 
 1. **Nunca ligue nível lógico direto no J12.** Adaptador USB-TTL de 3,3/5 V, ESP32 e Arduino ficam fora. O J12 mediu 0 V / 0 V / −5,6 V com a placa ligada (MEDIDO). Use uma porta RS-232 de verdade (adaptador USB-RS232 com DB9) ou um módulo MAX3232 no meio.
-2. **Que o J12 é o console é HIPÓTESE (NÃO VERIFICADO).** Nenhuma trilha foi seguida. Veja `analysis/links/05-boot-flash-reset-serial.md`, seção 3.3.
+2. **J12 confirmado em 7/dez/2026:** RS-232, 111607 baud, 8N1. Ligação registrada: pino 3 TX do scanner → DB9 pino 2; pino 1 GND → DB9 pino 5; pino 2 RX do scanner → DB9 pino 3. Confirmar orientação física antes de conectar; ver [resumo da sessão](../../docs/pt-BR/hp815mfp-resumo-2026-12-07.md).
 3. **Primeiro só escutar.** O modo padrão do programa não envia nada. Na primeira vez, nem ligue o fio de TX do adaptador.
-4. **Nada que grave antes do backup duplo.** Escrita, apagamento, calibração, número de série, modo de teste, reinício e movimento são PROIBIDOS até existir o backup duplo (`backups/README.md`). O programa recusa esses comandos; com `--permitir-escrita` ele ainda exige redigitar o comando e a frase `BACKUP DUPLO FEITO`.
+4. **O boot também pode gravar:** houve restauração automática do PMB por formato em 7/dez; o painel incorreto ou desconectado é outro risco. Texto de parâmetros não substitui backup completo. **Nada que grave antes do backup duplo.** Escrita, apagamento, calibração, número de série, modo de teste, reinício e movimento são PROIBIDOS até existir o backup duplo (`backups/README.md`). O programa recusa esses comandos; com `--permitir-escrita` ele ainda exige redigitar o comando e a frase `BACKUP DUPLO FEITO`.
 5. **O log mostra o número de série** (`who are you`, `show sn`). Guarde os logs em `backups/` (fora do git) e não publique sem apagar o número.
 
 ## Instalação
@@ -134,7 +134,7 @@ Se não houver adaptador USB-RS232, use `esp32_j12_bridge.ino` com um **módulo 
 
 - O programa não sabe qual pino do J12 é qual. Isso se mede (veja o procedimento).
 - "Só leitura" quer dizer: o tratador do comando não escreve em memória nem em porta. As funções chamadas mais fundo não foram todas rastreadas.
-- Com erro ativo no boot, o firmware imprime "ini system failed to initialize" e entra num laço (relatório 06). Se o console ainda aceita comandos nesse estado é **NÃO VERIFICADO**.
+- Em 7/dez o console aceitou comandos com o scanner em erro/NOT_READY. Isso foi observado naquela configuração; não garante resposta em qualquer falha de inicialização.
 
 ---
 

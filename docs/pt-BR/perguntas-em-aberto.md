@@ -1,14 +1,25 @@
 # Perguntas em aberto (815mfp)
 
-1. O painel pisca **Ready** 2x ou **Wait** 2x? (decide placa de câmera x perfil de luz)
-2. Qual o mecanismo exato da partida difícil com a fonte original: carga mínima, rampa/sequência, contato do J18, ESR/VCC do FAN4803 ou dano por calor? Os candidatos são plausíveis, nenhum está provado.
-3. Quem gera o reset da CPU (IC57, IC12, IC73, IC48 não lidos)? O pino de RESET é 110 ou 109?
-4. O console de depuração está na SIO0 (pinos 129/131) ou na SIO1 (pinos 112/118), e onde fica o conector físico?
-5. O J12 tem relação com o console? (provavelmente não)
-6. Qual conector de câmera (J13-J16) é a câmera A, B, C, D?
-7. Por que o Windows dá Código 10 em todos os PCs e placas IM? Estado do scanner, pilha SBP-2 ou driver?
-8. Corrente real por trilho em operação.
-9. Qual firmware está de fato na flash do scanner? Toda a análise foi sobre o 6G_1094.
-10. Ano de fabricação desta unidade (ler a etiqueta).
-11. Se o Hawk-Eye G36 (HC68A) tem alguma peça intercambiável com o 815mfp. Nenhuma compatibilidade foi demonstrada.
-12. O elemento entre 5V_CAM e +5.
+Atualizado em 7/dez/2026. Fonte atual: [resumo de bancada](hp815mfp-resumo-2026-12-07.md). Próximo roteiro: [alimentação e FireWire](hp815mfp-firewire-alimentacao-2026-12-07.md).
+
+## Questões ativas
+
+1. Qual mecanismo produz a partida difícil: PPQ, contato/retorno, rampa, reset ou outro trilho? Não há oscilogramas suficientes.
+2. Uma alimentação conferida sob carga resolve o login FireWire em comparação A–B–A? Os testes anteriores com ATX tiveram trilhos fora da faixa.
+3. A falha da interface é reversível, dano anterior ou causa independente? Qual a marcação/revisão exata do TSB43AA82 em cada placa?
+4. Como a IMDB alimenta o núcleo local de 1,8 V e o PLL? Como estão /EN, XRESETL e XRESETP? Qual a origem do reset da CPU principal?
+5. O host transmite a escrita de login, qual endereço usa e qual resposta recebe? Os snapshots do scanner não comprovam ausência de tentativa.
+6. O CRC alegado é reproduzível com a ROM completa lida pelo host? Qual o efeito real nos sistemas? Como o firmware instalado se relaciona com o binário analisado?
+7. Qual a causa do stitching na câmera A? Posição é hipótese; referência branca e calibração também precisam ser conferidas.
+8. Corrente real por trilho, queda nos contatos e comportamento na partida/desligamento.
+9. Limpeza e recuperação do conector oxidado da IMDB emprestada; resultado em comparação controlada.
+10. Mapa físico definitivo dos conectores/câmeras, elemento entre 5V_CAM e +5, placa branca correta e identificação de fabricação de cada unidade.
+11. Compatibilidade com peças do Hawk-Eye G36 (HC68A): não demonstrada.
+
+## Questões já respondidas ou substituídas
+
+- J12 é o console: ligação RS-232 funcionando a 111607 baud, com logs públicos de 7/dez.
+- Firmware observado: Executable 1335; FPGA 0021 na SUCF00 própria e 0026 na SUCF01 emprestada. Não confundir identificação de versão com identidade binária completa.
+- Câmeras identificadas como CBIA; a placa própria carrega ambas. O 40-76 na emprestada não demonstra que as duas câmeras estejam queimadas.
+- RESET do Intel 386EX: pino 110 segundo o relatório 82; rastreamento físico e gerador continuam pendentes.
+- Usar o erro textual atual do console; a antiga dúvida de contagem dos LEDs não substitui o diagnóstico por log.

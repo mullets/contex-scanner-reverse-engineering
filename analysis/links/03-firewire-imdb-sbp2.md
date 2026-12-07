@@ -1,5 +1,7 @@
 # 03 - Interface FireWire (IMDB01 / TSB43AA82) e o caminho SBP-2 no firmware 6G_1094
 
+> **Revisão 7/dez:** análise estática histórica do pacote `6G_1094`, não um dump demonstrado da imagem instalada (Executable 1335). Ver [revisão TI e bancada](../../docs/pt-BR/hp815mfp-firewire-alimentacao-2026-12-07.md). Snapshot de interrupção zerado não prova ausência de escrita anterior; a CPU limpa flags. O campo de endereço em 48h e a entrada da ROM são em quadlets. O CRC completo exige os quadlets GUID omitidos dos logs públicos. Atribuição do defeito ao firmware instalado e efeito nos hosts continuam por demonstrar.
+
 English version: [03-firewire-imdb-sbp2.en.md](03-firewire-imdb-sbp2.en.md)
 
 ## Resumo (pt-BR)

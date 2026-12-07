@@ -1,5 +1,7 @@
 # Low-cost power solution for the HP 815mfp (Contex GB67M)
 
+> **7 Dec review: not validated for connection to the scanner.** Protection, continuous current, thermal behavior, sequencing and transient response require dummy-load tests. The earlier price excludes a validated overvoltage protection circuit.
+
 Portuguese (main): [solucao-barata-fonte.md](../pt-BR/solucao-barata-fonte.md)
 
 Status: **plan, not built or tested yet** (5 Dec 2026).
@@ -31,7 +33,7 @@ Optional: if 12 V measured at J18 is below 12.0 V, use a third buck module fed f
 |---|---|---|---|
 | HP ATX supply | 1 | R$ 0 | already owned |
 | 12→24 V converter CY12S24V5A4L (5 A) | 1 | R$ 0 | already owned |
-| "300 W 20 A adjustable DC-DC buck" module | 2 | R$ 99.80 | one for 5.3 V, one for 3.3 V; large margin, runs cool |
+| "300 W 20 A adjustable DC-DC buck" module | 2 | R$ 99.80 | continuous capacity, temperature and transient performance unmeasured |
 | Inline mini blade fuse holder with fuses | 4 | ~R$ 12 | values below |
 | TVS diodes | 4 | ~R$ 8 | parts below |
 | Wire and pin adapters | — | R$ 0 | from the current rig |
@@ -41,18 +43,20 @@ Left out: ATX extension cable, new housings and crimp tool. We keep the pin adap
 
 ## Protection
 
-Main risk: a cheap module failing short and putting 12 V on the board. The output TVS conducts when the voltage rises and blows the input fuse.
+Main risk: converter failure passing input voltage to the load. The proposed TVS/fuse combination does not guarantee logic protection or timely fuse opening. Standoff is not clamp voltage; see the [corrected Portuguese protection section](../pt-BR/solucao-barata-fonte.md#proteção) for the manufacturer data. The table below is historical and unapproved. Design and test coordinated overvoltage protection before using the scanner as a load.
 
 | Rail | Fuse (input) | TVS (output, rail to ground) | Note |
 |---|---|---|---|
 | 5.3 V | 5 A | SMCJ6.0A (6.0 V stand-off) | stand-off above 5.3 V so it does not conduct in normal use |
-| 3.3 V | 3 A | unidirectional TVS, 3.3–3.6 V stand-off | **part to be confirmed from a datasheet**: no leakage at 3.4 V, conducts before ~4 V |
+| 3.3 V | 3 A | unidirectional TVS, 3.3–3.6 V stand-off | **not selected**: check actual curves, current, tolerance and clamping; do not infer protection from standoff |
 | 12 V | 5 A | SMCJ13A (13 V stand-off) | |
 | 24 V | 5 A at the converter input | SMCJ26A (26 V stand-off) | |
 
 Fuse values are **provisional**. Resize after measuring real current per rail (gate 0 of the bench plan): about 1.5 to 2 times the measured input current.
 
 ## Assembly and adjustment
+
+**Scanner connection deferred:** first complete protection, pinout checks and load tests including start/shutdown. The steps below preserve the original proposal, not a validated build.
 
 1. **Set each module with no load before connecting the scanner.** New modules often ship at a random output. Bring module A to 5.30 V and module B to 3.30 V, measured at the output.
 2. **Check the ATX 12 V with no load on 5 V.** Older ATX supplies regulate 12 V together with 5 V. If 12 V goes above 12.6 V or below 11.4 V, put a 10 Ω / 5 W resistor on the ATX 5 V (about 0.5 A).
@@ -63,7 +67,7 @@ Fuse values are **provisional**. Resize after measuring real current per rail (g
 
 ## Known risks
 
-- Real capacity of these modules is far below the label. Rated 20 A and used at 5–6 A, they have headroom.
+- Continuous capacity and thermal performance are unknown; verify with a dummy load rather than relying on the advertised 20 A.
 - Ripple on cheap modules is higher than on a good supply. Measure with a scope at J18 and compare with the PPQ-1003D.
 - Rail rise order differs from the original supply. If the board does not reset cleanly, that is the first suspect.
 - LME vs LMF board type is still unknown. On LMF, the main board's 3.3 V comes from the LMF.

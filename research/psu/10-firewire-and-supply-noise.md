@@ -1,5 +1,7 @@
 # 10 - Problemas no FireWire (IEEE 1394a) versus ruído da fonte: evidências a favor e contra
 
+> **Revisão de 7/dez/2026:** este levantamento é histórico. Foi encontrado um manual completo TI do TSB43AA82/82I (abril/2004), em espelho, e a errata oficial SLLZ012. A frase abaixo sobre inexistência de documentação completa foi superada; limites de PHYs irmãos não devem substituir os da peça exata. Ver [fontes](../firewire/2026-12-07-fontes-ti.md) e [plano atual](../../docs/pt-BR/hp815mfp-firewire-alimentacao-2026-12-07.md). Enumeração/login não certificam todo o scanner; alimentação separada da IMDB fica adiada até mapear retroalimentação. Não usar a antiga seção de testes como procedimento vigente.
+
 English version: [10-firewire-and-supply-noise.en.md](10-firewire-and-supply-noise.en.md)
 
 ## Resumo (pt-BR)

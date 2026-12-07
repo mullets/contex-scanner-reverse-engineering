@@ -1,5 +1,7 @@
 # HP Designjet 815mfp scanner: findings
 
+> **7 Dec 2026 update:** consult the [session summary](../pt-BR/hp815mfp-resumo-2026-12-07.md) and [current power/FireWire review](../pt-BR/hp815mfp-firewire-alimentacao-2026-12-07.md). J12 works; the original SUCF00/FPGA0021 loads both CBIA cameras. Borrowed SUCF01/FPGA0026 failed camera loading. Stitching and Code 10 remain unresolved. Older sections below record earlier findings.
+
 
 > Updated by [hp815mfp-updates-2026-12-05.md](hp815mfp-updates-2026-12-05.md): J12 is now the main console candidate, SafeRam is an I2C EEPROM, the factory model is Contex GB67M, panel LEDs are named L1-L4.
 Labels: FACT, MEASURED, REPORTED, DEDUCTION, UNVERIFIED (see the README). Annotated photos are in [hardware/maps](../../hardware/maps/).
@@ -8,11 +10,11 @@ Labels: FACT, MEASURED, REPORTED, DEDUCTION, UNVERIFIED (see the README). Annota
 
 | Item | Value | Label |
 |---|---|---|
-| Main board | `SUCF01` sticker on the APEX: variant F, revision 01 | FACT (photo) |
+| Main board | Original SUCF00/FPGA0021; borrowed SUCF01/FPGA0026, from 7 Dec logs | FACT (console; component details below refer to the analyzed photographs) |
 | CPU | IC2, Intel 386EX, 25 MHz part, X1 oscillator 50 MHz (CLK2) | FACT (photo, datasheet) |
 | FPGAs | IC47 Altera FLEX EPF6016ATC100-3; IC69 Altera APEX EP20K200E. Both are reloaded at every boot. IC4, IC36 are other Altera logic | FACT |
 | Flash / RAM | IC5 AMD flash (firmware, parameters, boot block); IC6, IC7 ST M68AW511A RAM | FACT |
-| Cameras | 2 CBE camera boards on J13/J14 (J15/J16 empty). Which header is camera A or B is not documented | FACT / UNVERIFIED mapping |
+| Cameras | Two CBIA boards identified on 7 Dec; both load on the original SUCF00. Preserve cable identity; complete physical mapping remains pending | FACT / mapping pending |
 | Interface board | IMDB01 on J21: TI TSB43AA82 FireWire controller, 3.3 V from the PSU via J2 | FACT |
 | Panel | J5, 26 pins | FACT |
 | Power supply | Mean Well **PPQ-1003D**: +3.3 V 10 A, +5 V 10 A, +12 V 2 A, +24 V 0.3 A; controller FAN4803CP-2 | FACT (label, datasheet) |
@@ -34,6 +36,8 @@ Measured on the board with the original PSU, good start, 4 Dec 2026 (MEASURED): 
 
 ## 3. Panel LEDs and errors
 
+**Historical through 5 Dec:** the old scan-dump returned the same 30-141 with the scanner off, so it was not a valid live error. Use the actual 7 Dec console errors: 40-76 on the borrowed board, stitching errors on the original.
+
 Manual table 7.3.1 (FACT, manual p.147-148): *Diagnostic* blinking with **Wait** 1-4x means camera A-D correction failed (errors 30-140..143). With **Ready** 1x = SUC, 2x = CBE/CBF, 3x = invalid scanner ID, 4x = IMB/IMD, 5x = smart card. All three LEDs blinking together = Boot Mode (SW7).
 
 - 30-141 is a light-profile failure: more than 200 consecutive or 1500 total pixels not reaching white. Causes listed by the manual: dirty glass or white background, vertical position/alignment, lamp not lighting, corrupted basic calibration, defective CBE board.
@@ -50,9 +54,9 @@ Manual table 7.3.1 (FACT, manual p.147-148): *Diagnostic* blinking with **Wait**
 
 ## 5. Serial debug console (firmware)
 
-- Console on a 386EX serial port at 115200 8N1. **SIO1** (0xF8F8: TXD1 pin 112, RXD1 pin 118) is what the code initialises first; SIO0 (0xF4F8, pins 129/131) is also to be probed. Which one is on a header is **UNVERIFIED**. (FACT for the code; the physical connector is not found)
-- J12 (3 pins, no cable) read 0 V, 0 V and −5.6 V with the scanner on. A negative level suggests an RS-232 driver or a negative rail. J12 is probably not the console. Never connect a USB-serial RX or an ESP32 to a pin at −5.6 V. (MEASURED / DEDUCTION)
-- The console has 164 commands (`hello` lists them). Unknown commands answer `Ha!`. Useful read-only ones: `show status`, `show errors`, `show error list`, `selftest`, `test im`, `read scanner type`, `show saferam`, `show keys`, `fantest`. **Destructive**: erase parameter blocks, delete saferam, store calibration, set sn, boot mode, out reg. Full list in [analysis/pt-BR-raw/console.md](../../analysis/pt-BR-raw/console.md).
+- Earlier static analysis initializes SIO1 first and identifies a nominal 115200 setting; the working physical J12 connection is now established at 111607 baud. Internal UART routing is a separate mapping question.
+- **Confirmed 7 Dec:** J12 is the RS-232 console at 111607 baud, 8N1, using an FTDI RS-232 adapter. The previous negative voltage is compatible with RS-232. Do not connect TTL/ESP32 directly. See the session summary for wiring.
+- Follow the [documented whitelist](../../tools/console/comandos_seguros.txt) and listen-only default. Do not classify `selftest`, `test im` or `fantest` as passive reads merely by name. Writes, calibration and arbitrary register access require separate analysis.
 
 ## 6. Boot sequence (from firmware, printed on the console)
 

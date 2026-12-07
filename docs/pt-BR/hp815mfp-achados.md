@@ -1,5 +1,7 @@
 # HP Designjet 815mfp: achados
 
+> **Estado em 7/dez/2026:** este arquivo consolida achados antigos; [resumo da sessão](hp815mfp-resumo-2026-12-07.md) e [revisão alimentação/FireWire](hp815mfp-firewire-alimentacao-2026-12-07.md) têm precedência. J12 funciona; câmeras CBIA carregam na SUCF00 própria, FPGA0021; SUCF01 emprestada usa FPGA0026 e falhou no carregamento. Há erro de stitching e Código 10 ainda sem causa isolada.
+
 
 > Atualizado por [hp815mfp-atualizacoes-2026-12-05.md](hp815mfp-atualizacoes-2026-12-05.md): o J12 passou a principal candidato a console, a SafeRam é EEPROM I2C, o modelo de fábrica é Contex GB67M, os LEDs do painel se chamam L1-L4.
 Rótulos: FATO, MEDIDO, RELATO, DEDUÇÃO, NÃO VERIFICADO (veja o README). Fotos anotadas em [hardware/maps](../../hardware/maps/).
@@ -8,11 +10,11 @@ Rótulos: FATO, MEDIDO, RELATO, DEDUÇÃO, NÃO VERIFICADO (veja o README). Foto
 
 | Item | Valor | Rótulo |
 |---|---|---|
-| Placa principal | Adesivo `SUCF01` sobre o APEX: variante F, revisão 01 | FATO (foto) |
+| Placa principal | Própria SUCF00 (FPGA0021); emprestada SUCF01 (FPGA0026), conforme logs de 7/dez | FATO (console; demais componentes abaixo referem-se às fotos analisadas) |
 | CPU | IC2, Intel 386EX, versão de 25 MHz, oscilador X1 de 50 MHz (CLK2) | FATO |
 | FPGAs | IC47 Altera FLEX EPF6016ATC100-3; IC69 Altera APEX EP20K200E. Ambas recarregadas a cada partida. IC4 e IC36 são outras lógicas Altera | FATO |
 | Flash / RAM | IC5 flash AMD (firmware, parâmetros, bloco de boot); IC6 e IC7 RAM ST M68AW511A | FATO |
-| Câmeras | 2 placas CBE em J13/J14 (J15/J16 vazios). Qual conector é câmera A ou B não está documentado | FATO / mapa NÃO VERIFICADO |
+| Câmeras | Duas placas CBIA identificadas em 7/dez; carregam na SUCF00 própria. Preservar identificação dos cabos e consultar logs antes de alterar portas | FATO / mapa físico completo pendente |
 | Placa de interface | IMDB01 no J21: controlador FireWire TI TSB43AA82, 3,3 V da fonte via J2 | FATO |
 | Painel | J5, 26 pinos | FATO |
 | Fonte | Mean Well **PPQ-1003D**: +3,3 V 10 A, +5 V 10 A, +12 V 2 A, +24 V 0,3 A; controlador FAN4803CP-2 | FATO (etiqueta, datasheet) |
@@ -34,6 +36,8 @@ Medido na placa com a fonte original, partida boa, 4/dez/2026 (MEDIDO): 12V_CAM 
 
 ## 3. LEDs do painel e erros
 
+**Histórico até 5/dez:** o scan-dump 30-141 repetiu o mesmo erro com scanner desligado e não é evidência válida de erro real. Em 7/dez, usar os erros textuais dos logs: 40-76 com placa emprestada e 32-144/32-244 de stitching na própria.
+
 Tabela 7.3.1 do manual (FATO, p.147-148): *Diagnostic* piscando com **Wait** 1-4x = correção da câmera A-D falhou (erros 30-140..143). Com **Ready** 1x = SUC, 2x = CBE/CBF, 3x = ID de scanner inválido, 4x = IMB/IMD, 5x = smart card. Os três LEDs piscando juntos = Boot Mode (SW7).
 
 - 30-141 é falha de perfil de luz: mais de 200 pixels consecutivos ou 1500 no total sem chegar ao branco. Causas listadas pelo manual: vidro ou fundo branco sujo, posição vertical/alinhamento, lâmpada não acende, calibração básica corrompida, placa CBE com defeito.
@@ -50,9 +54,11 @@ Tabela 7.3.1 do manual (FATO, p.147-148): *Diagnostic* piscando com **Wait** 1-4
 
 ## 5. Console serial de depuração (firmware)
 
-- Console em porta serial do 386EX a 115200 8N1. A **SIO1** (0xF8F8: TXD1 pino 112, RXD1 pino 118) é a que o código inicializa primeiro; a SIO0 (0xF4F8, pinos 129/131) também deve ser sondada. Qual está em conector é **NÃO VERIFICADO**. (FATO no código; o conector físico não foi achado)
-- O J12 (3 pinos, sem cabo) leu 0 V, 0 V e −5,6 V com o scanner ligado. Nível negativo sugere driver RS-232 ou trilho negativo. Provavelmente o J12 não é o console. Nunca ligue RX de adaptador USB-serial ou ESP32 a pino em −5,6 V. (MEDIDO / DEDUÇÃO)
-- O console tem 164 comandos (`hello` lista). Comando desconhecido responde `Ha!`. Úteis e só de leitura: `show status`, `show errors`, `show error list`, `selftest`, `test im`, `read scanner type`, `show saferam`, `show keys`, `fantest`. **Destrutivos**: erase parameter blocks, delete saferam, store calibration, set sn, boot mode, out reg. Lista completa em [analysis/pt-BR-raw/console.md](../../analysis/pt-BR-raw/console.md).
+**Atualização:** ligação e funcionamento foram demonstrados em 7/dez. A identificação SIO0/SIO1 abaixo é análise anterior; não invalida o J12 já testado.
+
+- A análise estática anterior inicializa SIO1 primeiro e identifica configuração nominal de 115200; a conexão física J12 já foi demonstrada a 111607 baud. Identificar a rota interna SIO0/SIO1 é questão de mapeamento separada.
+- **Confirmado em 7/dez:** J12 é o console RS-232, 111607 baud, 8N1, com adaptador FTDI RS-232. A leitura anterior de −5,6 V é compatível com esse nível; a dedução de que não era console foi superada. Não ligar adaptador TTL ou ESP32 diretamente. Ligação no [resumo](hp815mfp-resumo-2026-12-07.md).
+- O console dispõe de comandos de consulta e de comandos que movem, testam ou gravam. Para uso, seguir a [lista branca documentada](../../tools/console/comandos_seguros.txt) e o modo só escuta da ferramenta; não classificar `selftest`, `test im` ou `fantest` como simples leitura apenas pelo nome. Escrita, calibração e acesso livre a registradores exigem análise específica.
 
 ## 6. Sequência de partida (firmware, impressa no console)
 

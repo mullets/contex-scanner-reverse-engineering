@@ -1,5 +1,7 @@
 # 10 - FireWire (IEEE 1394a) trouble vs. supply noise: evidence for and against
 
+> **7 Dec update:** historical research, superseded for bench work by the [current plan](../../docs/pt-BR/hp815mfp-firewire-alimentacao-2026-12-07.md). A complete TI manual for TSB43AA82/82I was found in a mirror, and official errata SLLZ012 was checked; see [sources](../firewire/2026-12-07-fontes-ti.md). Enumeration/login do not certify the whole scanner. Separate interface power injection is deferred until backfeed paths are mapped.
+
 Versão em português (principal): [10-firewire-and-supply-noise.md](10-firewire-and-supply-noise.md)
 
 ## Resumo (pt-BR)

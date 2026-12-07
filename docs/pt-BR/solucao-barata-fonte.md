@@ -1,5 +1,7 @@
 # Solução barata para alimentar o HP 815mfp (Contex GB67M)
 
+> **Revisão 7/dez: não validada para conexão ao scanner.** Proteção, corrente contínua, temperatura, sequência e resposta transitória precisam ser ensaiadas com carga de teste. O custo anterior não inclui uma proteção de sobretensão já validada.
+
 English version: [cheap-psu-solution.md](../en/cheap-psu-solution.md)
 
 Status: **plano, ainda não montado nem testado** (05/12/2026).
@@ -31,7 +33,7 @@ Opcional: se o 12 V medido no J18 ficar abaixo de 12,0 V, use um terceiro módul
 |---|---|---|---|
 | Fonte ATX do HP | 1 | R$ 0 | já temos |
 | Conversor 12→24 V CY12S24V5A4L (5 A) | 1 | R$ 0 | já temos |
-| Módulo "Conversor DC-DC Buck 300W 20A Step Down Ajustável" | 2 | R$ 99,80 | um para 5,3 V e outro para 3,3 V; folga grande, trabalha frio |
+| Módulo "Conversor DC-DC Buck 300W 20A Step Down Ajustável" | 2 | R$ 99,80 | capacidade, aquecimento e resposta ainda não medidos; anúncio não é especificação validada |
 | Porta-fusível de lâmina (mini) em linha com fusíveis | 4 | ~R$ 12 | valores abaixo |
 | Diodos supressores TVS | 4 | ~R$ 8 | modelos abaixo |
 | Fios e adaptadores de pinos | — | R$ 0 | os da montagem atual |
@@ -41,18 +43,20 @@ Fora do plano: extensor ATX, conectores novos e alicate de crimpar. Usamos os ad
 
 ## Proteção
 
-Risco principal: módulo barato entrar em curto e mandar 12 V para a placa. O TVS na saída conduz quando a tensão sobe e queima o fusível da entrada.
+Risco principal: falha do conversor aplicar a entrada à saída. A combinação TVS + fusível proposta **não garante proteção da lógica nem abertura a tempo**. Standoff não é tensão de clamp. O SMCJ6.0A tem ruptura 6,67–7,37 V e clamp de até 10,3 V na corrente de ensaio [fabricante](https://www.diodes.com/part/view/SMCJ6.0A). Os valores abaixo são candidatos históricos, não proteção aprovada. Exige dimensionamento de limiar, tolerância, tempo de reação, energia/I²t e coordenação com a fonte; avaliar corte de sobretensão ou crowbar projetado e ensaiado, sem selecionar peças antes desses cálculos.
 
 | Trilho | Fusível (entrada) | TVS (saída, entre trilho e terra) | Observação |
 |---|---|---|---|
 | 5,3 V | 5 A | SMCJ6.0A (bloqueio 6,0 V) | bloqueio acima de 5,3 V para não conduzir em operação normal |
-| 3,3 V | 3 A | TVS unidirecional de bloqueio 3,3–3,6 V | **modelo a confirmar no datasheet**: precisa ficar sem fuga a 3,4 V e conduzir antes de ~4 V |
+| 3,3 V | 3 A | TVS unidirecional de bloqueio 3,3–3,6 V | **não selecionado**: conferir curva, corrente, tolerância e clamp real; não inferir proteção pelo standoff |
 | 12 V | 5 A | SMCJ13A (bloqueio 13 V) | |
 | 24 V | 5 A na entrada do conversor | SMCJ26A (bloqueio 26 V) | |
 
 Os fusíveis são **provisórios**. Ajuste-os depois de medir a corrente real de cada trilho (porta 0 do roteiro): use cerca de 1,5 a 2 vezes a corrente de entrada medida.
 
 ## Montagem e ajuste
+
+**Sequência adiada no scanner:** concluir primeiro proteção, pinagem e ensaio sob carga, incluindo partida/desligamento. Os passos abaixo preservam a proposta original; não são uma montagem já aprovada.
 
 1. **Antes de ligar ao scanner, ajuste cada módulo sem carga.** Módulos novos costumam vir com saída em valor aleatório. Leve o módulo A a 5,30 V e o módulo B a 3,30 V, medindo na saída.
 2. **Confira o 12 V da ATX sem carga no 5 V.** Fontes ATX antigas regulam o 12 V junto com o 5 V. Se o 12 V passar de 12,6 V ou ficar abaixo de 11,4 V, coloque um resistor de 10 Ω / 5 W no 5 V da ATX (cerca de 0,5 A de carga).
@@ -63,7 +67,7 @@ Os fusíveis são **provisórios**. Ajuste-os depois de medir a corrente real de
 
 ## Riscos conhecidos
 
-- A capacidade real desses módulos é bem menor que a anunciada. Com 20 A anunciados e 5 a 6 A de uso, ficam folgados.
+- A capacidade contínua e o aquecimento desses módulos são desconhecidos; medir com carga de teste. Não assumir folga com base nos 20 A do anúncio.
 - O ripple dos módulos baratos é maior que o de uma fonte boa. Meça com osciloscópio no J18 e compare com o da PPQ-1003D.
 - A ordem de subida dos trilhos muda em relação à fonte original. Se a placa não resetar direito, esse é o primeiro suspeito.
 - O tipo de placa LME ou LMF ainda é desconhecido. No LMF, o 3,3 V da placa principal vem da LMF.

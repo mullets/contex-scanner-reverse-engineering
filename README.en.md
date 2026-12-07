@@ -1,6 +1,8 @@
 # Contex / HP wide-format scanners: reverse engineering and repair notes
 
-Open notes, measurements and tools from repairing and reverse engineering Contex-built wide-format scanners, starting with the **HP Designjet 815mfp scanner** (the Contex Cougar/Chameleon family, board `SUCF01`, firmware `6G_1094`).
+> **Before swapping boards or firmware:** boot can automatically reset parameters after a PMB format mismatch or panel-ID change. Preserve calibration and retain the original panel; avoiding write commands alone is insufficient.
+
+Open notes, measurements and tools from repairing and reverse engineering Contex-built wide-format scanners, starting with the **HP Designjet 815mfp scanner** (the Contex Cougar/Chameleon family, boards `SUCF00`/`SUCF01`; initial analysis of package `6G_1094`, Executable `1335` observed on 7 Dec).
 
 Portuguese version (main): [README.md](README.md)
 
@@ -26,12 +28,13 @@ Every claim carries one of these labels, because a repair guide that mixes measu
 
 | Path | What is in it |
 |---|---|
+| [docs/pt-BR/hp815mfp-firewire-alimentacao-2026-12-07.md](docs/pt-BR/hp815mfp-firewire-alimentacao-2026-12-07.md) | Current TI source review and unexecuted power/reset/FireWire bench plan (Portuguese, English summary) |
 | [docs/en/models-and-support.md](docs/en/models-and-support.md) | Model family, similar models, years, support situation |
 | [docs/en/hp815mfp-findings.md](docs/en/hp815mfp-findings.md) | What we know about the 815mfp: hardware, power, panel LEDs, FireWire, serial console, firmware |
 | [docs/en/hp815mfp-test-log.md](docs/en/hp815mfp-test-log.md) | Everything tested so far, with results |
 | [docs/en/hp815mfp-bench-checklist.md](docs/en/hp815mfp-bench-checklist.md) | Step-by-step bench plan (oscilloscope, FireWire on macOS and Linux) |
-| [docs/en/hp815mfp-updates-2026-12-05.md](docs/en/hp815mfp-updates-2026-12-05.md) | Latest: nameplate, panel LED names, DIP switch, firmware-to-component links |
-| [docs/en/cheap-psu-solution.md](docs/en/cheap-psu-solution.md) | Low-cost power (~R$ 120): ATX for 12 V only + adjustable buck modules for 5.3 V and 3.3 V, with fuse and TVS |
+| [docs/en/hp815mfp-updates-2026-12-05.md](docs/en/hp815mfp-updates-2026-12-05.md) | 5 Dec update: nameplate, panel LED names, DIP switch, firmware-to-component links |
+| [docs/en/cheap-psu-solution.md](docs/en/cheap-psu-solution.md) | Unvalidated proposal; protection under review (~R$ 120 before revision): ATX for 12 V only + adjustable buck modules for 5.3 V and 3.3 V, with fuse and TVS |
 | [docs/en/equivalents-and-errors.md](docs/en/equivalents-and-errors.md) | Scanner relatives (Tx family with FireWire; the Cougar 36 is not equivalent) and everything known about both faults: PSU and FireWire Code 10 |
 | [research/equivalentes-erros/](research/equivalentes-erros/README.md) | Ten-language search on both faults: synthesis and bench plan |
 | [research/j12-console/](research/j12-console/README.md) | Serial console on J12: wiring, adapter, safe commands and logging tool |
@@ -58,7 +61,7 @@ The scanner's power supply has a ~400 V primary side. Measure only the secondary
 
 ## Status
 
-Work in progress. The 815mfp does not start reliably and its FireWire link fails with Windows Code 10; the cause is not yet isolated. The bench plan for the next session is in [docs/en/hp815mfp-bench-checklist.md](docs/en/hp815mfp-bench-checklist.md). Results go into the test log.
+Work in progress. The 815mfp does not start reliably and its FireWire link fails with Windows Code 10; the cause is not yet isolated. J12 works (RS-232, 111607 baud); the original main board loads the cameras but stitching still fails. Boot rewrote the PMB after a format mismatch. Prioritize the [controlled power/reset/FireWire plan](docs/pt-BR/hp815mfp-firewire-alimentacao-2026-12-07.md); the cause of Code 10 and possible permanent damage remain open.
 
 ## Contributing
 
