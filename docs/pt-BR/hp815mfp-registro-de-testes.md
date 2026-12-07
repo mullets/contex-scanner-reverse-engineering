@@ -145,3 +145,5 @@ Próximo teste: uma câmera de cada vez (só a direita, depois só a esquerda), 
 - [não verificado] Qual FPGA está de fato na CBIA (ler o chip grande); e como o 0018, maior (524.197 bytes no .fpg), cabe na faixa de flash 160000h–1CFFFBh.
 
 Testes, sem gravar nada: (1) ler a marcação do maior chip da CBIA; (2) boot com a **nossa** placa principal e as câmeras, olhando a linha "FPGA code" e o "Loading FPGA CB".
+- [relato, 7/dez] Segundo o Rafael, as placas do Vagner são idênticas às nossas, e a nossa placa principal dava o mesmo erro de câmera antes.
+- [dedução] Se a nossa placa também tiver o pacote 0026, a hipótese do FPGA vale para as duas, e nenhum cabo resolve. Confirmar lendo a linha "FPGA code" num boot com a nossa placa (só escutar) e o chip grande da CBIA. Se confirmar, as saídas são: gravar o pacote 0018 (escrita na flash; só com backup duplo e decisão do Rafael) ou usar câmeras CBEA.
