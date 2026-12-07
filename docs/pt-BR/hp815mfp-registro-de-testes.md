@@ -132,3 +132,16 @@ Próximo teste: uma câmera de cada vez (só a direita, depois só a esquerda), 
 - [medido] Etiqueta do flat: **6736D130PL0204** (código interno Contex; nenhum resultado público na busca).
 - [fato, manual FSG/MTM/002 Fig. 3-2] O conector de cabo da CBI (J501) é de 2 × 25 = 50 pinos, com caixa e chave no meio.
 - [dedução] As duas câmeras falham sozinhas, em qualquer porta, sempre com o mesmo flat. Ficam o flat e o lado da placa principal que carrega o FPGA das câmeras (as linhas são comuns às quatro portas). Próximo teste: o outro flat.
+
+### 7/dez/2026: hipótese principal para o 40-76 — pacote de FPGA de câmera errado na placa do Vagner
+- [fato, boots 1–5] A flash da placa do Vagner tem "FPGA code 0026" (pacote SUCA00_0026). O firmware escolheu o registro "(LFS - CBIA)".
+- [fato, tabela `sixth.tbl` do pacote 6G_1094, não publicada] Para o 815mfp (variante F00, ID 0x1B) o pacote lista **dois** arquivos de FPGA: `SUCA00_0026.fpg` e `SUCA09_0018.fpg`.
+- [fato, arquivos .fpg locais] O trecho da placa de câmera dentro de cada pacote é de outro fabricante de FPGA:
+  - SUCA00_0026: 49.739 bytes, cabeçalho `FF FF 62 7D 15`, formato Altera (o mesmo estilo do FLEX 6000 da placa principal).
+  - SUCA09_0018: 234.456 bytes, cabeçalho `FF FF FF FF 55 99 AA 66`, que é a palavra de sincronismo Xilinx (AA 99 55 66) com os bits invertidos, como o carregador envia (LSB primeiro).
+- [dedução forte] 234.456 bytes é o tamanho exato do bitstream de um Xilinx Spartan-IIE XC2S300E. O fluxo Altera do pacote 0026 nunca configuraria um FPGA Xilinx: o DONE fica em baixo e dá 40-76, com qualquer câmera, porta, cabo ou fonte. É exatamente o que se viu.
+- [fato, manual Contex] A CBIA "exige firmware novo"; a troca CBEA → CBIA vinha com CD de firmware.
+- [dedução] O pacote 0026 serve às CBEA; as CBIA precisam do 0018. A placa do Vagner deve ter vindo de um 815mfp com CBEA. A nossa placa principal, que trabalhou com estas CBIA, deve ter o 0018.
+- [não verificado] Qual FPGA está de fato na CBIA (ler o chip grande); e como o 0018, maior (524.197 bytes no .fpg), cabe na faixa de flash 160000h–1CFFFBh.
+
+Testes, sem gravar nada: (1) ler a marcação do maior chip da CBIA; (2) boot com a **nossa** placa principal e as câmeras, olhando a linha "FPGA code" e o "Loading FPGA CB".
