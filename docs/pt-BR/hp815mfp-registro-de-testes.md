@@ -123,3 +123,12 @@ Placas do Vagner (as estatísticas seguem a mesma contagem: boots 537 → 539). 
 - [dedução] A alimentação das câmeras não é a causa do 40-76: com 5,3 V certo o erro continua igual. Ficam: uma das placas CBIA (ou uma CBEA misturada), um cabo de sinal, ou o lado da placa principal que carrega o FPGA das câmeras (este último menos provável, porque sem câmeras a carga dá "OK", mas não descartado).
 
 Próximo teste: uma câmera de cada vez (só a direita, depois só a esquerda), gravando o boot, e conferir a etiqueta da segunda câmera.
+
+### 7/dez/2026: uma câmera de cada vez, nas quatro portas (relato por voz, fonte original, placas do Vagner)
+- [medido] Só a câmera da esquerda, porta 1, flat "grande": três "FPGA CB done warning", 40-76, câmeras A e B "not found".
+- [medido] Só a câmera da direita, porta 1, mesmo flat: igual.
+- [medido] Câmera da direita com o mesmo flat nas portas 2, 3 e 4: igual nas três.
+- [medido] Partidas com a fonte original: 3, 2, 1 e 4 tentativas até ligar (falha de partida de sempre).
+- [medido] Etiqueta do flat: **6736D130PL0204** (código interno Contex; nenhum resultado público na busca).
+- [fato, manual FSG/MTM/002 Fig. 3-2] O conector de cabo da CBI (J501) é de 2 × 25 = 50 pinos, com caixa e chave no meio.
+- [dedução] As duas câmeras falham sozinhas, em qualquer porta, sempre com o mesmo flat. Ficam o flat e o lado da placa principal que carrega o FPGA das câmeras (as linhas são comuns às quatro portas). Próximo teste: o outro flat.
