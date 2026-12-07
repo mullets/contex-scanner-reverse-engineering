@@ -199,3 +199,5 @@ Logs: [boot 6](../../logs/console/2026-12-07-boot6-placa-rafa-cameras-ligadas.tx
 - [fato, manual Contex] Com firmware ≥ Build 1172, SCSI ID não pode ser 0 (senão o firmware supõe a chave 6 ON). Os bits de ID de DBh não são todos zero.
 - [dedução] Nada na chave explica a comunicação. ID, terminação e sync valem para placas SCSI; com IMDB (FireWire) o que importa da chave é a posição 6 (CBIA), que está certa. O Windows "não funciona" provavelmente porque o scanner fica preso no laço de ajuste (erro 32), sem chegar a READY.
 - [relato/fonte] Fotos de nov/2024 no post da HP Community (19/nov/2024): estante, painel, interior com a placa de câmera; nenhuma mostra a chave DIP.
+- [medido, Rafael 15h52] Posições da chave: 1 ON, 2 OFF, 3 ON, 4 ON, 5 OFF, 6 ON, 7 OFF, 8 OFF (corrige a leitura incerta de 5/dez, que tinha a 6 ilegível).
+- [dedução forte] Lendo posição 1 = bit 0 e ON = 0, isso dá **D2h**, exatamente o valor que o PMB imprime entre parênteses ("SCSI switch: DBh (D2h)"). A chave 6 ON = bit 5 em 0 = seleção de CBIA, como manda a nota da Contex. BOOT MODE e TEST MODE desligados.
