@@ -1,0 +1,804 @@
+# Arquivo gravado pelo picocom (-g console-1627-mudar-trace.txt). 7/dez/2026 ~16h36-17h18.
+# Boot com 'IM board NOT present' (IMDB do Vagner), set trace level sci 3, boot com a IMDB do Rafael (Config ROM), ERROR 32-144, leituras inw reg e show scsi status (2x).
+# GUID (EUI-64) omitido de proposito.
+
+
+
+
+Boot code  0041, Sep 20 2002, 09:49:32
+Firmware   0077, programmed Jan 01 1999, 03:19:42
+Executable 1335, Nov 05 2007, 15:46:47
+FPGA code  0021, Aug 29 2005, 09:19:47
+hsu initializing ports... done
+OS started
+err initializing... done
+pbl initializing... done
+mml initializing... 
+Hardware: SUCF00 
+Serial number:  (FE89F08CDF)
+Flash: AMD AM29LV160DB
+Switches: KBD: 1Bh, SCSI: D2h, VAR: 06h, REV: 00h
+Contex  Scanner Boot    
+pkb initializing... done
+CRC32(020000..0FFFFF,150000..1CFFFB,)=B75E59D9 - OK
+hsu initializing ports... done
+
+REBOOTING - STARTING EXECUTABLE
+
+
+Starting exe...
+hsu initializing ports... done
+OS started
+err initializing... done
+pbl initializing... done
+ini Reading SafeRam.
+mml initializing... 
+Flash: AMD AM29LV160DB
+BOOT_FIRM_STAMP_TOP[5FFF8Ch]=FFFFFFFFh
+mmlGetPfbStartAdr=100000h
+mmlGetFpgaStartAdr=150000h
+mmlGetFlashBootStartAdr=1D0000h
+Firmware   0077, programmed Jan 01 1999, 03:19:42
+Boot code  0041, Sep 20 2002, 09:49:32
+Executable 1335, Nov 05 2007, 15:46:47
+FPGA code  0021, Aug 29 2005, 09:19:47
+mml default to a SUC board
+Hardware: SUCF00 
+Serial number:  (FE89F08CDF)
+Switches: KBD: 1Bh, SCSI: D2h, VAR: 06h, REV: 00h
+Smart card scanner type: 1840
+IM board NOT present
+Changed model due to switch setting.
+Generic scanner support OFF (Vendor select Primary)
+Contex  hp 815mfp        (Generic name hp 815mfp       ) (LFS - CBIA) (USB id 37)
+Reading PMB block 400000h      999, succeeded 1. time
+Reading PMB block 408000h      999, succeeded 1. time
+Both PMB's valid, using PMB1
+Parameter block values (default):
+CRC32:                                213FC52Dh
+Write counter:                        1016
+Restore counter:                      0
+Format:                               2
+Size [bytes]:                         1592
+Keyboard switch:                      1Bh
+Autoload:                             on
+Autoload timeout [msec]:              1000
+Trace level ccd:                      0
+Trace level err:                      0
+Trace level hsu:                      0
+Trace level hts:                      0
+Trace level mml:                      0
+Trace level pad:                      0
+Trace level pio:                      0
+Trace level pop:                      0
+Trace level sci:                      0
+Trace level sns:                      0
+Trace level ppw:                      0
+Trace level pcd:                      0
+Error flags:                          None
+Number of reboots:                    0
+Y scale factor:                       0
+Edge adjust top/bottom/left/right:    0 0 0 0
+Stitch 0:                             0
+Stitch 1:                             0
+Stitch 2:                             0
+Stitch 3:                             0
+Stitch 4:                             0
+Stitch 5:                             0
+Stitch 6:                             0
+Stitch 7:                             0
+Stitch 8:                             0
+Stitch 9:                             0
+CSC matrix 0, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+CSC matrix 1, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+CSC matrix 2, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+CSC matrix 3, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+CSC matrix 4, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+CSC matrix 5, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+CSC matrix 6, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+CSC matrix 7, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+Camera A wolfson (exp0), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Camera B wolfson (exp0), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Camera C wolfson (exp0), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Camera D wolfson (exp0), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Camera A wolfson (exp1), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Camera B wolfson (exp1), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Camera C wolfson (exp1), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Camera D wolfson (exp1), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Paper handling:                       0
+SCSI switch:                          D2h
+SCSI1 switch xor:                     00h
+Adjust once only:                     off
+Camera A background white point:      255, 255, 255
+Camera B background white point:      255, 255, 255
+Camera A IT8 white point:             255, 255, 255
+Camera B IT8 white point:             255, 255, 255
+Camera A stitch wires:                1250, 4, 9600, 4
+Camera B stitch wires:                1250, 4, 9600, 4
+Camera A stitch wires (BW):           1250, 4, 9600, 4
+Camera B stitch wires (BW):           1250, 4, 9600, 4
+Odd/even test running:                0
+Calibration time stamp:               -1
+Halt adjust on error:                 on (off)
+Camera A odd/even offset adjust:      0, 0, 0, 0
+Camera B odd/even offset adjust:      0, 0, 0, 0
+Camera C odd/even offset adjust:      0, 0, 0, 0
+Camera D odd/even offset adjust:      0, 0, 0, 0
+Fast profiles (exp0):                        invalid
+Fast profiles (exp1):                        invalid
+Barcode white point:                  230, 230, 230, 230
+Barcode black point:                  0, 0, 0, 0
+Max. move speed [inch/1200/sec]:      9600
+FPGA code:                            0021, Aug 29 2005, 09:19:47 (-)
+Mono profiles (exp0):                        invalid (valid)
+Mono profiles (exp1):                        invalid
+Color profiles (exp0):                       invalid (valid)
+Color profiles (exp1):                       invalid
+EMC test mode:                        0
+Data rate 1 [bytes/sec]:              18500000
+Data rate 2 [bytes/sec]:              18500000
+Data rate 3 [bytes/sec]:              18500000
+Data rate 4 [bytes/sec]:              18500000
+Lens correction mode:                 0
+Lens correction displacement              0 (Factor=100000)
+Graytone match mode:                  0
+HW test on cold boot is ON
+Normal speed reduction   : ((normal) 100 , (alternate) 100)
+Reduced speed reduction : ((normal) 25 , (alternate) 25)
+Stitchwire position (RGB):
+   Camera A:  (0, 0)
+   Camera B:  (0, 0)
+   Camera C:  (0, 0)
+   Camera D:  (0, 0)
+Stitchwire position (Gray):
+   Camera A:  (0, 0)
+   Camera B:  (0, 0)
+   Camera C:  (0, 0)
+   Camera D:  (0, 0)
+High quality HW exposure:   0
+High quality SW exposure:   2
+Profile method used:   00000200h (0)
+mml resetting calibration to FLASH values
+mml setting profiles to default values
+dfs checking PFB block 500000h (257928,FFFFFFFF): invalid
+mml profile FLASH values are not valid
+mml Using flash values for lostpixels.
+pss initializing... done
+pts initializing... done
+WARNING: FLASH boot sector is unprotected
+das initializing... done
+Testing hardware...
+SU registers... OK
+hsu initializing FPGAs...
+Loading FPGA 6k... OK
+Loading FPGA 20k... OK
+Loading FPGA CB... OK
+FPGA1 registers... OK
+FPGA3 registers... OK
+Checking motor stepper freq. (10kHz)... 9996Hz
+Checking direction... OK
+Checking halt... OK
+Checking position counter reset... OK
+Checking compare position... 95->1111->666->-444->-888->555->333->0
+FPGA CB registers... CBs found: AB OK
+Double buffer 1024 kbytes... WR: 000123456789ABCDEFWR: 100123456789ABCDEFRD: 000123456789ABCDEFRD: 100123456789ABCDEF         OK
+CNTL RAM 32768 bytes... OK
+INDEX RAM 65536 bytes... WR: page  01RD: page  01           OK
+hts Gamma RAM test (Scan system is NOT stopped)
+hts Gamma RAM test (Scan system is NOT stopped. Break on i=100)page 0, color 0page 0, color 1page 0, color 2page 1, color 0page 1, color 1page 1, color 2
+GAMMA RAM 4096 bytes... WR: page  , color  page 0, color 0page 0, color 1page 0, color 2page 1, color 0page 1, color 1page 1, color 2RD: page  , color  page 0, color 0page 0, color 1page 0, color 2page 1, color 0page 1, color 1page 1, color 2                    OK
+LIN RAM 4096 bytes... WR: page  page 0page 0page 0page 0page 0page 0page 0page 0page 0page 0page 0page 0page 0page 0page 0page 0page 1page 1page 1page 1page 1page 1page 1page 1page 1page 1page 1page 1page 1page 1page 1page 1page 2page 2page 2page 2page 2page 2page 2page 2page 2page 2page 2page 2page 2page 2page 2page 2page 3page 3page 3page 3page 3page 3page 3page 3page 3page 3page 3page 3page 3page 3page 3page 3RD: page  page 0page 0page 0page 0page 0page 0page 0page 0page 0page 0page 0page 0page 0page 0page 0page 0page 1page 1page 1page 1page 1page 1page 1page 1page 1page 1page 1page 1page 1page 1page 1page 1page 2page 2page 2page 2page 2page 2page 2page 2page 2page 2page 2page 2page 2page 2page 2page 2page 3page 3page 3page 3page 3page 3page 3page 3page 3page 3page 3page 3page 3page 3page 3page 3          OK
+SD RAM init A ... done
+SD RAM init B ... done
+AMP RAM... 
+AMP-RAM test not complete for this scanner.... waiting for HW to produce new FPGA!!!!!
+LINE RAM... No support
+err SIO0 initializing...No support
+hpc initializing PIC..No Support!
+sci initializing... 
+IM board NOT present
+psi0 re-initializing
+pss FATAL_ERROR: INITIALIZING->NOT_READY
+ERROR 60-29: IMx, SCSI 0 reset error, ID=2 SYNC TERM
+psi1 re-initializing
+pss FATAL_ERROR: NOT_READY->NOT_READY
+ERROR 60-32: IMx, SCSI 1 reset error, ID=2 SYNC TERM done
+psn initializing... done
+pkb initializing... done
+ppw initializing... done
+pop initializing... done
+pad initializing... done
+pio initializing... done
+ccd initializing...
+SD RAM init A ... done
+SD RAM init B ... done
+Masking 676 and 966 pixels on camera A
+Masking 966 and 676 pixels on camera B
+Init GAMMARAM (Scan system is NOT stopped)
+Init GAMMARAM (Scan system is stopped)  done
+
+
+ini system failed to initialize
+ERROR 60-29: IMx, SCSI 0 reset error
+ERROR 60-32: IMx, SCSI 1 reset error
+dst SoftPower system :
+dst     Week timer current value 21474836 (sec. from midnight monday)
+dst                              Thursday, kl 13:13
+dst     Global PowerUp disabled
+dst     Global PowerDown disabled
+dst     Not used power down timer          2147483647 min (Enabled)
+dst     In use table power off delay timer 0 (0)
+dst     Day 1 :    PowerUp   disabled at 0 (sec. from midnight monday)
+dst     Day 1 :    PowerDown disabled at 0 (sec. from midnight monday)
+dst     Day 2 :    PowerUp   disabled at 0 (sec. from midnight monday)
+dst     Day 2 :    PowerDown disabled at 0 (sec. from midnight monday)
+dst     Day 3 :    PowerUp   disabled at 0 (sec. from midnight monday)
+dst     Day 3 :    PowerDown disabled at 0 (sec. from midnight monday)
+dst     Day 4 :    PowerUp   disabled at 0 (sec. from midnight monday)
+dst     Day 4 :    PowerDown disabled at 0 (sec. from midnight monday)
+dst     Day 5 :    PowerUp   disabled at 0 (sec. from midnight monday)
+dst     Day 5 :    PowerDown disabled at 0 (sec. from midnight monday)
+dst     Day 6 :    PowerUp   disabled at 0 (sec. from midnight monday)
+dst     Day 6 :    PowerDown disabled at 0 (sec. from midnight monday)
+dst     Day 7 :    PowerUp   disabled at 0 (sec. from midnight monday)
+dst     Day 7 :    PowerDown disabled at 0 (sec. from midnight monday)
+
+dst Statistics : (SafeRam used size: 352 (max size 1024)
+dst     No of scans (total)       : 2513
+dst     No of ext. scans          : 48
+dst     No of scanned inches      : 23468 (inch)
+dst     No of inches run through  : 52209 (inch)
+dst     Time, current on motor    : 55071 (sec)
+dst     Time, PowerUp             : 69881758 (sec)
+dst     Time, PowerDown           : 1733373 (sec)
+dst     Time, Light on            : 44398364 (sec)
+dst     Time, Warm add-on         : 0 (sec)
+dst     No of errors              : 207066
+dst     No of calibrations        : 102
+dst     Time, last calibration    : 4/12-2017 21:26:26 
+dst     No of writes to Flash PMB : 3142 
+dst     No of document loads      : 802
+dst     No of boots               : 571
+dst     No of cold boots          : 11
+dst     No of warm boots          : 152
+dst     Time, Camera motor        : A=12481 B=0 C=0 D=0(sec)
+dst     Length, ATAC movement     : 0 (inch)
+dst     Lifetest runtime          : 0 (sec)
+
+dst Usage:
+dst     Selftest status           : 0
+
+Born On Date 161799 
+
+Show status OK!
+Scanner mode: 03h (NOT_READY)
+Original status: 12h (pio state=NOT_READY, sense state=0000)
+Original position: 0 inch/1200 (Pos 12623)
+Adjust status: 00h
+Adjust errors: 00h
+Stitch errors: 00h
+Time since last adjustment: 93
+Time since boot: 93
+Warm-up time remaining: 0
+Number of pixels in next lines scanned: 0
+Progress indication: 0
+Keyboard status: 00h
+Sensor status: 0000h
+Profiles not valid ()
+Calibration stamp: -1
+Color
+Fast
+Set trace level sci                   
+Set     
+Set level trace sci 3 Ha!
+Set trace ek Ha!
+Set trace level sci 3 OK!��������������
+
+
+Boot code  0041, Sep 20 2002, 09:49:32
+Firmware   0077, programmed Jan 01 1999, 03:19:42
+Executable 1335, Nov 05 2007, 15:46:47
+FPGA code  0021, Aug 29 2005, 09:19:47
+hsu initializing ports... done
+OS started
+err initializing... done
+pbl initializing... done
+mml initializing... 
+Hardware: SUCF00 
+Serial number:  (FE89F08CDF)
+Flash: AMD AM29LV160DB
+Switches: KBD: 1Bh, SCSI: D2h, VAR: 06h, REV: 00h
+Contex  Scanner Boot    
+pkb initializing... done
+CRC32(020000..0FFFFF,150000..1CFFFB,)=B75E59D9 - OK
+hsu initializing ports... done
+
+REBOOTING - STARTING EXECUTABLE
+
+
+Starting exe...
+hsu initializing ports... done
+OS started
+err initializing... done
+pbl initializing... done
+ini Reading SafeRam.
+mml initializing... 
+Flash: AMD AM29LV160DB
+BOOT_FIRM_STAMP_TOP[5FFF8Ch]=FFFFFFFFh
+mmlGetPfbStartAdr=100000h
+mmlGetFpgaStartAdr=150000h
+mmlGetFlashBootStartAdr=1D0000h
+Firmware   0077, programmed Jan 01 1999, 03:19:42
+Boot code  0041, Sep 20 2002, 09:49:32
+Executable 1335, Nov 05 2007, 15:46:47
+FPGA code  0021, Aug 29 2005, 09:19:47
+mml default to a SUC board
+Hardware: SUCF00 
+Serial number:  (FE89F08CDF)
+Switches: KBD: 1Bh, SCSI: D2h, VAR: 06h, REV: 00h
+Smart card scanner type: 1840
+IMDB board with IEEE1394 present
+Changed model due to switch setting.
+Generic scanner support OFF (Vendor select Primary)
+Contex  hp 815mfp        (Generic name hp 815mfp       ) (LFS - CBIA) (USB id 37)
+Reading PMB block 400000h      999, succeeded 1. time
+Reading PMB block 408000h      999, succeeded 1. time
+Reading PMB block 400000h      999, succeeded 1. time
+Both PMB's valid, using PMB0
+Parameter block values (default):
+CRC32:                                4EAF1DDCh
+Write counter:                        1017
+Restore counter:                      0
+Format:                               2
+Size [bytes]:                         1592
+Keyboard switch:                      1Bh
+Autoload:                             on
+Autoload timeout [msec]:              1000
+Trace level ccd:                      0
+Trace level err:                      0
+Trace level hsu:                      0
+Trace level hts:                      0
+Trace level mml:                      0
+Trace level pad:                      0
+Trace level pio:                      0
+Trace level pop:                      0
+Trace level sci:                      3 (0)
+Trace level sns:                      0
+Trace level ppw:                      0
+Trace level pcd:                      0
+Error flags:                          None
+Number of reboots:                    0
+Y scale factor:                       0
+Edge adjust top/bottom/left/right:    0 0 0 0
+Stitch 0:                             0
+Stitch 1:                             0
+Stitch 2:                             0
+Stitch 3:                             0
+Stitch 4:                             0
+Stitch 5:                             0
+Stitch 6:                             0
+Stitch 7:                             0
+Stitch 8:                             0
+Stitch 9:                             0
+CSC matrix 0, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+CSC matrix 1, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+CSC matrix 2, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+CSC matrix 3, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+CSC matrix 4, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+CSC matrix 5, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+CSC matrix 6, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+CSC matrix 7, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+Camera A wolfson (exp0), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Camera B wolfson (exp0), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Camera C wolfson (exp0), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Camera D wolfson (exp0), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Camera A wolfson (exp1), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Camera B wolfson (exp1), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Camera C wolfson (exp1), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Camera D wolfson (exp1), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Paper handling:                       0
+SCSI switch:                          D2h
+SCSI1 switch xor:                     00h
+Adjust once only:                     off
+Camera A background white point:      255, 255, 255
+Camera B background white point:      255, 255, 255
+Camera A IT8 white point:             255, 255, 255
+Camera B IT8 white point:             255, 255, 255
+Camera A stitch wires:                1250, 4, 9600, 4
+Camera B stitch wires:                1250, 4, 9600, 4
+Camera A stitch wires (BW):           1250, 4, 9600, 4
+Camera B stitch wires (BW):           1250, 4, 9600, 4
+Odd/even test running:                0
+Calibration time stamp:               -1
+Halt adjust on error:                 on (off)
+Camera A odd/even offset adjust:      0, 0, 0, 0
+Camera B odd/even offset adjust:      0, 0, 0, 0
+Camera C odd/even offset adjust:      0, 0, 0, 0
+Camera D odd/even offset adjust:      0, 0, 0, 0
+Fast profiles (exp0):                        invalid
+Fast profiles (exp1):                        invalid
+Barcode white point:                  230, 230, 230, 230
+Barcode black point:                  0, 0, 0, 0
+Max. move speed [inch/1200/sec]:      9600
+FPGA code:                            0021, Aug 29 2005, 09:19:47 (-)
+Mono profiles (exp0):                        invalid (valid)
+Mono profiles (exp1):                        invalid
+Color profiles (exp0):                       invalid (valid)
+Color profiles (exp1):                       invalid
+EMC test mode:                        0
+Data rate 1 [bytes/sec]:              18500000
+Data rate 2 [bytes/sec]:              18500000
+Data rate 3 [bytes/sec]:              18500000
+Data rate 4 [bytes/sec]:              18500000
+Lens correction mode:                 0
+Lens correction displacement              0 (Factor=100000)
+Graytone match mode:                  0
+HW test on cold boot is ON
+Normal speed reduction   : ((normal) 100 , (alternate) 100)
+Reduced speed reduction : ((normal) 25 , (alternate) 25)
+Stitchwire position (RGB):
+   Camera A:  (0, 0)
+   Camera B:  (0, 0)
+   Camera C:  (0, 0)
+   Camera D:  (0, 0)
+Stitchwire position (Gray):
+   Camera A:  (0, 0)
+   Camera B:  (0, 0)
+   Camera C:  (0, 0)
+   Camera D:  (0, 0)
+High quality HW exposure:   0
+High quality SW exposure:   2
+Profile method used:   00000200h (0)
+mml resetting calibration to FLASH values
+mml setting profiles to default values
+dfs checking PFB block 500000h (257928,FFFFFFFF): invalid
+mml profile FLASH values are not valid
+mml Using flash values for lostpixels.
+pss initializing... done
+pts initializing... done
+WARNING: FLASH boot sector is unprotected
+das initializing... done
+Testing hardware...
+SU registers... OK
+hsu initializing FPGAs...
+Loading FPGA 6k... OK
+Loading FPGA 20k... OK
+Loading FPGA CB... OK
+FPGA1 registers... OK
+FPGA3 registers... OK
+Checking motor stepper freq. (10kHz)... 9996Hz
+Checking direction... OK
+Checking halt... OK
+Checking position counter reset... OK
+Checking compare position... 94->1111->666->-444->-888->555->333->0
+FPGA CB registers... CBs found: AB OK
+Double buffer 1024 kbytes... WR: 000123456789ABCDEFWR: 100123456789ABCDEFRD: 000123456789ABCDEFRD: 100123456789ABCDEF         OK
+CNTL RAM 32768 bytes... OK
+INDEX RAM 65536 bytes... WR: page  01RD: page  01           OK
+hts Gamma RAM test (Scan system is NOT stopped)
+hts Gamma RAM test (Scan system is NOT stopped. Break on i=100)page 0, color 0page 0, color 1page 0, color 2page 1, color 0page 1, color 1page 1, color 2
+GAMMA RAM 4096 bytes... WR: page  , color  page 0, color 0page 0, color 1page 0, color 2page 1, color 0page 1, color 1page 1, color 2RD: page  , color  page 0, color 0page 0, color 1page 0, color 2page 1, color 0page 1, color 1page 1, color 2                    OK
+LIN RAM 4096 bytes... WR: page  page 0page 0page 0page 0page 0page 0page 0page 0page 0page 0page 0page 0page 0page 0page 0page 0page 1page 1page 1page 1page 1page 1page 1page 1page 1page 1page 1page 1page 1page 1page 1page 1page 2page 2page 2page 2page 2page 2page 2page 2page 2page 2page 2page 2page 2page 2page 2page 2page 3page 3page 3page 3page 3page 3page 3page 3page 3page 3page 3page 3page 3page 3page 3page 3RD: page  page 0page 0page 0page 0page 0page 0page 0page 0page 0page 0page 0page 0page 0page 0page 0page 0page 1page 1page 1page 1page 1page 1page 1page 1page 1page 1page 1page 1page 1page 1page 1page 1page 2page 2page 2page 2page 2page 2page 2page 2page 2page 2page 2page 2page 2page 2page 2page 2page 3page 3page 3page 3page 3page 3page 3page 3page 3page 3page 3page 3page 3page 3page 3page 3          OK
+SD RAM init A ... done
+SD RAM init B ... done
+AMP RAM... 
+AMP-RAM test not complete for this scanner.... waiting for HW to produce new FPGA!!!!!
+LINE RAM... No support
+err SIO0 initializing...No support
+hpc initializing PIC..No Support!
+sci initializing... 
+IMDB board with IEEE1394 present
+hfi chip ID: 43008204 82044300
+1394 chip TSB43AA82 (4h) found
+pfi1 re-initializing
+dfi1 set configuration
+WRITE CONFIG ROM 00: 0420EBE1
+WRITE CONFIG ROM 04: 31333934
+WRITE CONFIG ROM 08: 00FF2000
+WRITE CONFIG ROM 0C: [GUID omitido]
+WRITE CONFIG ROM 10: [GUID omitido]
+WRITE CONFIG ROM 14: 00040F09
+WRITE CONFIG ROM 18: 030008C3
+WRITE CONFIG ROM 1C: 8100000E
+WRITE CONFIG ROM 20: 0C0083C0
+WRITE CONFIG ROM 24: D1000001
+WRITE CONFIG ROM 28: 000AEB10
+WRITE CONFIG ROM 2C: 1200609E
+WRITE CONFIG ROM 30: 13010483
+WRITE CONFIG ROM 34: 3800609E
+WRITE CONFIG ROM 38: 390104D8
+WRITE CONFIG ROM 3C: 54004000
+WRITE CONFIG ROM 40: 3A000A08
+WRITE CONFIG ROM 44: 3D000004
+WRITE CONFIG ROM 48: 14060000
+WRITE CONFIG ROM 4C: 17000025
+WRITE CONFIG ROM 50: 81000006
+WRITE CONFIG ROM 54: 0004FAD7
+WRITE CONFIG ROM 58: 00000000
+WRITE CONFIG ROM 5C: 00000000
+WRITE CONFIG ROM 60: 436F6E74
+WRITE CONFIG ROM 64: 65782020
+WRITE CONFIG ROM 68: 0006B260
+WRITE CONFIG ROM 6C: 00000000
+WRITE CONFIG ROM 70: 00000000
+WRITE CONFIG ROM 74: 68702038
+WRITE CONFIG ROM 78: 31356D66
+WRITE CONFIG ROM 7C: 70202020
+WRITE CONFIG ROM 80: 20202020
+READ CONFIG ROM 00: 0420EBE1
+READ CONFIG ROM 04: 31333934
+READ CONFIG ROM 08: 00FF2000
+READ CONFIG ROM 0C: [GUID omitido]
+READ CONFIG ROM 10: [GUID omitido]
+READ CONFIG ROM 14: 00040F09
+READ CONFIG ROM 18: 030008C3
+READ CONFIG ROM 1C: 8100000E
+READ CONFIG ROM 20: 0C0083C0
+READ CONFIG ROM 24: D1000001
+READ CONFIG ROM 28: 000AEB10
+READ CONFIG ROM 2C: 1200609E
+READ CONFIG ROM 30: 13010483
+READ CONFIG ROM 34: 3800609E
+READ CONFIG ROM 38: 390104D8
+READ CONFIG ROM 3C: 54004000
+READ CONFIG ROM 40: 3A000A08
+READ CONFIG ROM 44: 3D000004
+READ CONFIG ROM 48: 14060000
+READ CONFIG ROM 4C: 17000025
+READ CONFIG ROM 50: 81000006
+READ CONFIG ROM 54: 0004FAD7
+READ CONFIG ROM 58: 00000000
+READ CONFIG ROM 5C: 00000000
+READ CONFIG ROM 60: 436F6E74
+READ CONFIG ROM 64: 65782020
+READ CONFIG ROM 68: 0006B260
+READ CONFIG ROM 6C: 00000000
+READ CONFIG ROM 70: 00000000
+READ CONFIG ROM 74: 68702038
+READ CONFIG ROM 78: 31356D66
+READ CONFIG ROM 7C: 70202020
+READ CONFIG ROM 80: 20202020 done
+psn initializing... done
+pkb initializing... done
+ppw initializing... done
+pop initializing... done
+pad initializing... done
+pio initializing... done
+ccd initializing...
+SD RAM init A ... done
+SD RAM init B ... done
+Masking 676 and 966 pixels on camera A
+pfi1 bus reset
+pfi1 bus ID 3FFh, node ID 0h of 2 nodes, error code 0h
+Masking 966 and 676 pixels on camera B
+Init GAMMARAM (Scan system is NOT stopped)
+Init GAMMARAM (Scan system is stopped)  done
+
+pad init adjust (no profile)...
+ccd Initializing adjustment... (bank 0)
+dcd unstitch write done
+ccd Initializing adjustment... (bank 0)
+dcd unstitch write done
+dcd stitch write
+dcd stitch write
+pio paper not detected
+pss CONTINUE: INITIALIZING->WARMING_UP
+pss waiting for warm-up, 144 sec
+dst SoftPower system :
+dst     Week timer current value 21474836 (sec. from midnight monday)
+dst                              Thursday, kl 13:13
+dst     Global PowerUp disabled
+dst     Global PowerDown disabled
+dst     Not used power down timer          2147483647 min (Enabled)
+dst     In use table power off delay timer 0 (0)
+dst     Day 1 :    PowerUp   disabled at 0 (sec. from midnight monday)
+dst     Day 1 :    PowerDown disabled at 0 (sec. from midnight monday)
+dst     Day 2 :    PowerUp   disabled at 0 (sec. from midnight monday)
+dst     Day 2 :    PowerDown disabled at 0 (sec. from midnight monday)
+dst     Day 3 :    PowerUp   disabled at 0 (sec. from midnight monday)
+dst     Day 3 :    PowerDown disabled at 0 (sec. from midnight monday)
+dst     Day 4 :    PowerUp   disabled at 0 (sec. from midnight monday)
+dst     Day 4 :    PowerDown disabled at 0 (sec. from midnight monday)
+dst     Day 5 :    PowerUp   disabled at 0 (sec. from midnight monday)
+dst     Day 5 :    PowerDown disabled at 0 (sec. from midnight monday)
+dst     Day 6 :    PowerUp   disabled at 0 (sec. from midnight monday)
+dst     Day 6 :    PowerDown disabled at 0 (sec. from midnight monday)
+dst     Day 7 :    PowerUp   disabled at 0 (sec. from midnight monday)
+dst     Day 7 :    PowerDown disabled at 0 (sec. from midnight monday)
+
+dst Statistics : (SafeRam used size: 352 (max size 1024)
+dst     No of scans (total)       : 2513
+dst     No of ext. scans          : 48
+dst     No of scanned inches      : 23468 (inch)
+dst     No of inches run through  : 52209 (inch)
+dst     Time, current on motor    : 55091 (sec)
+dst     Time, PowerUp             : 69882116 (sec)
+dst     Time, PowerDown           : 1733373 (sec)
+dst     Time, Light on            : 44398714 (sec)
+dst     Time, Warm add-on         : 0 (sec)
+dst     No of errors              : 207068
+dst     No of calibrations        : 102
+dst     Time, last calibration    : 4/12-2017 21:26:26 
+dst     No of writes to Flash PMB : 3143 
+dst     No of document loads      : 802
+dst     No of boots               : 572
+dst     No of cold boots          : 11
+dst     No of warm boots          : 152
+dst     Time, Camera motor        : A=12481 B=0 C=0 D=0(sec)
+dst     Length, ATAC movement     : 0 (inch)
+dst     Lifetest runtime          : 0 (sec)
+
+dst Usage:
+dst     Selftest status           : 0
+
+Born On Date 161799 
+
+pfi1 bus reset
+pfi1 bus ID 3FFh, node ID 0h of 2 nodes, error code 0h
+pss CONTINUE: WARMING_UP->ADJUSTING
+dcd stitch write
+pad NOT WAITING
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Adjust OK (RGB)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+ccd Initializing adjustment... (bank 0)
+dcd unstitch write done
+ccd Loading pixel offset values... cancelled (no valid profile) done
+ccd Adjustment level: (230,230,230)
+ccd Unable to detect saved light profiles!
+ccd Using current light profile
+**** FAST MODE is OFF (bScanMode: 7 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+No valid profiles - Normal Stitch
+**** FAST MODE is OFF (bScanMode: 7 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Found wires:
+       Camera    Pixel   Width   Peak(G) (level: 170)
+ERROR 32-144: Stitching of Camera A/B failed (unable to stitch camera A: 0 wires found)
+
+STITCH: lStitchDiff > 500 (0 108849)
+
+          B      1088     3.05     114
+pss FATAL_ERROR: ADJUSTING->NOT_READY
+dcd stitch write
+pad ALERT: No AMP RAM banks are valid for scanning!
+pfi1 bus reset
+pfi1 bus ID 3FFh, node ID 0h of 1 nodes, error code 0h
+pfi1 bus reset
+pfi1 bus reset
+pfi1 bus ID 3FFh, node ID 0h of 2 nodes, error code 0h
+Qsadd Ha!
+Status Ha!
+pfi1 bus reset
+pfi1 bus ID 3FFh, node ID 0h of 1 nodes, error code 0h
+pfi1 bus reset
+pfi1 bus reset
+pfi1 bus ID 3FFh, node ID 0h of 2 nodes, error code 0h
+pfi1 bus reset
+pfi1 bus ID 3FFh, node ID 0h of 2 nodes, error code 0h
+Dasdasdas Ha!
+Inw reg 0x1014 OK! C500h
+Inw reg 0x108c OK! 9008h
+Inw reg 0x101c OK! 0006h
+Inw reg 0x1018 OK! 7400h
+Show scsi status OK!   
+1394 unit 1 (IDLE,IDLE)
+Bus ID 3FFh, node ID 0h of 2 nodes, EUI64: [GUID omitido]
+Login node ID: 3Fh, EUI64: FFFFFFFFFFFFFFFFh
+0 quads in CRF
+0 CRF wait loops
+0 DT errors
+0 DR errors
+0 AT errors
+0 MT errors
+0 CT1 errors
+0 CT2 errors
+0 saved scsi mail
+0 overwritten saved scsi mail
+Scanner not reserved
+psp idle
+pfi1 bus reset
+pfi1 bus ID 3FFh, node ID 0h of 1 nodes, error code 0h
+pfi1 bus reset
+pfi1 bus reset
+pfi1 bus ID 3FFh, node ID 0h of 2 nodes, error code 0h
+pfi1 bus reset
+pfi1 bus ID 3FFh, node ID 0h of 2 nodes, error code 0h
+A Ha!
+Show ssc status Ha!
+Show scsi status OK!   
+1394 unit 1 (IDLE,IDLE)
+Bus ID 3FFh, node ID 0h of 2 nodes, EUI64: [GUID omitido]
+Login node ID: 3Fh, EUI64: FFFFFFFFFFFFFFFFh
+0 quads in CRF
+0 CRF wait loops
+0 DT errors
+0 DR errors
+0 AT errors
+0 MT errors
+0 CT1 errors
+0 CT2 errors
+0 saved scsi mail
+0 overwritten saved scsi mail
+Scanner not reserved
+psp idle
