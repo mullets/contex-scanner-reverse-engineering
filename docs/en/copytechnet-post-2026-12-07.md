@@ -29,6 +29,8 @@ Hi all, a long update, in case it helps someone else with this scanner. Everythi
    - **Reported Config ROM bus-info CRC mismatch (not independently reproduced in this review).** Recomputing the IEEE 1212 CRC-16 over the live ROM: root directory, unit directory and both text leaves are correct, but the project calculated EBE1 versus an expected 848B for the bus-info header. Reproduction requires the complete ROM: public logs omit the GUID quadlets. The earlier static analysis of package 6G_1094 found a calculation over 0x420 rather than 0x20 quadlets; the relation of that binary to the installed Executable 1335 must still be demonstrated.
 6. **Grounding.** Our FireWire board had no mounting screws. Its 3.3 V swung from 3.17 to 3.30 V, and its ground sat 20–70 mV off the chassis. After chassis bonding, readings were reported as 3.20–3.35 V, but these meter ranges do not establish fast-noise performance or a measured improvement in stability. The login is still missing. The borrowed FireWire board had corrosion on its connector and stopped being detected ("IM board NOT present").
 
+7. **Camera boards.** Both camera boards (CBIA06(L), 6733E-05) carry the same red resistor and wire soldered across pads next to the flat-cable connector, in the same place on each. Because both have it, it looks like a standard modification rather than a one-off repair, but we have not confirmed what it does. Does anyone know this mod?
+
 **Where we are today**
 - **We still cannot connect over FireWire.** Code 10 on Win2000 (with the borrowed FireWire board) and on XP (with both boards, before and after grounding).
 - The board is detected, self-ID reports two nodes without an error, and the ROM is readable. These show partial operation, not a complete hardware or supply health check.
@@ -39,5 +41,7 @@ Hi all, a long update, in case it helps someone else with this scanner. Everythi
 - Which scanner firmware (Executable/build number in the boot banner) runs on a working 815mfp/4200 with the HP panel PC?
 - Has anyone seen a working one log in under Linux (firewire-sbp2), or with a bus-info CRC like this?
 - Any experience with Windows rejecting an SBP-2 device because of the bus-info CRC?
+
+Attached: the bench, the J12 → DB9 wiring diagram, and the resistor mod on both camera boards. Board photos (ours and the borrowed SUCF01) are in the repo under hardware/photos/.
 
 Thanks to everyone who answered before, especially Kiran. Logs, firmware notes and the test log are in the repo above (Portuguese first, some English).
