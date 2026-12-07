@@ -2,7 +2,7 @@
 
 ![ligação](j12-db9-ligacao.png)
 
-| J12 (placa SUC) | DB9 (PC/adaptador USB-RS232) | Função |
+| J12 (placa SUC) | DB9 do adaptador USB-RS232 FTDI | Função |
 |---|---|---|
 | 1 | 5 | GND |
 | 2 | 3 | RX da placa ← TXD do PC |
