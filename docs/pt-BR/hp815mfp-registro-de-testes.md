@@ -155,3 +155,7 @@ Testes, sem gravar nada: (1) ler a marcação do maior chip da CBIA; (2) boot co
 - [relato] Depois de ~30 min a ampulheta não apagou (ajuste ainda em andamento ou travado).
 - [fato] O 40-76 da placa do Vagner é coerente com a hipótese do pacote de FPGA: 0026 (CB Altera) falha; 0021 carrega as CBIA. Qual CB o pacote 0021 traz: não verificado (não está entre os .fpg locais).
 - [dedução] Com o ajuste preso, o firmware ainda não está "pronto", o que explicaria o driver falhar. Próximo: o log completo deste boot, para ver onde o ajuste para.
+- [relato, 15h] `show status` (digitado no console, com a nossa placa): modo 07h ADJUSTING, PIO state "ready adjust", adjust status 08h, adjust error 00h, setting error 00h, sensor status 0006h, "Profile not valid", calibration stamp −1. Depois disso o fio de envio do console foi solto.
+- [relato] Uma digitação errada mostrou a lista do menu oculto de testes ("Run test:"). Pela foto, nenhum teste rodou. Regra reforçada: digitar só pela ferramenta `tools/console/j12_console.py`, nunca começar linha com número, nunca Enter vazio.
+- [relato] **Faltava a White Background Plate** (a placa branca do Original Guide Plate): o Rafael tinha passado para o outro scanner. [fato, manual] Peça Contex 6729D803R01 ("White Background Plate, 40\""), que serve aos modelos de 36"; o manual pede rodar o Scanner Maintenance depois de trocar.
+- [dedução] Sem o fundo branco o ajuste não acha a referência e pode ficar em ADJUSTING sem fim. Teste: recolocar a placa branca, ligar e ver se a ampulheta apaga.
