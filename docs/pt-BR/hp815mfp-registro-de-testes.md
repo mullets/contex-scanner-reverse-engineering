@@ -209,3 +209,10 @@ Logs: [boot 6](../../logs/console/2026-12-07-boot6-placa-rafa-cameras-ligadas.tx
 - [fato] `unadjust` liga o flag volátil "suspend adjust" 2 (0x33618), sem gravar na flash no trecho lido; não leva a READY.
 - [fato, log] "pad ALERT: No AMP RAM banks are valid for scanning!": nenhum banco ficou válido. [dedução] Mesmo saindo do laço, não vai digitalizar até um ajuste passar (precisa achar o fio).
 - [dedução] Caminho: (1) salvar `show pmb` e `show saferam` em texto (o PMB atual já é o padrão de fábrica, regravado no boot 6); (2) `halt adjust on` pela ferramenta do console, com --permitir-escrita e decisão do Rafael; (3) religar e ver se o Windows conecta; (4) SCANtest 6 Test 9 (imagens do fio, centragem das câmeras) e Scanner Maintenance. Não verificado: se o scanner em estado de erro aceita o SCANtest.
+
+### 7/dez/2026, 16h: `halt adjust on` gravado (decisão do Rafael)
+- [relato] Fio de envio religado (J12 pino 2 → DB9 pino 3). Os comandos foram digitados direto no picocom (não pela ferramenta `j12_console.py`).
+- [relato] `show pmb` → saiu o bloco de parâmetros; `show saferam` → saíram as estatísticas. **Os dois textos precisam ser anexados** (foto ou arquivo); ainda não chegaram ao repositório.
+- [relato] `halt adjust on` → o scanner respondeu "OK". [fato, rel. de hoje] Esse comando grava o campo +0x2BC do PMB e salva o PMB na flash. Para desfazer: `halt adjust off`.
+- [relato] Scanner desligado e religado; aquecendo. O Windows ainda mostrava o ponto de exclamação durante o aquecimento.
+- [dedução, não verificada] Com o flag ligado, na primeira falha de stitching o firmware deve parar de repetir, avisar o erro ao supervisor e suspender o ajuste, continuando ligado e respondendo no console. Se o FireWire passa a funcionar nesse estado, ainda é preciso ver.
