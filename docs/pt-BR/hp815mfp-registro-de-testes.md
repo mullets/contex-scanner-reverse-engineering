@@ -191,3 +191,11 @@ Logs: [boot 6](../../logs/console/2026-12-07-boot6-placa-rafa-cameras-ligadas.tx
 - [medido, boot 7] Ao mexer na placa-guia: "ERROR 10-159: Paper jammed", "pad ALERT: No AMP RAM banks are valid for scanning!". Numa das voltas a câmera B achou 3 candidatos a fio nos pixels 1368, 1371 e 1378 (larguras 2,0/5,8/7,4; picos 135/167/160) com "STITCH: lStitchDiff > 500"; a câmera A, nenhum.
 - [medido, boot 7] Depois apareceram ERROR 30-240/30-241 e 30-140/30-141: "Unable to readjust analog offset" (even/odd, R/G/B) nas duas câmeras, e "Skipped linearization and stitching because offset adjustment failed". [dedução] O offset analógico é o nível de escuro; abrir a tampa ou o vidro com o ajuste rodando deixa entrar luz e faz esse ajuste falhar. Não abrir nada durante o ajuste.
 - [relato] Os flats das câmeras foram trocados de porta com o scanner ligado (risco elétrico); sem mudança no resultado.
+
+### 7/dez/2026: chave DIP de configuração (ao lado do leitor de smart card) e a comunicação
+- [fato, serigrafia] 1–3 SCSI ID, 4 SCSI0 TERM., 5 SCSI0 SYNC. OFF, 6 SCSI1 SYNC. OFF, 7 BOOT MODE, 8 TEST MODE.
+- [fato, console] As duas placas principais leem "SCSI: DBh" e "Changed model due to switch setting" → registro "(LFS - CBIA)". [fato, rel. 57] A troca de registro acontece quando o bit 0x20 da chave SCSI está apagado. [fato, manual Contex] Com CBIA, a chave 6 tem de estar ON. Conclusão: a posição 6 está fazendo o papel de seletor de CBIA, coerente com as câmeras.
+- [fato, logs] O boot segue "REBOOTING - STARTING EXECUTABLE" (não está em BOOT MODE, que apareceria no Windows como SCANNER_BOOT) e não entra em modo de teste (o painel ficaria com Power apagado e diagnóstico vermelho fixo).
+- [fato, manual Contex] Com firmware ≥ Build 1172, SCSI ID não pode ser 0 (senão o firmware supõe a chave 6 ON). Os bits de ID de DBh não são todos zero.
+- [dedução] Nada na chave explica a comunicação. ID, terminação e sync valem para placas SCSI; com IMDB (FireWire) o que importa da chave é a posição 6 (CBIA), que está certa. O Windows "não funciona" provavelmente porque o scanner fica preso no laço de ajuste (erro 32), sem chegar a READY.
+- [relato/fonte] Fotos de nov/2024 no post da HP Community (19/nov/2024): estante, painel, interior com a placa de câmera; nenhuma mostra a chave DIP.
