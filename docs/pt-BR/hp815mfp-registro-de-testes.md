@@ -103,3 +103,23 @@ Próximo teste, sem gravar nada: ligar uma câmera de cada vez (só A, depois s�
 - [fato, manual de serviço Contex, nota da troca CBEA → CBIA] A CBIA usa outro CCD e exige firmware Release 61 Build 1172 ou mais novo. O scanner não detecta qual placa está instalada: a chave 6 do SCSI ID tem que estar ON com CBIA. Em scanner de 2 câmeras, as **duas** placas têm de ser CBIA.
 - [fato, manual] Pontos de teste da CBI (Fig. 3-2 do FSG/MTM/002): terra em J701 pinos 3 e 4; D3 embaixo +5,3 V; D3 em cima +5,0 V; D2 em cima +5,0 V; D4 embaixo +12 V; D4 em cima +11,6 V; C301 embaixo +3,3 V; C308 embaixo +1,8 V.
 - [dedução] Se uma das câmeras for CBEA e a outra CBIA, o fluxo de FPGA da CBIA não configura a CBEA, o done comum fica em baixo e dá exatamente 40-76 com A e B ausentes. Conferir a etiqueta das duas.
+
+### 7/dez/2026: tensões nas duas CBIA e boot 3 com a fonte original
+Placas do Vagner (as estatísticas seguem a mesma contagem: boots 537 → 539). Câmeras A e B ligadas. Terra no J701 (pino 3/4) de cada CBIA. Valores mín–máx do osciloscópio. As câmeras foram chamadas de "direita" e "esquerda" porque ainda não se sabe qual é A e qual é B.
+
+| Ponto (esperado) | Direita, ATX | Esquerda, ATX | Fonte original |
+|---|---|---|---|
+| C301 embaixo (3,3 ±0,1) | 3,20–3,32 | 3,22–3,35 | — |
+| C308 embaixo (1,8 ±0,1) | 1,67–1,75 | 1,70–1,92 | — |
+| D2 em cima (5,0 ±0,15) | 4,82–4,92 | 4,82–4,95 | — |
+| D3 embaixo (5,3 +0/−0,2; mín. 5,1) | **4,80–4,92** | **4,77–4,90** | **5,25–5,35 nas duas** |
+| D3 em cima (5,0 ±0,15) | 4,73–4,85 | 4,77–4,87 | — |
+| D4 embaixo (12 +1/−0) | 12,02–12,15 | 12,02–12,15 | — |
+| D4 em cima (11,6 ±0,6) | 11,35–11,60 | 11,57–11,70 | — |
+
+- [medido] Com a ATX, o 5,3 V que chega nas câmeras fica em ~4,9 V, abaixo do mínimo de 5,1 V do manual. Com a fonte original fica em 5,25–5,35 V nas duas. O resto está dentro da faixa já com a ATX (o D3 em cima da direita encosta no limite inferior).
+- [medido] A fonte original não partiu na primeira tentativa (painel apagado, console mudo); partiu depois de reencaixar o J18. O pino 110 não foi medido nessa falha.
+- [medido] Boot 3 com a fonte original ([log](../../logs/console/2026-12-07-boot3-fonte-original.txt)): idêntico ao boot 2. Três "FPGA CB done warning", ERROR 40-76, "CBs missing: AB", 40-35/40-36, "ini system failed to initialize". O painel continua piscando o erro de câmera.
+- [dedução] A alimentação das câmeras não é a causa do 40-76: com 5,3 V certo o erro continua igual. Ficam: uma das placas CBIA (ou uma CBEA misturada), um cabo de sinal, ou o lado da placa principal que carrega o FPGA das câmeras (este último menos provável, porque sem câmeras a carga dá "OK", mas não descartado).
+
+Próximo teste: uma câmera de cada vez (só a direita, depois só a esquerda), gravando o boot, e conferir a etiqueta da segunda câmera.
