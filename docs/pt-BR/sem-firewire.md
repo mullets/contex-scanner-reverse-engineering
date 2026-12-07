@@ -1,5 +1,11 @@
 # Como tirar a FireWire do caminho (estudo, 5/dez/2026)
 
+> **Revisão 7/dez:** estudo histórico. O iMac/XP também apresentou Código 10; trocar VIA por outra marca não é solução demonstrada. O [plano atual](hp815mfp-firewire-alimentacao-2026-12-07.md) prioriza alimentação/reset e captura do login no host.
+
+## J5 seria outro console?
+
+Foto do J5 inspecionada novamente em 7/dez. Sua posição longa com dezenas de furos favorece a hipótese de conector SCSI opcional, não um UART de três pinos. Isso continua sendo **DEDUÇÃO**, sem mapa de continuidade. O manual TI não documenta UART de console própria do TSB43AA82; os sinais TEST são de fabricação. Um conector de teste da placa continua possível. Ver [análise e procedimento passivo](hp815mfp-firewire-alimentacao-2026-12-07.md#4-o-conector-j5-vazio-seria-um-console-próprio). Não ligar adaptador serial/JTAG sem identificar destino das trilhas, nível e pinagem. Se for outro conector J, precisa de identificação separada.
+
 Rótulos: **FATO** (foto, documento, página), **DEDUÇÃO**, **NÃO VERIFICADO**.
 
 ## O que a placa de interface mostra

@@ -39,13 +39,23 @@ A nota de referência TI [T2, §3.1 e apêndice A] também trata de alimentaçã
 
 ## 3. Errata e falhas elétricas: critérios para reconhecer
 
-**FATO documental [T3]:** SLLZ012 inclui TSB43AA82 e TSB43AA82A e descreve um travamento raro do PHY quando o par é desconectado/desligado durante transmissão. A assinatura envolve reset de barramento sem conclusão de self-ID; a recuperação exige reset completo do PHY. A revisão do silício da IMDB ainda precisa ser identificada.
+**FATO documental [T3]:** SLLZ012 inclui TSB43AA82 e TSB43AA82A e descreve um travamento raro do PHY quando o par é desconectado/desligado durante transmissão. A assinatura envolve reset de barramento sem conclusão de self-ID; a recuperação exige reset completo do PHY. A [identificação da placa emprestada](../../hardware/ids-placas-vagner.md) já registra revisão 3h pelo console. Conferir a placa própria e a correspondência entre revisões e correções da errata; o número 3h, sozinho, não prova aplicabilidade.
 
 **DEDUÇÃO para este caso:** self-ID válido com dois nós enfraquece essa errata como explicação daquele instante. Ela não prova que a PPQ provoca o travamento nem que houve dano. Comparar logs após desligamento completo com logs de uma sessão que degradou; não provocar hot-plug para tentar reproduzi-la. Não fornecer pulso manual em reset nem copiar o workaround de registrador antes de validar revisão, pinagem e implementação da placa.
 
 **FATO documental [T4]:** a TI descreve dano por conexão de alimentação/dados do cabo antes do retorno de terra, o evento late-Vg. **Proposta:** verificar carcaça, Vg e retorno de sinal separadamente, sem presumir que todos devam ser curto direto. Comparar as duas portas físicas e o conector oxidado com tudo desligado; mudar a porta apenas com equipamentos desligados. Não atribuir esse mecanismo à fonte interna sem evidência do caminho elétrico.
 
-## 4. Ordem de bancada proposta
+## 4. O conector J5 vazio seria um console próprio?
+
+**Pergunta do Rafael, 7/dez.** Foi inspecionada a [foto existente do J5](../../hardware/photos/2026-12-05_imdb01-J5-IC3-vazios.jpg). Ela mostra uma posição longa de conector com dezenas de ilhas/furos desencontrados, junto do cristal X2. Não se parece com o J12 de três pinos da placa principal.
+
+**DEDUÇÃO anterior mantida:** o formato, junto da posição IC3 vazia e da existência da placa irmã IMDA com SCSI, favorece a hipótese de **conector SCSI opcional não montado**. Não é pinagem confirmada e não demonstra que instalar apenas um conector habilite SCSI. A foto aproximada do J5 não basta para mapear todas as trilhas.
+
+O manual [T1, §1.4.2/1.4.4, p.15–16] descreve barramento de microcontrolador e sinais de teste de fabricação; não documenta UART de console própria do TSB43AA82. **Isso não exclui conector de teste na placa**, nem UART de outro componente. Para provar um segundo console, é preciso encontrar o componente que fornece TX/RX; para provar JTAG, identificar dispositivo e sinais, não só contar pinos.
+
+Próximo teste proposto, tudo desligado: fotografar as duas faces e identificar a serigrafia exata; numerar ilhas pela referência de pino 1, marcar GND por continuidade e rastrear os demais sinais para IC3/CI montado. Se as trilhas terminarem principalmente nos pads do IC3 ausente, favorece interface opcional. Se forem para outro componente presente, identificar primeiro o datasheet dele. **Não conectar RS-232, USB-TTL nem JTAG ao J5 por tentativa.** Se o conector visto pelo Rafael for outro J, esta conclusão não se aplica automaticamente.
+
+## 5. Ordem de bancada proposta
 
 ### Etapa A — preservar a configuração e mapear os pontos
 
@@ -105,7 +115,7 @@ Interromper a captura com Ctrl+C depois do ensaio e guardar o console J12 corres
 
 Os caminhos de erro vêm do código Linux v6.12 [L1]. `ack_pending` sozinho não é conclusão de sucesso: ainda é preciso verificar a resposta da transação. Um login ausente no console não substitui captura no host.
 
-## 5. Registradores: observação sem consumir FIFOs
+## 6. Registradores: observação sem consumir FIFOs
 
 Somente após conferir a identificação do chip e o mapa de E/S já documentado em [analysis/links/03](../../analysis/links/03-firewire-imdb-sbp2.md#11-regra-de-endereçamento). A lista abaixo **não foi acrescentada à lista branca do console**. Endereços são do chip; usar o mapa do firmware para as duas palavras de 16 bits, sem escrever.
 
@@ -123,7 +133,7 @@ Somente após conferir a identificação do chip e o mapa de E/S já documentado
 
 **Conferência de unidades:** o firmware registra Management Agent = `0x00004000` em 48h; esse campo é em **quadlets**, conforme [T1, §3.4.18]. O endereço correspondente é `FFFF F000 0000h + 4 × 4000h = FFFF F001 0000h`, e não `FFFF F000 4000h`. Comparar também com a entrada `54004000` da Config ROM. Não fazer escritas manuais nesse endereço: a pilha SBP-2 deve realizar a tentativa.
 
-## 6. CRC e critérios de conclusão
+## 7. CRC e critérios de conclusão
 
 Preservar o dump binário da Config ROM visto pelo **host** e calcular o CRC em ferramenta offline, incluindo todos os quadlets cobertos pelo comprimento. Os logs públicos omitem 0Ch/10h (GUID); por isso não permitem reproduzir integralmente o CRC do cabeçalho alegado. É possível verificar blocos cujos dados estejam completos. Não completar GUID omitido com zeros e apresentar como CRC real.
 
