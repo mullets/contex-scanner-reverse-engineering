@@ -42,3 +42,10 @@ Veja [hp815mfp-arvore-de-decisao.md](hp815mfp-arvore-de-decisao.md) (ordem dos t
 |---|---|
 | [`tools/esp32-monitor`](../../tools/esp32-monitor/scanner_monitor.ino) | Grava a subida dos trilhos de 3,3 V e 5 V na partida, avisa quedas e repassa uma escuta serial. Só divisores de tensão; nunca ligue os pinos 3V3/5V do ESP32 ao scanner |
 | [`tools/maps`](../../tools/maps/) | Desenha mapas de pinos sobre fotos das placas |
+
+### 7/dez/2026: osciloscópio FNIRSI DSO152, fonte ATX, ponto +5 da placa principal (terra em GND2)
+- [medido] Em regime (AUTO, 2 V/div): Vmax 4,77 V, Vmin 4,52 V, média 4,55 V, Vpp 0,25 V. O Vpp pode estar inflado pela garra de terra longa; repetir com mola de terra curta.
+- [medido] Partida ligando a régua (Single, borda de subida, 1 V/div, 10 ms/div, janela de 100 ms, disparo perto de 3,5 V): um pulso estreito de 4,34 V logo no disparo; depois a linha volta a 0 V (Vmin 0,01 V) até o fim da janela. Com o disparo em 2,5 V apareceu um pulso de 3,32 V.
+- [dedução] O pulso é um transitório no instante em que a régua liga. A subida de verdade da ATX vem depois dos 100 ms que cabem na tela: pela norma ATX, a saída pode demorar até centenas de ms para subir depois da tomada. O DSO152 só vai até 10 ms/div, então não pega isso.
+- [dedução, a testar] Se a fonte original também der um pulso curto, depois um intervalo em zero e depois uma subida lenta, isso é candidato forte para confundir o circuito de reset (capacitor do reset carregado em parte pelo pulso). Com a ATX o scanner parte mesmo com o pulso.
+- Próximo: ligar a ATX pelo PS_ON (régua já ligada) para medir a subida sem o transitório da tomada; depois repetir com a fonte original e comparar.
