@@ -201,3 +201,11 @@ Logs: [boot 6](../../logs/console/2026-12-07-boot6-placa-rafa-cameras-ligadas.tx
 - [relato/fonte] Fotos de nov/2024 no post da HP Community (19/nov/2024): estante, painel, interior com a placa de câmera; nenhuma mostra a chave DIP.
 - [medido, Rafael 15h52] Posições da chave: 1 ON, 2 OFF, 3 ON, 4 ON, 5 OFF, 6 ON, 7 OFF, 8 OFF (corrige a leitura incerta de 5/dez, que tinha a 6 ilegível).
 - [dedução forte] Lendo posição 1 = bit 0 e ON = 0, isso dá **D2h**, exatamente o valor que o PMB imprime entre parênteses ("SCSI switch: DBh (D2h)"). A chave 6 ON = bit 5 em 0 = seleção de CBIA, como manda a nota da Contex. BOOT MODE e TEST MODE desligados.
+
+### 7/dez/2026: como sair do laço de ajuste (análise estática do 6G_1094)
+- [relato] O Rafael já tirou e recolocou uma câmera deste scanner; ela pode estar fora de posição (centragem/foco), o que explicaria a câmera A nunca achar o fio.
+- [fato, HEX 0x5ADC1–0x5AFB7, tarefa pad] O ajuste de partida roda em laço por banco (0/1) e modo (cor/PB). Se todos os modos passam, marca o banco como válido (RAM 0x57380[banco] = 1). Se algum falha, espera ~1 s e tenta de novo, **para sempre**. Só sai do laço se o campo do PMB "Halt adjust on error" (+0x2BC) estiver ligado: aí posta a mensagem 8 (erro) ao supervisor pss e liga o flag "suspend adjust" 0xA (0x5AF73–0x5AF99).
+- [fato] `halt adjust on` (HEX 0x48B5C → 0x3CA28) grava o campo +0x2BC e chama 0x40B98, que salva o PMB na flash. É escrita. Desfaz com `halt adjust off`.
+- [fato] `unadjust` liga o flag volátil "suspend adjust" 2 (0x33618), sem gravar na flash no trecho lido; não leva a READY.
+- [fato, log] "pad ALERT: No AMP RAM banks are valid for scanning!": nenhum banco ficou válido. [dedução] Mesmo saindo do laço, não vai digitalizar até um ajuste passar (precisa achar o fio).
+- [dedução] Caminho: (1) salvar `show pmb` e `show saferam` em texto (o PMB atual já é o padrão de fábrica, regravado no boot 6); (2) `halt adjust on` pela ferramenta do console, com --permitir-escrita e decisão do Rafael; (3) religar e ver se o Windows conecta; (4) SCANtest 6 Test 9 (imagens do fio, centragem das câmeras) e Scanner Maintenance. Não verificado: se o scanner em estado de erro aceita o SCANtest.
