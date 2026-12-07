@@ -84,3 +84,15 @@ Deduções:
 - [dedução] O boot sector desprotegido aumenta o risco de qualquer comando que grave na flash. Mantém a regra: só comandos da lista segura.
 
 Próximo passo: (1) com as placas do Vagner, reconectar as câmeras A e B e capturar `boot2.txt`; (2) depois, trocar pelas nossas placas e capturar `boot3.txt` só escutando, para ler o PMB, a calibração e as estatísticas do nosso scanner.
+
+### 7/dez/2026: boot 2 — placas do Vagner com as câmeras A e B ligadas
+Log: [`logs/console/2026-12-07-boot2.txt`](../../logs/console/2026-12-07-boot2.txt). Mesmo arranjo do boot 1 (placas do Vagner, fonte ATX), agora com os dois cabos de câmera ligados.
+
+- [medido] Mudou a carga do FPGA das câmeras: "Loading FPGA CB..." seguido de três "FPGA CB done warning" e "ERROR 40-76: CBx, FPGA CB done error". No boot 1, sem câmeras, a mesma carga deu "OK".
+- [medido] O teste de eco continua "CBs missing: AB" (40-35 e 40-36). Fim: "ini system failed to initialize" com 40-35, 40-36 e 40-76.
+- [medido] Todo o resto igual ao boot 1: SU, FPGA 6k/20k, motor, RAMs, TSB43AA82 OK. Desta vez não apareceu "pfi1 bus reset" (cabo FireWire provavelmente sem computador do outro lado).
+- [fato, relatório 04] A carga do FPGA das câmeras é uma só para todas as placas: um fluxo, uma linha de status e uma de done (porta 0x280 bit 11). "Done error" = status alto mas done baixo depois de 3 tentativas.
+- [dedução] Sem câmera, nada segura o done em baixo e a carga "passa" (boot 1). Com as câmeras ligadas, pelo menos uma placa CBE não termina a configuração e segura o done em baixo. Como os FPGAs Altera só entram em operação quando o done comum sobe, uma placa ruim deixa as duas sem responder: por isso A e B somem juntas.
+- [dedução] Suspeitos, por ordem: alimentação de uma ou das duas CBE, um cabo de câmera (linhas de clock, dado ou done), uma placa CBE.
+
+Próximo teste, sem gravar nada: ligar uma câmera de cada vez (só A, depois só B) e ver se a carga passa e qual letra aparece em "CBs found". Junto, medir nas CBE com o scanner ligado: +5,3 V (C46), +12 V (C14), +3,3 V (C32), +4,85 V (C125).
