@@ -248,3 +248,15 @@ Logs: [boot 6](../../logs/console/2026-12-07-boot6-placa-rafa-cameras-ligadas.tx
 - [fato] Bate com o código do painel (diagnóstico pisca + Ready 4x = "Error on IMB/IMD-Board", manual §7.3.1).
 - [dedução] A IMDB do Vagner sumiu do barramento interno. Causas possíveis, sem ordem de probabilidade: placa saiu um pouco do encaixe ao mexer no cabo; mau contato no conector placa-mãe/IMDB; defeito na IMDB que apareceu agora (o travamento anterior do console pode ter sido o começo). O "3 nodes" pouco antes pode ter relação, não verificado.
 - Próximo: desligar, tirar e reencaixar a IMDB, conferir o conector e religar. Se continuar "NOT present", testar a nossa IMDB. `set trace level` adiado: não houve gravação; trace continua 0 e write counter 1016.
+
+### 7/dez/2026, ~16h48: `set trace level sci 3` gravado e primeiro boot com a NOSSA IMDB (log: logs/console/2026-12-07-1648-boot-IMDB-rafael-sci3.txt)
+- [relato] Com a IMDB do Vagner ainda ausente, o Rafael digitou `set trace level sci 3` (decisão dele, depois de errar duas vezes: "Set level trace sci 3 Ha!", "Set trace ek Ha!"). Resposta: "Set trace level sci 3 OK!" e o scanner reiniciou.
+- [fato, log] No boot seguinte: "Trace level sci: 3 (0)", write counter **1017** (era 1016), "No of writes to Flash PMB: 3143", usando PMB0. **Gravação na flash feita.** Para desfazer: `set trace level sci 0`.
+- [relato] Conector da IMDB do Vagner com **zinabre** (oxidação) por baixo. A placa foi tirada para limpar depois. [dedução forte] Mau contato nesse conector explica o "IM board NOT present" que apareceu depois de mexer no cabo.
+- [fato, log] Com a **IMDB do Rafael**: "IMDB board with IEEE1394 present", "hfi chip ID: 43008204 82044300", "**1394 chip TSB43AA82 (4h) found**" (a do Vagner mostrava **(3h)**: revisão de chip diferente). O barramento vê 2 nós, error code 0. **A nossa IMDB funciona** na parte que dá para ver até aqui.
+- [relato] No Windows o scanner apareceu primeiro sem o ponto amarelo e, logo depois, com ele.
+- [fato, log, só visível com sci=3] O firmware imprime a Config ROM IEEE 1212 que grava no chip ("WRITE/READ CONFIG ROM", 0x00 a 0x80, leitura igual à escrita). Decodificação:
+  - Bus info: 0420EBE1, "1394", 00FF2000 (max_rec=2), GUID em 0C/10 (OUI 0008C3 da Contex + número de série da placa; não publicado).
+  - Root directory: Vendor ID 0x0008C3; descritor de texto "Contex"; Node capabilities 0x0083C0; Unit directory em 0x28.
+  - Unit directory (10 entradas): Unit_Spec_ID 0x00609E e Unit_SW_Version 0x010483 (**SBP-2**), Command_Set_Spec_ID 0x00609E e Command_Set 0x0104D8 (**SCSI/SPC**), Management_Agent CSR offset 0x004000, Unit_Characteristics 0x000A08, chave 0x3D = 4, **Logical_Unit_Number 0x060000 (tipo de dispositivo 06 = scanner, LUN 0)**, Model_ID 0x000025 (=37, o "USB id 37" do boot), texto "hp 815mfp".
+  - [dedução] Config ROM completa e no padrão SBP-2. O Windows enumera o aparelho por ela, e foi por isso que ele apareceu antes de o scanner ficar pronto. Se o Código 10 aparecer, a falha deve estar depois, no login SBP-2 ou nos comandos SCSI. Com sci=3 isso deve aparecer no console.
