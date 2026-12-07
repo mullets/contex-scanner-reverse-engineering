@@ -62,6 +62,8 @@ Veja [hp815mfp-arvore-de-decisao.md](hp815mfp-arvore-de-decisao.md) (ordem dos t
 - [dedução] O Mac OS X 10.6 não registra resets de barramento por padrão, e sem driver da HP o macOS nem tenta o login SBP-2. Então o log limpo não prova que o barramento esteja estável; prova só que o Mac não tentou falar com o scanner. O próximo passo é o login de verdade (ferramenta no Xcode ou Linux).
 
 ### 7/dez/2026: primeiro boot completo capturado no console J12
+**Placas usadas: placa principal SUCF01 e placa FireWire IMDB emprestadas pelo Vagner**, montadas no nosso chassi (painel, chicote, fonte ATX). As nossas placas ainda não foram testadas no console. Tudo o que vem do PMB, da SafeRam e da calibração abaixo é da placa do Vagner, não do nosso scanner.
+
 Montagem: J12 pino 3 (TX) no pino 2 do DB9, J12 pino 1 (terra) no pino 5, J12 pino 2 (RX) solto. Adaptador FTDI com DB9, Linux, `picocom -b 111607`. Câmeras A e B **desconectadas de propósito**. Log completo, sem o número de série: [`logs/console/2026-12-07-boot1.txt`](../../logs/console/2026-12-07-boot1.txt).
 
 - [medido] Com o DB9 ligado, o repouso do pino 3 cai de −5,6 V para cerca de −1 V, mas o texto chega perfeito a 111607 baud. A taxa tirada do firmware está confirmada.
@@ -77,8 +79,8 @@ Montagem: J12 pino 3 (TX) no pino 2 do DB9, J12 pino 1 (terra) no pino 5, J12 pi
 
 Deduções:
 - [dedução] O pisca de "procurando câmera" e o "ini system failed to initialize" vêm das câmeras desconectadas. Com o sistema sem inicializar, o scanner fica em estado de erro, o que explicaria o Code 10 / NOT READY no host **neste** arranjo. O teste de FireWire só vale com as câmeras ligadas.
-- [dedução] Placa principal, FPGAs, motor, RAMs, PMB e firmware estão sãos. O defeito que resta está nas câmeras, nos cabos das CBs ou na fonte delas — ou em nada, se com as câmeras ligadas elas forem encontradas.
-- [dedução] A calibração de fábrica (perfis na flash, bloco PFB 500000h) está inválida. Mesmo com tudo funcionando, o scanner vai precisar ser recalibrado com a folha de calibração. Nada de "erase" ou "adjust" até haver backup duplo.
+- [dedução] As placas do Vagner (principal e IMDB) funcionam no nosso chassi: motor, FPGAs, RAMs e FireWire passam no teste. Isso não diz nada ainda sobre as nossas placas.
+- [dedução] A calibração e as estatísticas ficam na flash da placa principal. A calibração inválida e os 4946 scans são da placa do Vagner. A calibração do nosso scanner, se ainda existir, está na nossa placa principal: ela é a peça a proteger e copiar primeiro. Nada de "erase" ou "adjust" em nenhuma das duas sem backup duplo.
 - [dedução] O boot sector desprotegido aumenta o risco de qualquer comando que grave na flash. Mantém a regra: só comandos da lista segura.
 
-Próximo passo: reconectar as câmeras A e B, capturar `boot2.txt` do mesmo jeito e comparar a linha "CBs" e o fim do boot.
+Próximo passo: (1) com as placas do Vagner, reconectar as câmeras A e B e capturar `boot2.txt`; (2) depois, trocar pelas nossas placas e capturar `boot3.txt` só escutando, para ler o PMB, a calibração e as estatísticas do nosso scanner.

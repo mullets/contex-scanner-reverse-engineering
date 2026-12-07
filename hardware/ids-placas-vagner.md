@@ -1,4 +1,6 @@
-# Identificação do HP Designjet 815mfp (Contex GB67M) — lida no console J12
+# Identificação das placas do Vagner (HP Designjet 815mfp / Contex GB67M) — lida no console J12
+
+**Atenção:** placa principal SUCF01 e placa FireWire IMDB emprestadas pelo Vagner, montadas no nosso chassi. PMB, calibração e estatísticas abaixo são da placa principal dele. As nossas placas ainda não foram lidas; quando forem, entram numa segunda coluna ou num arquivo ao lado.
 
 Fonte: primeiro boot capturado em 7/dez/2026 ([`logs/console/2026-12-07-boot1.txt`](../logs/console/2026-12-07-boot1.txt)). Número de série e códigos entre parênteses omitidos de propósito.
 
