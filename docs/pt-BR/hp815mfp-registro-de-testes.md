@@ -96,3 +96,10 @@ Log: [`logs/console/2026-12-07-boot2.txt`](../../logs/console/2026-12-07-boot2.t
 - [dedução] Suspeitos, por ordem: alimentação de uma ou das duas CBE, um cabo de câmera (linhas de clock, dado ou done), uma placa CBE.
 
 Próximo teste, sem gravar nada: ligar uma câmera de cada vez (só A, depois só B) e ver se a carga passa e qual letra aparece em "CBs found". Junto, medir nas CBE com o scanner ligado: +5,3 V (C46), +12 V (C14), +3,3 V (C32), +4,85 V (C125).
+
+### 7/dez/2026: identificação das placas de câmera
+- [medido] Etiqueta da placa de câmera: **CBIA06L**. É a família CBI (marcação "CBIAdd", dd = revisão), não CBE nem CBF.
+- [fato, boot 1 e 2] O firmware escolheu o registro "hp 815mfp ... (LFS - CBIA)" e avisou "Changed model due to switch setting". O firmware em uso (Executable 1335) é posterior ao Build 1172.
+- [fato, manual de serviço Contex, nota da troca CBEA → CBIA] A CBIA usa outro CCD e exige firmware Release 61 Build 1172 ou mais novo. O scanner não detecta qual placa está instalada: a chave 6 do SCSI ID tem que estar ON com CBIA. Em scanner de 2 câmeras, as **duas** placas têm de ser CBIA.
+- [fato, manual] Pontos de teste da CBI (Fig. 3-2 do FSG/MTM/002): terra em J701 pinos 3 e 4; D3 embaixo +5,3 V; D3 em cima +5,0 V; D2 em cima +5,0 V; D4 embaixo +12 V; D4 em cima +11,6 V; C301 embaixo +3,3 V; C308 embaixo +1,8 V.
+- [dedução] Se uma das câmeras for CBEA e a outra CBIA, o fluxo de FPGA da CBIA não configura a CBEA, o done comum fica em baixo e dá exatamente 40-76 com A e B ausentes. Conferir a etiqueta das duas.
