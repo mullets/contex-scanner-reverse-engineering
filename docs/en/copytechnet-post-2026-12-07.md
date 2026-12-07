@@ -30,7 +30,7 @@ Hi all, a long update, in case it helps someone else with this scanner. Everythi
 6. **Grounding.** Our FireWire board had no mounting screws. Its 3.3 V swung from 3.17 to 3.30 V, and its ground sat 20–70 mV off the chassis. Bonded to the chassis, it is now stable (3.20–3.35 V), but the login is still missing. The borrowed FireWire board had corrosion on its connector and stopped being detected ("IM board NOT present").
 
 **Where we are today**
-- **We still cannot connect over FireWire.** Code 10 on Win2000 and on XP, with both FireWire boards, before and after grounding.
+- **We still cannot connect over FireWire.** Code 10 on Win2000 (with the borrowed FireWire board) and on XP (with both boards, before and after grounding).
 - Hardware up to the FireWire chip looks fine: the board is detected, the bus has 2 nodes, error code 0, and the ROM is readable.
 - Our main suspect is that Windows rejects the node because of the bad bus-info CRC, so sbp2port never sends the login. This is **not proven**. Against it: we do not know whether this same firmware (Executable 1335) ever worked with the original panel PC. In favour of a firmware change at some point: the stored parameter block was written by a newer format (3) than the current firmware uses (2).
 - Still open: PSU start-up and ripple (to be measured with a scope), the camera A stitching, and a test with the original Win2000 panel PC using our grounded FireWire board.
