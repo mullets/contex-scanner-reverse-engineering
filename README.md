@@ -22,6 +22,15 @@ Situação de suporte, família de modelos e anos de fabricação estão em [doc
 | **DEDUÇÃO** | Inferência. Marcada para ninguém construir em cima por engano |
 | **NÃO VERIFICADO** | Procuramos e não confirmamos |
 
+## Comece aqui
+
+| Arquivo | Para quê |
+|---|---|
+| [docs/pt-BR/estado-atual.md](docs/pt-BR/estado-atual.md) | Onde o reparo parou: configuração montada, falhas, descobertas e próximos três testes |
+| [hardware/inventario-placas.md](hardware/inventario-placas.md) | Cada placa e computador, com versões, onde está e histórico de testes |
+| [docs/pt-BR/hipoteses.md](docs/pt-BR/hipoteses.md) | Hipóteses do FireWire e da câmera A, com evidência a favor, contra e teste que distingue |
+| [experiments/2026-12-07/README.md](experiments/2026-12-07/README.md) | Índice dos ensaios de 7/dez, um por linha, com link para o log |
+
 ## Conteúdo
 
 | Caminho | O que tem |
