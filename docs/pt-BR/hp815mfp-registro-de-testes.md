@@ -149,7 +149,7 @@ Testes, sem gravar nada: (1) ler a marcação do maior chip da CBIA; (2) boot co
 - [dedução] Se a nossa placa também tiver o pacote 0026, a hipótese do FPGA vale para as duas, e nenhum cabo resolve. Confirmar lendo a linha "FPGA code" num boot com a nossa placa (só escutar) e o chip grande da CBIA. Se confirmar, as saídas são: gravar o pacote 0018 (escrita na flash; só com backup duplo e decisão do Rafael) ou usar câmeras CBEA.
 
 ### 7/dez/2026, tarde: boot com a NOSSA placa principal (relato por voz; log a anexar)
-- [relato] Nossa SUCF01, câmeras CBIA ligadas, fonte original (partiu na 2ª tentativa), FireWire ligado. Console: **"FPGA code 0021"** (2005); **"Loading FPGA CB... OK"**. A placa do Vagner tem 0026.
+- [relato] Nossa placa principal (o log mostra SUCF00) com a IMDB do Vagner, câmeras CBIA ligadas, fonte original (partiu na 2ª tentativa), FireWire ligado. Console: **"FPGA code 0021"** (2005); **"Loading FPGA CB... OK"**. A placa do Vagner tem 0026.
 - [relato] O painel saiu do pisca de câmera: power verde, diagnóstico apagado, ampulheta amarela (aquecendo), folha vermelha; com papel, a folha ficou laranja. Console: "pfi1 bus reset ... node ID 0h of 2 nodes, error code 0h" três vezes ao ligar o PC, depois "pss ... warming up / adjusting" e "ppw power up adjustment adjusting".
 - [relato] Windows: "IEEE 1394 SBP2 Device" primeiro com **Código 1** (sem driver), não mais Código 10. Depois de instalar o driver Contex A/S 3.0.4.2127 (não assinado; usa scsiscan.sys), "este dispositivo não está funcionando corretamente", sem número de código.
 - [relato] Depois de ~30 min a ampulheta não apagou (ajuste ainda em andamento ou travado).
@@ -179,6 +179,8 @@ Testes, sem gravar nada: (1) ler a marcação do maior chip da CBIA; (2) boot co
 - [fato, manual §3.4.2–3.4.3] O ajuste do Lamp Driver (P2, LED3/LED4 da LME, TP7) só deve ser feito com **lâmpada nova**; regular com lâmpada usada baixa a luz. LED3 e LED4 acesos = estabilização dentro da faixa; **LED4 apagado = trocar a lâmpada**. A metade esquerda da LME está em tensão de rede (±200 V em TP3/TP5).
 
 ### 7/dez/2026: logs da nossa placa (boot 6 e boot 7)
+**Montagem (confirmada pelo Rafael):** placa principal **nossa** (SUCF00) + placa FireWire **IMDB do Vagner**. A nossa IMDB ainda não foi testada.
+
 Logs: [boot 6](../../logs/console/2026-12-07-boot6-placa-rafa-cameras-ligadas.txt), [boot 7](../../logs/console/2026-12-07-boot7-placa-rafa-cameras-ligadas.txt).
 
 - [medido] Nossa placa: "Hardware: SUCF00", REV 00h, número de série vazio, FPGA code 0021 (29/ago/2005), **mmlGetFpgaStartAdr=150000h** e CRC de 150000..1CFFFB (na do Vagner: 160000h). [dedução] A área de FPGA começa 64 KB antes, o que dá lugar a um pacote maior, coerente com o fluxo Xilinx maior da CBIA.
