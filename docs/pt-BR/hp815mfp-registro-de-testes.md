@@ -49,3 +49,10 @@ Veja [hp815mfp-arvore-de-decisao.md](hp815mfp-arvore-de-decisao.md) (ordem dos t
 - [dedução] O pulso é um transitório no instante em que a régua liga. A subida de verdade da ATX vem depois dos 100 ms que cabem na tela: pela norma ATX, a saída pode demorar até centenas de ms para subir depois da tomada. O DSO152 só vai até 10 ms/div, então não pega isso.
 - [dedução, a testar] Se a fonte original também der um pulso curto, depois um intervalo em zero e depois uma subida lenta, isso é candidato forte para confundir o circuito de reset (capacitor do reset carregado em parte pelo pulso). Com a ATX o scanner parte mesmo com o pulso.
 - Próximo: ligar a ATX pelo PS_ON (régua já ligada) para medir a subida sem o transitório da tomada; depois repetir com a fonte original e comparar.
+
+### 7/dez/2026: console J12 e FireWire no iMac (fonte ATX)
+- [medido] J12 pino 3 contra o terra da placa: parado em −5,6 V (Vmax −5,62 V, Vmin −5,90 V). Na partida aparecem rajadas de pulsos indo até cerca de +5 V e voltando. Isso confirma que o pino 3 é a saída TX do console, em nível RS-232 de verdade. Nunca ligar TTL ou ESP32 direto nele.
+- [medido, vídeo] Com o osciloscópio em 10 µs/div, os pulsos têm largura da ordem de 10 µs, ou seja, um ou dois bits de uns 9 µs. Isso bate com a taxa de 111607 baud tirada do firmware [dedução: a conta é aproximada, feita pelo vídeo].
+- [medido] O scanner partiu com a ATX, mas o painel continua piscando o padrão de busca de câmera.
+- [medido] No iMac branco, o System Profiler mostra no FireWire: fabricante "Contex", modelo "hp 815mfp", Model 0x25, Unit Spec ID 0x609E, Unit Software Version 0x10483, Firmware Revision 0x0 e uma sub-unidade "hp 815mfp SBP-LUN". Isso confirma os valores que o relatório 35 tirou da Config ROM, e o Model_ID 0x25, que estava como dedução, passa a ser fato. O GUID (EUI-64) foi omitido aqui de propósito, porque identifica o aparelho.
+- [dedução] A sub-unidade SBP-LUN vem da Config ROM; ela não prova que houve login (relatório 34). Quem prova o login é o Linux.
