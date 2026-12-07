@@ -89,3 +89,8 @@ Nenhum deles grava na flash. Nenhum exige trocar placa com o scanner ligado.
 | 3 | **Verificação mecânica da câmera A**, scanner desligado, sem soltar parafusos de ajuste: fixação, pinos-guia, flat, braço vertical, fio de costura, fotos de A e B do mesmo ângulo | Câmera A deslocada contra causa comum às duas câmeras | [passo a passo de câmera, §2](camera-alinhamento-passo-a-passo.md#2-verificação-sem-computador-pode-fazer-já-scanner-desligado) |
 
 Depois desses três: decidir entre a comparação A–B–A de fonte ([revisão §5, etapa C](hp815mfp-firewire-alimentacao-2026-12-07.md#etapa-c--comparação-aba)), troca de placa ou investigação do firmware.
+
+## Atualização da noite de 7/dez
+- Fotos de todas as placas e das duas câmeras no Git (ver resumo do dia, seção "Noite").
+- Câmera: cada câmera cobre ~640 mm, não 466,7 mm (Tx 36); o alvo 6779D127 não serve para largura/centro — ver research/noite-2026-12-07/04-cameras-alinhamento.md.
+- Fonte continua suspeita principal do Rafael; próximo teste: ripple na IMDB + FireWire com fonte dentro das faixas + Linux no iMac.
