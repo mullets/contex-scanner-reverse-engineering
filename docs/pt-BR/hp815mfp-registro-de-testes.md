@@ -225,3 +225,13 @@ Logs: [boot 6](../../logs/console/2026-12-07-boot6-placa-rafa-cameras-ligadas.tx
 - [fato, firmware 6G_1094] Formato da mensagem: "pfi%c bus ID %Xh, node ID %Xh of %d nodes, error code %Xh" (HEX 0xF40CB). [dedução] O chip FireWire do scanner (TSB43AA82) vê o barramento com 2 nós (o scanner e o iMac), sem erro: cabo e camada física estão bons. Bus ID 3FFh é o valor padrão de "barramento local".
 - [fato, firmware] Existem mensagens de login SBP-2 ("Login node ID: %02Xh, EUI64...", "pfi%c SBP %s" com LOGIN/QUERY_LOGINS/RECONNECT etc.). Elas não apareceram. [incerto] Nos boots anteriores (Win2000 com Código 1) também não apareceram, então podem depender de nível de trace; não dá para concluir que o computador nunca tentou o login.
 - [fato] Comandos de console existentes: "show trace levels", "show trace", "set trace level", "show errors", "show scsi status". Ainda não verificado se "set trace level" grava na flash.
+
+### 7/dez/2026, 16h27: `show status` e `show trace` pelo SSH (log: logs/console/2026-12-07-1627-show-status-show-trace.txt)
+- [relato] Rafael entrou por SSH do Mac mini no notebook (campvision2) e abriu o picocom com `-g console-1627.txt`. Digitou `show status`, `show tracelevel` (resposta "Ha!", comando inexistente) e `show trace level`.
+- [fato, log] `show trace level` imprimiu o **buffer de trace guardado na RAM**: o boot inteiro, o erro de stitching e tudo depois. Não houve reboot: "Time since boot" é 1340 s no começo e no fim. [dedução] O console aceita o prefixo `show trace` e ignora o resto. Serve para recuperar o boot sem religar.
+- [fato, show status] Scanner mode 03h (NOT_READY), Stitch errors 01h, Adjust errors 00h, Profiles not valid, Calibration stamp -1, sense state 3A84.
+- [fato, boot no buffer] Executable 1335 (5/nov/2007), Boot 0041, FPGA 0021. "Both PMB's valid, using PMB1", write counter 1016 (era 1014 no boot 6: +2 desde então, uma delas o halt adjust). "Halt adjust on error: on (off)" confirma a gravação. O texto completo do PMB e da SafeRam ficou neste log: **é o backup em texto que faltava**.
+- [fato] Nesta tentativa a câmera B achou um fio no pixel 1089 (largura 2,95, pico 109); a câmera A, nenhum. Parâmetro de busca "Camera A/B stitch wires: 1250, 4, 9600, 4".
+- [fato] Depois do NOT_READY: vários "bus reset", um "node ID 0h of 1 nodes" (cabo tirado do PC da HP) e de novo "of 2 nodes" (iMac). Nenhuma linha de login.
+- [fato, PMB] Níveis de trace existentes: ccd, err, hsu, hts, mml, pad, pio, pop, sci, sns, ppw, pcd, todos em 0. Não há módulo "pfi" na lista.
+- [fato, firmware HEX 0x3B3E8] `set trace level` aceita níveis 0 a 5, grava o nível no PMB (+0x1C + módulo) e chama 0x40B98 (salva o PMB na flash). **É escrita na flash.**
