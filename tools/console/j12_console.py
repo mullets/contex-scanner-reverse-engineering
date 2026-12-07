@@ -84,6 +84,10 @@ DESTAQUES = [
     ("HW SU", r"Hardware:\s*SU", False),
     ("CHAVES KBD", r"Switches:\s*KBD", False),
     ("SMART CARD", r"Smart card scanner type", False),
+    # primeiro boot capturado (7/dez/2026, logs/console/2026-12-07-boot1.txt)
+    ("FATAL pss", r"pss FATAL_ERROR", False),
+    ("PROFILES INVALIDOS", r"profile FLASH values are not valid", False),
+    ("BOOT SECTOR DESPROTEGIDO", r"FLASH boot sector is unprotected", False),
 ]
 
 # Comandos conhecidos que gravam, apagam, calibram, movem ou reiniciam.

@@ -60,3 +60,25 @@ Veja [hp815mfp-arvore-de-decisao.md](hp815mfp-arvore-de-decisao.md) (ordem dos t
 - [dedução] Num barramento de só dois nós, um reset de barramento devolve o mesmo Node ID. Então o Node ID igual não prova que não houve reset; prova só que o objeto do aparelho não sumiu. Próxima leitura: contador de geração ou log do kernel.
 - [medido] `/var/log/kernel.log` do iMac: as únicas linhas de FireWire são "FireWire (OHCI) Lucent ID 5811 built-in now active ... max speed s400", uma por boot (a de hoje às 09:34:39). Não há nenhuma linha de SBP-2, de erro ou de reset ligada ao scanner. O controlador do iMac é Lucent/Agere, não Texas Instruments como estava anotado.
 - [dedução] O Mac OS X 10.6 não registra resets de barramento por padrão, e sem driver da HP o macOS nem tenta o login SBP-2. Então o log limpo não prova que o barramento esteja estável; prova só que o Mac não tentou falar com o scanner. O próximo passo é o login de verdade (ferramenta no Xcode ou Linux).
+
+### 7/dez/2026: primeiro boot completo capturado no console J12
+Montagem: J12 pino 3 (TX) no pino 2 do DB9, J12 pino 1 (terra) no pino 5, J12 pino 2 (RX) solto. Adaptador FTDI com DB9, Linux, `picocom -b 111607`. Câmeras A e B **desconectadas de propósito**. Log completo, sem o número de série: [`logs/console/2026-12-07-boot1.txt`](../../logs/console/2026-12-07-boot1.txt).
+
+- [medido] Com o DB9 ligado, o repouso do pino 3 cai de −5,6 V para cerca de −1 V, mas o texto chega perfeito a 111607 baud. A taxa tirada do firmware está confirmada.
+- [medido] Versões: Boot code 0041 (20/set/2002), Firmware 0077, Executable 1335 (05/nov/2007), FPGA 0026 (05/jul/2004). CRC32 da flash OK. Flash AMD AM29LV160DB.
+- [medido] `Switches: KBD: 1Bh, SCSI: DBh, VAR: 06h, REV: 01h`. A chave do painel SKD está certa (1Bh), igual à gravada no PMB ("Keyboard switch: 1Bh").
+- [medido] "Smart card scanner type: 1840", "IMDB board with IEEE1394 present", chip "TSB43AA82 (3h) found". Modelo "Contex hp 815mfp ... (USB id 37)". 37 = 0x25, o mesmo Model ID lido no FireWire do iMac.
+- [medido] Os dois PMBs (400000h e 408000h) são válidos; usa o PMB1. Write counter 156, Error flags: None, Number of reboots 0.
+- [medido] Calibração: "Calibration time stamp: -1"; perfis mono e cor "invalid"; "dfs checking PFB block 500000h ... invalid" e "mml profile FLASH values are not valid". O scanner carrega valores padrão (CSC identidade, stitch 0, white points 255).
+- [medido] Teste de hardware: registradores SU, FPGA 6k/20k/CB carregadas, motor (10 kHz, direção, halt, posição) e todas as RAMs OK. Falha só em "CBs missing: AB", com ERROR 40-35 (câmera A não encontrada) e 40-36 (câmera B não encontrada), e no fim "ini system failed to initialize".
+- [medido] FireWire: "pfi1 bus reset", "bus ID 3FFh, node ID 1h of 2 nodes", depois "node ID 0h of 2 nodes", error code 0h. A placa vê o barramento e o outro nó.
+- [medido] "WARNING: FLASH boot sector is unprotected".
+- [medido] Estatísticas da SafeRam: 4946 digitalizações, 536 boots (28 frios, 27 quentes), 10 calibrações, 141 gravações do PMB na flash, 2637 cargas de documento, 1.204.333 erros, 125.805.974 s ligado (cerca de 34.900 h) e 50.928.059 s de lâmpada (cerca de 14.150 h). "Selftest status: 0".
+
+Deduções:
+- [dedução] O pisca de "procurando câmera" e o "ini system failed to initialize" vêm das câmeras desconectadas. Com o sistema sem inicializar, o scanner fica em estado de erro, o que explicaria o Code 10 / NOT READY no host **neste** arranjo. O teste de FireWire só vale com as câmeras ligadas.
+- [dedução] Placa principal, FPGAs, motor, RAMs, PMB e firmware estão sãos. O defeito que resta está nas câmeras, nos cabos das CBs ou na fonte delas — ou em nada, se com as câmeras ligadas elas forem encontradas.
+- [dedução] A calibração de fábrica (perfis na flash, bloco PFB 500000h) está inválida. Mesmo com tudo funcionando, o scanner vai precisar ser recalibrado com a folha de calibração. Nada de "erase" ou "adjust" até haver backup duplo.
+- [dedução] O boot sector desprotegido aumenta o risco de qualquer comando que grave na flash. Mantém a regra: só comandos da lista segura.
+
+Próximo passo: reconectar as câmeras A e B, capturar `boot2.txt` do mesmo jeito e comparar a linha "CBs" e o fim do boot.
