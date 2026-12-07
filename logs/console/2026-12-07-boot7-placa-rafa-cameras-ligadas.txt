@@ -1,0 +1,594 @@
+picocom v3.1
+
+port is        : /dev/ttyUSB0
+flowcontrol    : none
+baudrate is    : 111607
+parity is      : none
+databits are   : 8
+stopbits are   : 1
+escape is      : C-a
+local echo is  : no
+noinit is      : no
+noreset is     : no
+hangup is      : no
+nolock is      : no
+send_cmd is    : sz -vv
+receive_cmd is : rz -vv -E
+imap is        : 
+omap is        : 
+emap is        : crcrlf,delbs,
+logfile is     : none
+initstring     : none
+exit_after is  : not set
+exit is        : no
+
+Type [C-a] [C-h] to see available commands
+Terminal ready
+
+Show status OK!
+Scanner mode: 07h (ADJUSTING)
+Original status: 30h (pio state=READY_ADJ, sense state=0000)
+Original position: 0 inch/1200 (Pos -3632)
+Adjust status: 08h
+Adjust errors: 00h
+Stitch errors: 00h
+Time since last adjustment: 1915
+Time since boot: 1915
+Warm-up time remaining: 0
+Number of pixels in next lines scanned: 0
+Progress indication: 0
+Keyboard status: 00h
+Sensor status: 0006h
+Profiles not valid ()
+Calibration stamp: -1
+Color
+Fast
+pss PPW_POWERUP: ADJUSTING->ADJUSTING
+ERROR 10-159: Paper jammed
+pss EXT_THICK_OFF: ADJUSTING->ADJUSTING
+mml setting ext. thickness: off
+mml setting reduced speed on->off
+mml setting stitch: 0 
+dcd stitch write
+dcd stitch write
+pad NOT WAITING
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+dcd stitch write
+pad ALERT: No AMP RAM banks are valid for scanning!
+dcd stitch write
+pad NOT WAITING
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Adjust OK (RGB)
+dcd stitch write
+pad ALERT: No AMP RAM banks are valid for scanning!
+ERROR 10-159: Paper jammed
+dcd stitch write
+pad NOT WAITING
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Adjust OK (RGB)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+ccd Initializing adjustment... (bank 0)
+dcd unstitch write done
+ccd Loading pixel offset values... cancelled (no valid profile) done
+ccd Adjustment level: (230,230,230)
+ccd Unable to detect saved light profiles!
+ccd Using current light profile
+**** FAST MODE is OFF (bScanMode: 7 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+No valid profiles - Normal Stitch
+**** FAST MODE is OFF (bScanMode: 7 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Found wires:
+       Camera    Pixel   Width   Peak(G) (level: 170)
+ERROR 32-144: Stitching of Camera A/B failed (unable to stitch camera A: 0 wires found)
+ERROR 32-144: Stitching of Camera A/B failed (unable to stitch camera B: 0 wires found)
+ERROR 32-144: Stitching of Camera A/B failed (first pixel on camera B is outside stitching area)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Adjust OK (BW)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+ccd Initializing adjustment... (bank 0)
+dcd unstitch write done
+ccd Loading pixel offset values... cancelled (no valid profile) done
+ccd Adjustment level: (230,230,230)
+ccd Unable to detect saved light profiles!
+ccd Using current light profile
+**** FAST MODE is ON (bScanMode: 9 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+No valid profiles - Normal Stitch
+**** FAST MODE is ON (bScanMode: 9 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Found wires:
+       Camera    Pixel   Width   Peak(G) (level: 170)
+ERROR 32-244: Stitching of Camera A/B failed (unable to stitch camera A: 0 wires found)
+ERROR 32-244: Stitching of Camera A/B failed (unable to stitch camera B: 0 wires found)
+ERROR 32-244: Stitching of Camera A/B failed (last pixel on camera A is outside stitching area)
+ERROR 32-244: Stitching of Camera A/B failed (first pixel on camera B is outside stitching area)
+pad skipped check scanner clean
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Adjust OK (RGB)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+ccd Initializing adjustment... (bank 1)
+dcd unstitch write done
+ccd Loading pixel offset values... cancelled (no valid profile) done
+ccd Adjustment level: (230,230,230)
+ccd Unable to detect saved light profiles!
+ccd Using current light profile
+**** FAST MODE is OFF (bScanMode: 7 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+No valid profiles - Normal Stitch
+**** FAST MODE is OFF (bScanMode: 7 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Found wires:
+       Camera    Pixel   Width   Peak(G) (level: 170)
+ERROR 32-144: Stitching of Camera A/B failed (unable to stitch camera A: 0 wires found)
+ERROR 32-144: Stitching of Camera A/B failed (unable to stitch camera B: 0 wires found)
+ERROR 32-144: Stitching of Camera A/B failed (first pixel on camera B is outside stitching area)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Adjust OK (BW)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+ccd Initializing adjustment... (bank 1)
+dcd unstitch write done
+ccd Loading pixel offset values... cancelled (no valid profile) done
+ccd Adjustment level: (230,230,230)
+ccd Unable to detect saved light profiles!
+ccd Using current light profile
+**** FAST MODE is ON (bScanMode: 9 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+No valid profiles - Normal Stitch
+**** FAST MODE is ON (bScanMode: 9 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Found wires:
+       Camera    Pixel   Width   Peak(G) (level: 170)
+ERROR 32-244: Stitching of Camera A/B failed (unable to stitch camera A: 0 wires found)
+ERROR 32-244: Stitching of Camera A/B failed (unable to stitch camera B: 0 wires found)
+ERROR 32-244: Stitching of Camera A/B failed (last pixel on camera A is outside stitching area)
+ERROR 32-244: Stitching of Camera A/B failed (first pixel on camera B is outside stitching area)
+pad skipped check scanner clean
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Adjust OK (RGB)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+ccd Initializing adjustment... (bank 0)
+dcd unstitch write done
+ccd Loading pixel offset values... cancelled (no valid profile) done
+ccd Adjustment level: (230,230,230)
+ccd Unable to detect saved light profiles!
+ccd Using current light profile
+**** FAST MODE is OFF (bScanMode: 7 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+No valid profiles - Normal Stitch
+**** FAST MODE is OFF (bScanMode: 7 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Found wires:
+       Camera    Pixel   Width   Peak(G) (level: 170)
+ERROR 32-144: Stitching of Camera A/B failed (unable to stitch camera A: 0 wires found)
+ERROR 32-144: Stitching of Camera A/B failed (unable to stitch camera B: 0 wires found)
+ERROR 32-144: Stitching of Camera A/B failed (first pixel on camera B is outside stitching area)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Adjust OK (BW)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+ccd Initializing adjustment... (bank 0)
+dcd unstitch write done
+ccd Loading pixel offset values... cancelled (no valid profile) done
+ccd Adjustment level: (230,230,230)
+ccd Unable to detect saved light profiles!
+ccd Using current light profile
+**** FAST MODE is ON (bScanMode: 9 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+No valid profiles - Normal Stitch
+**** FAST MODE is ON (bScanMode: 9 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Found wires:
+       Camera    Pixel   Width   Peak(G) (level: 170)
+ERROR 32-244: Stitching of Camera A/B failed (unable to stitch camera A: 0 wires found)
+ERROR 32-244: Stitching of Camera A/B failed (unable to stitch camera B: 0 wires found)
+ERROR 32-244: Stitching of Camera A/B failed (last pixel on camera A is outside stitching area)
+ERROR 32-244: Stitching of Camera A/B failed (first pixel on camera B is outside stitching area)
+pad skipped check scanner clean
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Adjust OK (RGB)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+ccd Initializing adjustment... (bank 1)
+dcd unstitch write done
+ccd Loading pixel offset values... cancelled (no valid profile) done
+ccd Adjustment level: (230,230,230)
+ccd Unable to detect saved light profiles!
+ccd Using current light profile
+**** FAST MODE is OFF (bScanMode: 7 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+No valid profiles - Normal Stitch
+**** FAST MODE is OFF (bScanMode: 7 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Found wires:
+       Camera    Pixel   Width   Peak(G) (level: 170)
+ERROR 32-144: Stitching of Camera A/B failed (unable to stitch camera A: 0 wires found)
+ERROR 32-144: Stitching of Camera A/B failed (unable to stitch camera B: 0 wires found)
+ERROR 32-144: Stitching of Camera A/B failed (first pixel on camera B is outside stitching area)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Adjust OK (BW)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+ccd Initializing adjustment... (bank 1)
+dcd unstitch write done
+ccd Loading pixel offset values... cancelled (no valid profile) done
+ccd Adjustment level: (230,230,230)
+ccd Unable to detect saved light profiles!
+ccd Using current light profile
+**** FAST MODE is ON (bScanMode: 9 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+No valid profiles - Normal Stitch
+**** FAST MODE is ON (bScanMode: 9 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Found wires:
+       Camera    Pixel   Width   Peak(G) (level: 170)
+ERROR 32-244: Stitching of Camera A/B failed (unable to stitch camera A: 0 wires found)
+ERROR 32-244: Stitching of Camera A/B failed (unable to stitch camera B: 0 wires found)
+ERROR 32-244: Stitching of Camera A/B failed (last pixel on camera A is outside stitching area)
+ERROR 32-244: Stitching of Camera A/B failed (first pixel on camera B is outside stitching area)
+pad skipped check scanner clean
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Adjust OK (RGB)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+ccd Initializing adjustment... (bank 0)
+dcd unstitch write done
+ccd Loading pixel offset values... cancelled (no valid profile) done
+ccd Adjustment level: (230,230,230)
+ccd Unable to detect saved light profiles!
+ccd Using current light profile
+**** FAST MODE is OFF (bScanMode: 7 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+No valid profiles - Normal Stitch
+**** FAST MODE is OFF (bScanMode: 7 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Found wires:
+       Camera    Pixel   Width   Peak(G) (level: 170)
+ERROR 32-144: Stitching of Camera A/B failed (unable to stitch camera A: 0 wires found)
+ERROR 32-144: Stitching of Camera A/B failed (unable to stitch camera B: 0 wires found)
+ERROR 32-144: Stitching of Camera A/B failed (first pixel on camera B is outside stitching area)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Adjust OK (BW)
+pss EXT_THICK_ON: ADJUSTING->ADJUSTING
+dcd stitch write
+mml setting ext. thickness: on
+mml setting reduced speed off->on
+mml setting stitch: 1 
+dcd stitch write
+pss PPW_POWERUP: ADJUSTING->ADJUSTING
+ERROR 10-159: Paper jammed
+pss EXT_THICK_OFF: ADJUSTING->ADJUSTING
+mml setting ext. thickness: off
+mml setting reduced speed on->off
+mml setting stitch: 0 
+dcd stitch write
+dcd stitch write
+pad NOT WAITING
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Adjust OK (RGB)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+ccd Initializing adjustment... (bank 0)
+dcd unstitch write done
+ccd Loading pixel offset values... cancelled (no valid profile) done
+ccd Adjustment level: (230,230,230)
+ccd Unable to detect saved light profiles!
+ccd Using current light profile
+**** FAST MODE is OFF (bScanMode: 7 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+No valid profiles - Normal Stitch
+**** FAST MODE is OFF (bScanMode: 7 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Found wires:
+       Camera    Pixel   Width   Peak(G) (level: 170)
+ERROR 32-144: Stitching of Camera A/B failed (unable to stitch camera A: 0 wires found)
+ERROR 32-144: Stitching of Camera A/B failed (unable to stitch camera B: 0 wires found)
+ERROR 32-144: Stitching of Camera A/B failed (first pixel on camera B is outside stitching area)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Adjust OK (BW)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+ccd Initializing adjustment... (bank 0)
+dcd unstitch write done
+ccd Loading pixel offset values... cancelled (no valid profile) done
+ccd Adjustment level: (230,230,230)
+ccd Unable to detect saved light profiles!
+ccd Using current light profile
+**** FAST MODE is ON (bScanMode: 9 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+No valid profiles - Normal Stitch
+**** FAST MODE is ON (bScanMode: 9 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Found wires:
+       Camera    Pixel   Width   Peak(G) (level: 170)
+ERROR 32-244: Stitching of Camera A/B failed (unable to stitch camera A: 0 wires found)
+ERROR 32-244: Stitching of Camera A/B failed (unable to stitch camera B: 0 wires found)
+ERROR 32-244: Stitching of Camera A/B failed (last pixel on camera A is outside stitching area)
+ERROR 32-244: Stitching of Camera A/B failed (first pixel on camera B is outside stitching area)
+pad skipped check scanner clean
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Adjust OK (RGB)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+ccd Initializing adjustment... (bank 1)
+dcd unstitch write done
+ccd Loading pixel offset values... cancelled (no valid profile) done
+ccd Adjustment level: (230,230,230)
+ccd Unable to detect saved light profiles!
+ccd Using current light profile
+**** FAST MODE is OFF (bScanMode: 7 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+No valid profiles - Normal Stitch
+**** FAST MODE is OFF (bScanMode: 7 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Found wires:
+       Camera    Pixel   Width   Peak(G) (level: 170)
+ERROR 32-144: Stitching of Camera A/B failed (unable to stitch camera A: 0 wires found)
+
+STITCH: lStitchDiff > 500 (0 136814)
+
+          B      1368     2.03     135
+
+STITCH: lStitchDiff > 500 (0 137133)
+
+          B      1371     5.84     167
+
+STITCH: lStitchDiff > 500 (0 137807)
+
+          B      1378     7.36     160
+ERROR 32-144: Stitching of Camera A/B failed (unable to stitch camera B: 3 wires found)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+ERROR 30-240: Correction of Camera A failed (Unable to readjust analog offset (even))
+ERROR 30-240: Correction of Camera A failed (Unable to readjust analog offset (odd))
+ERROR 30-241: Correction of Camera B failed (Unable to readjust analog offset (even))
+ERROR 30-241: Correction of Camera B failed (Unable to readjust analog offset (odd))
+ccd Skipped linearization and stitching because offset adjustment failed
+dcd stitch write
+pad skipped check scanner clean
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+ERROR 30-140: Correction of Camera A failed (Unable to readjust red analog offset (even))
+ERROR 30-140: Correction of Camera A failed (Unable to readjust red analog offset (odd))
+ERROR 30-140: Correction of Camera A failed (Unable to readjust green analog offset (even))
+ERROR 30-140: Correction of Camera A failed (Unable to readjust green analog offset (odd))
+ERROR 30-140: Correction of Camera A failed (Unable to readjust blue analog offset (even))
+ERROR 30-140: Correction of Camera A failed (Unable to readjust blue analog offset (odd))
+ERROR 30-141: Correction of Camera B failed (Unable to readjust red analog offset (even))
+ERROR 30-141: Correction of Camera B failed (Unable to readjust red analog offset (odd))
+ERROR 30-141: Correction of Camera B failed (Unable to readjust green analog offset (even))
+ERROR 30-141: Correction of Camera B failed (Unable to readjust green analog offset (odd))
+ERROR 30-141: Correction of Camera B failed (Unable to readjust blue analog offset (even))
+ERROR 30-141: Correction of Camera B failed (Unable to readjust blue analog offset (odd))
+ccd Skipped linearization and stitching because offset adjustment failed
+dcd stitch write
+pad skipped check scanner clean
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is ON (bScanMode: 8 fFastModeCalib: 0 fColorGrayAdjustMode 0)��
+Terminating...
+Thanks for using picocom
