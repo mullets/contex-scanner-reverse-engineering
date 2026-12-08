@@ -1,0 +1,188 @@
+# 8/dez 13h26 — boot depois de mexer na IMDB do Rafael (reencaixe), sem cabo FireWire. Captura parcial (até FPGA 20k).
+Starting exe...
+hsu initializing ports... done
+OS started
+err initializing... done
+pbl initializing... done
+ini Reading SafeRam.
+mml initializing... 
+Flash: AMD AM29LV160DB
+BOOT_FIRM_STAMP_TOP[5FFF8Ch]=FFFFFFFFh
+mmlGetPfbStartAdr=100000h
+mmlGetFpgaStartAdr=150000h
+mmlGetFlashBootStartAdr=1D0000h
+Firmware   0077, programmed Jan 01 1999, 03:19:42
+Boot code  0041, Sep 20 2002, 09:49:32
+Executable 1335, Nov 05 2007, 15:46:47
+FPGA code  0021, Aug 29 2005, 09:19:47
+mml default to a SUC board
+Hardware: SUCF00 
+Serial number:  ([omitido])
+Switches: KBD: 1Bh, SCSI: D2h, VAR: 06h, REV: 00h
+Smart card scanner type: 1840
+IMDB board with IEEE1394 present
+Changed model due to switch setting.
+Generic scanner support OFF (Vendor select Primary)
+Contex  hp 815mfp        (Generic name hp 815mfp       ) (LFS - CBIA) (USB id 37)
+Reading PMB block 400000h, succeeded 1. time
+Reading PMB block 408000h, succeeded 1. time
+Reading PMB block 400000h, succeeded 1. time
+Both PMB's valid, using PMB0
+Parameter block values (default):
+CRC32:                                4EAF1DDCh
+Write counter:                        1017
+Restore counter:                      0
+Format:                               2
+Size [bytes]:                         1592
+Keyboard switch:                      1Bh
+Autoload:                             on
+Autoload timeout [msec]:              1000
+Trace level ccd:                      0
+Trace level err:                      0
+Trace level hsu:                      0
+Trace level hts:                      0
+Trace level mml:                      0
+Trace level pad:                      0
+Trace level pio:                      0
+Trace level pop:                      0
+Trace level sci:                      3 (0)
+Trace level sns:                      0
+Trace level ppw:                      0
+Trace level pcd:                      0
+Error flags:                          None
+Number of reboots:                    0
+Y scale factor:                       0
+Edge adjust top/bottom/left/right:    0 0 0 0
+Stitch 0:                             0
+Stitch 1:                             0
+Stitch 2:                             0
+Stitch 3:                             0
+Stitch 4:                             0
+Stitch 5:                             0
+Stitch 6:                             0
+Stitch 7:                             0
+Stitch 8:                             0
+Stitch 9:                             0
+CSC matrix 0, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+CSC matrix 1, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+CSC matrix 2, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+CSC matrix 3, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+CSC matrix 4, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+CSC matrix 5, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+CSC matrix 6, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+CSC matrix 7, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+Camera A wolfson (exp0), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Camera B wolfson (exp0), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Camera C wolfson (exp0), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Camera D wolfson (exp0), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Camera A wolfson (exp1), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Camera B wolfson (exp1), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Camera C wolfson (exp1), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Camera D wolfson (exp1), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Paper handling:                       0
+SCSI switch:                          D2h
+SCSI1 switch xor:                     00h
+Adjust once only:                     off
+Camera A background white point:      255, 255, 255
+Camera B background white point:      255, 255, 255
+Camera A IT8 white point:             255, 255, 255
+Camera B IT8 white point:             255, 255, 255
+Camera A stitch wires:                1250, 4, 9600, 4
+Camera B stitch wires:                1250, 4, 9600, 4
+Camera A stitch wires (BW):           1250, 4, 9600, 4
+Camera B stitch wires (BW):           1250, 4, 9600, 4
+Odd/even test running:                0
+Calibration time stamp:               -1
+Halt adjust on error:                 on (off)
+Camera A odd/even offset adjust:      0, 0, 0, 0
+Camera B odd/even offset adjust:      0, 0, 0, 0
+Camera C odd/even offset adjust:      0, 0, 0, 0
+Camera D odd/even offset adjust:      0, 0, 0, 0
+Fast profiles (exp0):                        invalid
+Fast profiles (exp1):                        invalid
+Barcode white point:                  230, 230, 230, 230
+Barcode black point:                  0, 0, 0, 0
+Max. move speed [inch/1200/sec]:      9600
+FPGA code:                            0021, Aug 29 2005, 09:19:47 (-)
+Mono profiles (exp0):                        invalid (valid)
+Mono profiles (exp1):                        invalid
+Color profiles (exp0):                       invalid (valid)
+Color profiles (exp1):                       invalid
+EMC test mode:                        0
+Data rate 1 [bytes/sec]:              18500000
+Data rate 2 [bytes/sec]:              18500000
+Data rate 3 [bytes/sec]:              18500000
+Data rate 4 [bytes/sec]:              18500000
+Lens correction mode:                 0
+Lens correction displacement              0 (Factor=100000)
+Graytone match mode:                  0
+HW test on cold boot is ON
+Normal speed reduction   : ((normal) 100 , (alternate) 100)
+Reduced speed reduction : ((normal) 25 , (alternate) 25)
+Stitchwire position (RGB):
+   Camera A:  (0, 0)
+   Camera B:  (0, 0)
+   Camera C:  (0, 0)
+   Camera D:  (0, 0)
+Stitchwire position (Gray):
+   Camera A:  (0, 0)
+   Camera B:  (0, 0)
+   Camera C:  (0, 0)
+   Camera D:  (0, 0)
+High quality HW exposure:   0
+High quality SW exposure:   2
+Profile method used:   00000200h (0)
+mml resetting calibration to FLASH values
+mml setting profiles to default values
+dfs checking PFB block 500000h (257928,FFFFFFFF): invalid
+mml profile FLASH values are not valid
+mml Using flash values for lostpixels.
+pss initializing... done
+pts initializing... done
+WARNING: FLASH boot sector is unprotected
+das initializing... done
+Testing hardware...
+SU registers... OK
+hsu initializing FPGAs...
+Loading FPGA 6k... OK
+Loading FPGA 20k...
