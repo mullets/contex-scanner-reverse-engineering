@@ -110,9 +110,30 @@ Todos os eletrolíticos: **105 °C**, de marca boa (Nichicon, Panasonic, Rubycon
 | 2 (+5) | Diodo 1N4148 | D6, D7 | marcação ilegível; confirmar no teste |
 | (opcional, reserva) | Transistor 2SC4242 ou MJE13007 (TO-220, conferir ordem B-C-E) | transistor de partida | mediu bom na escala de diodo; só se quiser uma reserva |
 
+## Compra feita (8/dez 15h40, Mult Comercial, Santa Ifigênia — R$ 90,60)
+| Item da nota | Qtd. | Para | Situação |
+|---|---|---|---|
+| 100 µF 400 V | 2 | C5 | ok |
+| 1 µF 100 V 5×11 | 2 | C9 | ok |
+| 4,7 µF 100 V | 2 | C14 | ok |
+| 470 µF 35 V | 4 | C19 + C34 (×2 fontes) | ok (35 V serve no C19) |
+| 220 µF 50 V 10×16 | 2 | C54 | ok |
+| 47 µF 25 V | 2 | C55 | ok |
+| 2200 µF 16 V | 8 | C44, C49, C51 (precisa 6) | ok, +2 reserva |
+| 1 µF 50 V 5×11 | 8 | C20, C21, C32, C40 | ok |
+| 1N4148 | 4 | D6, D7 | ok |
+| 22 µF 25 V | 2 | C43 | ok |
+| 2SC4242 | 2 | transistor de partida (reserva) | ok |
+| Solda fio 60/40 | 1 | — | ok |
+| PP-6900 "ponta de pro…" | 1 | provavelmente ponta de prova do multímetro | — |
+
+**Não aparecem na nota:** fluxo, malha dessoldadora, ponta para ferro Hikari SC-40, descanso para ferro.
+**A conferir:** a nota não mostra marca nem série. Ver no corpo dos capacitores se são de **105 °C** e, nos de saída (2200 µF, 470 µF, 220 µF), se são de **baixa ESR**. Medir um 2200 µF novo no testador: isso também mostra se a ESR de ~1,1 Ω dos velhos era real ou limite do aparelho.
+
 ## ZD1 vazio (8/dez 14h17)
 - **Fato (Rafael):** a posição do ZD1 tem a serigrafia completa, mas **não tem componente**.
-- **A decidir:** vazio de fábrica (posição opcional) ou retirado no reparo anterior. Teste: olhar o ZD1 na fonte PPQ do Vagner. Se lá tiver um zener, o da nossa foi retirado e precisa voltar (ler o valor na do Vagner). Se lá também estiver vazio, é opção de fábrica, e o zener da partida deve ser o ZD8.
+- **Fato (Rafael, ~15h):** na fonte do Vagner o ZD1 também está vazio → **vazio de fábrica**; o zener da partida é o ZD8 (mediu bom). Na fonte do Vagner o **BT169D (SCR1) já foi trocado** antes.
+- (Antes:) vazio de fábrica (posição opcional) ou retirado no reparo anterior. Teste: olhar o ZD1 na fonte PPQ do Vagner. Se lá tiver um zener, o da nossa foi retirado e precisa voltar (ler o valor na do Vagner). Se lá também estiver vazio, é opção de fábrica, e o zener da partida deve ser o ZD8.
 
 ## Recap anterior
 - **Fato (Rafael, 8/dez):** os capacitores de 2200 µF 16 V trocados pelo técnico anterior (C44, C49, C51…) são da marca **Ketuo** (K-E-T-U-O). Os três medidos deram ESR de 1,1–1,2 Ω.
