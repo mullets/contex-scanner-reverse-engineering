@@ -1,0 +1,10 @@
+# 8/dez/2026 12h24 — CABO FIREWIRE NOVO (PPQ do Vagner, 220 V). Primeira vez que um pedido de login chega ao firmware.
+pfi1 bus ID 3FFh, node ID 0h of 1 nodes, error code 0h
+(digitação misturada com a saída: "Ha!", "out of range!")
+pfi1 bus reset
+pfi1 MANAGEMENT_REQ: IDLE->REQUEST
+dfi1 read empty MRF (10000000h)
+pfi1 ML_PFI_AGENT_WRITTEN
+pfi1 bus ID 3FFh, node ID 0h of 2 nodes, error code 0h
+pfi1 TX_ERROR: REQUEST->IDLE
+pfi1 MAN TX ERROR
