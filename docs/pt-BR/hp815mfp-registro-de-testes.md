@@ -343,3 +343,8 @@ Log: `logs/mac/2026-12-08-1257-imac-10.6-firewire-ioreg.txt` (GUIDs omitidos). O
 - **Fato (13h26, boot 1 depois do reencaixe):** "IMDB board with IEEE1394 present". PMB igual (1017). Captura parcial.
 - **Fato (13h30, costura):** Adjust OK (RGB). Câmera **A: 0 fios**; câmera **B: 1 fio** no pixel 1089, largura 3,05, pico 109 (o limiar impresso é 170). ERROR 32-144, "lStitchDiff > 500 (0 108850)", FATAL_ERROR ADJUSTING->NOT_READY, "No AMP RAM banks are valid for scanning!". Ao meio-dia as duas câmeras tinham dado 0 fios.
 - **Fato (13h32, IMDB reencaixada, cabo ligado, ainda sem tentativa de login):** `0x101c` = **0416h** = Phypkt (0400h, pacote PHY recebido; normal em bus reset) + **HdrErr (0010h)** + CySec + Cyst. **Dedução:** o reencaixe fez a placa voltar a ser detectada, mas não acabou com os pacotes corrompidos. Próximo teste A–B–A: mesma leitura com a fonte ATX (que parte de primeira).
+
+### 8/dez 19h45 — Resposta de Henrik Rasmussen (ex-Contex/Global Scanning, 35 anos de casa)
+- **Dicas da rede de contatos dele (relato):** usar uma versão de Windows suportada, com o WIDEsystem instalado; alguns scanners antigos e certas versões do Windows precisavam de um arquivo **.ini**; SCSI e FireWire eram exigentes quanto à **marca e ao modelo da placa** e ao **cabo (no máximo 1,8 m)**; **PC e scanner devem estar na mesma fonte de energia, principalmente no mesmo terra**.
+- **Dedução:** a dica do terra comum casa com o HdrErr intermitente. Teste para 9/dez: iMac e scanner na mesma tomada/régua; cabo FireWire ≤ 1,8 m.
+- Rascunho de resposta criado no Gmail (não enviado), com o estado atual e duas perguntas: o nome do .ini e as placas FireWire recomendadas.
