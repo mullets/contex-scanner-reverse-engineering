@@ -60,6 +60,7 @@ Legenda: **[lido]** = lido na foto; **[conferir]** = leitura incompleta, confirm
 | **C32** | 1 µF 50 V (centro da placa) | 1009 nF | **3,6 %** | **25 Ω** | **RUIM.** Capacidade certa, mas ESR e perda altas. Troca obrigatória. |
 | **C40** | 1 µF 50 V (centro da placa) | 1002 nF (2ª medida) | **5,5 %** | **67 Ω** | **RUIM**, o pior até agora. Troca obrigatória. |
 | **C54** | 220 µF 50 V (Rubycon YXG, lado das saídas, perto do SVR1) | 184,7 µF (−16 %) | 0,8 % | **0,93 Ω** | **Gasto.** Capacidade dentro da tolerância, mas ESR alta para um 220 µF de baixa impedância (YXG novo fica bem abaixo disso). Na saída, ESR alta = mais ripple: trocar. |
+| C43 | 22 µF 25 V (lado das saídas) | 21,63 µF (−2 %) | 0,9 % | 1 Ω | Bom. ESR normal para 22 µF. |
 
 ## Lista de compra (em construção, 8/dez)
 Todos os eletrolíticos: **105 °C**, de marca boa (Nichicon, Panasonic, Rubycon, Nippon Chemi-Con ou Elna), radiais, com o mesmo diâmetro e o mesmo passo do original. Compra só no Brasil.
