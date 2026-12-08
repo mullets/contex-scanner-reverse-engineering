@@ -317,3 +317,4 @@ Log: `logs/mac/2026-12-08-1257-imac-10.6-firewire-ioreg.txt` (GUIDs omitidos). O
 - **Fato:** o kernel.log não tem nenhuma linha de erro do SBP-2 (a Apple não registra falha de login por padrão).
 - **Fato:** em 4/dez e 7/dez outro aparelho Contex (outro GUID, prefixo 0008C3) teve exatamente o mesmo resultado (SBP2LUN sem disco/scanner + timeout do ICANotifications).
 - **Dedução:** do lado do Mac, o login é tentado e não completa. Isso bate com o lado do scanner (MANAGEMENT_REQ → MAN TX ERROR, MTErr = o chip não conseguiu buscar o ORB de login na memória do Mac).
+- **Fato (Rafael, 13h01):** os testes das 12h20–12h30 (MANAGEMENT_REQ → MAN TX ERROR, MTErr) foram no **mesmo iMac5,1, rodando Windows XP** (Boot Camp). Ou seja: o mesmo controlador FireWire Lucent/Agere, com outro sistema.
