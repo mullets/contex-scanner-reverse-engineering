@@ -55,5 +55,17 @@ Legenda: **[lido]** = lido na foto; **[conferir]** = leitura incompleta, confirm
 | C14 | 4,7 µF 100 V | 4793 nF | 1,0 % | "0" | Bom: capacidade dentro da tolerância e Vloss baixo. |
 | C20 ou C21 (a confirmar) | 1 µF 50 V | 930,7 nF | 1,2 % | 4,5 Ω | Bom: −7 % na capacidade; ESR de 4,5 Ω é normal para eletrolítico de 1 µF. |
 
+## Lista de compra (em construção, 8/dez)
+Todos os eletrolíticos: **105 °C**, de marca boa (Nichicon, Panasonic, Rubycon, Nippon Chemi-Con ou Elna), radiais, com o mesmo diâmetro e o mesmo passo do original. Compra só no Brasil.
+
+| Qtd. | Peça | Para | Observação |
+|---|---|---|---|
+| 1 (+1 reserva) | Eletrolítico 100 µF 400 V, 105 °C | C5 (bulk) | falta diâmetro × altura e tipo de terminal |
+| 1 (+2) | Eletrolítico 1 µF 100 V, 105 °C | C9 | mediu bem; troca pela solda rachada e pelas pernas corroídas |
+| 1 (+1) | Eletrolítico 4,7 µF 100 V, 105 °C | C14 | mediu bem (4,79 µF); troca preventiva, ao lado do CI |
+| 1 (+1) | Eletrolítico 470 µF 25 V (ou 35 V), 105 °C, baixa ESR | C19 (reservatório da partida) | falta medir; principal suspeito |
+| 2 (+3) | Eletrolítico 1 µF 50 V, 105 °C | C20, C21 | um mediu 0,93 µF / 4,5 Ω; troca preventiva |
+| 2 (+5) | Diodo 1N4148 | D6, D7 | marcação ilegível; confirmar no teste |
+
 ## Próximo passo
 Medir cada eletrolítico fora da placa com o testador de componentes (capacidade + ESR) e anotar aqui. Fotos de perto das marcações que faltam.
