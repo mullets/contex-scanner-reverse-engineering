@@ -1,0 +1,19 @@
+# Trecho do console J12 colado pelo Rafael no chat em 8/dez/2026 12h01 (sem GUID)
+Current CS:EIP: 00000018h:00429ED8h: FAFF05745B0300FBEBF6909090909090
+No valid profiles - Normal Stitch
+**** FAST MODE is OFF (bScanMode: 7 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Found wires:
+       Camera    Pixel   Width   Peak(G) (level: 170)
+ERROR 32-144: Stitching of Camera A/B failed (unable to stitch camera A: 0 wires found)
+ERROR 32-144: Stitching of Camera A/B failed (unable to stitch camera B: 0 wires found)
+ERROR 32-144: Stitching of Camera A/B failed (first pixel on camera B is outside stitching area)
+pss FATAL_ERROR: ADJUSTING->NOT_READY
+dcd stitch write
+pad ALERT: No AMP RAM banks are valid for scanning!
+pfi1 bus reset
+pfi1 bus ID 3FFh, node ID 0h of 1 nodes, error code 0h
+pfi1 bus reset
+pfi1 bus reset
+pfi1 bus ID 3FFh, node ID 1h of 2 nodes, error code 0h
+pfi1 bus reset
+pfi1 bus ID 3FFh, node ID 0h of 2 nodes, error code 0h
