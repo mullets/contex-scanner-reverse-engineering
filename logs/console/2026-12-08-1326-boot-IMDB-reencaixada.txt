@@ -186,3 +186,26 @@ SU registers... OK
 hsu initializing FPGAs...
 Loading FPGA 6k... OK
 Loading FPGA 20k...
+
+# --- 13h30: fim do aquecimento e costura ---
+pss CONTINUE: WARMING_UP->ADJUSTING
+dcd stitch write
+pad NOT WAITING
+Adjust OK (RGB)
+ccd Initializing adjustment... (bank 0)
+dcd unstitch write done
+ccd Loading pixel offset values... cancelled (no valid profile) done
+ccd Adjustment level: (230,230,230)
+ccd Unable to detect saved light profiles!
+ccd Using current light profile
+No valid profiles - Normal Stitch
+Found wires:
+       Camera    Pixel   Width   Peak(G) (level: 170)
+ERROR 32-144: Stitching of Camera A/B failed (unable to stitch camera A: 0 wires found)
+
+STITCH: lStitchDiff > 500 (0 108850)
+
+          B      1089     3.05     109
+pss FATAL_ERROR: ADJUSTING->NOT_READY
+dcd stitch write
+pad ALERT: No AMP RAM banks are valid for scanning!
