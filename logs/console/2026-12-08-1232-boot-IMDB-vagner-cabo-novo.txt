@@ -442,3 +442,21 @@ dst Usage:
 dst     Selftest status           : 0
 
 Born On Date 161799 
+
+# --- 12h33: show scsi status após o boot (IMDB do Vagner, cabo novo) ---
+Show scsi status OK!
+1394 unit 1 (IDLE,IDLE)
+Bus ID 3FFh, node ID 0h of 2 nodes, EUI64: [GUID omitido]
+Login node ID: 3Fh, EUI64: FFFFFFFFFFFFFFFFh
+0 quads in CRF
+0 CRF wait loops
+0 DT errors
+0 DR errors
+0 AT errors
+0 MT errors
+0 CT1 errors
+0 CT2 errors
+0 saved scsi mail
+0 overwritten saved scsi mail
+Scanner not reserved
+psp idle
