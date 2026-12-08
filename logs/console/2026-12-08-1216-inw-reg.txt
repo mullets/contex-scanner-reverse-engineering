@@ -1,0 +1,9 @@
+# Leituras inw reg, 8/dez/2026 12h16, coladas pelo Rafael (com erros de digitação marcados)
+inw reg 0x1018 -> 7400h
+inw reg 0x101c -> não lido (digitação: "Inreg"/"Inw eg" -> Ha!)
+inw reg 0x18c  -> 5000h  (ATENÇÃO: porta 0x18C, não 0x108C; não é registrador do chip FireWire)
+inw reg 0x1088 -> 0F00h
+inw reg 0x1074 -> não lido (digitação "Iw reg" -> Ha!)
+inw reg 0x1064 -> 1000h
+inw reg 0x10c4 -> FA00h
+inw reg 0x10c0 -> 0000h
