@@ -110,6 +110,36 @@ Todos os eletrolíticos: **105 °C**, de marca boa (Nichicon, Panasonic, Rubycon
 | 2 (+5) | Diodo 1N4148 | D6, D7 | marcação ilegível; confirmar no teste |
 | (opcional, reserva) | Transistor 2SC4242 ou MJE13007 (TO-220, conferir ordem B-C-E) | transistor de partida | mediu bom na escala de diodo; só se quiser uma reserva |
 
+## Remontagem (8/dez 16h–17h20) — o que saiu e o que voltou
+| Ref. | O que saiu | O que voltou | Status |
+|---|---|---|---|
+| C5 | 100 µF 400 V (medido) | novo 100 µF 400 V 105 °C (tamanho um pouco diferente) | voltou |
+| C9 | 1 µF 100 V (solda rachada) | novo | voltou |
+| C14 | 4,7 µF 100 V | novo | voltou |
+| C19 | 470 µF 25 V (ruim) | novo 470 µF 35 V | voltou |
+| C20, C21 | 1 µF 50 V | novos | voltaram |
+| C32, C40 | 1 µF 50 V (ruins) | novos | voltaram |
+| C34 | 470 µF 35 V (ruim) | novo | voltou |
+| C43 | 22 µF 25 V | novo — **esquecido na 1ª montagem; com ele faltando a fonte ligava e desarmava** | voltou (16h~17h) |
+| C44, C49, C51 | 2200 µF 16 V Ketuo (ruins) | novos, marca **HYNCDZ** (genérica; ESR não medida) | voltaram |
+| C54 | 220 µF 50 V | novo, marca **Ketuo** (provisório) | voltou |
+| C55 | 47 µF 25 V | novo | voltou |
+| D6, D7 | só uma perna levantada | ressoldadas | voltaram |
+| ZD8 | uma perna levantada | ressoldada com emenda (perna curta) — **esquecida na 1ª montagem** | voltou |
+| R17 (15 kΩ) | saiu inteiro | o mesmo, ressoldado por cima — **esquecido na 1ª montagem** | voltou |
+| Transistor de partida | saiu inteiro | 2SC4242 (novo ou o original — confirmar) | voltou |
+| SCR1 (BT169D) | saiu inteiro | o original, face plana do lado da faixa grossa da serigrafia | voltou |
+
+**Resultado às ~17h20:** a fonte liga e fica ligada sozinha, com **chiado**; no scanner, **ainda não parte de primeira**. Continua em 9/dez.
+
+**Pendências para conferir (9/dez):**
+1. A ponta das saídas tinha **8** capacitores, segundo o Rafael; só 7 aparecem na lista (C34, C43, C44, C49, C51, C54, C55). Ver se há um 8º que saiu e não voltou, ou se a contagem incluía outro componente.
+2. Conferir na placa a polaridade de **todos** os eletrolíticos novos (faixa do negativo × lado marcado), principalmente C5, C19 e C34.
+3. Conferir a ordem das pernas do 2SC4242 (base à esquerda, de frente) e a posição do SCR1.
+4. Ver se alguma ilha levantada ficou sem contato (C9 e as do centro).
+5. Medir a ESR de um 2200 µF HYNCDZ e do 220 µF Ketuo sobrando.
+6. Achar a origem do chiado (tubo de caneta como estetoscópio, sem encostar no primário).
+
 ## Compra feita (8/dez 15h40, Mult Comercial, Santa Ifigênia — R$ 90,60)
 | Item da nota | Qtd. | Para | Situação |
 |---|---|---|---|
