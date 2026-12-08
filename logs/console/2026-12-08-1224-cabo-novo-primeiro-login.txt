@@ -15,3 +15,4 @@ inw reg 0x10c0 -> 0000h
 inw reg 0x108  -> 5000h   (endereço errado, 0x0108; não vale)
 inw reg 0x108c -> 9008h
 show scsi status: igual (IDLE,IDLE; login 3Fh; contadores 0, inclusive "0 MT errors"; GUID omitido)
+# 12h27 — o PC repete o login várias vezes (13 ciclos seguidos), sempre: MANAGEMENT_REQ IDLE->REQUEST / dfi1 read empty MRF (10000800h) / ML_PFI_AGENT_WRITTEN / TX_ERROR REQUEST->IDLE / MAN TX ERROR. Valor do MRF mudou de 10000000h para 10000800h.
