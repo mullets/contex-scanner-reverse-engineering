@@ -64,6 +64,7 @@ Legenda: **[lido]** = lido na foto; **[conferir]** = leitura incompleta, confirm
 | C55 | 47 µF 25 V (lado das saídas) | 47,76 µF | 2,1 % | 1,2 Ω | Bom. ESR aceitável para 47 µF comum; Vloss um pouco mais alto que os outros, mas abaixo de 5 %. |
 | **C51** | 2200 µF 16 V (saída de 3,3 V; trocado pelo técnico anterior) | 1835 µF (−17 %) | 0,6 % | **1,1 Ω** | **RUIM.** Um 2200 µF de saída, de baixa ESR, fica na casa de centésimos de ohm; 1,1 Ω é dezenas de vezes acima. [dedução] capacitor de baixa qualidade ou tipo errado (não é de baixa ESR) colocado no recap anterior. Na saída de 3,3 V, ESR alta = ripple alto na lógica do scanner (possível ligação com os erros de FireWire e a exceção 13 — não provado). |
 | **C49** | 2200 µF 16 V (saída de 3,3 V; trocado pelo técnico anterior) | 1835 µF (−17 %) | 0,6 % | **1,2 Ω** | **RUIM**, igual ao C51. Os dois do recap anterior têm a mesma ESR alta: reforça "capacitor comum/de baixa qualidade no lugar de um de baixa ESR". |
+| **C34** | 2200 µF 16 V (saída) | 1939 µF (−12 %) | 0,6 % | **1,1 Ω** | **RUIM** pela ESR. Atenção: os três de 2200 µF deram ESR quase igual (1,1–1,2 Ω). Conferir se não é limite do testador: calibrar com as pontas em curto e, se possível, medir um 2200 µF novo de baixa ESR para comparar. Trocar de qualquer jeito (barato e importante na saída). |
 
 ## Lista de compra (em construção, 8/dez)
 Todos os eletrolíticos: **105 °C**, de marca boa (Nichicon, Panasonic, Rubycon, Nippon Chemi-Con ou Elna), radiais, com o mesmo diâmetro e o mesmo passo do original. Compra só no Brasil.
@@ -77,7 +78,7 @@ Todos os eletrolíticos: **105 °C**, de marca boa (Nichicon, Panasonic, Rubycon
 | 4 (+4) | Eletrolítico 1 µF 50 V, 105 °C | C20, C21, **C32, C40** | C20/C21 mediram bem (troca preventiva); **C32 (25 Ω) e C40 (67 Ω) ruins** |
 | 1 (+1) | Eletrolítico 220 µF 50 V, 105 °C, baixa impedância (ex.: Rubycon YXG/ZLH, Nichicon HE, Panasonic FR) | C54 | 184,7 µF / 0,93 Ω (gasto) |
 | 1 (+1) | Eletrolítico 47 µF 25 V, 105 °C | C55 | mediu bem (Vloss 2,1 %); troca preventiva por decisão do Rafael |
-| 2+ (+1) | Eletrolítico 2200 µF 16 V, 105 °C, **baixa ESR** (Rubycon ZLH, Nichicon HE/HW, Panasonic FR/FM, Nippon KZE/KZH) | C51 e os outros 2200 µF da saída | C51 (1,1 Ω) e C49 (1,2 Ω) **ruins**; quantidade final depois dos que faltam |
+| 3+ (+1) | Eletrolítico 2200 µF 16 V, 105 °C, **baixa ESR** (Rubycon ZLH, Nichicon HE/HW, Panasonic FR/FM, Nippon KZE/KZH) | C51 e os outros 2200 µF da saída | C51 (1,1 Ω), C49 (1,2 Ω) e C34 (1,1 Ω) **ruins**; quantidade final depois dos que faltam |
 | 2 (+5) | Diodo 1N4148 | D6, D7 | marcação ilegível; confirmar no teste |
 
 ## Observação de bancada
