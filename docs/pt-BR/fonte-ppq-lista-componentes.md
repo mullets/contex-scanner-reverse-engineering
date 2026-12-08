@@ -74,6 +74,7 @@ Todos os eletrolíticos: **105 °C**, de marca boa (Nichicon, Panasonic, Rubycon
 | 1 (+1) | Eletrolítico 470 µF 25 V (ou 35 V), 105 °C, baixa ESR | C19 (reservatório da partida) | **mediu ruim: 384,6 µF, ESR 2,1 Ω**; troca obrigatória |
 | 4 (+4) | Eletrolítico 1 µF 50 V, 105 °C | C20, C21, **C32, C40** | C20/C21 mediram bem (troca preventiva); **C32 (25 Ω) e C40 (67 Ω) ruins** |
 | 1 (+1) | Eletrolítico 220 µF 50 V, 105 °C, baixa impedância (ex.: Rubycon YXG/ZLH, Nichicon HE, Panasonic FR) | C54 | 184,7 µF / 0,93 Ω (gasto) |
+| 1 (+1) | Eletrolítico 47 µF 25 V, 105 °C | C55 | mediu bem (Vloss 2,1 %); troca preventiva por decisão do Rafael |
 | 2 (+5) | Diodo 1N4148 | D6, D7 | marcação ilegível; confirmar no teste |
 
 ## Observação de bancada
