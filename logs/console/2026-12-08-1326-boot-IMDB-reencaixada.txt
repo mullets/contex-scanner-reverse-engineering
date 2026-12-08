@@ -222,3 +222,5 @@ pfi1 bus reset
 pfi1 bus ID 3FFh, node ID 0h of 2 nodes, error code 0h
 Inw eg 0x101c Ha!   (erro de digitação)
 Inw reg 0x10c4 OK! FA00h
+# 13h32
+Inw reg 0x101c OK! 0416h
