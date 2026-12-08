@@ -83,6 +83,10 @@ Todos os eletrolíticos: **105 °C**, de marca boa (Nichicon, Panasonic, Rubycon
 | 1 (+1) | Eletrolítico 470 µF 35 V, 105 °C, **baixa ESR** | C34 | 383,2 µF / 1,5 Ω (ruim) |
 | 2 (+5) | Diodo 1N4148 | D6, D7 | marcação ilegível; confirmar no teste |
 
+## ZD1 vazio (8/dez 14h17)
+- **Fato (Rafael):** a posição do ZD1 tem a serigrafia completa, mas **não tem componente**.
+- **A decidir:** vazio de fábrica (posição opcional) ou retirado no reparo anterior. Teste: olhar o ZD1 na fonte PPQ do Vagner. Se lá tiver um zener, o da nossa foi retirado e precisa voltar (ler o valor na do Vagner). Se lá também estiver vazio, é opção de fábrica, e o zener da partida deve ser o ZD8.
+
 ## Recap anterior
 - **Fato (Rafael, 8/dez):** os capacitores de 2200 µF 16 V trocados pelo técnico anterior (C44, C49, C51…) são da marca **Ketuo** (K-E-T-U-O). Os três medidos deram ESR de 1,1–1,2 Ω.
 - **Dedução:** marca chinesa de linha econômica, sem especificação de baixa ESR para saída de fonte chaveada. Substituir por série de baixa ESR de fabricante japonês (Rubycon ZLH, Nichicon HE, Panasonic FR, Nippon Chemi-Con KZE).
