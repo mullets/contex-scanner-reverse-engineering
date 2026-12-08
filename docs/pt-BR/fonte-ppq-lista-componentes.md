@@ -89,6 +89,7 @@ Mesmo modelo de fonte (PPQ-1003D) nas duas; quantidades = 2 × o que a do Rafael
 | 1 | Fluxo de solda (pasta ou líquido "no-clean", não ácido) | soldar e dessoldar sem levantar ilhas |
 | 1 rolo | Estanho/solda 0,8 mm com fluxo no núcleo (Sn63/Pb37 ou 60/40) | ressoldar tudo |
 | 1 (sugestão) | Malha dessoldadora 2–3 mm | limpar as ilhas |
+| 1 | Ponta de reposição para ferro de solda **Hikari SC-40** (levar a ponta velha para conferir o encaixe; para esta placa, ponta fina cônica ou chanfrada pequena) | ferro do Rafael |
 
 Pendente: o último capacitor da ponta das saídas (não medido) e o ZD1 da fonte do Vagner (montado ou vazio).
 
