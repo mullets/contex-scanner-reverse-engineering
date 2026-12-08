@@ -481,3 +481,28 @@ No valid profiles - Normal Stitch
 **** FAST MODE is OFF (bScanMode: 7 fFastModeCalib: 0 fColorGrayAdjustMode 0)
 
 # --- 12h36: show scsi status igual ao das 12h33 (IDLE,IDLE; login 3Fh; todos os contadores 0) ---
+
+# --- 12h37: depois de mexer no cabo do lado do PC (IMDB do Vagner) ---
+Scanner not reserved
+psp idle
+pfi1 bus reset
+pfi1 bus ID 3FFh, node ID 0h of 1 nodes, error code 0h
+pfi1 bus reset
+pfi1 bus reset
+pfi1 bus ID 3FFh, node ID 0h of 2 nodes, error code 0h
+pfi1 bus reset
+ERROR 50-217: pfi event (DRFEND: IDLE)
+ERROR 50-217: pfi event (DRFEND: IDLE)
+ERROR 50-217: pfi event (DRFEND: IDLE)
+ERROR 50-217: pfi event (DRFEND: IDLE)
+ERROR 50-217: pfi event (DRFEND: IDLE)
+ERROR 50-217: pfi event (DRFEND: IDLE)
+ERROR 50-217: pfi event (DRFEND: IDLE)
+pfi1 bus reset
+ERROR 50-217: pfi event (DRFEND: IDLE)
+pfi1 bus reset
+pfi1 bus ID 3FFh, node ID 5h of 2 nodes, error code 0h
+ERROR 50-217: pfi event (DRFEND: IDLE)
+pfi1 bus reset
+pfi1 bus reset
+pfi1 bus ID 3FFh, node ID 0h of 2 nodes, error code 0h
