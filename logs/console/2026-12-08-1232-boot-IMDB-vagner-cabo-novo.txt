@@ -460,3 +460,22 @@ Login node ID: 3Fh, EUI64: FFFFFFFFFFFFFFFFh
 0 overwritten saved scsi mail
 Scanner not reserved
 psp idle
+
+# --- 12h35: fim do aquecimento, ajuste ---
+pss CONTINUE: WARMING_UP->ADJUSTING
+dcd stitch write
+pad NOT WAITING
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Adjust OK (RGB)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+ccd Initializing adjustment... (bank 0)
+dcd unstitch write done
+ccd Loading pixel offset values... cancelled (no valid profile) done
+ccd Adjustment level: (230,230,230)
+ccd Unable to detect saved light profiles!
+ccd Using current light profile
+**** FAST MODE is OFF (bScanMode: 7 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+No valid profiles - Normal Stitch
+**** FAST MODE is OFF (bScanMode: 7 fFastModeCalib: 0 fColorGrayAdjustMode 0)
