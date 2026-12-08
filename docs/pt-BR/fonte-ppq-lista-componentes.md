@@ -69,7 +69,27 @@ Legenda: **[lido]** = lido na foto; **[conferir]** = leitura incompleta, confirm
 | **R17**, resistor de partida 15 kΩ (cinza, marrom-verde-laranja, ao lado do C5) | 15 kΩ ±5 %, potência | **14,75 kΩ** no segundo multímetro. (O primeiro multímetro, com um jacaré ruim, deu leitura instável, e o T7 deu "unknown or damaged part": leituras descartadas.) | — | — | **Bom** (dentro de 14,25–15,75 kΩ). Não precisa trocar. |
 | Transistor de partida (TO-220 solto ao lado do R17) | 2SC4242, marcação "C4242 F" | **Escala de diodo** (de frente, pernas para baixo): esquerda(+)→meio **0,419 V**; esquerda(+)→direita **0,450 V**; meio↔direita **nada** nos dois sentidos. (Antes: T7 instável e hFE 0 no multímetro — provável perna mal encaixada ou ordem errada no soquete E-C-B; leituras descartadas.) | — | — | **Bom pelas junções**: base à esquerda, as duas junções conduzindo, sem fuga nem curto entre coletor e emissor. Tensões de 0,42–0,45 V são normais para transistor de potência com a corrente baixa do multímetro. Não precisa trocar. |
 
-## Lista de compra (em construção, 8/dez)
+## Lista de compra FINAL — Santa Ifigênia, 8/dez (dobrada: fonte do Rafael + fonte do Vagner)
+Mesmo modelo de fonte (PPQ-1003D) nas duas; quantidades = 2 × o que a do Rafael precisa. Eletrolíticos todos de **105 °C**, marca japonesa (Rubycon, Nichicon, Panasonic, Nippon Chemi-Con), mesmo diâmetro e passo do original. Levar os capacitores velhos para comparar tamanho.
+
+| Qtd. | Peça | Onde vai (em cada fonte) |
+|---|---|---|
+| 2 | 100 µF 400 V | C5 |
+| 2 | 1 µF 100 V | C9 |
+| 2 | 4,7 µF 100 V | C14 |
+| 2 | 470 µF 25 V (ou 35 V), **baixa ESR** | C19 |
+| 8 | 1 µF 50 V | C20, C21, C32, C40 |
+| 2 | 220 µF 50 V, **baixa impedância** | C54 |
+| 2 | 47 µF 25 V | C55 |
+| 6 | 2200 µF 16 V (ou 25 V no mesmo tamanho), **baixa ESR** | C44, C49, C51 |
+| 2 | 470 µF 35 V, **baixa ESR** | C34 |
+| 4 | Diodo 1N4148 | D6, D7 (mediram bons; troca opcional) |
+| opcional 2 | 22 µF 25 V | C43 (mediu bom na do Rafael; útil para a do Vagner) |
+| opcional 2 | 2SC4242 ou MJE13007 | transistor de partida (mediu bom; reserva) |
+
+Pendente: o último capacitor da ponta das saídas (não medido) e o ZD1 da fonte do Vagner (montado ou vazio).
+
+## Lista de compra detalhada (fonte do Rafael)
 Todos os eletrolíticos: **105 °C**, de marca boa (Nichicon, Panasonic, Rubycon, Nippon Chemi-Con ou Elna), radiais, com o mesmo diâmetro e o mesmo passo do original. Compra só no Brasil.
 
 | Qtd. | Peça | Para | Observação |
