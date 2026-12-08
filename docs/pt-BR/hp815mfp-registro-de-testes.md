@@ -306,3 +306,4 @@ Logs: [boot 6](../../logs/console/2026-12-07-boot6-placa-rafa-cameras-ligadas.tx
 - **Fato (12h39):** `0x101c` = **0014h** (bit 0010h = HdrErr ligado de novo); `0x10c4` = FA00h (padrão, sem MTErr); DR errors = 0.
 - **Comparação (fato):** com o mesmo cabo novo, a IMDB do Rafael deu `0x101c` = 0004h (sem HdrErr) e o login chegou. A IMDB do Vagner dá 0014h (HdrErr) e o login não chega.
 - **Dedução:** a IMDB do Vagner (ou a porta usada nela) recebe pacotes com cabeçalho corrompido. Os "DRFEND: IDLE" podem ser lixo caindo na fila de dados (não provado). A IMDB do Rafael é a melhor das duas para continuar; a falha restante nela (MTErr) aponta para a busca do ORB na memória do PC.
+- **Fato (12h40):** `0x101c` = 0014h de novo (leitura enviada depois do pedido de trocar a porta; troca a confirmar).
