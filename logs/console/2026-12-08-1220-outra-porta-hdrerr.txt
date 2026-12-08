@@ -1,0 +1,26 @@
+# 8/dez/2026 12h20 — depois de trocar o cabo para a OUTRA porta FireWire da IMDB (PPQ do Vagner, 220 V). GUID omitido.
+inw reg 0x10c0 -> 0000h
+inw reg 0x101c -> 0016h
+inw reg 0x108c -> 9008h
+inw reg 0x1074 -> 1000h
+(repetições com eco misturado: 0016h / 9008h / 1000h)
+inw reg 0x101c -> 0016h
+pfi1 bus reset
+pfi1 bus ID 3FFh, node ID 0h of 1 nodes, error code 0h
+pfi1 bus reset
+pfi1 bus ID 3FFh, node ID 0h of 2 nodes, error code 0h
+inw reg 0x101c -> 0016h
+inw reg 0x101c -> 0016h
+pfi1 bus reset
+pfi1 bus ID 3FFh, node ID 0h of 2 nodes, error code 0h
+inw reg 0x101c -> 0006h   (logo após o bus reset: bits apagados pela interrupção)
+inw reg 0x101c -> 0016h   (HdrErr volta em seguida)
+inw reg 0x108c -> 9008h
+inw reg 0x1088 -> 0F00h
+show scsi status:
+1394 unit 1 (IDLE,IDLE)
+Bus ID 3FFh, node ID 0h of 2 nodes, EUI64: [GUID omitido]
+Login node ID: 3Fh, EUI64: FFFFFFFFFFFFFFFFh
+0 quads in CRF / 0 CRF wait loops / 0 DT/DR/AT/MT/CT1/CT2 errors / 0 saved scsi mail
+Scanner not reserved
+psp idle
