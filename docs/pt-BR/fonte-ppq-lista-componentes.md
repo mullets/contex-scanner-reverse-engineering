@@ -65,7 +65,7 @@ Legenda: **[lido]** = lido na foto; **[conferir]** = leitura incompleta, confirm
 | **C51** | 2200 µF 16 V (saída de 3,3 V; trocado pelo técnico anterior) | 1835 µF (−17 %) | 0,6 % | **1,1 Ω** | **RUIM.** Um 2200 µF de saída, de baixa ESR, fica na casa de centésimos de ohm; 1,1 Ω é dezenas de vezes acima. [dedução] capacitor de baixa qualidade ou tipo errado (não é de baixa ESR) colocado no recap anterior. Na saída de 3,3 V, ESR alta = ripple alto na lógica do scanner (possível ligação com os erros de FireWire e a exceção 13 — não provado). |
 | **C49** | 2200 µF 16 V (saída de 3,3 V; trocado pelo técnico anterior) | 1835 µF (−17 %) | 0,6 % | **1,2 Ω** | **RUIM**, igual ao C51. Os dois do recap anterior têm a mesma ESR alta: reforça "capacitor comum/de baixa qualidade no lugar de um de baixa ESR". |
 | **C44** | 2200 µF 16 V (saída; estava com cola; Rafael tinha dito C34 e corrigiu) | 1939 µF (−12 %) | 0,6 % | **1,1 Ω** | **RUIM** pela ESR. Atenção: os três de 2200 µF deram ESR quase igual (1,1–1,2 Ω). Conferir se não é limite do testador: calibrar com as pontas em curto e, se possível, medir um 2200 µF novo de baixa ESR para comparar. Trocar de qualquer jeito (barato e importante na saída). |
-| C34 | 470 µF 35 V (saída) | — | — | — | a medir |
+| **C34** | 470 µF 35 V (saída) | 383,2 µF (−18 %) | 0,8 % | **1,5 Ω** | **RUIM.** Capacidade no limite e ESR alta para 470 µF de saída. Trocar por baixa ESR. |
 
 ## Lista de compra (em construção, 8/dez)
 Todos os eletrolíticos: **105 °C**, de marca boa (Nichicon, Panasonic, Rubycon, Nippon Chemi-Con ou Elna), radiais, com o mesmo diâmetro e o mesmo passo do original. Compra só no Brasil.
@@ -80,6 +80,7 @@ Todos os eletrolíticos: **105 °C**, de marca boa (Nichicon, Panasonic, Rubycon
 | 1 (+1) | Eletrolítico 220 µF 50 V, 105 °C, baixa impedância (ex.: Rubycon YXG/ZLH, Nichicon HE, Panasonic FR) | C54 | 184,7 µF / 0,93 Ω (gasto) |
 | 1 (+1) | Eletrolítico 47 µF 25 V, 105 °C | C55 | mediu bem (Vloss 2,1 %); troca preventiva por decisão do Rafael |
 | 3+ (+1) | Eletrolítico 2200 µF 16 V, 105 °C, **baixa ESR** (Rubycon ZLH, Nichicon HE/HW, Panasonic FR/FM, Nippon KZE/KZH) | C51 e os outros 2200 µF da saída | C51 (1,1 Ω), C49 (1,2 Ω) e C44 (1,1 Ω) **ruins**; quantidade final depois dos que faltam |
+| 1 (+1) | Eletrolítico 470 µF 35 V, 105 °C, **baixa ESR** | C34 | 383,2 µF / 1,5 Ω (ruim) |
 | 2 (+5) | Diodo 1N4148 | D6, D7 | marcação ilegível; confirmar no teste |
 
 ## Recap anterior
