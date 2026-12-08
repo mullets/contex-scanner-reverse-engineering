@@ -66,6 +66,7 @@ Legenda: **[lido]** = lido na foto; **[conferir]** = leitura incompleta, confirm
 | **C49** | 2200 µF 16 V (saída de 3,3 V; trocado pelo técnico anterior) | 1835 µF (−17 %) | 0,6 % | **1,2 Ω** | **RUIM**, igual ao C51. Os dois do recap anterior têm a mesma ESR alta: reforça "capacitor comum/de baixa qualidade no lugar de um de baixa ESR". |
 | **C44** | 2200 µF 16 V (saída; estava com cola; Rafael tinha dito C34 e corrigiu) | 1939 µF (−12 %) | 0,6 % | **1,1 Ω** | **RUIM** pela ESR. Atenção: os três de 2200 µF deram ESR quase igual (1,1–1,2 Ω). Conferir se não é limite do testador: calibrar com as pontas em curto e, se possível, medir um 2200 µF novo de baixa ESR para comparar. Trocar de qualquer jeito (barato e importante na saída). |
 | **C34** | 470 µF 35 V (saída) | 383,2 µF (−18 %) | 0,8 % | **1,5 Ω** | **RUIM.** Capacidade no limite e ESR alta para 470 µF de saída. Trocar por baixa ESR. |
+| **Resistor de partida 15 kΩ** (cinza, marrom-verde-laranja, ao lado do C5) | 15 kΩ ±5 %, potência | multímetro na escala de 20 k: leitura instável e baixa (0,05 → 0,4 → 1,0, subindo e caindo); testador T7: **"Unknown or damaged part"** | — | — | **SUSPEITO: aberto ou danificado** (confirmar com outro multímetro). [dedução] Se o 15 kΩ está aberto ou intermitente, o 2SC4242 não carrega o C19 e a fonte não parte — **culpado forte da partida**. |
 
 ## Lista de compra (em construção, 8/dez)
 Todos os eletrolíticos: **105 °C**, de marca boa (Nichicon, Panasonic, Rubycon, Nippon Chemi-Con ou Elna), radiais, com o mesmo diâmetro e o mesmo passo do original. Compra só no Brasil.
@@ -82,6 +83,8 @@ Todos os eletrolíticos: **105 °C**, de marca boa (Nichicon, Panasonic, Rubycon
 | 3+ (+1) | Eletrolítico 2200 µF 16 V, 105 °C, **baixa ESR** (Rubycon ZLH, Nichicon HE/HW, Panasonic FR/FM, Nippon KZE/KZH) | C51 e os outros 2200 µF da saída | C51 (1,1 Ω), C49 (1,2 Ω) e C44 (1,1 Ω) **ruins**; quantidade final depois dos que faltam |
 | 1 (+1) | Eletrolítico 470 µF 35 V, 105 °C, **baixa ESR** | C34 | 383,2 µF / 1,5 Ω (ruim) |
 | 2 (+5) | Diodo 1N4148 | D6, D7 | marcação ilegível; confirmar no teste |
+| 1 (+1) | Resistor 15 kΩ 3 W (óxido metálico; 5 W também serve se couber), corpo afastado da placa | resistor de partida | testador: "unknown or damaged part" |
+| (se falhar no teste) | Transistor 2SC4242 (NPN 400 V 7 A, TO-220) | transistor de partida | marcação lida: "C4242 F"; falta testar |
 
 ## ZD1 vazio (8/dez 14h17)
 - **Fato (Rafael):** a posição do ZD1 tem a serigrafia completa, mas **não tem componente**.
