@@ -1,0 +1,15 @@
+# show scsi status, 8/dez/2026 12h14, colado pelo Rafael (GUID omitido)
+Bus ID 3FFh, node ID 0h of 2 nodes, EUI64: [GUID omitido]
+Login node ID: 3Fh, EUI64: FFFFFFFFFFFFFFFFh
+0 quads in CRF
+0 CRF wait loops
+0 DT errors
+0 DR errors
+0 AT errors
+0 MT errors
+0 CT1 errors
+0 CT2 errors
+0 saved scsi mail
+0 overwritten saved scsi mail
+Scanner not reserved
+psp idle
