@@ -307,3 +307,13 @@ Logs: [boot 6](../../logs/console/2026-12-07-boot6-placa-rafa-cameras-ligadas.tx
 - **Comparação (fato):** com o mesmo cabo novo, a IMDB do Rafael deu `0x101c` = 0004h (sem HdrErr) e o login chegou. A IMDB do Vagner dá 0014h (HdrErr) e o login não chega.
 - **Dedução:** a IMDB do Vagner (ou a porta usada nela) recebe pacotes com cabeçalho corrompido. Os "DRFEND: IDLE" podem ser lixo caindo na fila de dados (não provado). A IMDB do Rafael é a melhor das duas para continuar; a falha restante nela (MTErr) aponta para a busca do ORB na memória do PC.
 - **Fato (12h40):** `0x101c` = 0014h de novo (leitura enviada depois do pedido de trocar a porta; troca a confirmar).
+
+### 8/dez 12h57 — Lado do Mac (iMac5,1, Mac OS X 10.6 build 10A432, FireWire nativo Lucent/Agere ID 5811, s400)
+Log: `logs/mac/2026-12-08-1257-imac-10.6-firewire-ioreg.txt` (GUIDs omitidos). O relógio do Mac está 1 h adiantado (horário de verão antigo): 13:44 no Mac = 12:44 real.
+- **Fato:** o Mac lê a Config ROM do scanner inteira (`IOFireWireDevice`, Vendor "Contex", Model 0x25, "hp 815mfp", s400), apesar do CRC EBE1.
+- **Fato:** a pilha SBP-2 da Apple se liga ao scanner: `IOFireWireUnit` → `IOFireWireSBP2Target` → `IOFireWireSBP2LUN` (Management_Agent_Offset 16384 = 0x4000 → FFFF F001 0000; Unit_Characteristics 0x0A08 = timeout de 5 s, ORB de 32 bytes).
+- **Fato:** `IOFireWireSerialBusProtocolTransport` (o driver que faz o login) está anexado, mas **`!registered, !matched`**: não terminou de iniciar. Não existe `IOSCSIPeripheralDeviceNub` do scanner (só o DVD interno).
+- **Fato:** system.log 12:44 real: "ICANotifications framework timed out waiting for a FireWire device with GUID … to become ready!" (o Captura de Imagem esperou o scanner e desistiu).
+- **Fato:** o kernel.log não tem nenhuma linha de erro do SBP-2 (a Apple não registra falha de login por padrão).
+- **Fato:** em 4/dez e 7/dez outro aparelho Contex (outro GUID, prefixo 0008C3) teve exatamente o mesmo resultado (SBP2LUN sem disco/scanner + timeout do ICANotifications).
+- **Dedução:** do lado do Mac, o login é tentado e não completa. Isso bate com o lado do scanner (MANAGEMENT_REQ → MAN TX ERROR, MTErr = o chip não conseguiu buscar o ORB de login na memória do Mac).

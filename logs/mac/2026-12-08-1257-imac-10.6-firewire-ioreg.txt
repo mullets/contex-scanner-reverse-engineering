@@ -1,0 +1,468 @@
+== data
+Tue Dec  8 13:57:28 BRST 2026
+== sw_vers
+ProductName:	Mac OS X
+ProductVersion:	10.6
+BuildVersion:	10A432
+== modelo
+      Model Name: iMac
+      Model Identifier: iMac5,1
+== SPFireWireDataType
+FireWire:
+
+    FireWire Bus:
+
+      Maximum Speed: Up to 400 Mb/sec
+
+        hp 815mfp:
+
+          Manufacturer: Contex
+          Model: 0x25
+          GUID: 0x[GUID omitido]
+          Maximum Speed: Up to 400 Mb/sec
+          Connection Speed: Up to 400 Mb/sec
+          Sub-units:
+            hp 815mfp Unit:
+              Unit Software Version: 0x10483
+              Unit Spec ID: 0x609E
+              Firmware Revision: 0x0
+              Sub-units:
+                hp 815mfp SBP-LUN:
+
+== kextstat
+   51    4 0xc6f000   0x43000    0x42000    com.apple.iokit.IOFireWireFamily (4.1.7) <5 4 3 1>
+   62    1 0xfc0000   0x11000    0x10000    com.apple.iokit.IOFireWireSBP2 (4.0.5) <51 5 4 3 1>
+   63    0 0xfd1000   0x5000     0x4000     com.apple.iokit.IOFireWireSerialBusProtocolTransport (2.0.0) <62 53 51 5 4 3 1>
+   98    0 0x10cc000  0x9000     0x8000     com.apple.iokit.IOFireWireIP (2.0.3) <51 35 5 4 3 1>
+== IOFireWireDevice
++-o IOFireWireDevice@[GUID omitido]  <class IOFireWireDevice, id 0x100000233, registered, matched, active, busy 0 (388100 ms), retain 18>
+  | {
+  |   "FireWire Speed" = 2
+  |   "Vendor_ID" = 2243
+  |   "FireWire Self IDs" = <80458860>
+  |   "FireWire Vendor Name" = "Contex  "
+  |   "FireWire Node ID" = 65472
+  |   "FireWire Device ROM" = {"Offset 0"=<0420ebe13133393400ff2000[GUID omitido]00040f09030008c38100000e0c0083c0d1000001000aeb101200609e130104833800609e390104d8540040003a000a083d0000041406000017000025810000060004fad70000000000000000436f6e74657820200006b26000000000000000006870203831356d667020202020202020>}
+  |   "IOCFPlugInTypes" = {"CDCFCA94-F197-11D4-87E6-000502072F80"="IOFireWireFamily.kext/Contents/PlugIns/IOFireWireLib.plugin"}
+  |   "GUID" = [GUID omitido]
+  |   "IOUserClientClass" = "IOFireWireUserClient"
+  | }
+  | 
+  +-o IOFireWireUnit  <class IOFireWireUnit, id 0x100000234, registered, matched, active, busy 0 (388099 ms), retain 9>
+  | | {
+  | |   "Vendor_ID" = 2243
+  | |   "IOMatchCategory" = "FireWire Unit"
+  | |   "Unit_SW_Version" = 66691
+  | |   "FireWire Product Name" = "hp 815mfp       "
+  | |   "FireWire Vendor Name" = "Contex  "
+  | |   "IOCFPlugInTypes" = {"CDCFCA94-F197-11D4-87E6-000502072F80"="IOFireWireFamily.kext/Contents/PlugIns/IOFireWireLib.plugin"}
+  | |   "Unit_Spec_ID" = 24734
+  | |   "IOUserClientClass" = "IOFireWireUserClient"
+  | |   "GUID" = [GUID omitido]
+  | |   "Model_ID" = 37
+  | | }
+  | | 
+  | +-o IOFireWireSBP2Target  <class IOFireWireSBP2Target, id 0x100000236, registered, matched, active, busy 0 (388097 ms), retain 7>
+  | | | {
+  | | |   "IOClass" = "IOFireWireSBP2Target"
+  | | |   "CFBundleIdentifier" = "com.apple.iokit.IOFireWireSBP2"
+  | | |   "Unit_SW_Version" = 66691
+  | | |   "IOProviderClass" = "IOFireWireUnit"
+  | | |   "Model_ID" = 37
+  | | |   "Command_Set" = 66776
+  | | |   "Unit_Spec_ID" = 24734
+  | | |   "IOProbeScore" = 4096
+  | | |   "Device_Type" = 6
+  | | |   "Command_Set_Revision" = 0
+  | | |   "IOMatchCategory" = "IODefaultMatchCategory"
+  | | |   "GUID" = [GUID omitido]
+  | | |   "FireWire Vendor Name" = "Contex  "
+  | | |   "Firmware_Revision" = 0
+  | | |   "Vendor_ID" = 2243
+  | | |   "FireWire Product Name" = "hp 815mfp       "
+  | | |   "Command_Set_Spec_ID" = 24734
+  | | | }
+  | | | 
+  | | +-o IOFireWireSBP2LUN  <class IOFireWireSBP2LUN, id 0x100000238, registered, matched, active, busy 0 (388097 ms), retain 8>
+  | |   | {
+  | |   |   "IOCFPlugInTypes" = {"A45B8156-B51B-11D4-AB4B-000A277E7234"="IOFireWireSBP2.kext/Contents/PlugIns/IOFireWireSBP2Lib.plugin"}
+  | |   |   "FireWire Vendor Name" = "Contex  "
+  | |   |   "Model_ID" = 37
+  | |   |   "Unit_Characteristics" = 2568
+  | |   |   "Device_Type" = 6
+  | |   |   "Command_Set" = 66776
+  | |   |   "IOUnit" = 0
+  | |   |   "GUID" = [GUID omitido]
+  | |   |   "Command_Set_Revision" = 0
+  | |   |   "IOUserClientClass" = "IOFireWireSBP2UserClient"
+  | |   |   "Management_Agent_Offset" = 16384
+  | |   |   "Firmware_Revision" = 0
+  | |   |   "Vendor_ID" = 2243
+  | |   |   "FireWire Product Name" = "hp 815mfp       "
+  | |   |   "Command_Set_Spec_ID" = 24734
+  | |   | }
+  | |   | 
+  | |   +-o IOFireWireSerialBusProtocolTransport  <class IOFireWireSerialBusProtocolTransport, id 0x10000025b, !registered, !matched, active, busy 0, retain 5>
+  | |   |   {
+  | |   |     "IOClass" = "IOFireWireSerialBusProtocolTransport"
+  | |   |     "CFBundleIdentifier" = "com.apple.iokit.IOFireWireSerialBusProtocolTransport"
+  | |   |     "IOProviderClass" = "IOFireWireSBP2LUN"
+  | |   |     "Write Time Out Duration" = 30000
+  | |   |     "IOPowerManagement" = {"DriverPowerState"=1,"DevicePowerState"=1,"CurrentPowerState"=1}
+  | |   |     "Command_Set" = 66776
+  | |   |     "IOMaximumSegmentByteCountWrite" = 61440
+  | |   |     "IOProbeScore" = 4096
+  | |   |     "Read Time Out Duration" = 30000
+  | |   |     "IOMaximumSegmentByteCountRead" = 61440
+  | |   |     "IOMatchCategory" = "IODefaultMatchCategory"
+  | |   |     "Protocol Characteristics" = {"Physical Interconnect"="FireWire","Preferred Name"="Contex  ","GUID"=[GUID omitido],"Physical Interconnect Location"="External"}
+  | |   |     "IOMaximumSegmentCountRead" = 512
+  | |   |     "IOMaximumSegmentCountWrite" = 512
+  | |   |     "Command_Set_Spec_ID" = 24734
+  | |   |   }
+  | |   |   
+  | |   +-o IOFireWireUserClientIniter  <class IOFireWireUserClientIniter, id 0x10000025c, !registered, !matched, active, busy 0, retain 4>
+  | |       {
+  | |         "IOProviderMergeProperties" = {"IOCFPlugInTypes"={"A45B8156-B51B-11D4-AB4B-000A277E7234"="IOFireWireSBP2.kext/Contents/PlugIns/IOFireWireSBP2Lib.plugin"},"IOUserClientClass"="IOFireWireSBP2UserClient"}
+  | |         "CFBundleIdentifier" = "com.apple.iokit.IOFireWireFamily"
+  | |         "IOProviderClass" = "IOFireWireSBP2LUN"
+  | |         "IOClass" = "IOFireWireUserClientIniter"
+  | |         "IOMatchCategory" = "IOFireWireSBP2UserClient"
+  | |         "IOPersonalityPublisher" = "com.apple.iokit.IOFireWireSBP2"
+  | |         "IOProbeScore" = 0
+  | |       }
+  | |       
+  | +-o IOFireWireUserClientIniter  <class IOFireWireUserClientIniter, id 0x100000237, !registered, !matched, active, busy 0, retain 4>
+  |     {
+  |       "IOClass" = "IOFireWireUserClientIniter"
+  |       "IOProviderClass" = "IOFireWireNub"
+  |       "IOMatchCategory" = "IOFireWireUserClient"
+  |       "IOProviderMergeProperties" = {"IOCFPlugInTypes"={"CDCFCA94-F197-11D4-87E6-000502072F80"="IOFireWireFamily.kext/Contents/PlugIns/IOFireWireLib.plugin"},"IOUserClientClass"="IOFireWireUserClient"}
+  |       "CFBundleIdentifier" = "com.apple.iokit.IOFireWireFamily"
+  |       "IOProbeScore" = 0
+  |     }
+  |     
+  +-o IOFireWireUserClientIniter  <class IOFireWireUserClientIniter, id 0x100000235, !registered, !matched, active, busy 0, retain 4>
+      {
+        "IOClass" = "IOFireWireUserClientIniter"
+        "IOProviderClass" = "IOFireWireNub"
+        "IOMatchCategory" = "IOFireWireUserClient"
+        "IOProviderMergeProperties" = {"IOCFPlugInTypes"={"CDCFCA94-F197-11D4-87E6-000502072F80"="IOFireWireFamily.kext/Contents/PlugIns/IOFireWireLib.plugin"},"IOUserClientClass"="IOFireWireUserClient"}
+        "CFBundleIdentifier" = "com.apple.iokit.IOFireWireFamily"
+        "IOProbeScore" = 0
+      }
+      
+
+== IOFireWireUnit
++-o IOFireWireUnit  <class IOFireWireUnit, id 0x100000234, registered, matched, active, busy 0 (388099 ms), retain 9>
+  | {
+  |   "Vendor_ID" = 2243
+  |   "IOMatchCategory" = "FireWire Unit"
+  |   "Unit_SW_Version" = 66691
+  |   "FireWire Product Name" = "hp 815mfp       "
+  |   "FireWire Vendor Name" = "Contex  "
+  |   "IOCFPlugInTypes" = {"CDCFCA94-F197-11D4-87E6-000502072F80"="IOFireWireFamily.kext/Contents/PlugIns/IOFireWireLib.plugin"}
+  |   "Unit_Spec_ID" = 24734
+  |   "IOUserClientClass" = "IOFireWireUserClient"
+  |   "GUID" = [GUID omitido]
+  |   "Model_ID" = 37
+  | }
+  | 
+  +-o IOFireWireSBP2Target  <class IOFireWireSBP2Target, id 0x100000236, registered, matched, active, busy 0 (388097 ms), retain 7>
+  | | {
+  | |   "IOClass" = "IOFireWireSBP2Target"
+  | |   "CFBundleIdentifier" = "com.apple.iokit.IOFireWireSBP2"
+  | |   "Unit_SW_Version" = 66691
+  | |   "IOProviderClass" = "IOFireWireUnit"
+  | |   "Model_ID" = 37
+  | |   "Command_Set" = 66776
+  | |   "Unit_Spec_ID" = 24734
+  | |   "IOProbeScore" = 4096
+  | |   "Device_Type" = 6
+  | |   "Command_Set_Revision" = 0
+  | |   "IOMatchCategory" = "IODefaultMatchCategory"
+  | |   "GUID" = [GUID omitido]
+  | |   "FireWire Vendor Name" = "Contex  "
+  | |   "Firmware_Revision" = 0
+  | |   "Vendor_ID" = 2243
+  | |   "FireWire Product Name" = "hp 815mfp       "
+  | |   "Command_Set_Spec_ID" = 24734
+  | | }
+  | | 
+  | +-o IOFireWireSBP2LUN  <class IOFireWireSBP2LUN, id 0x100000238, registered, matched, active, busy 0 (388097 ms), retain 8>
+  |   | {
+  |   |   "IOCFPlugInTypes" = {"A45B8156-B51B-11D4-AB4B-000A277E7234"="IOFireWireSBP2.kext/Contents/PlugIns/IOFireWireSBP2Lib.plugin"}
+  |   |   "FireWire Vendor Name" = "Contex  "
+  |   |   "Model_ID" = 37
+  |   |   "Unit_Characteristics" = 2568
+  |   |   "Device_Type" = 6
+  |   |   "Command_Set" = 66776
+  |   |   "IOUnit" = 0
+  |   |   "GUID" = [GUID omitido]
+  |   |   "Command_Set_Revision" = 0
+  |   |   "IOUserClientClass" = "IOFireWireSBP2UserClient"
+  |   |   "Management_Agent_Offset" = 16384
+  |   |   "Firmware_Revision" = 0
+  |   |   "Vendor_ID" = 2243
+  |   |   "FireWire Product Name" = "hp 815mfp       "
+  |   |   "Command_Set_Spec_ID" = 24734
+  |   | }
+  |   | 
+  |   +-o IOFireWireSerialBusProtocolTransport  <class IOFireWireSerialBusProtocolTransport, id 0x10000025b, !registered, !matched, active, busy 0, retain 5>
+  |   |   {
+  |   |     "IOClass" = "IOFireWireSerialBusProtocolTransport"
+  |   |     "CFBundleIdentifier" = "com.apple.iokit.IOFireWireSerialBusProtocolTransport"
+  |   |     "IOProviderClass" = "IOFireWireSBP2LUN"
+  |   |     "Write Time Out Duration" = 30000
+  |   |     "IOPowerManagement" = {"DriverPowerState"=1,"DevicePowerState"=1,"CurrentPowerState"=1}
+  |   |     "Command_Set" = 66776
+  |   |     "IOMaximumSegmentByteCountWrite" = 61440
+  |   |     "IOProbeScore" = 4096
+  |   |     "Read Time Out Duration" = 30000
+  |   |     "IOMaximumSegmentByteCountRead" = 61440
+  |   |     "IOMatchCategory" = "IODefaultMatchCategory"
+  |   |     "Protocol Characteristics" = {"Physical Interconnect"="FireWire","Preferred Name"="Contex  ","GUID"=[GUID omitido],"Physical Interconnect Location"="External"}
+  |   |     "IOMaximumSegmentCountRead" = 512
+  |   |     "IOMaximumSegmentCountWrite" = 512
+  |   |     "Command_Set_Spec_ID" = 24734
+  |   |   }
+  |   |   
+  |   +-o IOFireWireUserClientIniter  <class IOFireWireUserClientIniter, id 0x10000025c, !registered, !matched, active, busy 0, retain 4>
+  |       {
+  |         "IOProviderMergeProperties" = {"IOCFPlugInTypes"={"A45B8156-B51B-11D4-AB4B-000A277E7234"="IOFireWireSBP2.kext/Contents/PlugIns/IOFireWireSBP2Lib.plugin"},"IOUserClientClass"="IOFireWireSBP2UserClient"}
+  |         "CFBundleIdentifier" = "com.apple.iokit.IOFireWireFamily"
+  |         "IOProviderClass" = "IOFireWireSBP2LUN"
+  |         "IOClass" = "IOFireWireUserClientIniter"
+  |         "IOMatchCategory" = "IOFireWireSBP2UserClient"
+  |         "IOPersonalityPublisher" = "com.apple.iokit.IOFireWireSBP2"
+  |         "IOProbeScore" = 0
+  |       }
+  |       
+  +-o IOFireWireUserClientIniter  <class IOFireWireUserClientIniter, id 0x100000237, !registered, !matched, active, busy 0, retain 4>
+      {
+        "IOClass" = "IOFireWireUserClientIniter"
+        "IOProviderClass" = "IOFireWireNub"
+        "IOMatchCategory" = "IOFireWireUserClient"
+        "IOProviderMergeProperties" = {"IOCFPlugInTypes"={"CDCFCA94-F197-11D4-87E6-000502072F80"="IOFireWireFamily.kext/Contents/PlugIns/IOFireWireLib.plugin"},"IOUserClientClass"="IOFireWireUserClient"}
+        "CFBundleIdentifier" = "com.apple.iokit.IOFireWireFamily"
+        "IOProbeScore" = 0
+      }
+      
+
+== IOFireWireSBP2LUN
++-o IOFireWireSBP2LUN  <class IOFireWireSBP2LUN, id 0x100000238, registered, matched, active, busy 0 (388097 ms), retain 8>
+  | {
+  |   "IOCFPlugInTypes" = {"A45B8156-B51B-11D4-AB4B-000A277E7234"="IOFireWireSBP2.kext/Contents/PlugIns/IOFireWireSBP2Lib.plugin"}
+  |   "FireWire Vendor Name" = "Contex  "
+  |   "Model_ID" = 37
+  |   "Unit_Characteristics" = 2568
+  |   "Device_Type" = 6
+  |   "Command_Set" = 66776
+  |   "IOUnit" = 0
+  |   "GUID" = [GUID omitido]
+  |   "Command_Set_Revision" = 0
+  |   "IOUserClientClass" = "IOFireWireSBP2UserClient"
+  |   "Management_Agent_Offset" = 16384
+  |   "Firmware_Revision" = 0
+  |   "Vendor_ID" = 2243
+  |   "FireWire Product Name" = "hp 815mfp       "
+  |   "Command_Set_Spec_ID" = 24734
+  | }
+  | 
+  +-o IOFireWireSerialBusProtocolTransport  <class IOFireWireSerialBusProtocolTransport, id 0x10000025b, !registered, !matched, active, busy 0, retain 5>
+  |   {
+  |     "IOClass" = "IOFireWireSerialBusProtocolTransport"
+  |     "CFBundleIdentifier" = "com.apple.iokit.IOFireWireSerialBusProtocolTransport"
+  |     "IOProviderClass" = "IOFireWireSBP2LUN"
+  |     "Write Time Out Duration" = 30000
+  |     "IOPowerManagement" = {"DriverPowerState"=1,"DevicePowerState"=1,"CurrentPowerState"=1}
+  |     "Command_Set" = 66776
+  |     "IOMaximumSegmentByteCountWrite" = 61440
+  |     "IOProbeScore" = 4096
+  |     "Read Time Out Duration" = 30000
+  |     "IOMaximumSegmentByteCountRead" = 61440
+  |     "IOMatchCategory" = "IODefaultMatchCategory"
+  |     "Protocol Characteristics" = {"Physical Interconnect"="FireWire","Preferred Name"="Contex  ","GUID"=[GUID omitido],"Physical Interconnect Location"="External"}
+  |     "IOMaximumSegmentCountRead" = 512
+  |     "IOMaximumSegmentCountWrite" = 512
+  |     "Command_Set_Spec_ID" = 24734
+  |   }
+  |   
+  +-o IOFireWireUserClientIniter  <class IOFireWireUserClientIniter, id 0x10000025c, !registered, !matched, active, busy 0, retain 4>
+      {
+        "IOProviderMergeProperties" = {"IOCFPlugInTypes"={"A45B8156-B51B-11D4-AB4B-000A277E7234"="IOFireWireSBP2.kext/Contents/PlugIns/IOFireWireSBP2Lib.plugin"},"IOUserClientClass"="IOFireWireSBP2UserClient"}
+        "CFBundleIdentifier" = "com.apple.iokit.IOFireWireFamily"
+        "IOProviderClass" = "IOFireWireSBP2LUN"
+        "IOClass" = "IOFireWireUserClientIniter"
+        "IOMatchCategory" = "IOFireWireSBP2UserClient"
+        "IOPersonalityPublisher" = "com.apple.iokit.IOFireWireSBP2"
+        "IOProbeScore" = 0
+      }
+      
+
+== IOSCSIPeripheralDeviceNub
++-o IOSCSIPeripheralDeviceNub  <class IOSCSIPeripheralDeviceNub, id 0x100000216, registered, matched, active, busy 0 (23 ms), retain 6>
+  | {
+  |   "IOProbeScore" = 0
+  |   "CFBundleIdentifier" = "com.apple.iokit.IOSCSIArchitectureModelFamily"
+  |   "IOProviderClass" = "IOSCSIProtocolServices"
+  |   "IOClass" = "IOSCSIPeripheralDeviceNub"
+  |   "IOMatchCategory" = "SCSITaskUserClientIniter"
+  |   "Peripheral Device Type" = 5
+  |   "Vendor Identification" = "MATSHITA"
+  |   "Product Identification" = "DVD-R   UJ-85J"
+  |   "Protocol Characteristics" = {"Physical Interconnect"="ATAPI","Read Time Out Duration"=15000,"Retry Count"=1,"unit number"=0,"Physical Interconnect Location"="Internal","Write Time Out Duration"=15000}
+  |   "Product Revision Level" = "FCQ5"
+  | }
+  | 
+  +-o IOSCSIPeripheralDeviceType05  <class IOSCSIPeripheralDeviceType05, id 0x10000022d, !registered, !matched, active, busy 0 (2 ms), retain 6>
+    | {
+    |   "IOClass" = "IOSCSIPeripheralDeviceType05"
+    |   "CFBundleIdentifier" = "com.apple.iokit.IOSCSIMultimediaCommandsDevice"
+    |   "IOProviderClass" = "IOSCSIPeripheralDeviceNub"
+    |   "IOMaximumBlockCountRead" = 65535
+    |   "IOPowerManagement" = {"IdleTimerPeriod"=200000,"TimeSinceDeviceIdle"=269513,"DevicePowerState"=0,"CurrentPowerState"=1,"ActivityTickles"=0,"DriverPowerState"=1}
+    |   "IOMaximumBlockCountWrite" = 65535
+    |   "CD Features" = 1791
+    |   "IOProbeScore" = 5000
+    |   "Peripheral Device Type" = 5
+    |   "BD Features" = 0
+    |   "IOMatchCategory" = "IODefaultMatchCategory"
+    |   "DVD Features" = 503
+    | }
+    | 
+    +-o IODVDServices  <class IODVDServices, id 0x100000230, registered, matched, active, busy 0 (2 ms), retain 6>
+      | {
+      |   "IOMatchCategory" = "SCSITaskUserClientIniter"
+      |   "SCSITaskUserClient GUID" = <80bbe4046c69942300000000>
+      |   "device-type" = "DVD"
+      |   "IOCFPlugInTypes" = {"97ABCF2C-23CC-11D5-A0E8-003065704866"="IOSCSIArchitectureModelFamily.kext/Contents/PlugIns/SCSITaskUserClient.kext/Contents/PlugIns/SCSITaskLib.plugin"}
+      |   "IOMinimumSegmentAlignmentByteCount" = 4
+      |   "Protocol Characteristics" = {"Physical Interconnect"="ATAPI","Read Time Out Duration"=15000,"Retry Count"=1,"unit number"=0,"Physical Interconnect Location"="Internal","Write Time Out Duration"=15000}
+      |   "Device Characteristics" = {"Power Off"=No,"Product Name"="DVD-R   UJ-85J","Fast Spindown"=No,"CD Features"=1791,"Low Power Polling"=Yes,"DVD Features"=503,"BD Features"=0,"Vendor Name"="MATSHITA","Async Notification"=No,"Loading Mechanism"="Slot","Product Revision Level"="FCQ5"}
+      |   "IOUserClientClass" = "SCSITaskUserClient"
+      |   "SCSITaskDeviceCategory" = "SCSITaskAuthoringDevice"
+      | }
+      | 
+      +-o IODVDBlockStorageDriver  <class IODVDBlockStorageDriver, id 0x100000231, registered, matched, active, busy 0 (0 ms), retain 5>
+      |   {
+      |     "IOPropertyMatch" = {"device-type"="DVD"}
+      |     "IOProbeScore" = 0
+      |     "IOProviderClass" = "IODVDBlockStorageDevice"
+      |     "IOClass" = "IODVDBlockStorageDriver"
+      |     "CFBundleIdentifier" = "com.apple.iokit.IODVDStorageFamily"
+      |     "Statistics" = {"Operations (Write)"=0,"Latency Time (Write)"=0,"Bytes (Read)"=0,"Errors (Write)"=0,"Total Time (Read)"=0,"Retries (Read)"=0,"Latency Time (Read)"=0,"Errors (Read)"=0,"Total Time (Write)"=0,"Bytes (Write)"=0,"Operations (Read)"=0,"Retries (Write)"=0}
+      |     "IOMatchCategory" = "IODefaultMatchCategory"
+      |   }
+      |   
+      +-o SCSITaskUserClientIniter  <class SCSITaskUserClientIniter, id 0x100000232, !registered, !matched, active, busy 0, retain 4>
+          {
+            "IOClass" = "SCSITaskUserClientIniter"
+            "IOProviderClass" = "IODVDServices"
+            "IOMatchCategory" = "SCSITaskUserClientIniter"
+            "IOProviderMergeProperties" = {"IOCFPlugInTypes"={"97ABCF2C-23CC-11D5-A0E8-003065704866"="IOSCSIArchitectureModelFamily.kext/Contents/PlugIns/SCSITaskUserClient.kext/Contents/PlugIns/SCSITaskLib.plugin"},"IOUserClientClass"="SCSITaskUserClient","SCSITaskDeviceCategory"="SCSITaskAuthoringDevice"}
+            "CFBundleIdentifier" = "com.apple.iokit.SCSITaskUserClient"
+            "IOProbeScore" = 0
+          }
+          
+
+== kernel.log
+Jan  1 01:17:27 localhost kernel[0]: FireWire (OHCI) Lucent ID 5811 built-in now active, GUID 0017f2fffe6608fe; max speed s400.
+Dec 15 16:38:45 localhost kernel[0]: FireWire (OHCI) Lucent ID 5811 built-in now active, GUID 0017f2fffe6608fe; max speed s400.
+Dec 15 16:50:09 localhost kernel[0]: FireWire (OHCI) Lucent ID 5811 built-in now active, GUID 0017f2fffe6608fe; max speed s400.
+Dec 15 17:30:11 localhost kernel[0]: FireWire (OHCI) Lucent ID 5811 built-in now active, GUID 0017f2fffe6608fe; max speed s400.
+Dec 15 18:00:32 localhost kernel[0]: FireWire (OHCI) Lucent ID 5811 built-in now active, GUID 0017f2fffe6608fe; max speed s400.
+Dec 15 18:42:45 localhost kernel[0]: FireWire (OHCI) Lucent ID 5811 built-in now active, GUID 0017f2fffe6608fe; max speed s400.
+Dec 15 19:09:45 localhost kernel[0]: FireWire (OHCI) Lucent ID 5811 built-in now active, GUID 0017f2fffe6608fe; max speed s400.
+Dec 17 13:31:36 localhost kernel[0]: FireWire (OHCI) Lucent ID 5811 built-in now active, GUID 0017f2fffe6608fe; max speed s400.
+Dec 17 13:34:44 localhost kernel[0]: FireWire (OHCI) Lucent ID 5811 built-in now active, GUID 0017f2fffe6608fe; max speed s400.
+Dec 17 14:59:31 localhost kernel[0]: FireWire (OHCI) Lucent ID 5811 built-in now active, GUID 0017f2fffe6608fe; max speed s400.
+Dec 17 15:10:22 localhost kernel[0]: FireWire (OHCI) Lucent ID 5811 built-in now active, GUID 0017f2fffe6608fe; max speed s400.
+Dec 17 20:19:19 localhost kernel[0]: FireWire (OHCI) Lucent ID 5811 built-in now active, GUID 0017f2fffe6608fe; max speed s400.
+Oct  2 11:13:58 localhost kernel[0]: FireWire (OHCI) Lucent ID 5811 built-in now active, GUID 0017f2fffe6608fe; max speed s400.
+Dec  4 11:57:18 localhost kernel[0]: FireWire (OHCI) Lucent ID 5811 built-in now active, GUID 0017f2fffe6608fe; max speed s400.
+Dec  7 09:34:39 localhost kernel[0]: FireWire (OHCI) Lucent ID 5811 built-in now active, GUID 0017f2fffe6608fe; max speed s400.
+Dec  7 10:18:27 CAMPs-iMac kernel[0]: IOFireWireController unresponsive IRM at node 1, forcing root to node 0
+Dec  7 14:30:11 localhost kernel[0]: FireWire (OHCI) Lucent ID 5811 built-in now active, GUID 0017f2fffe6608fe; max speed s400.
+Dec  8 13:43:00 localhost kernel[0]: FireWire (OHCI) Lucent ID 5811 built-in now active, GUID 0017f2fffe6608fe; max speed s400.
+== system.log
+Dec 17 13:34:55 CAMPs-iMac loginwindow[40]: Login Window - Returned from Security Agent
+Dec 17 13:34:55 CAMPs-iMac loginwindow[40]: USER_PROCESS: 40 console
+Dec 17 13:36:48 CAMPs-iMac loginwindow[40]: DEAD_PROCESS: 40 console
+Dec 17 14:59:39 CAMPs-iMac /System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow[40]: Login Window Application Started
+Dec 17 14:59:42 CAMPs-iMac loginwindow[40]: Login Window Started Security Agent
+Dec 17 14:59:42 CAMPs-iMac loginwindow[40]: Login Window - Returned from Security Agent
+Dec 17 14:59:42 CAMPs-iMac loginwindow[40]: USER_PROCESS: 40 console
+Dec 17 15:00:48 CAMPs-iMac loginwindow[40]: DEAD_PROCESS: 40 console
+Dec 17 15:10:30 CAMPs-iMac /System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow[40]: Login Window Application Started
+Dec 17 15:10:33 CAMPs-iMac loginwindow[40]: Login Window Started Security Agent
+Dec 17 15:10:33 CAMPs-iMac loginwindow[40]: Login Window - Returned from Security Agent
+Dec 17 15:10:33 CAMPs-iMac loginwindow[40]: USER_PROCESS: 40 console
+Dec 17 15:11:45 CAMPs-iMac loginwindow[40]: DEAD_PROCESS: 40 console
+Dec 17 20:19:27 CAMPs-iMac /System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow[37]: Login Window Application Started
+Dec 17 20:19:29 CAMPs-iMac loginwindow[37]: Login Window Started Security Agent
+Dec 17 20:19:29 CAMPs-iMac loginwindow[37]: Login Window - Returned from Security Agent
+Dec 17 20:19:29 CAMPs-iMac loginwindow[37]: USER_PROCESS: 37 console
+Dec 17 17:23:30 CAMPs-iMac loginwindow[37]: DEAD_PROCESS: 37 console
+Oct  2 11:14:05 CAMPs-iMac /System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow[36]: Login Window Application Started
+Oct  2 11:14:07 CAMPs-iMac loginwindow[36]: Login Window Started Security Agent
+Oct  2 11:14:08 CAMPs-iMac loginwindow[36]: Login Window - Returned from Security Agent
+Oct  2 11:14:08 CAMPs-iMac loginwindow[36]: USER_PROCESS: 36 console
+Oct  2 14:35:18 CAMPs-iMac loginwindow[36]: loginwindow SleepWakeCallback WILL sleep
+Oct  2 14:44:39 CAMPs-iMac loginwindow[36]: loginwindow SleepWakeCallback will power on, Currenttime:10/2/2026 2:44:39.004 PM - Waketime:10/2/2026 2:44:39.000 PM = Deltatime:0.004428983
+Oct  2 14:45:09 CAMPs-iMac loginwindow[36]: no spins reported for this wake
+Oct  2 14:54:47 CAMPs-iMac loginwindow[36]: DEAD_PROCESS: 36 console
+Dec  4 11:57:23 CAMPs-iMac /System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow[38]: Login Window Application Started
+Dec  4 11:58:18 CAMPs-iMac configd[13]: InterfaceNamer:   iMac5,1/AppleACPIPlatformExpert/PCI0@0/AppleACPIPCI/PCIB@1E/IOPCI2PCIBridge/FRWR@3/AppleFWOHCI/IOFireWireController [1]
+Dec  4 11:58:18 CAMPs-iMac configd[13]: InterfaceNamer:   iMac5,1/AppleACPIPlatformExpert/PCI0@0/AppleACPIPCI/PCIB@1E/IOPCI2PCIBridge/FRWR@3/AppleFWOHCI/IOFireWireController/IOFireWireDevice@[GUID outro Contex omitido] [1]
+Dec  4 11:58:18 CAMPs-iMac configd[13]: InterfaceNamer:   iMac5,1/AppleACPIPlatformExpert/PCI0@0/AppleACPIPCI/PCIB@1E/IOPCI2PCIBridge/FRWR@3/AppleFWOHCI/IOFireWireController/IOFireWireDevice@[GUID outro Contex omitido]/IOFireWireUnit [1]
+Dec  4 11:58:18 CAMPs-iMac configd[13]: InterfaceNamer:   iMac5,1/AppleACPIPlatformExpert/PCI0@0/AppleACPIPCI/PCIB@1E/IOPCI2PCIBridge/FRWR@3/AppleFWOHCI/IOFireWireController/IOFireWireDevice@[GUID outro Contex omitido]/IOFireWireUnit/IOFireWireSBP2Target [1]
+Dec  4 11:58:18 CAMPs-iMac configd[13]: InterfaceNamer:   iMac5,1/AppleACPIPlatformExpert/PCI0@0/AppleACPIPCI/PCIB@1E/IOPCI2PCIBridge/FRWR@3/AppleFWOHCI/IOFireWireController/IOFireWireDevice@[GUID outro Contex omitido]/IOFireWireUnit/IOFireWireSBP2Target/IOFireWireSBP2LUN [2]
+Dec  4 11:58:24 CAMPs-iMac loginwindow[38]: Login Window Started Security Agent
+Dec  4 11:58:25 CAMPs-iMac loginwindow[38]: Login Window - Returned from Security Agent
+Dec  4 11:58:25 CAMPs-iMac loginwindow[38]: USER_PROCESS: 38 console
+Dec  4 11:58:44 CAMPs-iMac SystemUIServer[95]: ICANotifications framework timed out waiting for a FireWire device with GUID '[GUID outro Contex omitido]' to become ready!
+Dec  4 12:00:48 CAMPs-iMac SystemUIServer[95]: ICANotifications framework timed out waiting for a FireWire device with GUID '[GUID outro Contex omitido]' to become ready!
+Dec  4 12:00:57 CAMPs-iMac loginwindow[38]: DEAD_PROCESS: 38 console
+Dec  7 09:34:44 CAMPs-iMac /System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow[38]: Login Window Application Started
+Dec  7 09:35:39 CAMPs-iMac configd[13]: InterfaceNamer:   iMac5,1/AppleACPIPlatformExpert/PCI0@0/AppleACPIPCI/PCIB@1E/IOPCI2PCIBridge/FRWR@3/AppleFWOHCI/IOFireWireController [1]
+Dec  7 09:35:39 CAMPs-iMac configd[13]: InterfaceNamer:   iMac5,1/AppleACPIPlatformExpert/PCI0@0/AppleACPIPCI/PCIB@1E/IOPCI2PCIBridge/FRWR@3/AppleFWOHCI/IOFireWireController/IOFireWireDevice@[GUID outro Contex omitido] [1]
+Dec  7 09:35:39 CAMPs-iMac configd[13]: InterfaceNamer:   iMac5,1/AppleACPIPlatformExpert/PCI0@0/AppleACPIPCI/PCIB@1E/IOPCI2PCIBridge/FRWR@3/AppleFWOHCI/IOFireWireController/IOFireWireDevice@[GUID outro Contex omitido]/IOFireWireUnit [1]
+Dec  7 09:35:39 CAMPs-iMac configd[13]: InterfaceNamer:   iMac5,1/AppleACPIPlatformExpert/PCI0@0/AppleACPIPCI/PCIB@1E/IOPCI2PCIBridge/FRWR@3/AppleFWOHCI/IOFireWireController/IOFireWireDevice@[GUID outro Contex omitido]/IOFireWireUnit/IOFireWireSBP2Target [1]
+Dec  7 09:35:39 CAMPs-iMac configd[13]: InterfaceNamer:   iMac5,1/AppleACPIPlatformExpert/PCI0@0/AppleACPIPCI/PCIB@1E/IOPCI2PCIBridge/FRWR@3/AppleFWOHCI/IOFireWireController/IOFireWireDevice@[GUID outro Contex omitido]/IOFireWireUnit/IOFireWireSBP2Target/IOFireWireSBP2LUN [2]
+Dec  7 09:35:45 CAMPs-iMac loginwindow[38]: Login Window Started Security Agent
+Dec  7 09:35:45 CAMPs-iMac loginwindow[38]: Login Window - Returned from Security Agent
+Dec  7 09:35:45 CAMPs-iMac loginwindow[38]: USER_PROCESS: 38 console
+Dec  7 09:36:05 CAMPs-iMac SystemUIServer[93]: ICANotifications framework timed out waiting for a FireWire device with GUID '[GUID outro Contex omitido]' to become ready!
+Dec  7 09:40:50 CAMPs-iMac login[134]: USER_PROCESS: 134 ttys000
+Dec  7 09:50:18 CAMPs-iMac SystemUIServer[93]: ICANotifications framework timed out waiting for a FireWire device with GUID '[GUID outro Contex omitido]' to become ready!
+Dec  7 10:18:44 CAMPs-iMac SystemUIServer[93]: ICANotifications framework timed out waiting for a FireWire device with GUID '[GUID outro Contex omitido]' to become ready!
+Dec  7 10:20:10 CAMPs-iMac configd[13]: PowerManagement configd: System Sleep prevented by active remote login session (600 second threshold).
+Dec  7 10:20:10 CAMPs-iMac configd[13]: PowerManagement configd: System Sleep prevented by active remote login session (600 second threshold).
+Dec  7 10:23:10 CAMPs-iMac configd[13]: PowerManagement configd: System Sleep prevented by active remote login session (600 second threshold).
+Dec  7 10:23:10 CAMPs-iMac configd[13]: PowerManagement configd: System Sleep prevented by active remote login session (600 second threshold).
+Dec  7 10:24:40 CAMPs-iMac configd[13]: PowerManagement configd: System Sleep prevented by active remote login session (600 second threshold).
+Dec  7 10:24:40 CAMPs-iMac configd[13]: PowerManagement configd: System Sleep prevented by active remote login session (600 second threshold).
+Dec  7 10:26:10 CAMPs-iMac configd[13]: PowerManagement configd: System Sleep prevented by active remote login session (600 second threshold).
+Dec  7 10:26:10 CAMPs-iMac configd[13]: PowerManagement configd: System Sleep prevented by active remote login session (600 second threshold).
+Dec  7 10:28:10 CAMPs-iMac configd[13]: PowerManagement configd: System Sleep prevented by active remote login session (600 second threshold).
+Dec  7 10:28:10 CAMPs-iMac configd[13]: PowerManagement configd: System Sleep prevented by active remote login session (600 second threshold).
+Dec  7 10:31:10 CAMPs-iMac loginwindow[38]: loginwindow SleepWakeCallback WILL sleep
+Dec  7 14:30:16 CAMPs-iMac /System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow[38]: Login Window Application Started
+Dec  7 14:30:17 CAMPs-iMac loginwindow[38]: Login Window Started Security Agent
+Dec  7 14:30:18 CAMPs-iMac loginwindow[38]: Login Window - Returned from Security Agent
+Dec  7 14:30:18 CAMPs-iMac loginwindow[38]: USER_PROCESS: 38 console
+Dec  7 17:21:25 camps-imac loginwindow[38]: DEAD_PROCESS: 38 console
+Dec  8 13:43:05 CAMPs-iMac /System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow[38]: Login Window Application Started
+Dec  8 13:44:00 CAMPs-iMac configd[13]: InterfaceNamer:   iMac5,1/AppleACPIPlatformExpert/PCI0@0/AppleACPIPCI/PCIB@1E/IOPCI2PCIBridge/FRWR@3/AppleFWOHCI/IOFireWireController [1]
+Dec  8 13:44:00 CAMPs-iMac configd[13]: InterfaceNamer:   iMac5,1/AppleACPIPlatformExpert/PCI0@0/AppleACPIPCI/PCIB@1E/IOPCI2PCIBridge/FRWR@3/AppleFWOHCI/IOFireWireController/IOFireWireDevice@[GUID omitido] [1]
+Dec  8 13:44:00 CAMPs-iMac configd[13]: InterfaceNamer:   iMac5,1/AppleACPIPlatformExpert/PCI0@0/AppleACPIPCI/PCIB@1E/IOPCI2PCIBridge/FRWR@3/AppleFWOHCI/IOFireWireController/IOFireWireDevice@[GUID omitido]/IOFireWireUnit [1]
+Dec  8 13:44:00 CAMPs-iMac configd[13]: InterfaceNamer:   iMac5,1/AppleACPIPlatformExpert/PCI0@0/AppleACPIPCI/PCIB@1E/IOPCI2PCIBridge/FRWR@3/AppleFWOHCI/IOFireWireController/IOFireWireDevice@[GUID omitido]/IOFireWireUnit/IOFireWireSBP2Target [1]
+Dec  8 13:44:00 CAMPs-iMac configd[13]: InterfaceNamer:   iMac5,1/AppleACPIPlatformExpert/PCI0@0/AppleACPIPCI/PCIB@1E/IOPCI2PCIBridge/FRWR@3/AppleFWOHCI/IOFireWireController/IOFireWireDevice@[GUID omitido]/IOFireWireUnit/IOFireWireSBP2Target/IOFireWireSBP2LUN [1]
+Dec  8 13:44:06 CAMPs-iMac loginwindow[38]: Login Window Started Security Agent
+Dec  8 13:44:06 CAMPs-iMac loginwindow[38]: Login Window - Returned from Security Agent
+Dec  8 13:44:07 CAMPs-iMac loginwindow[38]: USER_PROCESS: 38 console
+Dec  8 13:44:26 camps-imac SystemUIServer[96]: ICANotifications framework timed out waiting for a FireWire device with GUID '[GUID omitido]' to become ready!
+Dec  8 13:50:17 camps-imac login[141]: USER_PROCESS: 141 ttys000
+Dec  8 13:50:47 camps-imac login[141]: DEAD_PROCESS: 141 ttys000
+Dec  8 13:50:51 camps-imac login[149]: USER_PROCESS: 149 ttys000
