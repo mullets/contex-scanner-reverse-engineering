@@ -479,3 +479,5 @@ ccd Using current light profile
 **** FAST MODE is OFF (bScanMode: 7 fFastModeCalib: 0 fColorGrayAdjustMode 0)
 No valid profiles - Normal Stitch
 **** FAST MODE is OFF (bScanMode: 7 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+
+# --- 12h36: show scsi status igual ao das 12h33 (IDLE,IDLE; login 3Fh; todos os contadores 0) ---
