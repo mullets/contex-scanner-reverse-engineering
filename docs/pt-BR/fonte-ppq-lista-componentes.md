@@ -81,6 +81,10 @@ Todos os eletrolíticos: **105 °C**, de marca boa (Nichicon, Panasonic, Rubycon
 | 3+ (+1) | Eletrolítico 2200 µF 16 V, 105 °C, **baixa ESR** (Rubycon ZLH, Nichicon HE/HW, Panasonic FR/FM, Nippon KZE/KZH) | C51 e os outros 2200 µF da saída | C51 (1,1 Ω), C49 (1,2 Ω) e C34 (1,1 Ω) **ruins**; quantidade final depois dos que faltam |
 | 2 (+5) | Diodo 1N4148 | D6, D7 | marcação ilegível; confirmar no teste |
 
+## Recap anterior
+- **Fato (Rafael, 8/dez):** os capacitores de 2200 µF 16 V trocados pelo técnico anterior (C34, C49, C51…) são da marca **Ketuo** (K-E-T-U-O). Os três medidos deram ESR de 1,1–1,2 Ω.
+- **Dedução:** marca chinesa de linha econômica, sem especificação de baixa ESR para saída de fonte chaveada. Substituir por série de baixa ESR de fabricante japonês (Rubycon ZLH, Nichicon HE, Panasonic FR, Nippon Chemi-Con KZE).
+
 ## Observação de bancada
 - **Fato (Rafael, 8/dez ~14h):** as ilhas (pads) desta placa estão levantando junto com a solda na hora de dessoldar. Usar mais fluxo, ponta quente por pouco tempo, nunca puxar a perna com a solda meio derretida. Ilha solta → jumper de fio da perna até a trilha. Anotar quais ilhas soltaram.
 
