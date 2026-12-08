@@ -86,6 +86,9 @@ Mesmo modelo de fonte (PPQ-1003D) nas duas; quantidades = 2 × o que a do Rafael
 | 4 | Diodo 1N4148 | D6, D7 (mediram bons; troca opcional) |
 | opcional 2 | 22 µF 25 V | C43 (mediu bom na do Rafael; útil para a do Vagner) |
 | opcional 2 | 2SC4242 ou MJE13007 | transistor de partida (mediu bom; reserva) |
+| 1 | Fluxo de solda (pasta ou líquido "no-clean", não ácido) | soldar e dessoldar sem levantar ilhas |
+| 1 rolo | Estanho/solda 0,8 mm com fluxo no núcleo (Sn63/Pb37 ou 60/40) | ressoldar tudo |
+| 1 (sugestão) | Malha dessoldadora 2–3 mm | limpar as ilhas |
 
 Pendente: o último capacitor da ponta das saídas (não medido) e o ZD1 da fonte do Vagner (montado ou vazio).
 
