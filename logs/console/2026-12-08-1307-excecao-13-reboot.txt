@@ -1,0 +1,64 @@
+# 8/dez 13h07 — IMDB do Rafael + cabo novo, iMac em Mac OS X 10.6, scanner aquecendo.
+# Leituras depois das tentativas de login; uma linha digitada saiu emendada; logo depois, exceção do processador e reinício sozinho.
+Inw reg 0x101c OK! 0016h
+Inw reg 0x10c0 OK! 0000h
+Inw reg 0x108cinw re 0x108cinw reg 0x108cinw reg 0x108c out of range!
+pss FATAL_ERROR: WARMING_UP->NOT_READY
+ERROR 15: PROCESSOR EXCEPTION 13, protection fault in process 56
+
+EAX=FFFFFF00  EBX=004CD640  ECX=0000000E  EDX=0000F8F8
+ESI=000225C4  EDI=00000D63  EBP=00000030  ESP=00001BB8
+DS=0020  SS=0020  ES=0000  FS=0028  GS=0020
+CS:EIP=0018:FFFFFFFF
+EFLAGS=00010202
+error code=00000006
+
+Opcode [EIP-16..EIP-1]: C8 94 C8 94 C8 94 C8 94 C8 94 C8 94 C8 94 C8 94
+Opcode [EIP..EIP+15]:   00
+pss FATAL_ERROR: NOT_READY->NOT_READY
+ERROR 15: PROCESSOR EXCEPTION 13, protection fault in process 56
+
+EAX=FFFFFFFF  EBX=004462A6  ECX=00010000  EDX=00000000
+ESI=00000001  EDI=00000D63  EBP=00000030  ESP=000019B8
+DS=0020  SS=0020  ES=0000  FS=0028  GS=0020
+CS:EIP=0018:00445FD3
+EFLAGS=00010246
+error code=00000006
+
+Opcode [EIP-16..EIP-1]: 81 AF FD FF 83 C4 04 33 F6 A1 78 CF 04 00 33 D2
+Opcode [EIP..EIP+15]:   8A 14 30 52 68 94 C8 00 00 E8 67 AF FD FF 83 C4
+dfi1 saving id: Contex   hp 815mfp       
+
+REQUESTING DOWNLOAD (0)
+
+
+ini DISCONNECTED FROM BUS 4
+ini DISCONNECTED FROM BUS 3
+ini DISCONNECTED FROM BUS 2
+ini DISCONNECTED FROM BUS 1
+ini DISCONNECTED FROM BUS 0
+
+
+Boot code  0041, Sep 20 2002, 09:49:32
+Firmware   0077, programmed Jan 01 1999, 03:19:42
+Executable 1335, Nov 05 2007, 15:46:47
+FPGA code  0021, Aug 29 2005, 09:19:47
+hsu initializing ports... done
+OS started
+err initializing... done
+pbl initializing... done
+mml initializing... 
+Hardware: SUCF00 
+Serial number:  ([omitido])
+Flash: AMD AM29LV160DB
+Switches: KBD: 1Bh, SCSI: D2h, VAR: 06h, REV: 00h
+Contex  Scanner Boot    
+pkb initializing... done
+sci initializing... 
+IMDB board with IEEE1394 present
+mml setting ID: Contex   hp 815mfp       
+1394 chip TSB43AA82 (4h) found
+pfi1 re-initializing done
+pfi1 bus reset
+pfi1 re-initializing
+pfi1 bus ID 3FFh, node ID 0h of 2 nodes, error code 0h

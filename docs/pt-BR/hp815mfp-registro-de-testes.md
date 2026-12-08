@@ -323,3 +323,9 @@ Log: `logs/mac/2026-12-08-1257-imac-10.6-firewire-ioreg.txt` (GUIDs omitidos). O
 - **Fato:** o macOS tentou o login sozinho, de cara: MANAGEMENT_REQ → read empty MRF → AGENT_WRITTEN → TX_ERROR → MAN TX ERROR, 3× seguidas. É a mesma sequência do Windows XP às 12h24.
 - **Fato:** com a IMDB do Vagner, o mesmo macOS não produziu nada no console (pedido corrompido, HdrErr).
 - **Dedução:** a falha não depende do sistema operacional (XP e 10.6 dão o mesmo resultado). O que é comum aos dois: o controlador FireWire do iMac (Lucent/Agere ID 5811), o cabo novo, a IMDB do Rafael e o firmware 1335 do scanner. Lembrete: outro Contex (outro GUID) parou no mesmo ponto neste iMac em 4 e 7/dez.
+
+### 8/dez 13h07 — HdrErr de volta e exceção 13 com reinício sozinho
+- **Fato:** com a IMDB do Rafael e o cabo novo, `0x101c` = **0016h**: HdrErr voltou (às 12h24, nas mesmas condições, deu 0004h). `0x10c0` = 0000h (o firmware não transmitiu).
+- **Fato:** uma linha digitada saiu emendada ("inw reg 0x108cinw re 0x108c…") e foi recusada ("out of range!"). Logo em seguida: "pss FATAL_ERROR: WARMING_UP->NOT_READY", 2× "ERROR 15: PROCESSOR EXCEPTION 13, protection fault in process 56" (na 1ª, CS:EIP=0018:FFFFFFFF, ou seja, salto para endereço inválido), "dfi1 saving id", "REQUESTING DOWNLOAD (0)", desconexão dos barramentos e reinício. O boot seguinte foi normal (Executable 1335, chip 4h, 2 nós).
+- **Dedução (não provada):** duas causas possíveis para a exceção: (a) estouro do buffer da linha de comando pela linha emendada; (b) corrupção de memória por outro motivo (FireWire em erro repetido, alimentação). O HdrErr intermitente com o cabo novo enfraquece a hipótese "só cabo".
+- **Regra nova:** um comando por linha, colado (não digitado); se a linha sair errada, apagar e não emendar outra por cima.
