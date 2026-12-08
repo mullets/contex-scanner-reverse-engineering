@@ -209,3 +209,16 @@ STITCH: lStitchDiff > 500 (0 108850)
 pss FATAL_ERROR: ADJUSTING->NOT_READY
 dcd stitch write
 pad ALERT: No AMP RAM banks are valid for scanning!
+
+# --- 13h30: show scsi status ANTES do cabo (saída completa) ---
+1394 unit 1 (IDLE,IDLE)
+Bus ID 0h, node ID 0h of 0 nodes, EUI64: [GUID omitido]
+Login node ID: 3Fh, EUI64: FFFFFFFFFFFFFFFFh
+(todos os contadores 0)
+# --- cabo FireWire ligado (iMac em Mac OS 10.6) ---
+pfi1 bus reset
+pfi1 bus ID 3FFh, node ID 0h of 2 nodes, error code 0h
+pfi1 bus reset
+pfi1 bus ID 3FFh, node ID 0h of 2 nodes, error code 0h
+Inw eg 0x101c Ha!   (erro de digitação)
+Inw reg 0x10c4 OK! FA00h
