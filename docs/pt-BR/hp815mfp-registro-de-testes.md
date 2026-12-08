@@ -303,3 +303,6 @@ Logs: [boot 6](../../logs/console/2026-12-07-boot6-placa-rafa-cameras-ligadas.tx
 - **Fato:** depois de mexer no cabo do lado do PC: 8 vezes "ERROR 50-217: pfi event (DRFEND: IDLE)", nenhuma linha MANAGEMENT_REQ e um "node ID 5h of 2 nodes" (incoerente).
 - **Fato (firmware, research/firewire-2026-12-08/01):** DRFEnd é a interrupção TI29, "fim de transferência na fila de recepção de dados" (DRF), usada na fase de dados de um comando, depois do login. A máquina de comandos estava em IDLE (sem login), então o firmware acusa 50-217 e reinicia o pfi.
 - **Dedução:** com a IMDB do Vagner, o chip sinaliza movimento na fila de dados sem login nenhum. Esse comportamento é diferente do da IMDB do Rafael (lá, o login chegava e a busca do ORB falhava com MTErr).
+- **Fato (12h39):** `0x101c` = **0014h** (bit 0010h = HdrErr ligado de novo); `0x10c4` = FA00h (padrão, sem MTErr); DR errors = 0.
+- **Comparação (fato):** com o mesmo cabo novo, a IMDB do Rafael deu `0x101c` = 0004h (sem HdrErr) e o login chegou. A IMDB do Vagner dá 0014h (HdrErr) e o login não chega.
+- **Dedução:** a IMDB do Vagner (ou a porta usada nela) recebe pacotes com cabeçalho corrompido. Os "DRFEND: IDLE" podem ser lixo caindo na fila de dados (não provado). A IMDB do Rafael é a melhor das duas para continuar; a falha restante nela (MTErr) aponta para a busca do ORB na memória do PC.

@@ -506,3 +506,8 @@ ERROR 50-217: pfi event (DRFEND: IDLE)
 pfi1 bus reset
 pfi1 bus reset
 pfi1 bus ID 3FFh, node ID 0h of 2 nodes, error code 0h
+
+# --- 12h39: depois dos 50-217 (IMDB do Vagner, cabo novo) ---
+show scsi status: igual (IDLE,IDLE; login 3Fh; DT/DR/AT/MT/CT1/CT2 errors todos 0)
+Inw reg 0x101c OK! 0014h
+Inw reg 0x10c4 OK! FA00h
