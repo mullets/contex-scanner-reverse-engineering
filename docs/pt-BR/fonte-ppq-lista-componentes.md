@@ -132,6 +132,11 @@ Todos os eletrolíticos: **105 °C**, de marca boa (Nichicon, Panasonic, Rubycon
 
 **Resultado às ~17h20:** a fonte liga e fica ligada sozinha, com **chiado**; no scanner, **ainda não parte de primeira**. Continua em 9/dez.
 
+**Conferência pelas fotos IMG_5875–5889 (placa sem os capacitores, ~15h, antes da compra):** `hardware/photos/2026-12-08_psu-rafael-sem-capacitores/`
+- Ilhas vazias nas fotos = exatamente as peças anotadas: primário C5, C9, C14, C19, C20, C21; centro C32, C40; saídas C34, C43, C44, C49, C51, C54, C55. Nenhuma peça tirada ficou de fora da lista.
+- **Ficaram na placa sem medir nem trocar (fato, foto 06):** (1) um eletrolítico preto **Ketuo** deitado entre o R52/R54 e o dissipador do secundário, encostado nele. Provavelmente é o **"8º capacitor"** que o Rafael contou. Valor a ler; pela marca, deve ser do mesmo recap anterior dos 2200 µF ruins. (2) Uma peça cilíndrica azul deitada ao lado do L5/toroide vermelho, perto do CN2: pode ser eletrolítico; conferir a marcação.
+- **Dedução:** se o Ketuo tiver a mesma ESR alta dos outros e ficar numa saída, pode contribuir para o chiado e para a partida ruim. Trocar pelo 2200 µF de reserva, se o valor bater.
+
 **Pendências para conferir (9/dez):**
 1. A ponta das saídas tinha **8** capacitores, segundo o Rafael; só 7 aparecem na lista (C34, C43, C44, C49, C51, C54, C55). Ver se há um 8º que saiu e não voltou, ou se a contagem incluía outro componente.
 2. Conferir na placa a polaridade de **todos** os eletrolíticos novos (faixa do negativo × lado marcado), principalmente C5, C19 e C34.
