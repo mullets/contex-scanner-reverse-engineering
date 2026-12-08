@@ -56,13 +56,14 @@ Legenda: **[lido]** = lido na foto; **[conferir]** = leitura incompleta, confirm
 | C20/C21 (1º) | 1 µF 50 V | 930,7 nF | 1,2 % | 4,5 Ω | Bom. |
 | C20/C21 (2º) | 1 µF 50 V | 960,6 nF | 1,2 % | "0" | Bom. Os dois iguais; troca preventiva dos dois. |
 | **C19** | 470 µF 25 V | **384,6 µF** (−18 %) | 1,4 % | **2,1 Ω** | **RUIM.** Capacidade no limite da tolerância (−20 %); ESR **várias vezes acima** do esperado para 470 µF (esperado < 0,5 Ω). [dedução] Reservatório da partida fraco → o VCC do CI cai antes da alimentação auxiliar assumir → partida falha. **Primeiro culpado concreto.** |
+| C5 | 100 µF 400 V | 83,32 µF (−17 %) | 0,5 % | 0,49 Ω | **Gasto, mas ainda dentro da tolerância (±20 %).** ESR aceitável para 100 µF/400 V. Peça de 85 °C com ~23 anos: troca preventiva (afeta ripple do PFC e tempo de retenção, menos a partida). |
 
 ## Lista de compra (em construção, 8/dez)
 Todos os eletrolíticos: **105 °C**, de marca boa (Nichicon, Panasonic, Rubycon, Nippon Chemi-Con ou Elna), radiais, com o mesmo diâmetro e o mesmo passo do original. Compra só no Brasil.
 
 | Qtd. | Peça | Para | Observação |
 |---|---|---|---|
-| 1 (+1 reserva) | Eletrolítico 100 µF 400 V, 105 °C | C5 (bulk) | falta diâmetro × altura e tipo de terminal |
+| 1 (+1 reserva) | Eletrolítico 100 µF 400 V, 105 °C | C5 (bulk) | mediu 83,3 µF / 0,49 Ω (gasto); falta diâmetro × altura e tipo de terminal |
 | 1 (+2) | Eletrolítico 1 µF 100 V, 105 °C | C9 | mediu bem; troca pela solda rachada e pelas pernas corroídas |
 | 1 (+1) | Eletrolítico 4,7 µF 100 V, 105 °C | C14 | mediu bem (4,79 µF); troca preventiva, ao lado do CI |
 | 1 (+1) | Eletrolítico 470 µF 25 V (ou 35 V), 105 °C, baixa ESR | C19 (reservatório da partida) | **mediu ruim: 384,6 µF, ESR 2,1 Ω**; troca obrigatória |
