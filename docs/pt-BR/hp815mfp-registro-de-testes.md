@@ -318,3 +318,8 @@ Log: `logs/mac/2026-12-08-1257-imac-10.6-firewire-ioreg.txt` (GUIDs omitidos). O
 - **Fato:** em 4/dez e 7/dez outro aparelho Contex (outro GUID, prefixo 0008C3) teve exatamente o mesmo resultado (SBP2LUN sem disco/scanner + timeout do ICANotifications).
 - **Dedução:** do lado do Mac, o login é tentado e não completa. Isso bate com o lado do scanner (MANAGEMENT_REQ → MAN TX ERROR, MTErr = o chip não conseguiu buscar o ORB de login na memória do Mac).
 - **Fato (Rafael, 13h01):** os testes das 12h20–12h30 (MANAGEMENT_REQ → MAN TX ERROR, MTErr) foram no **mesmo iMac5,1, rodando Windows XP** (Boot Camp). Ou seja: o mesmo controlador FireWire Lucent/Agere, com outro sistema.
+
+### 8/dez 13h06 — IMDB do Rafael + cabo novo, iMac em Mac OS X 10.6
+- **Fato:** o macOS tentou o login sozinho, de cara: MANAGEMENT_REQ → read empty MRF → AGENT_WRITTEN → TX_ERROR → MAN TX ERROR, 3× seguidas. É a mesma sequência do Windows XP às 12h24.
+- **Fato:** com a IMDB do Vagner, o mesmo macOS não produziu nada no console (pedido corrompido, HdrErr).
+- **Dedução:** a falha não depende do sistema operacional (XP e 10.6 dão o mesmo resultado). O que é comum aos dois: o controlador FireWire do iMac (Lucent/Agere ID 5811), o cabo novo, a IMDB do Rafael e o firmware 1335 do scanner. Lembrete: outro Contex (outro GUID) parou no mesmo ponto neste iMac em 4 e 7/dez.

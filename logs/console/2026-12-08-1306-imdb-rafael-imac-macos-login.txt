@@ -1,0 +1,17 @@
+# 8/dez 13h06 — IMDB do Rafael + cabo novo, iMac5,1 em Mac OS X 10.6 (mesmo iMac que rodava XP às 12h24)
+# Sem tocar em nada: o macOS tentou o login sozinho assim que o scanner apareceu no barramento.
+pfi1 MANAGEMENT_REQ: IDLE->REQUEST
+dfi1 read empty MRF (10000000h)
+pfi1 ML_PFI_AGENT_WRITTEN
+pfi1 TX_ERROR: REQUEST->IDLE
+pfi1 MAN TX ERROR
+pfi1 MANAGEMENT_REQ: IDLE->REQUEST
+dfi1 read empty MRF (10000000h)
+pfi1 ML_PFI_AGENT_WRITTEN
+pfi1 TX_ERROR: REQUEST->IDLE
+pfi1 MAN TX ERROR
+pfi1 MANAGEMENT_REQ: IDLE->REQUEST
+dfi1 read empty MRF (10000000h)
+pfi1 ML_PFI_AGENT_WRITTEN
+pfi1 TX_ERROR: REQUEST->IDLE
+pfi1 MAN TX ERROR
