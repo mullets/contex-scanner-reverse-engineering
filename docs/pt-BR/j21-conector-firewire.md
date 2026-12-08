@@ -4,12 +4,10 @@ Criado em 7/dez/2026, 21h40, a pedido do Rafael. Junta analysis/links/01 e 03, r
 
 ## Relato novo (Vagner, via Rafael, 7/dez)
 [relato] O scanner do Vagner ligava e comunicava normalmente. Ficou um tempo sem uso. Quando foi religado, o painel deu o mesmo problema do nosso.
-[a confirmar com o Vagner] O que exatamente "não ligava": o PC do painel não conectava (Código 10)? Ou o scanner não dava a partida? Quanto tempo ficou parado, e em que lugar (umidade)?
-[dedução] Uma falha que aparece só depois de um tempo parado, em duas máquinas, aponta para algo que **envelhece parado**:
-1. oxidação de contatos: J21, conector da IMDB, flats, J18. [fato] A IMDB do Vagner tinha zinabre no conector;
-2. capacitores eletrolíticos (fonte, placa principal, IMDB) que perderam capacidade ou passaram a vazar corrente;
-3. menos provável: a memória que guarda a configuração (flash/EEPROM/PMB) se corromper sozinha.
-Isso não decide entre fonte e conector; os dois itens 1 e 2 envelhecem parados.
+[fato, Rafael, 21h38] O problema do Vagner depois de parado era o **scanner não dar a partida** (igual ao nosso), não o Código 10.
+[a confirmar com o Vagner] Quanto tempo ficou parado e em que lugar (umidade). Depois de conseguir ligar, o FireWire dele voltou a comunicar?
+[dedução] Uma falha de **partida** que aparece depois de um tempo parado aponta primeiro para a **fonte**: capacitores eletrolíticos do circuito de partida e da alimentação auxiliar perdem capacidade ou passam a vazar corrente. Isso combina com a fonte "notoriously bad" do Kiran e com o "replugar o J18" (research/equivalentes-erros/07 e 08). A oxidação de contatos (J18, J21) fica como segunda causa.
+[dedução] Este relato reforça a fonte como causa da **partida**. Ele não mostra, sozinho, que a fonte causa o **Código 10**: para isso, falta saber se o FireWire do Vagner funcionava depois que o scanner ligava.
 
 ## O que passa pelo J21
 [fato, links/01 e 03] Pelo J21 passam: o barramento de E/S da CPU (CS0#, 0x1000–0x17FF, 16 bits, D0–D15, endereços baixos, RD#/WR#), as interrupções INT4 (IRQ 8, slot 1) e INT1, o DMA (DRQ0/DACK0#), o reset e, pelo diagrama do manual (Fig. 3-13), uma linha "DMA1" com relógio de 49,152 MHz do lado 1394.

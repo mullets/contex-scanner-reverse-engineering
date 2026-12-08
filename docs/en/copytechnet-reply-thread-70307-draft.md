@@ -12,7 +12,7 @@ On our 815mfp (Contex GB67M) the original supply (Mean Well PPQ-1003D, already r
 
 Separately, the panel never sees the scanner: Code 10 in Windows, on three PCs, two FireWire interface boards, Win2000 and XP. The scanner itself boots, the FireWire board is detected and the PC reads the device name, but the SBP-2 login never succeeds.
 
-A colleague's 815mfp worked fine, sat unused for a while, and came back with the same "no scanner" problem. One of his interface boards had corrosion on its connector.
+A colleague's 815mfp worked fine, sat unused for a while, and then would not start, the same start-up problem as ours. One of his interface boards also had corrosion on its connector.
 
 Questions:
 1. Plotterguy, did you ever find the cause on your two units? Was it the supply, the SUC (main) board, or the interface board?
