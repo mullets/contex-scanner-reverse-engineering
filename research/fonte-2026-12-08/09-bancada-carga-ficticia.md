@@ -9,7 +9,7 @@ Rótulos: **[fato]** = lido em arquivo do repositório, manual ou página citada
 ## Resumo
 
 1. O objetivo é responder a uma pergunta só: **a PPQ falha sozinha, com carga de resistores, ou só falha ligada às placas do scanner?** No scanner a falha é frequente: no dia 7/dez foram 3, 2, 1 e 4 tentativas até ligar, ou seja, cerca de 6 falhas em 10 [medido]. Se a fonte sozinha fizer 20 partidas limpas em cada condição, ela não reproduz esse defeito e a investigação volta para a interação fonte × placa.
-2. Carga fictícia em quatro condições: **sem carga**, **mínima** (2,1 A no 5,3 V e 0,25 A no 12 V, ~14 W), **típica estimada** (~51 W) e **quase máxima** (~101 W, 88 % da potência nominal, só com ventilador). Tudo com resistores de porcelana de 10 W e de alumínio de 50 W, à venda no Brasil.
+2. Carga fictícia em quatro condições: **sem carga**, **mínima** (2,1 A no 5,3 V e 0,25 A no 12 V, ~14 W), **típica estimada** (~50 W) e **quase máxima** (~100 W, 87 % da potência nominal, só com ventilador). Tudo com resistores de porcelana de 10 W e de alumínio de 50 W, à venda no Brasil.
 3. **Primeira energização com lâmpada halógena de 70–100 W em série na rede**, só sem carga e com carga mínima. Para a contagem das 20 partidas, a lâmpada sai (ela muda a partida, e a fonte tem PFC ativo).
 4. Medir em cada condição: DC no conector da fonte, rampa com o DSO152 (10–90 %, degrau, pico), ordem 5,3 V × 3,3 V com o ESP32 (o DSO152 tem um canal só), ripple pelo método Mean Well (com as limitações do DSO152), e contar falhas por tipo.
 5. Para tentar **reproduzir a falha fora do scanner**: carga de "placa em reset" (5,3 V abaixo de 2 A), carga capacitiva, degrau de carga 1 s depois da partida, tempo desligado curto × longo, fonte fria × quente. A planilha está no fim.
@@ -147,8 +147,8 @@ Seria mais cômodo (cabo de rede, chave e terra originais), mas a placa LME do s
 |---|---|---|---|---|---|---|
 | **C0 sem carga** | — | — | — | — | 0 W (só pré-cargas internas) | 0 |
 | **C1 mínima** | — (0 A é permitido) | M5 → 2,12 A | R12a → 0,26 A | — | ~14 W | 13 % |
-| **C2 típica (estimada)** | A1 → 3,3 A | 2 × M5 → 4,24 A | R12a ∥ R12b → 1,2 A | R24 → 0,11 A | ~51 W | 45 % |
-| **C3 quase máxima** | 3 × A1 em paralelo → 9,9 A | 2 × M5 ∥ A1 → 9,5 A | R12a ∥ R12b → 1,2 A | R24 → 0,11 A | ~101 W | 88 % |
+| **C2 típica (estimada)** | A1 → 3,3 A | 2 × M5 → 4,24 A | R12a ∥ R12b → 1,2 A | R24 → 0,11 A | ~50 W | 44 % |
+| **C3 quase máxima** | 3 × A1 em paralelo → 9,9 A | 2 × M5 ∥ A1 → 9,5 A | R12a ∥ R12b → 1,2 A | R24 → 0,11 A | ~100 W | 87 % |
 
 Notas:
 - **C2 é um palpite** [dedução]. Ninguém mediu ainda a corrente real do scanner por trilho (pendência OD-1, `research/psu/README.md`). Quando ela for medida (§7.1), troque C2 pelos valores reais.
@@ -229,7 +229,7 @@ O datasheet **não garante** nada sem carga (5 V abaixo de 2 A, 12 V abaixo de 0
 
 ### 6.5 C2 — carga típica (20 partidas)
 
-1. Sem lâmpada. Ventilador recomendado (não obrigatório: ~51 W fica abaixo de 70 %).
+1. Sem lâmpada. Ventilador recomendado (não obrigatório: ~50 W fica abaixo de 70 %).
 2. DC a 10 s, 2 min e 15 min (aquecimento). Anotar temperatura ambiente.
 3. 20 partidas. Como agora a fonte está aquecida, faça as partidas 1–10 com 30 s desligada e, depois de 30 min desligada, as partidas 11–20 começando **fria** (só a 11 é fria de fato; anote).
 4. Ripple completo nos quatro trilhos (§6.8), comutação e 120 Hz.
@@ -337,8 +337,8 @@ Janelas medidas **no plugue VH** (fios Kelvin), depois de 2 s.
 | 14 | Temperatura em C3 (3 min, com ventilador) | Nada cheirando, nenhum componente escurecendo | Cheiro, estalo, escurecimento: desligar | — |
 
 **O que 20/20 quer dizer** [dedução, estatística simples]:
-- No scanner a falha foi de ~6 em 10. Se a fonte sozinha tivesse esse mesmo defeito, a chance de 20 partidas limpas seria 0,4²⁰, menos de uma em cem milhões. **20/20 descarta com folga um defeito frequente da fonte.**
-- 20/20 **não** descarta um defeito raro: com zero falhas em 20, o limite de 95 % de confiança para a taxa de falha é de ~14 % ("regra de três": 3/20). Para falhas raras, use as 100 partidas automáticas do `design/psu-v2/09` §4.6 com o ESP32.
+- No scanner a falha foi de ~6 em 10. Se a fonte sozinha tivesse esse mesmo defeito, a chance de 20 partidas limpas seria 0,4²⁰, cerca de uma em cem milhões. **20/20 descarta com folga um defeito frequente da fonte.**
+- 20/20 **não** descarta um defeito raro: com zero falhas em 20, o limite de 95 % de confiança para a taxa de falha é de ~14 % (pela "regra de três", 3/20 ≈ 15 %). Para falhas raras, use as 100 partidas automáticas do `design/psu-v2/09` §4.6 com o ESP32.
 
 ---
 
