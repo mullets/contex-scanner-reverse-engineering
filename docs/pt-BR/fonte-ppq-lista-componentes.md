@@ -19,6 +19,7 @@ Legenda: **[lido]** = lido na foto; **[conferir]** = leitura incompleta, confirm
 | **C21** | Eletrolítico pequeno, igual ao C20 e ao lado dele | **1 µF 50 V** (Rafael, 8/dez) | [lido] — falta a leitura no testador |
 | **D6, D7** | Diodos pequenos logo abaixo do C20/C21 | marcação a ler | [conferir] — [dedução] provavelmente 1N4148 da alimentação auxiliar (vinda do L1) |
 | **C19** | Eletrolítico ao lado do C20/C21 | **470 µF 25 V** (Rafael, 8/dez) | [lido] — falta a leitura no testador; [dedução] reservatório da alimentação do CI de partida (o "capacitor azul-marinho A" da imagem fonte-o-que-trocar.jpg) |
+| **C9** | Eletrolítico pequeno perto do C5 (bulk), no primário | **1 µF 100 V** (Rafael, 8/dez); **pernas com aspecto estranho** | [lido] — [dedução] possível vazamento de eletrólito; trocar e limpar/inspecionar as ilhas e trilhas em volta |
 | L1 | Indutor do PFC (bobina amarela) | TF-661 R4 0309 | [lido] |
 | T1 | Transformador principal | TF-662 R2 0309, etiqueta CA33056902 | [lido] |
 | U3 | CI 8 pinos DIP do primário (PFC + PWM) | nota escrita à mão no dissipador: "CI 8 pinos DIP FAN4803" | [lido: nota] / [conferir: marcação do CI] |
