@@ -52,6 +52,7 @@ Legenda: **[lido]** = lido na foto; **[conferir]** = leitura incompleta, confirm
 | Ref. | Nominal | Medido | Vloss | ESR | Leitura |
 |---|---|---|---|---|---|
 | C9 | 1 µF 100 V | 1007 nF e 1010 nF (2 medidas) | 0,3 % / 0,2 % | "0" | Capacidade boa. A ESR "0" nesse tipo de testador é pouco confiável para capacitor de 1 µF. Conclusão: o defeito do C9 era a **solda rachada**, não o capacitor. Trocar mesmo assim (pernas corroídas). |
+| C14 | 4,7 µF 100 V | 4793 nF | 1,0 % | "0" | Bom: capacidade dentro da tolerância e Vloss baixo. |
 
 ## Próximo passo
 Medir cada eletrolítico fora da placa com o testador de componentes (capacidade + ESR) e anotar aqui. Fotos de perto das marcações que faltam.
