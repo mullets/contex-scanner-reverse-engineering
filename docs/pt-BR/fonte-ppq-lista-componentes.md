@@ -48,5 +48,10 @@ Legenda: **[lido]** = lido na foto; **[conferir]** = leitura incompleta, confirm
 - **Fato (Rafael):** a solda do C9 estava rachada e em mau estado.
 - **Dedução:** solda rachada é causa clássica de defeito intermitente. Um contato que abre e fecha na alimentação auxiliar do CI de controle explica "às vezes parte, às vezes não". Pode haver outras soldas assim: verificar a face de baixo inteira, principalmente as peças pesadas ou quentes (T1, L1, C5, choke de entrada, semicondutores dos dissipadores, conectores CN1/CN2/CN3, toroides).
 
+## Medições no testador (8/dez)
+| Ref. | Nominal | Medido | Vloss | ESR | Leitura |
+|---|---|---|---|---|---|
+| C9 | 1 µF 100 V | 1007 nF e 1010 nF (2 medidas) | 0,3 % / 0,2 % | "0" | Capacidade boa. A ESR "0" nesse tipo de testador é pouco confiável para capacitor de 1 µF. Conclusão: o defeito do C9 era a **solda rachada**, não o capacitor. Trocar mesmo assim (pernas corroídas). |
+
 ## Próximo passo
 Medir cada eletrolítico fora da placa com o testador de componentes (capacidade + ESR) e anotar aqui. Fotos de perto das marcações que faltam.
