@@ -67,7 +67,7 @@ Legenda: **[lido]** = lido na foto; **[conferir]** = leitura incompleta, confirm
 | **C44** | 2200 µF 16 V (saída; estava com cola; Rafael tinha dito C34 e corrigiu) | 1939 µF (−12 %) | 0,6 % | **1,1 Ω** | **RUIM** pela ESR. Atenção: os três de 2200 µF deram ESR quase igual (1,1–1,2 Ω). Conferir se não é limite do testador: calibrar com as pontas em curto e, se possível, medir um 2200 µF novo de baixa ESR para comparar. Trocar de qualquer jeito (barato e importante na saída). |
 | **C34** | 470 µF 35 V (saída) | 383,2 µF (−18 %) | 0,8 % | **1,5 Ω** | **RUIM.** Capacidade no limite e ESR alta para 470 µF de saída. Trocar por baixa ESR. |
 | **R17**, resistor de partida 15 kΩ (cinza, marrom-verde-laranja, ao lado do C5) | 15 kΩ ±5 %, potência | **14,75 kΩ** no segundo multímetro. (O primeiro multímetro, com um jacaré ruim, deu leitura instável, e o T7 deu "unknown or damaged part": leituras descartadas.) | — | — | **Bom** (dentro de 14,25–15,75 kΩ). Não precisa trocar. |
-| **Transistor de partida** (TO-220 solto ao lado do R17) | 2SC4242, marcação "C4242 F" | T7: ora capacitor 1928 pF, ora "zener ~5,2 V", ora diodo; multímetro, soquete hFE NPN: **0** | — | — | **SUSPEITO.** O T7 só enxerga uma junção (base-emissor, que em reverso se parece com um zener de ~5 V): o **coletor parece aberto** ou sem contato. Confirmar na escala de diodo (abaixo). |
+| Transistor de partida (TO-220 solto ao lado do R17) | 2SC4242, marcação "C4242 F" | **Escala de diodo** (de frente, pernas para baixo): esquerda(+)→meio **0,419 V**; esquerda(+)→direita **0,450 V**; meio↔direita **nada** nos dois sentidos. (Antes: T7 instável e hFE 0 no multímetro — provável perna mal encaixada ou ordem errada no soquete E-C-B; leituras descartadas.) | — | — | **Bom pelas junções**: base à esquerda, as duas junções conduzindo, sem fuga nem curto entre coletor e emissor. Tensões de 0,42–0,45 V são normais para transistor de potência com a corrente baixa do multímetro. Não precisa trocar. |
 
 ## Lista de compra (em construção, 8/dez)
 Todos os eletrolíticos: **105 °C**, de marca boa (Nichicon, Panasonic, Rubycon, Nippon Chemi-Con ou Elna), radiais, com o mesmo diâmetro e o mesmo passo do original. Compra só no Brasil.
@@ -84,7 +84,7 @@ Todos os eletrolíticos: **105 °C**, de marca boa (Nichicon, Panasonic, Rubycon
 | 3+ (+1) | Eletrolítico 2200 µF 16 V, 105 °C, **baixa ESR** (Rubycon ZLH, Nichicon HE/HW, Panasonic FR/FM, Nippon KZE/KZH) | C51 e os outros 2200 µF da saída | C51 (1,1 Ω), C49 (1,2 Ω) e C44 (1,1 Ω) **ruins**; quantidade final depois dos que faltam |
 | 1 (+1) | Eletrolítico 470 µF 35 V, 105 °C, **baixa ESR** | C34 | 383,2 µF / 1,5 Ω (ruim) |
 | 2 (+5) | Diodo 1N4148 | D6, D7 | marcação ilegível; confirmar no teste |
-| 1 (+1) | Transistor **2SC4242** (NPN 400 V 7 A, TO-220); equivalente comum: **MJE13007** (400 V 8 A, TO-220, mesma ordem B-C-E — conferir no datasheet do que comprar) | transistor de partida | hFE 0; T7 vê só a junção B-E → provável coletor aberto |
+| (opcional, reserva) | Transistor 2SC4242 ou MJE13007 (TO-220, conferir ordem B-C-E) | transistor de partida | mediu bom na escala de diodo; só se quiser uma reserva |
 
 ## ZD1 vazio (8/dez 14h17)
 - **Fato (Rafael):** a posição do ZD1 tem a serigrafia completa, mas **não tem componente**.
