@@ -1,0 +1,42 @@
+# Fonte PPQ-1003D (placa PPQ-1003-R4, 2001-11-02, lote 0309): lista de componentes
+
+Fonte do Rafael, desmontada em 8/dez/2026. Fotos: `hardware/photos/2026-12-08_psu-rafael-desmontada/` (15 fotos).
+Legenda: **[lido]** = lido na foto; **[conferir]** = leitura incompleta, confirmar na peça; **[dedução]** = função deduzida pelo circuito e pela posição.
+
+## Lido nas fotos de 8/dez
+
+| Ref. | O que é | Marcação | Status |
+|---|---|---|---|
+| FS1 | Fusível de vidro 5×20 mm | F 4A/250V (rápido) | [lido] |
+| C1 | Capacitor X2 de filtro de rede | KNB1530 0,47 µF ±10 % 275 VAC MKP X2 | [lido] |
+| C2 | Capacitor X2 (o outro bloco branco, perto do L) | — | [conferir] |
+| RTH1 | Termistor NTC de entrada (disco verde) | — | [conferir] |
+| ZNR1 | Varistor (disco verde-escuro) | — | [conferir] |
+| Y (vários) | Capacitores Y cerâmicos azuis | — | [conferir] |
+| Filtro de modo comum | Choke em carretel preto | "12280V" | [lido] |
+| Bulk | Eletrolítico de entrada, Rubycon CE 85 °C | lateral parcialmente coberta pela etiqueta "IMPACT"/modelo; "…0V 100…" → provavelmente **400 V 100 µF** | [conferir] |
+| L1 | Indutor do PFC (bobina amarela) | TF-661 R4 0309 | [lido] |
+| T1 | Transformador principal | TF-662 R2 0309, etiqueta CA33056902 | [lido] |
+| U3 | CI 8 pinos DIP do primário (PFC + PWM) | nota escrita à mão no dissipador: "CI 8 pinos DIP FAN4803" | [lido: nota] / [conferir: marcação do CI] |
+| U5 | CI 8 pinos DIP do secundário | — | [conferir] |
+| U1, U2 | Optoacopladores (4 pinos) | — | [conferir] |
+| SHR1 | Regulador shunt TO-92 (TL431 ou equivalente) | — | [dedução] / [conferir] |
+| SCR1 | Tiristor TO-92 da trava de sobretensão | BT169D (sessões anteriores) | [conferir] |
+| ZD1, ZD7, ZD8, ZD10, ZD11 | Zeners | — | [conferir] |
+| Q4 | Transistor TO-92 (secundário, perto do SVR2) | — | [conferir] |
+| SVR1 / SVR2 | Trimpots de ajuste (5 V / 3,3 V) | — | [lido: posição] |
+| C (perto do SVR1) | Eletrolítico Rubycon YXG | 50 V 220 µF | [lido] |
+| C (saída 3,3 V, 2 un.) | Eletrolíticos | 16 V 2200 µF | [lido] |
+| C (perto do LED1, 2 un.) | Capacitores de filme azuis | .033K 630 VCMC (33 nF 630 V) | [lido] |
+| C (primário) | Filme | 15J100 (0,15 µF 100 V), 223J 100V (22 nF 100 V) | [lido] |
+| Retificadores de saída | 2× TO-247/TO-3P + 2× TO-220 no dissipador do secundário | não legível nas fotos | [conferir] |
+| Transistores do primário | 3× TO-220/TO-247 no dissipador do primário | não legível | [conferir] |
+| CN1 / CN2 / CN3 | Entrada AC (2 pinos) / saída 5 pinos / saída 8 pinos | — | [lido] |
+
+## Observações visuais (8/dez)
+- Nenhum eletrolítico com o topo estufado nas fotos. Isso não prova que estão bons: perda de capacidade e ESR alta não aparecem por fora.
+- A fita do T1 e do L1 está amarronzada por calor (envelhecimento). Pelas fotos parece só estética.
+- Há cola branca ou cinza em volta de capacitores e toroides do secundário. **Se alguma cola estiver marrom-escura e quebradiça, remover**: essa cola antiga pode ficar condutiva.
+
+## Próximo passo
+Medir cada eletrolítico fora da placa com o testador de componentes (capacidade + ESR) e anotar aqui. Fotos de perto das marcações que faltam.
