@@ -8,3 +8,10 @@ pfi1 ML_PFI_AGENT_WRITTEN
 pfi1 bus ID 3FFh, node ID 0h of 2 nodes, error code 0h
 pfi1 TX_ERROR: REQUEST->IDLE
 pfi1 MAN TX ERROR
+# 12h26 — segunda tentativa, mesma sequência (MANAGEMENT_REQ / read empty MRF / AGENT_WRITTEN / TX_ERROR / MAN TX ERROR), depois:
+inw reg 0x101c -> 0004h   (sem HdrErr: o cabo novo eliminou os pacotes corrompidos)
+inw reg 0x10c4 -> F210h   (padrão era FA00h; bit 0010h = MTErr pelo estudo 05: escrita aceita, busca do ORB no PC falhou)
+inw reg 0x10c0 -> 0000h
+inw reg 0x108  -> 5000h   (endereço errado, 0x0108; não vale)
+inw reg 0x108c -> 9008h
+show scsi status: igual (IDLE,IDLE; login 3Fh; contadores 0, inclusive "0 MT errors"; GUID omitido)
