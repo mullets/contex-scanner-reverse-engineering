@@ -7,6 +7,9 @@ Criado em 7/dez/2026, 21h40, a pedido do Rafael. Junta analysis/links/01 e 03, r
 [fato, Rafael, 21h38] O problema do Vagner depois de parado era o **scanner não dar a partida** (igual ao nosso), não o Código 10.
 [a confirmar com o Vagner] Quanto tempo ficou parado e em que lugar (umidade). Depois de conseguir ligar, o FireWire dele voltou a comunicar?
 [dedução] Uma falha de **partida** que aparece depois de um tempo parado aponta primeiro para a **fonte**: capacitores eletrolíticos do circuito de partida e da alimentação auxiliar perdem capacidade ou passam a vazar corrente. Isso combina com a fonte "notoriously bad" do Kiran e com o "replugar o J18" (research/equivalentes-erros/07 e 08). A oxidação de contatos (J18, J21) fica como segunda causa.
+[fato, Rafael, 21h40] Quando o scanner do Vagner conseguia ligar, o FireWire comunicava com o painel: ele usava o scanner.
+[dedução] No scanner do Vagner, a falha de partida e o FireWire funcionando conviviam. Então uma fonte com problema de **partida** não basta, sozinha, para causar o Código 10. Ainda pode haver ruído ou queda que só a nossa fonte tem: isso só o osciloscópio mostra.
+[dedução, importante] O conjunto do Vagner (placa principal SUCF01 com FPGA 0026, IMDB, PC do painel, firmware dele) é uma **referência que funcionou com FireWire**. Dados dele que ajudam: a versão do firmware no boot (Executable / build), a versão do WIDEsystem e do Windows do painel, e as chaves DIP.
 [dedução] Este relato reforça a fonte como causa da **partida**. Ele não mostra, sozinho, que a fonte causa o **Código 10**: para isso, falta saber se o FireWire do Vagner funcionava depois que o scanner ligava.
 
 ## O que passa pelo J21
