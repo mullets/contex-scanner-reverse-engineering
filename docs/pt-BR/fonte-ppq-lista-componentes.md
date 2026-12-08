@@ -14,7 +14,7 @@ Legenda: **[lido]** = lido na foto; **[conferir]** = leitura incompleta, confirm
 | ZNR1 | Varistor (disco verde-escuro) | — | [conferir] |
 | Y (vários) | Capacitores Y cerâmicos azuis | — | [conferir] |
 | Filtro de modo comum | Choke em carretel preto | "12280V" | [lido] |
-| **C5** | Eletrolítico de entrada (bulk), Rubycon CE 85 °C | **400 V** (Rafael, 8/dez); capacidade não aparece na marcação. Nas fotos aparece "…0V 100…" → provavelmente **100 µF**: medir no testador | 400 V [lido] / µF [conferir] |
+| **C5** | Eletrolítico de entrada (bulk), Rubycon CE 85 °C | **400 V 100 µF** (confirmado pelo Rafael, 8/dez) | [lido] — falta: diâmetro × altura, tipo de terminal, capacidade medida |
 | L1 | Indutor do PFC (bobina amarela) | TF-661 R4 0309 | [lido] |
 | T1 | Transformador principal | TF-662 R2 0309, etiqueta CA33056902 | [lido] |
 | U3 | CI 8 pinos DIP do primário (PFC + PWM) | nota escrita à mão no dissipador: "CI 8 pinos DIP FAN4803" | [lido: nota] / [conferir: marcação do CI] |
