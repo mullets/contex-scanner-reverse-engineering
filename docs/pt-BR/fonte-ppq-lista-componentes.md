@@ -19,7 +19,7 @@ Legenda: **[lido]** = lido na foto; **[conferir]** = leitura incompleta, confirm
 | **C21** | Eletrolítico pequeno, igual ao C20 e ao lado dele | **1 µF 50 V** (Rafael, 8/dez) | [lido] — falta a leitura no testador |
 | **D6, D7** | Diodos pequenos logo abaixo do C20/C21 | marcação a ler | [conferir] — [dedução] provavelmente 1N4148 da alimentação auxiliar (vinda do L1) |
 | **C19** | Eletrolítico ao lado do C20/C21 | **470 µF 25 V** (Rafael, 8/dez) | [lido] — falta a leitura no testador; [dedução] reservatório da alimentação do CI de partida (o "capacitor azul-marinho A" da imagem fonte-o-que-trocar.jpg) |
-| **C9** | Eletrolítico pequeno perto do C5 (bulk), no primário | **1 µF 100 V** (Rafael, 8/dez); **pernas e ilhas (pads) com aspecto estranho; precisou ser cortado para sair** | [lido] — [dedução] possível vazamento de eletrólito; trocar e limpar/inspecionar as ilhas e trilhas em volta |
+| **C9** | Eletrolítico pequeno perto do C5 (bulk), no primário | **1 µF 100 V** (Rafael, 8/dez); **pernas e ilhas (pads) com aspecto estranho; precisou ser cortado para sair; solda RACHADA e em mau estado (Rafael)** | [lido] — [dedução] possível vazamento de eletrólito; trocar e limpar/inspecionar as ilhas e trilhas em volta |
 | L1 | Indutor do PFC (bobina amarela) | TF-661 R4 0309 | [lido] |
 | T1 | Transformador principal | TF-662 R2 0309, etiqueta CA33056902 | [lido] |
 | U3 | CI 8 pinos DIP do primário (PFC + PWM) | nota escrita à mão no dissipador: "CI 8 pinos DIP FAN4803" | [lido: nota] / [conferir: marcação do CI] |
@@ -42,6 +42,10 @@ Legenda: **[lido]** = lido na foto; **[conferir]** = leitura incompleta, confirm
 - Nenhum eletrolítico com o topo estufado nas fotos. Isso não prova que estão bons: perda de capacidade e ESR alta não aparecem por fora.
 - A fita do T1 e do L1 está amarronzada por calor (envelhecimento). Pelas fotos parece só estética.
 - Há cola branca ou cinza em volta de capacitores e toroides do secundário. **Se alguma cola estiver marrom-escura e quebradiça, remover**: essa cola antiga pode ficar condutiva.
+
+## Achado: solda rachada (8/dez 13h51)
+- **Fato (Rafael):** a solda do C9 estava rachada e em mau estado.
+- **Dedução:** solda rachada é causa clássica de defeito intermitente. Um contato que abre e fecha na alimentação auxiliar do CI de controle explica "às vezes parte, às vezes não". Pode haver outras soldas assim: verificar a face de baixo inteira, principalmente as peças pesadas ou quentes (T1, L1, C5, choke de entrada, semicondutores dos dissipadores, conectores CN1/CN2/CN3, toroides).
 
 ## Próximo passo
 Medir cada eletrolítico fora da placa com o testador de componentes (capacidade + ESR) e anotar aqui. Fotos de perto das marcações que faltam.
