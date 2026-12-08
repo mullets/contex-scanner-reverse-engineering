@@ -334,3 +334,9 @@ Log: `logs/mac/2026-12-08-1257-imac-10.6-firewire-ioreg.txt` (GUIDs omitidos). O
 - **Fato (Rafael, 13h21):** depois da exceção 13, o scanner reiniciou e **ficou em modo boot** (painel "Contex Scanner Boot").
 - **Explicação (fato, analysis/links/05 §1.5):** "REQUESTING DOWNLOAD" é a rotina de reboot no modo 3. Ela grava o pedido de download nos bits 2:0 do P2LTC (um registrador de rascunho do 386EX) e reseta só o núcleo da CPU pela porta 92h. Esses bits sobrevivem a esse reset; um RESET real (desligar da tomada) põe o P2LTC em FFh. **Dedução:** o bloco de boot leu o pedido e ficou em modo download; o "Ha!" e a saída truncada são do bloco de boot, não do firmware principal. Um boot a frio deve voltar ao normal. Nada indica gravação na flash.
 - **Cuidado:** em modo boot, nenhum programa da Contex/HP deve ser aberto no iMac (o modo boot aceita gravação de firmware).
+
+### 8/dez 13h21 — Boot a frio: saiu do modo boot, mas "IM board NOT present"
+- **Fato:** o boot a frio rodou o firmware principal (Executable 1335, testes de hardware OK), ou seja, saiu do modo boot.
+- **Fato:** **"IM board NOT present"** com a IMDB do Rafael instalada (às 13h07 ela foi detectada: chip 4h). Sem IMDB, o firmware tenta a interface SCSI: "ERROR 60-29/60-32: SCSI 0/1 reset error", "pss FATAL_ERROR", "ini system failed to initialize".
+- **Fato:** nada foi gravado: Write counter da PMB = 1017 (igual a 7/dez 16h48 e 8/dez 12h32); "No of writes to Flash PMB" = 3143 (igual); última calibração 4/12-2017 (igual); boots 575 → 577 (o reinício da exceção + este).
+- **Dedução (hipótese principal agora):** mau contato no encaixe da IMDB na placa principal. Explicaria juntos: a IMDB que some entre boots (7/dez e agora), o HdrErr que vai e volta com o cabo novo e, possivelmente, a exceção 13 (falha no barramento da CPU durante um acesso à IMDB). Ainda não provada.
