@@ -131,7 +131,7 @@ h2{font-size:22px;margin:0 0 10px}
 <!-- divisor VFB do PFC -->
 <path class="w" d="M600 158v30"/><use href="#Rv" x="594" y="188" width="12" height="40"/>
 <path class="w fbk" d="M600 228v8h-70"/><text class="vl" x="508" y="250">VFB (PFC)</text>
-<!-- gate do PFC vem do U3 -->
+<!-- gate do PFC vem do U5 -->
 <path class="w" d="M410 228h-12v190h40"/>
 <!-- auxiliar do L1 -->
 <text class="vl" x="345" y="196">enrolamento</text><text class="vl" x="345" y="207">auxiliar L1 →</text>
@@ -180,9 +180,9 @@ h2{font-size:22px;margin:0 0 10px}
 <path class="w" d="M260 540h170"/>
 <text class="vl" x="168" y="460">ZD1: vazio de fábrica</text>
 
-<!-- ===== U3 ===== -->
+<!-- ===== U5 ===== -->
 <rect x="470" y="380" width="150" height="190" class="w" rx="3"/>
-<text class="lb" x="500" y="400">U3</text><text class="vl" x="500" y="412">FAN4803 (confirmado)</text>
+<text class="lb" x="500" y="400">U5</text><text class="vl" x="500" y="412">FAN4803 (confirmado)</text>
 <text class="vl" x="478" y="436">PFC OUT</text>
 <text class="vl" x="562" y="452">ISENSE</text>
 <text class="vl" x="562" y="484">PWM OUT</text>
@@ -226,7 +226,7 @@ h2{font-size:22px;margin:0 0 10px}
 <text class="lb" x="1322" y="64">+3,3 V</text><text class="vl" x="1322" y="76">CN3 1-3</text>
 <text class="lb" x="1110" y="44">C34? + filtro</text>
 <rect x="1150" y="190" width="150" height="60" class="w" rx="3"/>
-<text class="lb" x="1160" y="210">controle do mag-amp</text><text class="vl" x="1160" y="224">U5? · Q4 · SVR2 (3,3 V)</text>
+<text class="lb" x="1160" y="210">controle do mag-amp</text><text class="vl" x="1160" y="224">CI sec. (U3?) · Q4 · SVR2</text>
 <text class="vl" x="1160" y="238">ajuste 3,14–3,63 V</text>
 <path class="w fbk" d="M1300 220h10V60"/><path class="w" d="M1150 220H970V68"/>
 
@@ -276,7 +276,7 @@ h2{font-size:22px;margin:0 0 10px}
 <path class="w" d="M1080 680h-110"/>
 <rect x="840" y="660" width="90" height="56" class="w" rx="3"/>
 <text class="lb" x="940" y="684">U2 ou U1</text><text class="vl" x="940" y="696">opto OVP</text>
-<path class="w" d="M840 690H545v-120"/><text class="vl" x="552" y="706">desliga o U3 (pino a traçar)</text>
+<path class="w" d="M840 690H545v-120"/><text class="vl" x="552" y="706">desliga o U5 (pino a traçar)</text>
 </svg>
 </div>
 </section>
@@ -303,7 +303,7 @@ h2{font-size:22px;margin:0 0 10px}
 <li>Posição exata de C34, C43, C55 e do 8º Ketuo no circuito.</li>
 </ul></div>
 <div class="card"><h3>Para fechar o esquema</h3><ul>
-<li>Ler os códigos de U1, U2, U3, U5, SHR1, retificadores do HS2 e regulador.</li>
+<li>Ler os códigos de U1, U2, CI de 8 pinos do secundário, SHR1, retificadores do HS2 e regulador.</li>
 <li>Traçar com continuidade, fonte desligada e C5 descarregado (&lt; 1 V).</li>
 <li>Pinagem do FAN4803: conferir no datasheet do fabricante antes de medir.</li>
 </ul></div>

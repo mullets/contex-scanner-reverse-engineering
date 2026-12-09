@@ -231,7 +231,7 @@ Medir cada eletrolítico fora da placa com o testador de componentes (capacidade
 - **Dedução:** confirmar que o FG da fonte (o furo M1 junto ao CN1) está aterrado no chassi do scanner e que a tomada tem terra. Isso se liga ao efeito de terra visto no FireWire.
 
 ## 9/dez 17h
-- **Fato (Rafael):** o U3 é mesmo o **FAN4803**.
+- **Fato (Rafael):** o FAN4803 é o **U5** (8 pinos, primário). A referência do outro CI de 8 pinos, no secundário, ainda não foi lida (U3?). Isso corrige a tabela do início deste documento, que trazia U3 = FAN4803.
 - **Fato (Mean Well Austrália e distribuidores):** a PPQ-1003 está **descontinuada**. A substituta indicada é a **QP-150-3D** (150 W, 4 saídas), que **não é encaixe direto**: é fechada, com ventoinha, tem outro tamanho e outros conectores.
 - **Fato (datasheet de 2017):** para EMC, ligar eletricamente **M1, M2 e M3 ao terra do chassi**.
 - Ficha para identificar as peças: `hardware/maps/fonte/identificar-fonte-ppq1003d.html` (26 itens).
