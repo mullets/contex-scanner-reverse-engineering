@@ -348,3 +348,7 @@ Log: `logs/mac/2026-12-08-1257-imac-10.6-firewire-ioreg.txt` (GUIDs omitidos). O
 - **Dicas da rede de contatos dele (relato):** usar uma versão de Windows suportada, com o WIDEsystem instalado; alguns scanners antigos e certas versões do Windows precisavam de um arquivo **.ini**; SCSI e FireWire eram exigentes quanto à **marca e ao modelo da placa** e ao **cabo (no máximo 1,8 m)**; **PC e scanner devem estar na mesma fonte de energia, principalmente no mesmo terra**.
 - **Dedução:** a dica do terra comum casa com o HdrErr intermitente. Teste para 9/dez: iMac e scanner na mesma tomada/régua; cabo FireWire ≤ 1,8 m.
 - Rascunho de resposta criado no Gmail (não enviado), com o estado atual e duas perguntas: o nome do .ini e as placas FireWire recomendadas.
+
+### 9/dez 10h15 — Fonte do Rafael com C40 corrigido (4,7 µF)
+- **Fato (Rafael):** a fonte liga, mas **não ligou de primeira**.
+- Pendente antes do próximo teste: trocar C44/C49/C51 por 1200 µF (valor de fábrica, visto na fonte do Vagner) e o C43 por 22 µF 50 V; medir/trocar o Ketuo junto ao dissipador; medir 5 V e 3,3 V.
