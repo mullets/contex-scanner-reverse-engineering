@@ -235,3 +235,6 @@ Medir cada eletrolítico fora da placa com o testador de componentes (capacidade
 - **Fato (Mean Well Austrália e distribuidores):** a PPQ-1003 está **descontinuada**. A substituta indicada é a **QP-150-3D** (150 W, 4 saídas), que **não é encaixe direto**: é fechada, com ventoinha, tem outro tamanho e outros conectores.
 - **Fato (datasheet de 2017):** para EMC, ligar eletricamente **M1, M2 e M3 ao terra do chassi**.
 - Ficha para identificar as peças: `hardware/maps/fonte/identificar-fonte-ppq1003d.html` (26 itens).
+- **Fatos (fotos IMG_5914 e IMG_5915, serigrafia):** U1 é o opto da esquerda e U2 o da direita. O CI de 8 pinos do secundário fica abaixo dos optos, entre R86/R57/R64/C33 e R66/R67. A serigrafia **SCR1 fica no primário**, ao lado do U5, junto de C25, C27 e R21. Q4 fica junto do SVR2, com D21, D22 e R76–R78. ZD10 e ZD7 ficam junto do SVR1.
+- **A conferir:** na IMG_5914, os furos do SCR1 parecem **vazios**. Se o SCR1 não estiver montado, a trava da OVP não funciona.
+- **Dedução:** com o SCR1 no primário, o opto da OVP deve disparar o SCR, que derruba o VCC do FAN4803. Isso explica "desliga e só volta religando".

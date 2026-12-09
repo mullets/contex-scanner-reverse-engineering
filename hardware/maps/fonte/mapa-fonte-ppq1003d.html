@@ -126,15 +126,15 @@ code,.mono{font-family:'IBM Plex Mono',monospace;font-size:.92em}
 <circle cx="112" cy="67" r="2" fill="#111" stroke="#2b6fd6" stroke-width=".6"/><text x="112" y="63.6" font-size="2.3" text-anchor="middle" fill="#fff">SHR1 TL431?</text>
 <g stroke="#2b6fd6" stroke-width=".5" stroke-dasharray="1 .8" fill="none"><circle cx="118" cy="76" r="1.8"/><circle cx="122" cy="76" r="1.8"/></g>
 <text x="120" y="72.5" font-size="2.2" text-anchor="middle" fill="#fff">C32 C40</text>
-<rect x="96" y="100" width="4" height="3.4" fill="#111" stroke="#e08a1e" stroke-width=".5" stroke-dasharray="1 .8"/>
-<text x="104" y="106" font-size="2.2" fill="#fff">SCR1 BT169D</text>
+<rect x="44" y="98" width="4" height="3.4" fill="#111" stroke="#e08a1e" stroke-width=".6"/>
+<text x="38" y="106" font-size="2.2" fill="#fff">SCR1 (primário)</text>
 <rect x="124" y="60" width="4" height="9" rx="1.5" fill="#111" stroke="#fff" stroke-width=".4" stroke-dasharray="1 .8"/>
 <text x="126" y="58.5" font-size="2.2" text-anchor="middle" fill="#fff">8º Ketuo</text>
 <!-- trimpots -->
 <circle cx="161" cy="5.5" r="2.6" fill="#f3f3f3" stroke="#2b6fd6" stroke-width=".6"/>
 <text x="166" y="6.5" font-size="2.4" fill="#fff">SVR2 +3,3V ADJ</text>
 <circle cx="156" cy="99" r="2.6" fill="#f3f3f3" stroke="#2b6fd6" stroke-width=".6"/>
-<text x="140" y="104" font-size="2.4" fill="#fff">SVR1 +5V ADJ · Q4</text>
+<text x="136" y="104" font-size="2.4" fill="#fff">SVR1 +5V ADJ · ZD10 ZD7</text><text x="150" y="11" font-size="2.2" fill="#fff">Q4 D21 D22</text>
 <!-- capacitores de saída -->
 <g fill="#ececec" stroke="#666" stroke-width=".4">
 <circle cx="168" cy="20" r="4.6"/><circle cx="168" cy="35" r="4.6"/><circle cx="168" cy="53" r="4.6"/><circle cx="168" cy="66" r="4.6"/><circle cx="152" cy="47" r="4.6"/><circle cx="150" cy="96" r="3.6"/>
@@ -177,9 +177,9 @@ code,.mono{font-family:'IBM Plex Mono',monospace;font-size:.92em}
 <div class="blk" style="--c:#e08a1e"><h3>Controle PWM e PFC</h3><p><b>U5</b> FAN4803 (confirmado) · alimentação auxiliar <b>C20 C21</b> 1µF 50V, <b>D6 D7</b> · <b>C9</b> 1µF 100V · <b>C14</b> 4,7µF 100V</p></div>
 <div class="blk" style="--c:#c98b3b"><h3>Chaveamento e transformador</h3><p>MOSFET do PWM no <b>HS1</b>? · <b>T1</b> TF-662 R2 · <b>C40</b> 4,7µF 50V (Epcos)</p></div>
 <div class="blk" style="--c:#c98b3b"><h3>Retificadores e filtro +5 V</h3><p>retificadores no <b>HS2</b> · <b>L5</b> · capacitores de saída <b>C44 C49 C51</b> (voltar para 1200µF low-ESR) · carga mínima de 2 A</p></div>
-<div class="blk" style="--c:#2b6fd6"><h3>Mag-amp e controle +3,3 V</h3><p>toroide de cobre (mag-amp?) · CI de 8 pinos do secundário (U3?) · <b>Q4</b> · <b>SVR2</b> +3,3V ADJ · faixa de ajuste 3,14–3,63 V</p></div>
+<div class="blk" style="--c:#2b6fd6"><h3>Mag-amp e controle +3,3 V</h3><p>toroide de núcleo verde (mag-amp?) · <b>Q4 D21 D22 R76–R78</b> junto do SVR2 · CI de 8 pinos do secundário (U3?) · <b>Q4</b> · <b>SVR2</b> +3,3V ADJ · faixa de ajuste 3,14–3,63 V</p></div>
 <div class="blk" style="--c:#2b6fd6"><h3>Detecção (realimentação)</h3><p><b>SHR1</b> TL431? · <b>SVR1</b> +5V ADJ (4,75–5,5 V) · opto <b>U1</b> ou <b>U2</b> · <b>C32</b> 1µF 50V</p></div>
-<div class="blk" style="--c:#e08a1e"><h3>OVP (trava)</h3><p><b>SCR1</b> BT169D · <b>ZD10 ZD11</b>? · o outro opto (<b>U1</b> ou <b>U2</b>) · dispara em 3,6–4,3 V (3,3 V) e 5,75–6,75 V (5 V); só destrava religando</p></div>
+<div class="blk" style="--c:#e08a1e"><h3>OVP (trava)</h3><p><b>SCR1</b> BT169D, no primário, ao lado do U5 · <b>ZD10 ZD7</b> (perto do SVR1) · o outro opto (<b>U1</b> ou <b>U2</b>) · dispara em 3,6–4,3 V (3,3 V) e 5,75–6,75 V (5 V); só destrava religando</p></div>
 <div class="blk" style="--c:#888"><h3>V3 12 V e V4 24 V</h3><p>12 V 2 A direto do retificador · 24 V 0,3 A com regulador (código a ler) · <b>C34 C43 C54 C55</b>: posições individuais a confirmar</p></div>
 </div>
 </section>
