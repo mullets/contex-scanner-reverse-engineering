@@ -194,3 +194,17 @@ Os 8 × 2200 µF 16 V comprados em 8/dez ficam de reserva.
 
 ## Próximo passo
 Medir cada eletrolítico fora da placa com o testador de componentes (capacidade + ESR) e anotar aqui. Fotos de perto das marcações que faltam.
+
+## Próximas trocas e verificações (9/dez 13h)
+**Trocar (decidido, com base em medição ou na fonte do Vagner):**
+- C44, C49 e C51: 1200 µF 16 V, baixa ESR, de marca (valor de fábrica). Retiram os HYNCDZ 2200 µF.
+- C43: 22 µF 50 V (é o valor na fonte do Vagner; hoje está um de 25 V).
+- C54: substituir o Ketuo provisório por um 220 µF 50 V de baixa impedância de marca (Rubycon YXG/ZLH, Nichicon HE, Panasonic FR).
+- 8º capacitor (Ketuo deitado junto ao dissipador do secundário): ler o valor e trocar pelo equivalente de baixa ESR, porque é do mesmo recap ruim.
+
+**Verificar antes de comprar:**
+- Peça azul junto do L5 e do CN2: ler a marcação.
+- Optoacoplador (PC817 ou similar) e TL431: o envelhecimento afeta a regulação. Medir antes; trocar só se houver desvio.
+- Diodos Schottky das saídas: teste de diodo fora do circuito, ou ao menos procurar curto ou fuga.
+- SVR1 (trimpot de ajuste): não girar. Marcar a posição. Se os 5 V oscilarem quando ele é tocado, limpar ou trocar.
+- Soldas: refazer as do transformador, dos indutores, dos dissipadores e dos conectores (o C9 já tinha solda rachada).
