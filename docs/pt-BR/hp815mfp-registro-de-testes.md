@@ -354,7 +354,7 @@ Log: `logs/mac/2026-12-08-1257-imac-10.6-firewire-ioreg.txt` (GUIDs omitidos). O
 - Pendente antes do próximo teste: trocar C44/C49/C51 por 1200 µF (valor de fábrica, visto na fonte do Vagner) e o C43 por 22 µF 50 V; medir/trocar o Ketuo junto ao dissipador; medir 5 V e 3,3 V.
 - **Fato (10h17, fonte do Rafael recapada, IMDB do Rafael, iMac, 2 nós):** `0x101c` = **0416h**: o HdrErr continua com a fonte recapada (ainda com os 2200 µF HYNCDZ e o Ketuo não trocado). **Dedução:** o recap feito até agora não eliminou os pacotes corrompidos. Próximos testes: mesma tomada/régua para iMac e scanner (dica do Henrik), cabo ≤ 1,8 m, outro computador.
 
-### 9/dez ~10h20 — MARCO: primeiro login SBP-2 aceito e comandos SCSI respondidos
+### 9/dez ~10h20 — MARCO: primeiro login SBP-2 aceito e comandos SCSI respondidos (iMac — Windows XP ou Mac OS 10.6: confirmar; Rafael disse às 10h21 "vim pro Windows XP", ambos na mesma régua)
 Log: `logs/console/2026-12-09-1020-PRIMEIRO-LOGIN-SBP-OK-imac-macos.txt`
 - **Fato:** depois de reconectar (bus resets, scanner como nó 1 de 2), o Mac OS 10.6 fez o login completo: MANAGEMENT_REQ → leitura do EUI-64 do host → **"pfi1 SBP LOGIN"** → resposta de login e status escritos na memória do iMac ("SBP status: NO ADDITIONAL INFO") → agente de comandos ativo.
 - **Fato:** o iMac mandou comandos SCSI e o scanner respondeu: **TEST UNIT READY** (GOOD) e **INQUIRY** de 4 bytes (dados enviados, DTTEND, GOOD), várias vezes; depois **1Eh (PREVENT ALLOW MEDIUM REMOVAL)** → "ERROR 150: Invalid SCSI command (1Eh)", CHECK CONDITION; em seguida o iMac fez **SBP LOGOUT**.
