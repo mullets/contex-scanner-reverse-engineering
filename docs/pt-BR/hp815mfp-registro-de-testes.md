@@ -352,3 +352,4 @@ Log: `logs/mac/2026-12-08-1257-imac-10.6-firewire-ioreg.txt` (GUIDs omitidos). O
 ### 9/dez 10h15 — Fonte do Rafael com C40 corrigido (4,7 µF)
 - **Fato (Rafael):** a fonte liga, mas **não ligou de primeira**.
 - Pendente antes do próximo teste: trocar C44/C49/C51 por 1200 µF (valor de fábrica, visto na fonte do Vagner) e o C43 por 22 µF 50 V; medir/trocar o Ketuo junto ao dissipador; medir 5 V e 3,3 V.
+- **Fato (10h17, fonte do Rafael recapada, IMDB do Rafael, iMac, 2 nós):** `0x101c` = **0416h**: o HdrErr continua com a fonte recapada (ainda com os 2200 µF HYNCDZ e o Ketuo não trocado). **Dedução:** o recap feito até agora não eliminou os pacotes corrompidos. Próximos testes: mesma tomada/régua para iMac e scanner (dica do Henrik), cabo ≤ 1,8 m, outro computador.
