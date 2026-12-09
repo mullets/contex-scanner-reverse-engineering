@@ -229,3 +229,9 @@ Medir cada eletrolítico fora da placa com o testador de componentes (capacidade
 - **Fato:** é um manual genérico de instalação que cita a família PPQ. Não traz esquema, referências de peças nem procedimento de troca.
 - **Fatos úteis:** o **FG (terra de carcaça) tem de ir ao terra da rede**; deixar ≥ 5 mm de isolação embaixo da placa e um filme Mylar entre ela e o chassi; manter cerca de 10 mm de folga em volta.
 - **Dedução:** confirmar que o FG da fonte (o furo M1 junto ao CN1) está aterrado no chassi do scanner e que a tomada tem terra. Isso se liga ao efeito de terra visto no FireWire.
+
+## 9/dez 17h
+- **Fato (Rafael):** o U3 é mesmo o **FAN4803**.
+- **Fato (Mean Well Austrália e distribuidores):** a PPQ-1003 está **descontinuada**. A substituta indicada é a **QP-150-3D** (150 W, 4 saídas), que **não é encaixe direto**: é fechada, com ventoinha, tem outro tamanho e outros conectores.
+- **Fato (datasheet de 2017):** para EMC, ligar eletricamente **M1, M2 e M3 ao terra do chassi**.
+- Ficha para identificar as peças: `hardware/maps/fonte/identificar-fonte-ppq1003d.html` (26 itens).

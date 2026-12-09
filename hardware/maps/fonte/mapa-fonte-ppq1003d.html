@@ -34,7 +34,7 @@ code,.mono{font-family:'IBM Plex Mono',monospace;font-size:.92em}
 <header class="band">
 <h1>Fonte Mean Well PPQ-1003D: mapa da placa com peças e códigos</h1>
 <p class="lead">Placa PPQ-1003-R4 (2001-11-02, lote 0309) vista de cima, na mesma orientação do desenho mecânico do datasheet. Entrada à esquerda, saídas à direita. As medidas da placa são as do datasheet (177,8 × 107,95 mm). As posições das peças vêm das fotos de 8/dez.</p>
-<p style="margin:12px 0 0"><a href="esquema.html" style="color:#2b6fd6;font-weight:600">Ver o esquema elétrico reconstruído →</a></p>
+<p style="margin:12px 0 0"><a href="esquema.html" style="color:#2b6fd6;font-weight:600">Ver o esquema elétrico reconstruído →</a> · <a href="identificar.html" style="color:#2b6fd6;font-weight:600">Ficha para identificar as peças →</a></p>
 <div class="key">
 <span><i class="sw" style="background:#d6332c"></i>partida</span>
 <span><i class="sw" style="background:#e08a1e"></i>controle e proteção</span>
@@ -116,7 +116,7 @@ code,.mono{font-family:'IBM Plex Mono',monospace;font-size:.92em}
 <text x="62" y="103" font-size="2.2" text-anchor="middle" fill="#fff">ZD8 · ZD1 vazio</text>
 <!-- controle -->
 <rect x="50" y="83" width="8" height="10" fill="#151515" stroke="#e08a1e" stroke-width=".6"/>
-<text x="54" y="81.5" font-size="2.4" text-anchor="middle" fill="#fff">U3 FAN4803?</text>
+<text x="54" y="81.5" font-size="2.4" text-anchor="middle" fill="#fff">U3 FAN4803</text>
 <circle cx="65" cy="89" r="2.2" fill="#1b2a5a" stroke="#e08a1e" stroke-width=".5"/><text x="65" y="85.3" font-size="2.2" text-anchor="middle" fill="#fff">C14</text>
 <circle cx="39" cy="76" r="2.2" fill="#1b2a5a" stroke="#e08a1e" stroke-width=".5"/><text x="39" y="72.5" font-size="2.2" text-anchor="middle" fill="#fff">C9</text>
 <!-- realimentação e secundário -->
@@ -174,7 +174,7 @@ code,.mono{font-family:'IBM Plex Mono',monospace;font-size:.92em}
 <div class="blk" style="--c:#7b4fd1"><h3>Filtro EMI e retificadores</h3><p><b>FS1</b> F4A 250V · <b>C1</b> 0,47µF X2 · <b>C2</b> X2 · choke <b>12280V</b> · <b>RTH1</b> NTC · <b>ZNR1</b> varistor · capacitores Y azuis · ponte retificadora (código a ler)</p></div>
 <div class="blk" style="--c:#7b4fd1"><h3>Circuito PFC (67 kHz)</h3><p><b>L1</b> TF-661 · MOSFET e diodo do PFC no <b>HS1</b>? · <b>C5</b> 100µF 400V (trocado)</p></div>
 <div class="blk" style="--c:#d6332c"><h3>Partida ativa</h3><p><b>R17</b> 15 kΩ (medido 14,75k, bom) · <b>2SC4242</b> (junções boas) · <b>ZD8</b> (bom) · <b>C19</b> 470µF 35V (trocado) · <b>ZD1</b> vazio de fábrica</p></div>
-<div class="blk" style="--c:#e08a1e"><h3>Controle PWM e PFC</h3><p><b>U3</b> FAN4803? (nota à mão no dissipador) · alimentação auxiliar <b>C20 C21</b> 1µF 50V, <b>D6 D7</b> · <b>C9</b> 1µF 100V · <b>C14</b> 4,7µF 100V</p></div>
+<div class="blk" style="--c:#e08a1e"><h3>Controle PWM e PFC</h3><p><b>U3</b> FAN4803 (confirmado) · alimentação auxiliar <b>C20 C21</b> 1µF 50V, <b>D6 D7</b> · <b>C9</b> 1µF 100V · <b>C14</b> 4,7µF 100V</p></div>
 <div class="blk" style="--c:#c98b3b"><h3>Chaveamento e transformador</h3><p>MOSFET do PWM no <b>HS1</b>? · <b>T1</b> TF-662 R2 · <b>C40</b> 4,7µF 50V (Epcos)</p></div>
 <div class="blk" style="--c:#c98b3b"><h3>Retificadores e filtro +5 V</h3><p>retificadores no <b>HS2</b> · <b>L5</b> · capacitores de saída <b>C44 C49 C51</b> (voltar para 1200µF low-ESR) · carga mínima de 2 A</p></div>
 <div class="blk" style="--c:#2b6fd6"><h3>Mag-amp e controle +3,3 V</h3><p>toroide de cobre (mag-amp?) · <b>U5</b>? · <b>Q4</b> · <b>SVR2</b> +3,3V ADJ · faixa de ajuste 3,14–3,63 V</p></div>

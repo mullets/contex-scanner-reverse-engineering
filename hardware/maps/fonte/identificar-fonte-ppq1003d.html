@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identificar peças da fonte</title>
+<meta name="claude:search" content="Ficha de bancada para identificar as peças de uma fonte chaveada de placa aberta: desenho da placa com números, e para cada número um campo para anotar o código impresso e uma observação, com botão para copiar tudo como texto. Lembra uma folha de inventário de componentes ou um checklist de engenharia reversa de placa.">
+<style>
+/* VOICE: ficha de bancada, direta
+   IDEA: a folha de levantamento que o técnico preenche com a placa na mão
+   PICTURE: a placa com números grandes; tocar num número leva ao campo dele
+   COLOUR and TYPE: verde de placa, marcadores amarelos, verde-claro quando preenchido; IBM Plex
+   LAYOUT: título, placa, lista de campos, botão de copiar fixo */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap');
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f2,#0f1712);--ink:light-dark(#14201a,#e3ebe5);--mut:light-dark(#5a6b61,#93a69a);--pcb:light-dark(#1f6b45,#174f34);--card:light-dark(#fff,#16211a);--line:light-dark(#cfd8d1,#2a3a30);--pin:#ffd23f;--ok:#2fbf71;--acc:light-dark(#1f5fd1,#7fa8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px);max-width:1240px;margin:auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+h2{font-size:22px;margin:0 0 10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>.lead{color:var(--mut);max-width:72ch;margin:0}.nav a{color:var(--acc)}</style>
+<header class="band">
+<p class="nav" style="margin:0 0 8px;font-size:14px"><a href="index.html">← Mapa</a> · <a href="esquema.html">Esquema</a></p>
+<h1>Identificar as peças da fonte, uma por uma</h1>
+<p class="lead">Toque num número na placa para ir ao campo dele. Anote o código impresso na peça, ou a referência serigrafada ao lado. Quando terminar, toque em <b>Copiar respostas</b> e cole no chat. O que você digitar fica guardado neste navegador.</p>
+<p class="lead" style="margin-top:8px"><b>Fonte desligada da tomada e C5 descarregado (&lt; 1 V) antes de pôr a mão.</b> Os trimpots SVR1 e SVR2 não devem ser girados.</p>
+</header>
+
+<style>
+.board{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px}
+.board svg{width:100%;height:auto;display:block}
+.board text{font-family:'IBM Plex Mono',monospace}
+.pin{cursor:pointer}.pin circle{fill:var(--pin);stroke:#000;stroke-width:.4}.pin.done circle{fill:var(--ok)}
+.pin text{font-size:3.6px;font-weight:600;fill:#000;text-anchor:middle;pointer-events:none}
+.pin:focus-visible circle{stroke:#fff;stroke-width:1.2}
+</style>
+<section class="band" style="padding-top:0">
+<div class="board"><svg id="pcb" viewBox="-4 -8 196 124" role="img" aria-label="Placa com números para identificar">
+<rect x="0" y="0" width="177.8" height="107.95" rx="1.5" fill="var(--pcb)"/>
+<rect x="71" y="2" width="15" height="104" fill="#aeb6ba" opacity=".75"/><rect x="129" y="2" width="15" height="104" fill="#aeb6ba" opacity=".75"/>
+<text x="78.5" y="-2" font-size="3" text-anchor="middle" fill="var(--mut)">HS1</text><text x="136.5" y="-2" font-size="3" text-anchor="middle" fill="var(--mut)">HS2</text>
+<text x="2" y="-2" font-size="3" fill="var(--mut)">ENTRADA</text><text x="150" y="-2" font-size="3" fill="var(--mut)">SAÍDAS</text>
+<rect x="91" y="20" width="27" height="37" rx="2" fill="#e8d27a" opacity=".85"/><text x="104.5" y="40" font-size="3.4" text-anchor="middle" fill="#3a2c08">T1</text>
+<rect x="18" y="1.5" width="20" height="16" rx="2" fill="#e8d27a" opacity=".85"/><text x="28" y="11" font-size="3" text-anchor="middle" fill="#3a2c08">L1</text>
+<circle cx="45" cy="49" r="11" fill="#1e1e1e"/><text x="45" y="50" font-size="3.2" text-anchor="middle" fill="#fff">C5</text>
+<rect x="50" y="83" width="8" height="10" fill="#111"/><text x="54" y="80.5" font-size="2.6" text-anchor="middle" fill="#fff">U3 FAN4803 ✓</text>
+<circle cx="156" cy="21" r="7" fill="none" stroke="#c98b3b" stroke-width="2"/><circle cx="158" cy="76" r="7" fill="none" stroke="#b5462e" stroke-width="2.2"/>
+<rect x="20" y="99" width="14" height="6" fill="#eee"/><text x="27" y="103.3" font-size="2.6" text-anchor="middle" fill="#222">CN1</text>
+<rect x="175" y="22" width="4" height="46" fill="#eee"/><text x="181" y="40" font-size="2.6" fill="var(--ink)">CN3</text><text x="181" y="60" font-size="2.6" fill="var(--ink)">CN2</text>
+<circle cx="161" cy="5.5" r="2.2" fill="#f3f3f3"/><text x="165" y="6.5" font-size="2.3" fill="#fff">SVR2</text>
+<circle cx="156" cy="99" r="2.2" fill="#f3f3f3"/><text x="140" y="100" font-size="2.3" fill="#fff">SVR1</text>
+<g id="pins"></g>
+</svg></div>
+</section>
+
+<style>
+.list{display:grid;gap:10px}
+.it{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.it.done{border-color:var(--ok)}
+.n{width:40px;height:40px;border-radius:50%;background:var(--pin);color:#000;display:grid;place-items:center;font:600 16px 'IBM Plex Mono',monospace}
+.it.done .n{background:var(--ok)}
+.it h3{margin:0;font-size:16px}.it p{margin:2px 0 8px;color:var(--mut);font-size:14.5px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px}
+input{font:16px 'IBM Plex Mono',monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;min-height:44px}
+input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+@media(max-width:600px){.f{grid-template-columns:1fr}}
+.grp{margin:22px 0 8px;font-size:15px;color:var(--mut);font-weight:600}
+</style>
+<section class="band" style="padding-top:0">
+<h2>Campos</h2>
+<div class="list" id="list"></div>
+</section>
+
+<style>
+.bar{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+button{font:600 16px 'IBM Plex Sans',sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+button.sec{background:transparent;color:var(--mut);border:1px solid var(--line)}
+#st{color:var(--mut);font-size:14px}
+textarea{width:100%;min-height:160px;font:13px 'IBM Plex Mono',monospace;margin-top:10px;display:none}
+</style>
+<div class="bar"><span id="st"></span><span><button class="sec" id="clr">Limpar</button> <button id="cp">Copiar respostas</button></span></div>
+<div class="band" style="padding-top:0"><textarea id="out" readonly></textarea></div>
+
+<script>{
+const G=[
+['Realimentação e controle do secundário',[
+[1,'U1 (opto)','CI de 4 pinos na divisa primário/secundário, o da esquerda',96,93,'Código e, se der para ver pelas trilhas: ele liga ao SHR1 (realimentação) ou ao SCR1 (OVP)?'],
+[2,'U2 (opto)','o outro CI de 4 pinos, ao lado do U1',101,93,'Código e a mesma pergunta: realimentação ou OVP?'],
+[3,'SHR1','TO-92 perto do dissipador HS2',112,67,'Código impresso (TL431?)'],
+[4,'U5','CI de 8 pinos do secundário',108.5,86,'Código impresso'],
+[5,'Q4','TO-92 perto do SVR2',152,10,'Código impresso e posição exata'],
+[6,'SCR1','TO-92 da trava de sobretensão',98,102,'Confirmar BT169D e onde fica'],
+[7,'ZD10 / ZD11','zeners do secundário',122,96,'Onde ficam e o código, se houver'],
+]],
+['Peças nos dissipadores',[
+[8,'HS1 peça de cima','presa no dissipador do primário',69,24.5,'Código (MOSFET do PFC ou do PWM, ou diodo)'],
+[9,'HS1 peça do meio','presa no dissipador do primário',69,49.5,'Código'],
+[10,'HS1 peça de baixo','presa no dissipador do primário',69,74.5,'Código'],
+[11,'HS2 grande 1','retificador grande do secundário',146.5,21.5,'Código'],
+[12,'HS2 grande 2','retificador grande do secundário',146.5,39.5,'Código'],
+[13,'HS2 médio 1','retificador médio',146,60.5,'Código'],
+[14,'HS2 médio 2','retificador médio',146,76.5,'Código'],
+]],
+['Capacitores de saída (diga qual referência fica em cada posição)',[
+[15,'Capacitor A','perto do CN3, o de cima',168,20,'Referência serigrafada (C..) e valor'],
+[16,'Capacitor B','abaixo do A',168,35,'Referência e valor'],
+[17,'Capacitor C','abaixo do B',168,53,'Referência e valor'],
+[18,'Capacitor D','abaixo do C',168,66,'Referência e valor'],
+[19,'Capacitor E','entre o HS2 e os outros',152,47,'Referência e valor'],
+[20,'Capacitor F','perto do SVR1 (C54?)',150,96,'Referência e valor'],
+[21,'8º capacitor Ketuo','deitado entre R52/R54 e o HS2',126,64,'Referência, valor e tensão'],
+[22,'Peça azul','deitada ao lado do L5, perto do CN2',175.5,90,'O que está escrito'],
+]],
+['Outras',[
+[23,'Regulador do 24 V','não localizado: procure um TO-92/TO-220 perto do CN2',165,88,'Código e posição'],
+[24,'Ponte retificadora','lado da entrada, perto do C5 ou do choke',30,30,'Código e posição'],
+[25,'C20, C21, D6, D7','perto do L1 (canto de cima à esquerda)',35,10,'Confirmar a posição; código de D6 e D7'],
+[26,'C32 e C40','centro da placa',120,76,'Confirmar a posição'],
+]]];
+const K='ppq1003d-ident-v1';let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const all=G.flatMap(g=>g[1]);
+document.getElementById('list').innerHTML=G.map(([t,a])=>`<div class="grp">${esc(t)}</div>`+a.map(([n,r,w,,,q])=>`<div class="it" id="i${n}"><div class="n">${n}</div><div><h3>${esc(r)}</h3><p>${esc(w)}. ${esc(q)}</p><div class="f"><input id="c${n}" placeholder="código ou referência" aria-label="${esc(r)}: código"><input id="o${n}" placeholder="observação" aria-label="${esc(r)}: observação"></div></div></div>`).join('')).join('');
+document.getElementById('pins').innerHTML=all.map(([n,r,,x,y])=>`<g class="pin" id="p${n}" tabindex="0" role="button" aria-label="${n} ${esc(r)}"><circle cx="${x}" cy="${y}" r="3.2"/><text x="${x}" y="${y+1.3}">${n}</text></g>`).join('');
+const st=document.getElementById('st');
+function mark(){let d=0;for(const [n] of all){const v=(S['c'+n]||'').trim()||(S['o'+n]||'').trim();document.getElementById('i'+n).classList.toggle('done',!!v);document.getElementById('p'+n).classList.toggle('done',!!v);if(v)d++}st.textContent=d+' de '+all.length+' preenchidos'}
+for(const [n] of all){for(const k of ['c','o']){const el=document.getElementById(k+n);el.value=S[k+n]||'';el.addEventListener('input',()=>{S[k+n]=el.value;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}mark()})}
+const go=()=>{const it=document.getElementById('i'+n);it.scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('c'+n).focus({preventScroll:true})};
+const p=document.getElementById('p'+n);p.addEventListener('click',go);p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})}
+mark();
+const out=document.getElementById('out');
+document.getElementById('cp').addEventListener('click',async()=>{const txt='Identificação fonte PPQ-1003D\n'+all.map(([n,r])=>{const c=(S['c'+n]||'').trim(),o=(S['o'+n]||'').trim();return c||o?`${n}. ${r}: ${c}${o?' ('+o+')':''}`:null}).filter(Boolean).join('\n');
+try{await navigator.clipboard.writeText(txt);st.textContent='Copiado. Cole no chat.'}catch(e){out.style.display='block';out.value=txt;out.select();st.textContent='Não deu para copiar sozinho: selecione o texto abaixo.'}});
+document.getElementById('clr').addEventListener('click',()=>{if(!document.getElementById('clr').dataset.k){document.getElementById('clr').dataset.k=1;document.getElementById('clr').textContent='Tocar de novo para apagar';return}S={};try{localStorage.removeItem(K)}catch(e){}for(const [n] of all){document.getElementById('c'+n).value='';document.getElementById('o'+n).value=''}document.getElementById('clr').textContent='Limpar';delete document.getElementById('clr').dataset.k;mark()});
+}</script>
+</body>
+</html>
