@@ -1,0 +1,26 @@
+id;dominio;origem;destinos_a_investigar;objetivo;estado;resistencia_ohm;sentido;foto;observacoes
+P01;primario_tecnico_a_frio;FAN4803 pino 2;C19 negativo;testar se C19 e reservatorio VCC,  sem continuidade nao concluir defeito;nao_medido;;;;
+P02;primario_tecnico_a_frio;FAN4803 pino 7;C19 positivo;identificar mesmo no ou elemento intermediario;nao_medido;;;;
+P03;primario_tecnico_a_frio;2SC4242 emissor identificado;FAN4803 pino 7;fechar caminho de partida,  pinagem ainda conferir;nao_medido;;;;
+P04;primario_tecnico_a_frio;R17 terminais;2SC4242 e linha retificada;distinguir polarizacao e suprimento,  nao presumir HV de origem;nao_medido;;;;
+P05;primario_tecnico_a_frio;ZD8 terminais;base 2SC4242 e retorno;localizar zener de polarizacao e emenda;nao_medido;;;;
+P06;primario_tecnico_a_frio;D6 terminais;C20 C21 e auxiliar L1;registrar anodo catodo e conexoes reais;nao_medido;;;;
+P07;primario_tecnico_a_frio;D7 terminais;C20 C21 e reservatorio;distinguir retificador e bomba auxiliar;nao_medido;;;;
+P08;primario_tecnico_a_frio;C9 cada terminal;proximo componente da trilha correspondente;verificar ilha para trilha,  nao somente perna para ilha;nao_medido;;;;
+P09;primario_tecnico_a_frio;SCR1 terminais identificados;FAN4803 pinos 4 5 7 e retorno;determinar no de bloqueio,  sem remover protecao;nao_medido;;;;
+X01;classificar_dominio_antes;C40 negativo e positivo;COM secundario ou GND primario e controle;localizar dominio e funcao sem presumir compensacao;nao_medido;;;;
+X02;classificar_dominio_antes;C32 negativo e positivo;COM secundario ou GND primario e controle;conferir localizacao e valor da revisao correspondente;nao_medido;;;;
+X03;classificar_dominio_antes;C14 negativo e positivo;controle correspondente;distinguir filtro e compensacao;nao_medido;;;;
+S01;secundario_a_frio;C43 positivo e negativo;alimentacao CI secundario e COM;hipotese reserva do controle versus saida 24V;nao_medido;;;;
+S02;secundario_a_frio;CI secundario pinos alimentacao apos identificar;trilho de origem;nao usar pinagem LM358 sem ler codigo;nao_medido;;;;
+S03;secundario_a_frio;SHR1 cada terminal apos identificar;entradas CI Q4 e LEDs optos;distinguir referencia comum magamp ou realimentacao direta;nao_medido;;;;
+S04;secundario_a_frio;SVR2 cursor e extremidades;divisor 3V3 e CI Q4;nao girar,  identificar amostragem;nao_medido;;;;
+S05;secundario_a_frio;Q4 cada terminal apos identificar;R76 R77 R78 D21 D22;fechar estagio de comando sem presumir PNP;nao_medido;;;;
+S06;secundario_a_frio;D21 D22 terminais;Q4 e enrolamento de controle;identificar caminho de reset magnetico;nao_medido;;;;
+S07;secundario_a_frio;C44 positivo;trilho retificador e CN2 CN3;atribuir trilho efetivo,  registrar valor instalado;nao_medido;;;;
+S08;secundario_a_frio;C49 positivo;trilho retificador e CN2 CN3;atribuir trilho efetivo,  registrar valor instalado;nao_medido;;;;
+S09;secundario_a_frio;C51 positivo;trilho retificador e CN2 CN3;atribuir trilho efetivo,  registrar valor instalado;nao_medido;;;;
+S10;secundario_a_frio;C54 positivo;SVR1 e trilho origem;distinguir saida e reserva de controle;nao_medido;;;;
+S11;secundario_a_frio;capacitor deitado nao identificado;trilho e COM;ler valor referencia serie e funcao antes de remover;nao_medido;;;;
+S12;secundario_a_frio;opto esquerdo e direito lado LED;SHR1 CI zeners e resistores;identificar feedback versus OVP por ligacao;nao_medido;;;;
+S13;secundario_a_frio;C33 C57 terminais;entradas e saidas CI secundario;mapear compensacao sem alterar valores;nao_medido;;;;
