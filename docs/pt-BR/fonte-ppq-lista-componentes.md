@@ -224,3 +224,8 @@ Medir cada eletrolítico fora da placa com o testador de componentes (capacidade
 - Testar a fonte sem carga no 5 V a deixa fora da especificação, e ela pode partir mal ou chiar. Os testes de bancada precisam de **≥ 2 A no 5 V** (cerca de 2,5 Ω e 10 W) ou do scanner ligado.
 - "Não liga de primeira, liga na segunda" combina com a OVP travando num pico da saída na partida, porque só religar da tomada destrava. O excesso de capacitância (2200 µF) ou um laço de controle instável pode causar esse pico. Verificar com o DSO152 na subida do 5 V e do 3,3 V.
 - Peças a conferir pelo datasheet: os 2 optoacopladores (U1 e U2), o TL431 da detecção (SHR1), o controle do mag-amp do 3,3 V (U5, Q4 e SVR2) e o regulador do 24 V.
+
+## Manual de instalação Mean Well para fontes de placa aberta (INB-MN-PCB-EN, TME; recebido em 9/dez)
+- **Fato:** é um manual genérico de instalação que cita a família PPQ. Não traz esquema, referências de peças nem procedimento de troca.
+- **Fatos úteis:** o **FG (terra de carcaça) tem de ir ao terra da rede**; deixar ≥ 5 mm de isolação embaixo da placa e um filme Mylar entre ela e o chassi; manter cerca de 10 mm de folga em volta.
+- **Dedução:** confirmar que o FG da fonte (o furo M1 junto ao CN1) está aterrado no chassi do scanner e que a tomada tem terra. Isso se liga ao efeito de terra visto no FireWire.
