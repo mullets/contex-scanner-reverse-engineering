@@ -378,3 +378,5 @@ Log: `logs/console/2026-12-09-1020-PRIMEIRO-LOGIN-SBP-OK-imac-xp.txt`
 
 - **Fato (relato do Rafael):** com o PC original da HP, o scanner não registra nenhum SBP LOGIN no console.
 - **Pendente:** saber se aparecem bus reset e ReadRequest (leitura da config ROM) nesse PC.
+- **Fato (console, 11:12):** 15 bus resets seguidos, quase todos com 2 nós (um com 1 nó); o node ID do scanner alterna entre 0h e 1h. **Nenhum ReadRequest**: o PC não lê a config ROM do scanner. No iMac, um ReadRequest aparecia logo depois do bus reset.
+- **Dedução:** o PC não chega à etapa de identificar o scanner, porque as leituras não chegam ou chegam corrompidas. Os resets repetidos indicam um link instável ou um host que fica tentando de novo. Próximo passo: ler 0x101c (o bit HdrErr 0010h indica pacotes corrompidos) e confirmar que o PC está na mesma régua.
