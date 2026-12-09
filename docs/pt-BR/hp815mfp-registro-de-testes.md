@@ -382,3 +382,4 @@ Log: `logs/console/2026-12-09-1020-PRIMEIRO-LOGIN-SBP-OK-imac-xp.txt`
 - **Dedução:** o PC não chega à etapa de identificar o scanner, porque as leituras não chegam ou chegam corrompidas. Os resets repetidos indicam um link instável ou um host que fica tentando de novo. Próximo passo: ler 0x101c (o bit HdrErr 0010h indica pacotes corrompidos) e confirmar que o PC está na mesma régua.
 - **Fato (11:18):** com o PC W2000, após religar o scanner, 0x101c = 0416h. É o mesmo valor visto com o iMac, onde as leituras e o login funcionaram.
 - **Dedução:** o HdrErr nesse registrador não separa o PC do iMac; pode ser um bit que fica preso desde o boot. A diferença tende a estar no PC (controladora 1394 ou a pilha do Windows 2000).
+- **Fato (11:20):** desativar e reativar a controladora 1394 no Windows 2000 não mudou nada: continuam só os bus resets, sem ReadRequest.
