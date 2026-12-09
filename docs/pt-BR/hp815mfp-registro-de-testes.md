@@ -354,11 +354,14 @@ Log: `logs/mac/2026-12-08-1257-imac-10.6-firewire-ioreg.txt` (GUIDs omitidos). O
 - Pendente antes do próximo teste: trocar C44/C49/C51 por 1200 µF (valor de fábrica, visto na fonte do Vagner) e o C43 por 22 µF 50 V; medir/trocar o Ketuo junto ao dissipador; medir 5 V e 3,3 V.
 - **Fato (10h17, fonte do Rafael recapada, IMDB do Rafael, iMac, 2 nós):** `0x101c` = **0416h**: o HdrErr continua com a fonte recapada (ainda com os 2200 µF HYNCDZ e o Ketuo não trocado). **Dedução:** o recap feito até agora não eliminou os pacotes corrompidos. Próximos testes: mesma tomada/régua para iMac e scanner (dica do Henrik), cabo ≤ 1,8 m, outro computador.
 
-### 9/dez ~10h20 — MARCO: primeiro login SBP-2 aceito e comandos SCSI respondidos (iMac — Windows XP ou Mac OS 10.6: confirmar; Rafael disse às 10h21 "vim pro Windows XP", ambos na mesma régua)
-Log: `logs/console/2026-12-09-1020-PRIMEIRO-LOGIN-SBP-OK-imac-macos.txt`
+### 9/dez ~10h20 — MARCO: primeiro login SBP-2 aceito e comandos SCSI respondidos (iMac em **Windows XP** (Boot Camp), ambos na mesma régua)
+Log: `logs/console/2026-12-09-1020-PRIMEIRO-LOGIN-SBP-OK-imac-xp.txt`
 - **Fato:** depois de reconectar (bus resets, scanner como nó 1 de 2), o Mac OS 10.6 fez o login completo: MANAGEMENT_REQ → leitura do EUI-64 do host → **"pfi1 SBP LOGIN"** → resposta de login e status escritos na memória do iMac ("SBP status: NO ADDITIONAL INFO") → agente de comandos ativo.
 - **Fato:** o iMac mandou comandos SCSI e o scanner respondeu: **TEST UNIT READY** (GOOD) e **INQUIRY** de 4 bytes (dados enviados, DTTEND, GOOD), várias vezes; depois **1Eh (PREVENT ALLOW MEDIUM REMOVAL)** → "ERROR 150: Invalid SCSI command (1Eh)", CHECK CONDITION; em seguida o iMac fez **SBP LOGOUT**.
 - **Dedução:** o caminho FireWire funciona de ponta a ponta (login, ORB, dados, status). O logout depois do 1Eh é o comportamento esperado do macOS, que não tem driver de scanner e trata o aparelho como armazenamento genérico. Não é falha.
 - **O que mudou desde a última falha (MTErr):** fonte recapada (C40 corrigido para 4,7 µF) e, pelo plano, iMac e scanner na mesma régua (dica de terra comum do Henrik). Falta confirmar qual das duas mudanças resolveu.
 - `0x101c` lido logo antes da reconexão = 0416h (HdrErr ainda marcado); reler agora.
 - **Próximo:** Windows XP no mesmo iMac, mesma régua, com o WIDEsystem → primeiro scan e **SCANdump (primeiro backup real, 2 cópias)** antes de qualquer outra coisa.
+- **Correção (10h24):** o login foi no **Windows XP** do iMac, e o Gerenciador de Dispositivos **continua mostrando o Código 10**.
+- **Dedução, nova fronteira:** a falha deixou de ser no transporte (o login, os ORBs, os dados e o status funcionam) e passou para a pilha de drivers do Windows. A sequência TEST UNIT READY → INQUIRY (4 bytes) → 1Eh PREVENT ALLOW MEDIUM REMOVAL rejeitado (sense 05/20/00, comando inválido) → LOGOUT bate com um driver que tenta iniciar o aparelho, recebe CHECK CONDITION e desiste, e o Windows marca o Código 10. Falta saber **qual driver** está ligado ao aparelho (o da Contex/WIDEsystem ou um genérico) e se o .ini citado pelo Henrik é o que falta.
+- Próximo: PC original HP (Windows 2000 + WIDEsystem) na mesma régua; no XP, anotar Propriedades → Driver (provedor, arquivos) e Detalhes → IDs de hardware.

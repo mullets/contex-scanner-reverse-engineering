@@ -1,4 +1,4 @@
-# 9/dez ~10h20 — PRIMEIRO LOGIN SBP-2 ACEITO. iMac5,1 Windows XP (Boot Camp) ou Mac OS X 10.6 — confirmar, IMDB do Rafael, cabo novo, fonte PPQ do Rafael recapada; iMac e scanner ligados na mesma régua (confirmado pelo Rafael).
+# 9/dez ~10h20 — PRIMEIRO LOGIN SBP-2 ACEITO. iMac5,1 Windows XP (Boot Camp), IMDB do Rafael, cabo novo, fonte PPQ do Rafael recapada; iMac e scanner ligados na mesma régua (confirmado pelo Rafael).
 Show scsi status OK!   
 1394 unit 1 (IDLE,IDLE)
 Bus ID 3FFh, node ID 0h of 2 nodes, EUI64: [GUID omitido]h
