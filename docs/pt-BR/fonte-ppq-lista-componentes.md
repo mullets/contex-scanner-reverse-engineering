@@ -86,6 +86,7 @@ Mesmo modelo de fonte (PPQ-1003D) nas duas; quantidades = 2 × o que a do Rafael
 | 4 | Diodo 1N4148 | D6, D7 (mediram bons; troca opcional) |
 | opcional 2 | 22 µF 25 V | C43 (mediu bom na do Rafael; útil para a do Vagner) |
 | opcional 2 | 2SC4242 ou MJE13007 | transistor de partida (mediu bom; reserva) |
+| 2 | **22 µF 50 V** (105 °C) | C43 — valor de fábrica, conferido na fonte do Vagner (9/dez) |
 | 1 | Fluxo de solda (pasta ou líquido "no-clean", não ácido) | soldar e dessoldar sem levantar ilhas |
 | 1 rolo | Estanho/solda 0,8 mm com fluxo no núcleo (Sn63/Pb37 ou 60/40) | ressoldar tudo |
 | 1 (sugestão) | Malha dessoldadora 2–3 mm | limpar as ilhas |
@@ -144,6 +145,12 @@ Todos os eletrolíticos: **105 °C**, de marca boa (Nichicon, Panasonic, Rubycon
 4. Ver se alguma ilha levantada ficou sem contato (C9 e as do centro).
 5. Medir a ESR de um 2200 µF HYNCDZ e do 220 µF Ketuo sobrando.
 6. Achar a origem do chiado (tubo de caneta como estetoscópio, sem encostar no primário).
+
+## Conferência com a fonte do Vagner (9/dez, manhã)
+- **C40:** na fonte do Vagner o C40 é **4,7 µF 50 V**. Entre as peças que saíram da do Rafael havia um **4,7 µF** (ESR 81 Ω, ruim). Na remontagem foi posto um 1 µF por engano; foi trocado por um **Epcos 4,7 µF**. Inconsistência a esclarecer: o "C40" medido em 8/dez deu 1002 nF, então provavelmente houve troca de etiqueta entre peças soltas.
+- **C43:** na do Vagner é **22 µF 50 V**; na do Rafael entrou 22 µF 25 V. Trocar por um de 50 V (na lista de compra).
+- **2200 µF:** o Rafael viu **1200 µF** nas posições equivalentes da fonte do Vagner. Falta confirmar em quais posições (C44, C49, C51?) e qual é o valor de fábrica.
+- Conferidos por leitura na placa do Rafael: C5 100 µF 400 V, C9 1 µF 100 V, C14 4,7 µF 100 V, C19 470 µF 35 V, C20/C21/C32 1 µF 50 V. O C32 ainda deve ser conferido contra a fonte do Vagner.
 
 ## Compra feita (8/dez 15h40, Mult Comercial, Santa Ifigênia — R$ 90,60)
 | Item da nota | Qtd. | Para | Situação |
