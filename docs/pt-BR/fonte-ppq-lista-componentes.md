@@ -208,3 +208,19 @@ Medir cada eletrolítico fora da placa com o testador de componentes (capacidade
 - Diodos Schottky das saídas: teste de diodo fora do circuito, ou ao menos procurar curto ou fuga.
 - SVR1 (trimpot de ajuste): não girar. Marcar a posição. Se os 5 V oscilarem quando ele é tocado, limpar ou trocar.
 - Soldas: refazer as do transformador, dos indutores, dos dissipadores e dos conectores (o C9 já tinha solda rachada).
+
+## Datasheet Mean Well PPQ-1003 (PPQ-1003N-SPEC, 2012-06-28; recebido em 9/dez, não versionado aqui)
+**Fatos do datasheet, modelo D:**
+- Saídas: CH1 3,3 V 10 A (faixa 0–15 A); **CH2 5 V 10 A, faixa 2–15 A (carga mínima de 2 A)**; CH3 12 V 2 A; CH4 24 V 0,3 A.
+- Ajuste: 3,3 V entre 3,14 e 3,63 V; 5 V entre 4,75 e 5,5 V. Ripple máximo de 100 mVp-p em 3,3 V e 5 V e de 150 mVp-p em 12 V e 24 V.
+- Partida (setup) em 800 ms; subida em 50 ms com carga total; retenção de 18 ms.
+- **OVP:** CH1 dispara entre 3,6 e 4,3 V, CH2 entre 5,75 e 6,75 V. Ela **desliga e trava**; só volta desligando e religando da tomada.
+- Sobrecarga: limitação de corrente entre 105 e 135 %, com retorno automático.
+- Blocos: start ativo, controle PWM+PFC (PFC a 67 kHz), **3,3 V regulado por mag-amp**, 24 V com regulador. Há 2 optoacopladores: um de realimentação (detecção) e um da OVP.
+- CN2: pinos 1–3 = 5 V, 4 = 12 V, 5 = 24 V. CN3: pinos 1–3 = 3,3 V, 4–8 = COM.
+- Carga total só com ventilação de 18 CFM; sem ventilação, no máximo 70 % de carga (até 40 °C).
+
+**Deduções:**
+- Testar a fonte sem carga no 5 V a deixa fora da especificação, e ela pode partir mal ou chiar. Os testes de bancada precisam de **≥ 2 A no 5 V** (cerca de 2,5 Ω e 10 W) ou do scanner ligado.
+- "Não liga de primeira, liga na segunda" combina com a OVP travando num pico da saída na partida, porque só religar da tomada destrava. O excesso de capacitância (2200 µF) ou um laço de controle instável pode causar esse pico. Verificar com o DSO152 na subida do 5 V e do 3,3 V.
+- Peças a conferir pelo datasheet: os 2 optoacopladores (U1 e U2), o TL431 da detecção (SHR1), o controle do mag-amp do 3,3 V (U5, Q4 e SVR2) e o regulador do 24 V.
