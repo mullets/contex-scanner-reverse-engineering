@@ -373,3 +373,8 @@ Log: `logs/console/2026-12-09-1020-PRIMEIRO-LOGIN-SBP-OK-imac-xp.txt`
 - **Fato:** a sequência de comandos é idêntica à do log das 10:20 ("primeiro login"). EUI64 do iniciador no log: 8000000180000001h.
 - **Dedução:** quem fez o login foi o firmware EFI do Mac, que varre o FireWire procurando disco de boot; o scanner não é disco, então ele faz logout. O log das 10:20 provavelmente também foi o firmware, não o driver do XP.
 - **Consequência:** o lado FireWire do scanner (PHY, link, SBP-2, SCSI) responde corretamente a um iniciador. O Código 10 continua sendo do lado Windows/driver. Ainda não há prova de que o driver do XP chegou a fazer login.
+
+### 9/dez 11:12 — PC original (Windows 2000): nenhuma tentativa de login
+
+- **Fato (relato do Rafael):** com o PC original da HP, o scanner não registra nenhum SBP LOGIN no console.
+- **Pendente:** saber se aparecem bus reset e ReadRequest (leitura da config ROM) nesse PC.
