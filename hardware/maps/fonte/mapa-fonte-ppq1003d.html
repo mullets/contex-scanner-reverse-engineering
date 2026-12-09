@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa da fonte PPQ-1003D</title>
+<meta name="claude:search" content="Mapa de bancada de uma fonte chaveada de 100 W com PFC, quatro saídas: desenho da placa vista de cima com cada componente, sua referência e seu código, e o diagrama de blocos com as peças de cada bloco. Parece um desenho de serviço técnico, verde de placa de circuito com legendas. Também conhecido como mapa de componentes, layout da PCB ou diagrama de serviço.">
+<style>
+/* VOICE: folha de serviço de bancada, precisa e calma
+   IDEA: o desenho mecânico do datasheet, preenchido com as peças reais
+   PICTURE: a placa vista de cima, em escala, com as referências
+   COLOUR and TYPE: verde de placa, cobre e vermelho de alerta; IBM Plex Sans + Plex Mono só nos códigos
+   LAYOUT: título, mapa grande, diagrama de blocos, tabela de peças */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap');
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f2,#0f1712);--ink:light-dark(#14201a,#e3ebe5);--mut:light-dark(#5a6b61,#93a69a);--pcb:light-dark(#1f6b45,#174f34);--pcbl:light-dark(#2c8a5b,#1f6b45);--cu:#c98b3b;--hot:#d6332c;--line:light-dark(#cfd8d1,#2a3a30);--card:light-dark(#fff,#16211a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:auto}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+h2{font-size:24px;margin:0 0 12px}
+code,.mono{font-family:'IBM Plex Mono',monospace;font-size:.92em}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.lead{color:var(--mut);max-width:70ch;margin:0}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;font-size:14px;color:var(--mut)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block}
+</style>
+<header class="band">
+<h1>Fonte Mean Well PPQ-1003D: mapa da placa com peças e códigos</h1>
+<p class="lead">Placa PPQ-1003-R4 (2001-11-02, lote 0309) vista de cima, na mesma orientação do desenho mecânico do datasheet. Entrada à esquerda, saídas à direita. As medidas da placa são as do datasheet (177,8 × 107,95 mm). As posições das peças vêm das fotos de 8/dez.</p>
+<div class="key">
+<span><i class="sw" style="background:#d6332c"></i>partida</span>
+<span><i class="sw" style="background:#e08a1e"></i>controle e proteção</span>
+<span><i class="sw" style="background:#7b4fd1"></i>alta tensão</span>
+<span><i class="sw" style="background:#2b6fd6"></i>realimentação</span>
+<span><i class="sw" style="background:#c98b3b"></i>magnéticos</span>
+<span><i class="sw" style="background:#eaeaea;border:1px solid #888"></i>capacitores de saída</span>
+<span>linha cheia = posição vista na foto · tracejada = posição aproximada</span>
+</div>
+</header>
+
+<style>
+.board{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+.board svg{width:100%;height:auto;display:block}
+.board text{font-family:'IBM Plex Mono',monospace}
+.warn{margin:12px 0 0;color:var(--hot);font-weight:600;font-size:15px}
+</style>
+<section class="band" style="padding-top:0">
+<div class="board">
+<svg viewBox="-8 -10 200 132" role="img" aria-label="Placa PPQ-1003D com componentes">
+<defs>
+<pattern id="fins" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#b9c0c4"/><rect width="1.4" height="3" fill="#8e979c"/></pattern>
+</defs>
+<!-- placa -->
+<rect x="0" y="0" width="177.8" height="107.95" rx="1.5" fill="var(--pcb)"/>
+<g fill="none" stroke="#ffffff55" stroke-width=".4"><circle cx="6.35" cy="6.35" r="2"/><circle cx="171.45" cy="6.35" r="2"/><circle cx="6.35" cy="101.6" r="2"/><circle cx="171.45" cy="101.6" r="2"/></g>
+<text x="2.5" y="-3" font-size="3.4" fill="var(--mut)">ENTRADA AC (primário)</text>
+<text x="128" y="-3" font-size="3.4" fill="var(--mut)">SAÍDAS (secundário)</text>
+<!-- dissipadores -->
+<rect x="71" y="2" width="15" height="104" fill="url(#fins)" rx="1"/>
+<rect x="129" y="2" width="15" height="104" fill="url(#fins)" rx="1"/>
+<text x="78.5" y="112" font-size="3.2" text-anchor="middle" fill="var(--ink)">HS1</text>
+<text x="136.5" y="112" font-size="3.2" text-anchor="middle" fill="var(--ink)">HS2</text>
+<!-- transistores nos dissipadores -->
+<g fill="#222" stroke="#e08a1e" stroke-width=".4">
+<rect x="67" y="20" width="4" height="9"/><rect x="67" y="45" width="4" height="9"/><rect x="67" y="70" width="4" height="9"/>
+<rect x="144" y="16" width="5" height="11"/><rect x="144" y="34" width="5" height="11"/><rect x="144" y="56" width="4" height="9"/><rect x="144" y="72" width="4" height="9"/>
+</g>
+<text x="64" y="86" font-size="2.6" fill="#fff" text-anchor="end">3× MOSFET/diodo PFC e PWM</text>
+<text x="150" y="88" font-size="2.6" fill="#fff">2 grandes + 2 médios: retificadores</text>
+<!-- magnéticos -->
+<rect x="91" y="20" width="27" height="37" rx="2" fill="#e8d27a" stroke="#c98b3b" stroke-width=".6"/>
+<text x="104.5" y="37" font-size="3.6" text-anchor="middle" fill="#3a2c08">T1</text>
+<text x="104.5" y="42" font-size="2.5" text-anchor="middle" fill="#3a2c08">TF-662 R2</text>
+<rect x="18" y="1.5" width="20" height="16" rx="2" fill="#e8d27a" stroke="#c98b3b" stroke-width=".6"/>
+<text x="28" y="9" font-size="3.2" text-anchor="middle" fill="#3a2c08">L1 PFC</text>
+<text x="28" y="13.5" font-size="2.3" text-anchor="middle" fill="#3a2c08">TF-661 R4</text>
+<rect x="5" y="56" width="20" height="17" rx="1.5" fill="#262626" stroke="#c98b3b" stroke-width=".5"/>
+<text x="15" y="63.5" font-size="2.5" text-anchor="middle" fill="#ddd">choke</text>
+<text x="15" y="67.5" font-size="2.3" text-anchor="middle" fill="#ddd">12280V</text>
+<circle cx="156" cy="21" r="8" fill="none" stroke="#c98b3b" stroke-width="2.4"/>
+<text x="156" y="22" font-size="2.4" text-anchor="middle" fill="#fff">mag-amp?</text>
+<circle cx="158" cy="76" r="8" fill="none" stroke="#b5462e" stroke-width="2.6"/>
+<text x="158" y="77" font-size="2.6" text-anchor="middle" fill="#fff">L5</text>
+<!-- entrada -->
+<rect x="20" y="99" width="14" height="6" rx="1" fill="#f2f2f2" stroke="#999" stroke-width=".3"/>
+<text x="27" y="103.2" font-size="2.6" text-anchor="middle" fill="#222">CN1</text>
+<rect x="4" y="90" width="12" height="4" rx="1" fill="#dfe6ea" stroke="#999" stroke-width=".3"/>
+<text x="10" y="88.5" font-size="2.4" text-anchor="middle" fill="#fff">FS1 F4A</text>
+<rect x="10" y="78" width="12" height="9" fill="#f1ede0" stroke="#999" stroke-width=".3"/>
+<text x="16" y="83.4" font-size="2.4" text-anchor="middle" fill="#222">C1 X2</text>
+<rect x="5" y="36" width="12" height="9" fill="#f1ede0" stroke="#999" stroke-width=".3"/>
+<text x="11" y="41.4" font-size="2.4" text-anchor="middle" fill="#222">C2 X2</text>
+<circle cx="33" cy="93" r="3" fill="#4d8a4f"/><text x="33" y="88.5" font-size="2.3" text-anchor="middle" fill="#fff">RTH1/ZNR1</text>
+<!-- alta tensão -->
+<circle cx="45" cy="49" r="11" fill="#1e1e1e" stroke="#7b4fd1" stroke-width="1"/>
+<text x="45" y="48" font-size="3.4" text-anchor="middle" fill="#fff">C5</text>
+<text x="45" y="52.5" font-size="2.3" text-anchor="middle" fill="#ccc">100µ 400V</text>
+<!-- partida -->
+<rect x="41" y="29" width="11" height="3.6" rx="1.4" fill="#cfcfcf" stroke="#d6332c" stroke-width=".6"/>
+<text x="46.5" y="27.5" font-size="2.4" text-anchor="middle" fill="#fff">R17 15k</text>
+<rect x="56" y="21" width="5" height="7" fill="#222" stroke="#d6332c" stroke-width=".6"/>
+<text x="58.5" y="19.5" font-size="2.4" text-anchor="middle" fill="#fff">2SC4242</text>
+<circle cx="56" cy="11" r="4" fill="#1b2a5a" stroke="#d6332c" stroke-width=".6"/>
+<text x="56" y="11.9" font-size="2.3" text-anchor="middle" fill="#fff">C19</text>
+<g stroke="#d6332c" stroke-width=".5" stroke-dasharray="1 .8" fill="none"><circle cx="35" cy="8" r="2"/><circle cx="35" cy="13" r="2"/></g>
+<text x="40" y="5" font-size="2.2" fill="#fff">C20 C21 D6 D7</text>
+<rect x="60" y="96" width="4" height="3" fill="none" stroke="#d6332c" stroke-width=".5" stroke-dasharray="1 .8"/>
+<text x="62" y="103" font-size="2.2" text-anchor="middle" fill="#fff">ZD8 · ZD1 vazio</text>
+<!-- controle -->
+<rect x="50" y="83" width="8" height="10" fill="#151515" stroke="#e08a1e" stroke-width=".6"/>
+<text x="54" y="81.5" font-size="2.4" text-anchor="middle" fill="#fff">U3 FAN4803?</text>
+<circle cx="65" cy="89" r="2.2" fill="#1b2a5a" stroke="#e08a1e" stroke-width=".5"/><text x="65" y="85.3" font-size="2.2" text-anchor="middle" fill="#fff">C14</text>
+<circle cx="39" cy="76" r="2.2" fill="#1b2a5a" stroke="#e08a1e" stroke-width=".5"/><text x="39" y="72.5" font-size="2.2" text-anchor="middle" fill="#fff">C9</text>
+<!-- realimentação e secundário -->
+<rect x="91" y="94" width="5" height="4" fill="#111" stroke="#2b6fd6" stroke-width=".6"/><rect x="97" y="94" width="5" height="4" fill="#111" stroke="#2b6fd6" stroke-width=".6"/>
+<text x="96.5" y="92.5" font-size="2.4" text-anchor="middle" fill="#fff">U1 U2 opto</text>
+<rect x="105" y="82" width="7" height="9" fill="#151515" stroke="#2b6fd6" stroke-width=".6"/><text x="108.5" y="80.5" font-size="2.4" text-anchor="middle" fill="#fff">U5</text>
+<circle cx="112" cy="67" r="2" fill="#111" stroke="#2b6fd6" stroke-width=".6"/><text x="112" y="63.6" font-size="2.3" text-anchor="middle" fill="#fff">SHR1 TL431?</text>
+<g stroke="#2b6fd6" stroke-width=".5" stroke-dasharray="1 .8" fill="none"><circle cx="118" cy="76" r="1.8"/><circle cx="122" cy="76" r="1.8"/></g>
+<text x="120" y="72.5" font-size="2.2" text-anchor="middle" fill="#fff">C32 C40</text>
+<rect x="96" y="100" width="4" height="3.4" fill="#111" stroke="#e08a1e" stroke-width=".5" stroke-dasharray="1 .8"/>
+<text x="104" y="106" font-size="2.2" fill="#fff">SCR1 BT169D</text>
+<rect x="124" y="60" width="4" height="9" rx="1.5" fill="#111" stroke="#fff" stroke-width=".4" stroke-dasharray="1 .8"/>
+<text x="126" y="58.5" font-size="2.2" text-anchor="middle" fill="#fff">8º Ketuo</text>
+<!-- trimpots -->
+<circle cx="161" cy="5.5" r="2.6" fill="#f3f3f3" stroke="#2b6fd6" stroke-width=".6"/>
+<text x="166" y="6.5" font-size="2.4" fill="#fff">SVR2 +3,3V ADJ</text>
+<circle cx="156" cy="99" r="2.6" fill="#f3f3f3" stroke="#2b6fd6" stroke-width=".6"/>
+<text x="140" y="104" font-size="2.4" fill="#fff">SVR1 +5V ADJ · Q4</text>
+<!-- capacitores de saída -->
+<g fill="#ececec" stroke="#666" stroke-width=".4">
+<circle cx="168" cy="20" r="4.6"/><circle cx="168" cy="35" r="4.6"/><circle cx="168" cy="53" r="4.6"/><circle cx="168" cy="66" r="4.6"/><circle cx="152" cy="47" r="4.6"/><circle cx="150" cy="96" r="3.6"/>
+</g>
+<text x="160" y="44" font-size="2.3" fill="#fff" text-anchor="middle">C34 C43 C44</text>
+<text x="160" y="47.2" font-size="2.3" fill="#fff" text-anchor="middle">C49 C51 C55</text>
+<text x="150" y="91" font-size="2.3" fill="#fff" text-anchor="middle">C54</text>
+<g fill="#2f6ad9"><rect x="174" y="84" width="3" height="5" rx="1"/><rect x="174" y="90" width="3" height="5" rx="1"/></g>
+<text x="172.5" y="99" font-size="2.2" fill="#fff" text-anchor="end">peça azul?</text>
+<!-- conectores de saída -->
+<rect x="175" y="22" width="4" height="27" fill="#f2f2f2" stroke="#999" stroke-width=".3"/>
+<rect x="175" y="50" width="4" height="18" fill="#f2f2f2" stroke="#999" stroke-width=".3"/>
+<text x="181" y="27" font-size="2.6" fill="var(--ink)">CN3</text>
+<text x="181" y="31" font-size="2.2" fill="var(--mut)">1-3 3,3V</text>
+<text x="181" y="34.5" font-size="2.2" fill="var(--mut)">4-8 COM</text>
+<text x="181" y="54" font-size="2.6" fill="var(--ink)">CN2</text>
+<text x="181" y="58" font-size="2.2" fill="var(--mut)">1-3 5V</text>
+<text x="181" y="61.5" font-size="2.2" fill="var(--mut)">4 12V</text>
+<text x="181" y="65" font-size="2.2" fill="var(--mut)">5 24V</text>
+<text x="88.9" y="118" font-size="3" text-anchor="middle" fill="var(--mut)">177,8 mm</text>
+</svg>
+</div>
+<p class="warn">Alta tensão: o C5 fica com cerca de 400 V. Antes de tocar na placa, descarregue até menos de 1 V e meça. O terra do DSO152 nunca vai no primário.</p>
+</section>
+
+<style>
+.blocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.blk{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c,#888);border-radius:8px;padding:12px 14px}
+.blk h3{margin:0 0 4px;font-size:16px}
+.blk p{margin:0;font-size:14.5px;color:var(--mut)}
+.blk b{color:var(--ink);font-weight:600}
+</style>
+<section class="band">
+<h2>Diagrama de blocos com as peças da placa</h2>
+<p class="lead" style="margin-bottom:14px">Os blocos são os do datasheet. As peças em cada bloco vêm das fotos e das medições. "?" indica dedução, ainda não conferida na placa.</p>
+<div class="blocks">
+<div class="blk" style="--c:#7b4fd1"><h3>Filtro EMI e retificadores</h3><p><b>FS1</b> F4A 250V · <b>C1</b> 0,47µF X2 · <b>C2</b> X2 · choke <b>12280V</b> · <b>RTH1</b> NTC · <b>ZNR1</b> varistor · capacitores Y azuis · ponte retificadora (código a ler)</p></div>
+<div class="blk" style="--c:#7b4fd1"><h3>Circuito PFC (67 kHz)</h3><p><b>L1</b> TF-661 · MOSFET e diodo do PFC no <b>HS1</b>? · <b>C5</b> 100µF 400V (trocado)</p></div>
+<div class="blk" style="--c:#d6332c"><h3>Partida ativa</h3><p><b>R17</b> 15 kΩ (medido 14,75k, bom) · <b>2SC4242</b> (junções boas) · <b>ZD8</b> (bom) · <b>C19</b> 470µF 35V (trocado) · <b>ZD1</b> vazio de fábrica</p></div>
+<div class="blk" style="--c:#e08a1e"><h3>Controle PWM e PFC</h3><p><b>U3</b> FAN4803? (nota à mão no dissipador) · alimentação auxiliar <b>C20 C21</b> 1µF 50V, <b>D6 D7</b> · <b>C9</b> 1µF 100V · <b>C14</b> 4,7µF 100V</p></div>
+<div class="blk" style="--c:#c98b3b"><h3>Chaveamento e transformador</h3><p>MOSFET do PWM no <b>HS1</b>? · <b>T1</b> TF-662 R2 · <b>C40</b> 4,7µF 50V (Epcos)</p></div>
+<div class="blk" style="--c:#c98b3b"><h3>Retificadores e filtro +5 V</h3><p>retificadores no <b>HS2</b> · <b>L5</b> · capacitores de saída <b>C44 C49 C51</b> (voltar para 1200µF low-ESR) · carga mínima de 2 A</p></div>
+<div class="blk" style="--c:#2b6fd6"><h3>Mag-amp e controle +3,3 V</h3><p>toroide de cobre (mag-amp?) · <b>U5</b>? · <b>Q4</b> · <b>SVR2</b> +3,3V ADJ · faixa de ajuste 3,14–3,63 V</p></div>
+<div class="blk" style="--c:#2b6fd6"><h3>Detecção (realimentação)</h3><p><b>SHR1</b> TL431? · <b>SVR1</b> +5V ADJ (4,75–5,5 V) · opto <b>U1</b> ou <b>U2</b> · <b>C32</b> 1µF 50V</p></div>
+<div class="blk" style="--c:#e08a1e"><h3>OVP (trava)</h3><p><b>SCR1</b> BT169D · <b>ZD10 ZD11</b>? · o outro opto (<b>U1</b> ou <b>U2</b>) · dispara em 3,6–4,3 V (3,3 V) e 5,75–6,75 V (5 V); só destrava religando</p></div>
+<div class="blk" style="--c:#888"><h3>V3 12 V e V4 24 V</h3><p>12 V 2 A direto do retificador · 24 V 0,3 A com regulador (código a ler) · <b>C34 C43 C54 C55</b>: posições individuais a confirmar</p></div>
+</div>
+</section>
+
+<style>
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:600}
+.st{white-space:nowrap;font-weight:600}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}}
+</style>
+<section class="band">
+<h2>Pendências na placa</h2>
+<table class="stack">
+<thead><tr><th>Peça</th><th>Hoje</th><th>Ação</th></tr></thead>
+<tbody>
+<tr><td>C44, C49, C51</td><td>2200 µF HYNCDZ</td><td class="st">trocar → 1200 µF 16 V low-ESR</td></tr>
+<tr><td>C43</td><td>22 µF 25 V</td><td class="st">trocar → 22 µF 50 V</td></tr>
+<tr><td>C54</td><td>220 µF Ketuo (provisório)</td><td class="st">trocar → 220 µF 50 V de marca</td></tr>
+<tr><td>8º capacitor Ketuo</td><td>valor não lido</td><td class="st">ler e trocar</td></tr>
+<tr><td>U1, U2, SHR1, U5, U3, retificadores, regulador do 24 V, peça azul</td><td>códigos não lidos</td><td class="st">ler a marcação</td></tr>
+<tr><td>SVR1, SVR2</td><td>posição de fábrica</td><td class="st">não girar</td></tr>
+</tbody>
+</table>
+</section>
+<script>{new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})}</script>
+</body>
+</html>
