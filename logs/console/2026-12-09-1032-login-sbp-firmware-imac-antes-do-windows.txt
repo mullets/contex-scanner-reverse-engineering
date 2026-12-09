@@ -1,0 +1,216 @@
+pfi1 bus reset
+pfi1 bus ID 3FFh, node ID 0h of 2 nodes, error code 0h
+pfi1 MANAGEMENT_REQ: IDLE->REQUEST
+pfi1 bus reset time: 202977, node ID: FFFFh
+dfi1 ReadRequest: FFC1, FFFF, F000040C (quadlet)
+pfi1 ML_PFI_AGENT_WRITTEN
+pfi1 ATX_DONE: REQUEST->GET_EUI64
+dfi1 ReadRequest: FFC1, FFFF, F0000410
+dfi1 ARF not empty (quadlet)
+pfi1 ATX_DONE: GET_EUI64->REQUEST
+pfi1 CONTINUE: REQUEST->EXECUTE
+pfi1 SBP LOGIN
+dfi1 WriteRequest: FFC1, FFC10001, 7EC80B2C (block) - node ID: FFC1h, EUI64: 8000000180000001h (0 sec)
+pfi1 ATX_DONE: EXECUTE->STATUS
+dfi1 WriteRequest: FFC1, FFC10001, 7EC80A8C (block)
+pfi1 SBP status: NO ADDITIONAL INFO
+pfi1 ATX_DONE: STATUS->IDLE
+dfi1 still 11 quads in CRF
+pfi1 ML_PFI_AGENT_WRITTEN
+dfi1 CAG0RDY updated
+pfi1 SCSI_REQ: IDLE->CONNECTED
+dfi1 CRF status: 040B804Bh/1400004Bh
+dfi1 OrbHigh: FFC10001h
+dfi1 OrbLow: 7EC80B0Ch
+dfi1 NextOrbHigh: 80000000h
+dfi1 NextOrbLow: 00000000h
+dfi1 DataDescriptorHigh: 00000000h
+dfi1 DataDescriptorLow: 00000000h
+dfi1 ReturnPacketControlInfo: 80700000h
+dfi1 scsi cdb: 00 00 00 00 00 00 00 00 00 00 00 00
+psp1 start
+pfi1 SCSI_REQ: CONNECTED->CONNECTED
+psp1 TEST UNIT READY
+mrs forced GOOD
+psp1 end
+pfi1 PSPFINISHED: CONNECTED->STATUS
+dfi1 WriteRequest: FFC1, FFC10001, 7EC80A8C (block)
+pfi1 ATX_DONE: STATUS->IDLE
+pfi1 ML_PFI_AGENT_WRITTEN
+dfi1 CAG0RDY updated
+pfi1 SCSI_REQ: IDLE->CONNECTED
+dfi1 CRF status: 040B804Bh/1400004Bh
+dfi1 OrbHigh: FFC10001h
+dfi1 OrbLow: 7EC80B0Ch
+dfi1 NextOrbHigh: 80000000h
+dfi1 NextOrbLow: 00000000h
+dfi1 DataDescriptorHigh: FFC10000h
+dfi1 DataDescriptorLow: 7CA8F9F8h
+dfi1 ReturnPacketControlInfo: 88700004h
+dfi1 scsi cdb: 12 00 00 00 04 00 00 00 00 00 00 00
+psp1 start
+psp1 INQUIRY: 4
+pfi1 DIN: CONNECTED->DATA_IO
+dfi1 SendData 4
+pfi1 DTTEND: DATA_IO->CONNECTED
+mrs GOOD 00000000
+psp1 end
+pfi1 PSPFINISHED: CONNECTED->STATUS
+dfi1 WriteRequest: FFC1, FFC10001, 7EC80A8C (block)
+pfi1 ATX_DONE: STATUS->IDLE
+pfi1 ML_PFI_AGENT_WRITTEN
+dfi1 CAG0RDY updated
+pfi1 SCSI_REQ: IDLE->CONNECTED
+dfi1 CRF status: 040B804Bh/1400004Bh
+dfi1 OrbHigh: FFC10001h
+dfi1 OrbLow: 7EC80B0Ch
+dfi1 NextOrbHigh: 80000000h
+dfi1 NextOrbLow: 00000000h
+dfi1 DataDescriptorHigh: 00000000h
+dfi1 DataDescriptorLow: 00000000h
+dfi1 ReturnPacketControlInfo: 80700000h
+dfi1 scsi cdb: 00 00 00 00 00 00 00 00 00 00 00 00
+psp1 start
+psp1 TEST UNIT READY
+mrs forced GOOD
+psp1 end
+pfi1 PSPFINISHED: CONNECTED->STATUS
+dfi1 WriteRequest: FFC1, FFC10001, 7EC80A8C (block)
+pfi1 ATX_DONE: STATUS->IDLE
+pfi1 ML_PFI_AGENT_WRITTEN
+dfi1 CAG0RDY updated
+pfi1 SCSI_REQ: IDLE->CONNECTED
+dfi1 CRF status: 040B804Bh/1400004Bh
+dfi1 OrbHigh: FFC10001h
+dfi1 OrbLow: 7EC80B0Ch
+dfi1 NextOrbHigh: 80000000h
+dfi1 NextOrbLow: 00000000h
+dfi1 DataDescriptorHigh: FFC10000h
+dfi1 DataDescriptorLow: 7CA8FA80h
+dfi1 ReturnPacketControlInfo: 88700004h
+dfi1 scsi cdb: 12 00 00 00 04 00 00 00 00 00 00 00
+psp1 start
+psp1 INQUIRY: 4
+pfi1 DIN: CONNECTED->DATA_IO
+dfi1 SendData 4
+pfi1 DTTEND: DATA_IO->CONNECTED
+mrs GOOD 00000000
+psp1 end
+pfi1 PSPFINISHED: CONNECTED->STATUS
+dfi1 WriteRequest: FFC1, FFC10001, 7EC80A8C (block)
+pfi1 ATX_DONE: STATUS->IDLE
+pfi1 ML_PFI_AGENT_WRITTEN
+dfi1 CAG0RDY updated
+pfi1 SCSI_REQ: IDLE->CONNECTED
+dfi1 CRF status: 040B804Bh/1400004Bh
+dfi1 OrbHigh: FFC10001h
+dfi1 OrbLow: 7EC80B0Ch
+dfi1 NextOrbHigh: 80000000h
+dfi1 NextOrbLow: 00000000h
+dfi1 DataDescriptorHigh: 00000000h
+dfi1 DataDescriptorLow: 00000000h
+dfi1 ReturnPacketControlInfo: 80700000h
+dfi1 scsi cdb: 00 00 00 00 00 00 00 00 00 00 00 00
+psp1 start
+psp1 TEST UNIT READY
+mrs forced GOOD
+psp1 end
+pfi1 PSPFINISHED: CONNECTED->STATUS
+dfi1 WriteRequest: FFC1, FFC10001, 7EC80A8C (block)
+pfi1 ATX_DONE: STATUS->IDLE
+pfi1 ML_PFI_AGENT_WRITTEN
+dfi1 CAG0RDY updated
+pfi1 SCSI_REQ: IDLE->CONNECTED
+dfi1 CRF status: 040B804Bh/1400004Bh
+dfi1 OrbHigh: FFC10001h
+dfi1 OrbLow: 7EC80B0Ch
+dfi1 NextOrbHigh: 80000000h
+dfi1 NextOrbLow: 00000000h
+dfi1 DataDescriptorHigh: FFC10000h
+dfi1 DataDescriptorLow: 7CA8F74Ch
+dfi1 ReturnPacketControlInfo: 88700004h
+dfi1 scsi cdb: 12 00 00 00 04 00 00 00 00 00 00 00
+psp1 start
+psp1 INQUIRY: 4
+pfi1 DIN: CONNECTED->DATA_IO
+dfi1 SendData 4
+pfi1 DTTEND: DATA_IO->CONNECTED
+mrs GOOD 00000000
+psp1 end
+pfi1 PSPFINISHED: CONNECTED->STATUS
+dfi1 WriteRequest: FFC1, FFC10001, 7EC80A8C (block)
+pfi1 ATX_DONE: STATUS->IDLE
+pfi1 ML_PFI_AGENT_WRITTEN
+dfi1 CAG0RDY updated
+pfi1 SCSI_REQ: IDLE->CONNECTED
+dfi1 CRF status: 040B804Bh/1400004Bh
+dfi1 OrbHigh: FFC10001h
+dfi1 OrbLow: 7EC80B0Ch
+dfi1 NextOrbHigh: 80000000h
+dfi1 NextOrbLow: 00000000h
+dfi1 DataDescriptorHigh: 00000000h
+dfi1 DataDescriptorLow: 00000000h
+dfi1 ReturnPacketControlInfo: 80700000h
+dfi1 scsi cdb: 00 00 00 00 00 00 00 00 00 00 00 00
+psp1 start
+psp1 TEST UNIT READY
+mrs forced GOOD
+psp1 end
+pfi1 PSPFINISHED: CONNECTED->STATUS
+dfi1 WriteRequest: FFC1, FFC10001, 7EC80A8C (block)
+pfi1 ATX_DONE: STATUS->IDLE
+pfi1 ML_PFI_AGENT_WRITTEN
+dfi1 CAG0RDY updated
+pfi1 SCSI_REQ: IDLE->CONNECTED
+dfi1 CRF status: 040B804Bh/1400004Bh
+dfi1 OrbHigh: FFC10001h
+dfi1 OrbLow: 7EC80B0Ch
+dfi1 NextOrbHigh: 80000000h
+dfi1 NextOrbLow: 00000000h
+dfi1 DataDescriptorHigh: FFC10000h
+dfi1 DataDescriptorLow: 7CA8F6A0h
+dfi1 ReturnPacketControlInfo: 88700004h
+dfi1 scsi cdb: 12 00 00 00 04 00 00 00 00 00 00 00
+psp1 start
+psp1 INQUIRY: 4
+pfi1 DIN: CONNECTED->DATA_IO
+dfi1 SendData 4
+pfi1 DTTEND: DATA_IO->CONNECTED
+mrs GOOD 00000000
+psp1 end
+pfi1 PSPFINISHED: CONNECTED->STATUS
+dfi1 WriteRequest: FFC1, FFC10001, 7EC80A8C (block)
+pfi1 ATX_DONE: STATUS->IDLE
+pfi1 ML_PFI_AGENT_WRITTEN
+dfi1 CAG0RDY updated
+pfi1 SCSI_REQ: IDLE->CONNECTED
+dfi1 CRF status: 040B804Bh/1400004Bh
+dfi1 OrbHigh: FFC10001h
+dfi1 OrbLow: 7EC80B0Ch
+dfi1 NextOrbHigh: 80000000h
+dfi1 NextOrbLow: 00000000h
+dfi1 DataDescriptorHigh: 00000000h
+dfi1 DataDescriptorLow: 00000000h
+dfi1 ReturnPacketControlInfo: 80700000h
+dfi1 scsi cdb: 1E 00 00 00 00 00 00 00 00 00 00 00
+psp1 start
+ERROR 150: Invalid SCSI command (1Eh)
+mrs CHK_CONDITION psp: 00052000
+psp1 end
+pfi1 PSPFINISHED: CONNECTED->STATUS
+dfi1 WriteRequest: FFC1, FFC10001, 7EC80A8C (block)
+pfi1 ATX_DONE: STATUS->IDLE
+pfi1 ML_PFI_AGENT_WRITTEN
+dfi1 CAG0RDY updated
+pfi1 ML_PFI_AGENT_WRITTEN
+pfi1 MANAGEMENT_REQ: IDLE->REQUEST
+pfi1 CONTINUE: REQUEST->EXECUTE
+pfi1 SBP LOGOUT
+pfi1 CONTINUE: EXECUTE->STATUS
+dfi1 WriteRequest: FFC1, FFC10001, 7EC80A8C (block)
+pfi1 SBP status: NO ADDITIONAL INFO
+pfi1 ATX_DONE: STATUS->IDLE
+pfi1 bus reset
+pfi1 bus ID 3FFh, node ID 0h of 2 nodes, error code 0h
+pfi1 bus reset
+pfi1 bus ID 3FFh, node ID 0h of 2 nodes, error code 0h

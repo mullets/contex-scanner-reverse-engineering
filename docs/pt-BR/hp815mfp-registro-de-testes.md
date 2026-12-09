@@ -366,3 +366,10 @@ Log: `logs/console/2026-12-09-1020-PRIMEIRO-LOGIN-SBP-OK-imac-xp.txt`
 - **Dedução, nova fronteira:** a falha deixou de ser no transporte (o login, os ORBs, os dados e o status funcionam) e passou para a pilha de drivers do Windows. A sequência TEST UNIT READY → INQUIRY (4 bytes) → 1Eh PREVENT ALLOW MEDIUM REMOVAL rejeitado (sense 05/20/00, comando inválido) → LOGOUT bate com um driver que tenta iniciar o aparelho, recebe CHECK CONDITION e desiste, e o Windows marca o Código 10. Falta saber **qual driver** está ligado ao aparelho (o da Contex/WIDEsystem ou um genérico) e se o .ini citado pelo Henrik é o que falta.
 - Próximo: PC original HP (Windows 2000 + WIDEsystem) na mesma régua; no XP, anotar Propriedades → Driver (provedor, arquivos) e Detalhes → IDs de hardware.
 - **Fato (10h26, XP do iMac):** o driver ligado ao scanner é da **Contex**, data **1/2/2013**, versão **4.4.4.49877**. Então não é um driver genérico do Windows: o Código 10 vem com o driver da Contex. A comparar com a versão do driver no PC original (Windows 2000).
+
+### 9/dez 10:32 — Login SBP-2 no boot do iMac, ANTES do Windows carregar
+
+- **Fato:** reiniciando o iMac (destino XP), o scanner registrou LOGIN → TEST UNIT READY → INQUIRY (4 bytes) ×3 → 1Eh (ERROR 150, sense 05/20/00) → LOGOUT, antes do Windows abrir. Log: `logs/console/2026-12-09-1032-login-sbp-firmware-imac-antes-do-windows.txt`.
+- **Fato:** a sequência de comandos é idêntica à do log das 10:20 ("primeiro login"). EUI64 do iniciador no log: 8000000180000001h.
+- **Dedução:** quem fez o login foi o firmware EFI do Mac, que varre o FireWire procurando disco de boot; o scanner não é disco, então ele faz logout. O log das 10:20 provavelmente também foi o firmware, não o driver do XP.
+- **Consequência:** o lado FireWire do scanner (PHY, link, SBP-2, SCSI) responde corretamente a um iniciador. O Código 10 continua sendo do lado Windows/driver. Ainda não há prova de que o driver do XP chegou a fazer login.
