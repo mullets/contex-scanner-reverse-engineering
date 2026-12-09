@@ -146,10 +146,18 @@ Todos os eletrolíticos: **105 °C**, de marca boa (Nichicon, Panasonic, Rubycon
 5. Medir a ESR de um 2200 µF HYNCDZ e do 220 µF Ketuo sobrando.
 6. Achar a origem do chiado (tubo de caneta como estetoscópio, sem encostar no primário).
 
+## Lista de compra 2 — Santa Ifigênia, 9/dez
+| Qtd. | Peça | Para | Por quê |
+|---|---|---|---|
+| 6 | **1200 µF 16 V** (ou 25 V no mesmo tamanho), 105 °C, **baixa ESR** | C44, C49, C51 (×2 fontes) | Na fonte do Vagner os três são 1200 µF: valor de fábrica. Os 2200 µF vieram do reparo anterior. |
+| 2 | **22 µF 50 V**, 105 °C | C43 (×2) | O de fábrica é 50 V (o atual é 25 V). |
+| 2 | **4,7 µF 50 V**, 105 °C | C40 (fonte do Vagner + reserva) | O C40 é 4,7 µF; na compra de 8/dez entrou como 1 µF. |
+Os 8 × 2200 µF 16 V comprados em 8/dez ficam de reserva.
+
 ## Conferência com a fonte do Vagner (9/dez, manhã)
 - **C40:** na fonte do Vagner o C40 é **4,7 µF 50 V**. Entre as peças que saíram da do Rafael havia um **4,7 µF** (ESR 81 Ω, ruim). Na remontagem foi posto um 1 µF por engano; foi trocado por um **Epcos 4,7 µF**. Inconsistência a esclarecer: o "C40" medido em 8/dez deu 1002 nF, então provavelmente houve troca de etiqueta entre peças soltas.
 - **C43:** na do Vagner é **22 µF 50 V**; na do Rafael entrou 22 µF 25 V. Trocar por um de 50 V (na lista de compra).
-- **2200 µF:** o Rafael viu **1200 µF** nas posições equivalentes da fonte do Vagner. Falta confirmar em quais posições (C44, C49, C51?) e qual é o valor de fábrica.
+- **2200 µF:** na fonte do Vagner, C44, C49 e C51 são todos **1200 µF** (Rafael, 9/dez). Valor de fábrica = 1200 µF.
 - Conferidos por leitura na placa do Rafael: C5 100 µF 400 V, C9 1 µF 100 V, C14 4,7 µF 100 V, C19 470 µF 35 V, C20/C21/C32 1 µF 50 V. O C32 ainda deve ser conferido contra a fonte do Vagner.
 
 ## Compra feita (8/dez 15h40, Mult Comercial, Santa Ifigênia — R$ 90,60)
