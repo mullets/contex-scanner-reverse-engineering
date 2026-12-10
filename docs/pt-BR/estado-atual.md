@@ -1,5 +1,27 @@
 # HP 815mfp: estado atual
 
+## PAUSA — 10/dez/2026, 15h51
+O Rafael pausou o projeto por tempo indeterminado. Este bloco resume onde tudo parou. O resumo de 7/dez continua abaixo como histórico.
+
+**FireWire**
+- FATO: com o iMac e o scanner na mesma régua, houve LOGIN SBP-2, TEST UNIT READY, INQUIRY e LOGOUT depois do comando 1Eh. Esse login foi feito pelo **firmware do iMac durante o boot**, não pelo XP (log de 10h32 de 9/dez). O lado FireWire do scanner responde corretamente.
+- FATO: o XP do iMac mostra o Código 10 com o driver Contex 4.4.4.49877. O PC original com Windows 2000 só gera bus resets e nenhum ReadRequest.
+- Próximo passo, quando voltar: instalar o WIDEsystem 3.9.1 build 38072 com o driver "HP Scanner (1394)" escolhido à mão; testar outra placa FireWire no PC original; fazer o SCANdump (2 cópias) assim que o scanner for reconhecido.
+
+**Fonte PPQ-1003D**
+- Recap completo: C44, C49 e C51 em 1200 µF low-ESR, e também o 8º capacitor. A fonte continua não ligando de primeira.
+- RELATO: **a fonte do Vagner faz a mesma coisa**. DEDUÇÃO: a causa provavelmente está fora da fonte (a carga na partida, a montagem do teste ou um comportamento do próprio modelo). Os técnicos consultados dizem que as fontes estão boas.
+- O FAN4803 é o U5. A PPQ-1003 está descontinuada; a Jasper CM305-M1230 (LVPS da Xerox 510DP) tem as mesmas tensões, mas ainda falta a pinagem.
+- Próximo passo, quando voltar: DSO152 no 5 V do CN2, com carga, na tentativa que falha, para ver se o 5 V nunca sobe, se sobe e cai, ou se passa de 5,75 V antes de cair.
+
+**Documentos de referência**
+- [registro de testes](hp815mfp-registro-de-testes.md) · [fonte: componentes, compras e datasheet](fonte-ppq-lista-componentes.md) · [análise crítica da fonte](fonte-analise-critica-2026-12-09.md) · [retrospectiva da fonte](fonte-retrospectiva-2026-12-08.md)
+- Mapa, esquema reconstruído e ficha de identificação: `hardware/maps/fonte/` (também publicados como artifact)
+- Pendências de terceiros: o rascunho de resposta ao Henrik continua **não enviado** no Gmail. O projeto no Flux devia ser cancelado pelo Rafael até 10/dez.
+
+---
+
+
 **Revisado em: 7/dez/2026, noite (depois do encerramento da bancada às ~17h16).**
 
 Este arquivo resume onde o reparo parou. Ele não traz medição nova. Os detalhes e as fontes estão no [registro de testes](hp815mfp-registro-de-testes.md), no [resumo do dia](hp815mfp-resumo-2026-12-07.md) e nos [logs do console](../../logs/console/).
