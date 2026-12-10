@@ -243,3 +243,8 @@ Medir cada eletrolítico fora da placa com o testador de componentes (capacidade
 - **Fato (Rafael):** C44, C49 e C51 trocados por 1200 µF 16 V low-ESR de 105 °C; o 8º capacitor (Ketuo) também foi trocado. O comportamento continua **igual**: não liga de primeira.
 - **Dedução:** os capacitores de saída não são a causa. Os próximos suspeitos são a trava da OVP (o SCR1 está montado?) e a partida (VCC do FAN4803).
 - **Próximo teste, só no secundário:** DSO152 no 5 V do CN2 (pinos 1–3, terra no COM), com carga (o scanner ou ≥ 2 A). Ligar e ver se o 5 V nunca sobe, se sobe e cai, ou se passa de 5,75 V antes de cair.
+
+## 10/dez 14h — Fonte candidata para teste A–B: Jasper Electronics CM305-M1230
+- **Fatos (etiqueta):** modelo CM305-M1230, revisão C1, part no. 03174-901, customer P/N 105E14293 Rev A. Entrada de 100 a 240 V AC, 3,5 A. Saída de 300 W no máximo: V1 3,3 V 7 A; V2 5 V 6 A; V3 12 V 2 A; V4 24 V 6 A; V5 5 V 0,25 A (standby).
+- **Comparação com a PPQ-1003D:** as **tensões são as mesmas** (3,3 / 5 / 12 / 24 V). As correntes nominais são menores no 3,3 V (7 contra 10 A) e no 5 V (6 contra 10 A).
+- **Dedução:** serve para o teste A–B na bancada com um **chicote adaptador** até os conectores do scanner, sem mexer no scanner. Antes de usar, falta a pinagem do conector dela e saber se precisa de um sinal de liga (PS_ON ou intertravamento). O consumo real do scanner ainda não foi medido.
