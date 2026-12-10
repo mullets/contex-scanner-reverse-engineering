@@ -238,3 +238,8 @@ Medir cada eletrolítico fora da placa com o testador de componentes (capacidade
 - **Fatos (fotos IMG_5914 e IMG_5915, serigrafia):** U1 é o opto da esquerda e U2 o da direita. O CI de 8 pinos do secundário fica abaixo dos optos, entre R86/R57/R64/C33 e R66/R67. A serigrafia **SCR1 fica no primário**, ao lado do U5, junto de C25, C27 e R21. Q4 fica junto do SVR2, com D21, D22 e R76–R78. ZD10 e ZD7 ficam junto do SVR1.
 - **A conferir:** na IMG_5914, os furos do SCR1 parecem **vazios**. Se o SCR1 não estiver montado, a trava da OVP não funciona.
 - **Dedução:** com o SCR1 no primário, o opto da OVP deve disparar o SCR, que derruba o VCC do FAN4803. Isso explica "desliga e só volta religando".
+
+## 10/dez 13h — Troca dos 1200 µF e do 8º capacitor
+- **Fato (Rafael):** C44, C49 e C51 trocados por 1200 µF 16 V low-ESR de 105 °C; o 8º capacitor (Ketuo) também foi trocado. O comportamento continua **igual**: não liga de primeira.
+- **Dedução:** os capacitores de saída não são a causa. Os próximos suspeitos são a trava da OVP (o SCR1 está montado?) e a partida (VCC do FAN4803).
+- **Próximo teste, só no secundário:** DSO152 no 5 V do CN2 (pinos 1–3, terra no COM), com carga (o scanner ou ≥ 2 A). Ligar e ver se o 5 V nunca sobe, se sobe e cai, ou se passa de 5,75 V antes de cair.
