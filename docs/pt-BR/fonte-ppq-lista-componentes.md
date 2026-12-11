@@ -254,3 +254,48 @@ Medir cada eletrolítico fora da placa com o testador de componentes (capacidade
 ## 10/dez 15h50 — A fonte do Vagner tem o mesmo comportamento
 - **Fato (Rafael):** a fonte do Vagner também não liga de primeira, igual à dele. Os técnicos de fontes consultados dizem que a fonte está boa.
 - **Dedução:** com duas fontes iguais, de unidades diferentes, mostrando o mesmo sintoma, a causa provavelmente está **fora da fonte**: na carga (o scanner na partida), na montagem do teste (tomada, régua, sem carga ou com carga errada) ou no próprio projeto. Isso explica por que os técnicos acham as fontes boas.
+
+
+## 11/dez/2026 — Segunda intervenção: semicondutores e teste de partida
+
+Registro de bancada da fonte PPQ-1003D do Rafael. Esta seção complementa o histórico de recap de 8–10/dez e não substitui os registros anteriores.
+
+| Referência relatada | Marcação | Qtd. | Função | Situação |
+|---|---|---:|---|---|
+| SHR1 | TL431A | 1 | Referência ajustável / regulador shunt | Substituição confirmada |
+| ZD3 | 2SK2850 | 1 | MOSFET de canal N | Substituição confirmada |
+| Q1 | 2SK1940 | 1 | MOSFET de canal N | Substituição relatada |
+| Q4 | A1020 (2SA1020) | 1 | Transistor bipolar PNP | Substituição confirmada |
+| U1 | PC123 | 1 | Optoacoplador | Intervenção relatada; conclusão individual não explicitada |
+| U2 | PC123 | 1 | Optoacoplador | Intervenção relatada; conclusão individual não explicitada |
+| J18 (relatado) | FAN4803 | 1 | Controlador combinado PFC/PWM | Intervenção relatada; conclusão individual não explicitada |
+| U5 (relatado) | LM358N | 1 | Amplificador operacional duplo | Substituição confirmada |
+| SCR1 | BT169D | 1 | Tiristor SCR | Intervenção relatada; conclusão individual não explicitada |
+
+Total: 9 semicondutores abrangidos pela intervenção. U1: marcação do pino 1 voltada para a direita na orientação de bancada relatada; U2: orientação individual não confirmada. As referências J18/FAN4803 e U5/LM358N divergem do registro de 9/dez; conferir fisicamente a serigrafia e as fotos antes de alterar o mapa elétrico. ZD3/2SK2850 também merece conferência por ser uma referência incomum para MOSFET. Não confundir J18 relatado nesta intervenção com o conector J18 mencionado no diagnóstico do scanner sem comprovação.
+
+### Componentes não substituídos — indisponíveis para compra
+
+| Marcação | Qtd. | Descrição informada | Situação |
+|---|---:|---|---|
+| FSF05A60 | 1 | Diodo de recuperação rápida, 5 A / 600 V | Original, não substituído |
+| SBL3040PT | 2 | Retificador Schottky duplo, 30 A / 40 V | Originais, não substituídos |
+| BYQ28X-200 | 1 | Retificador duplo de recuperação rápida, 200 V | Original, não substituído |
+
+Total: 4 retificadores não substituídos por indisponibilidade comercial. Referências de placa ainda não confirmadas. Características informadas devem ser confrontadas com datasheets antes da seleção de equivalentes. L7 também foi mencionado e deixado sem intervenção, com identificação da peça pendente. Não há confirmação de intervenção no regulador de 24 V nesta sessão.
+
+### Resultado do teste
+
+- A fonte/scanner não iniciou corretamente na primeira tentativa após a intervenção.
+- Foi necessário repetir a manobra no conector de partida para iniciar, conforme relato do Rafael.
+- O defeito original permanece; não há evidência de que a intervenção tenha solucionado a falha.
+- Não foram registradas novas medições de ripple ou formas de onda nesta sessão.
+- O resultado não prova que a fonte esteja boa nem que seja a causa única; considerar carga, sequência de alimentação, proteção e reset da placa lógica.
+
+### Próximas etapas
+
+- Confirmar referências e conclusão das substituições individuais pendentes.
+- Inspecionar soldas, continuidade e montagem térmica com a fonte desenergizada e capacitores descarregados.
+- Caracterizar partida e ripple das saídas no secundário com osciloscópio, comparando a tentativa falha e a bem-sucedida, sob carga adequada.
+- Investigar a sequência de alimentação e reset da placa lógica; realizar teste A/B com fonte comprovadamente compatível.
+- Testar os retificadores remanescentes antes de decidir pela substituição. Medições no primário somente por técnico qualificado com instrumentação apropriada.
