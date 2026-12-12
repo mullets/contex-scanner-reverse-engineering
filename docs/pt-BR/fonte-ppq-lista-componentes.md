@@ -299,3 +299,13 @@ Total: 4 retificadores não substituídos por indisponibilidade comercial. Refer
 - Caracterizar partida e ripple das saídas no secundário com osciloscópio, comparando a tentativa falha e a bem-sucedida, sob carga adequada.
 - Investigar a sequência de alimentação e reset da placa lógica; realizar teste A/B com fonte comprovadamente compatível.
 - Testar os retificadores remanescentes antes de decidir pela substituição. Medições no primário somente por técnico qualificado com instrumentação apropriada.
+
+## 12/dez — Busca das peças que faltaram (Brasil)
+| Peça original | Achado | Observação |
+|---|---|---|
+| BYQ28X-200 (duplo, ultrarrápido, 200 V, 10 A, TO-220F) | **GSV Eletrônica, R$ 3,85, em estoque**: https://www.gsveletronica.com.br/diodo-byq28x-200 | É a mesma peça; não precisa de equivalente |
+| SBL3040PT (Schottky duplo, 40 V, 2×15 A, TO-247, catodo comum) | Não achei loja brasileira com o código exato. Na Santa Ifigênia, perguntar por **MBR3045PT** ou **STPS30L45CW** (45 V, 2×15 A, TO-247, catodo comum) | Equivalente comum em fontes de PC; conferir a queda direta (VF) e a pinagem no datasheet antes de montar |
+| FSF05A60 (ultrarrápido, 600 V, 5 A, encapsulamento isolado) | Não achei o código exato no Brasil. A Ponto da Eletrônica tem o **FSF05B60** (5 A, 600 V): https://www.pontodaeletronica.com.br/diodo-fsf05b60-5-amperes-600-volts.html | Variante B: **não confirmada** como equivalente (tempo de recuperação e queda direta podem ser diferentes). Conferir os datasheets. Precisa ser **isolado**, porque vai no dissipador |
+| AN7924T | Já comprado, na bancada | Só falta instalar |
+
+**Antes de comprar:** testar os originais em teste de diodo, fora da placa. Se medirem bem, não precisa trocar.
