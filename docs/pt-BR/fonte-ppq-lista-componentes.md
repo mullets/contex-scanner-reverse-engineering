@@ -309,3 +309,11 @@ Total: 4 retificadores não substituídos por indisponibilidade comercial. Refer
 | AN7924T | Já comprado, na bancada | Só falta instalar |
 
 **Antes de comprar:** testar os originais em teste de diodo, fora da placa. Se medirem bem, não precisa trocar.
+
+### 12/dez — Análise de substitutos (datasheets)
+| Original | Dados do original | Substituto | Veredito |
+|---|---|---|---|
+| FSF05A60 (NIEC) | FRD 600 V, 5 A (Tc 107 °C), IFSM 80 A, VF 1,7 V, TO-220F de 2 pinos, isolado (digchip/NIEC) | **FSF05B60** (NIEC): 600 V, 5 A, IFSM 80 A, VF 1,7 V, trr 40 ns, TO-220F de 2 pinos (tabela NIEC de FREDs de 600 V) | **Serve.** Mesmos valores e mesmo encapsulamento isolado; o trr do A não foi confirmado, mas o do B (40 ns) é de diodo rápido, o que é igual ou melhor para o PFC |
+| SBL3040PT (Vishay) | Schottky duplo, catodo comum, 40 V, 30 A (2×15 A), VF 0,55 V a 15 A por diodo, TO-247AD (datasheet Vishay) | MBR3045PT ou STPS30L45CW | **Serve**, com a mesma configuração e o mesmo encapsulamento, e 45 V. Na compra, conferir: catodo comum, pino central = catodo, e VF ≤ ~0,55–0,6 V a 15 A (a série "L" da ST tem a queda mais baixa) |
+| BYQ28X-200 | Duplo ultrarrápido, 200 V, 10 A, TO-220F | O próprio, na GSV | Não precisa de substituto |
+| AN7924T | — | — | **ATENÇÃO:** na série AN79xx da Panasonic, o "79" é de regulador **negativo**. A PPQ-1003D tem +24 V. Conferir a marcação da peça original na placa antes de instalar (talvez seja AN7824) |
