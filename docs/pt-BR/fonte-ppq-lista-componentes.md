@@ -326,3 +326,8 @@ Total: 4 retificadores não substituídos por indisponibilidade comercial. Refer
 | 2 | MBR3045PT (no lugar do SBL3040PT) | https://www.pontodaeletronica.com.br/diodo-mbr-3045pt-to-247.html · https://www.mamuteeletronica.com.br/diodo-schottky-mbr3045pt-31a-45v-to-247-28583 |
 | 2 | Mica isolante TO-247 (se as originais rasgarem) | https://www.pontodaeletronica.com.br/mica-isolante-to-247.html |
 Nota: o MBR3045PT (onsemi) tem VF de 760 mV na ficha da Mouser, um pouco acima do SBL3040PT (0,55 V a 15 A). Ele esquenta um pouco mais, mas a regulação compensa a saída. A queda mais baixa seria a do STPS30L45CW, que não achei em loja do Brasil.
+
+### 12/dez — "IC Power Filter" do kit HP
+- **Fato (partshere):** a fonte de reposição do scanner é a peça HP **Q1278-60072** (também Q1261-60001; a Q1277-60090 é da linha 4500/820). A descrição diz "power supply and the IC Power Filter, connect your existing switch".
+- **Fato (anúncios):** o filtro só aparece vendido **junto com a fonte**, como kit, e só nos EUA: LPS Computer (recondicionado), Partshere (a partir de US$ 139,93), Equipt (US$ 188,95 recondicionado, US$ 217,53 novo) e eBay (cerca de US$ 70). Não há venda no Brasil.
+- **Dedução:** "IC" deve ser "IEC". É o **filtro de linha da entrada AC** (módulo de tomada IEC com filtro EMI), por isso a instrução de ligar a chave existente. Ele filtra ruído da rede; **não tem relação conhecida com a partida**. Conferir se o scanner já tem esse módulo na entrada AC.
