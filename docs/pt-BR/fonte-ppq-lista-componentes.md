@@ -317,3 +317,12 @@ Total: 4 retificadores não substituídos por indisponibilidade comercial. Refer
 | SBL3040PT (Vishay) | Schottky duplo, catodo comum, 40 V, 30 A (2×15 A), VF 0,55 V a 15 A por diodo, TO-247AD (datasheet Vishay) | MBR3045PT ou STPS30L45CW | **Serve**, com a mesma configuração e o mesmo encapsulamento, e 45 V. Na compra, conferir: catodo comum, pino central = catodo, e VF ≤ ~0,55–0,6 V a 15 A (a série "L" da ST tem a queda mais baixa) |
 | BYQ28X-200 | Duplo ultrarrápido, 200 V, 10 A, TO-220F | O próprio, na GSV | Não precisa de substituto |
 | AN7924T | — | — | **ATENÇÃO:** na série AN79xx da Panasonic, o "79" é de regulador **negativo**. A PPQ-1003D tem +24 V. Conferir a marcação da peça original na placa antes de instalar (talvez seja AN7824) |
+
+### 12/dez — Links de compra (retificadores)
+| Qtd. | Peça | Link |
+|---:|---|---|
+| 1 | BYQ28X-200 | https://www.gsveletronica.com.br/diodo-byq28x-200 (R$ 3,85) |
+| 1 | FSF05B60 (no lugar do FSF05A60) | https://www.pontodaeletronica.com.br/diodo-fsf05b60-5-amperes-600-volts.html |
+| 2 | MBR3045PT (no lugar do SBL3040PT) | https://www.pontodaeletronica.com.br/diodo-mbr-3045pt-to-247.html · https://www.mamuteeletronica.com.br/diodo-schottky-mbr3045pt-31a-45v-to-247-28583 |
+| 2 | Mica isolante TO-247 (se as originais rasgarem) | https://www.pontodaeletronica.com.br/mica-isolante-to-247.html |
+Nota: o MBR3045PT (onsemi) tem VF de 760 mV na ficha da Mouser, um pouco acima do SBL3040PT (0,55 V a 15 A). Ele esquenta um pouco mais, mas a regulação compensa a saída. A queda mais baixa seria a do STPS30L45CW, que não achei em loja do Brasil.
