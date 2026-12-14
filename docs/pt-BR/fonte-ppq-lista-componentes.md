@@ -352,3 +352,4 @@ Base: `research/psu/13-controller-startup-deep-dive.md` (casos C1–C10), `resea
 **Achados de 14/dez na região do 3,3 V** (RELATO): havia cola sobre R76, R77, R78, D21, D22 e Q4, e ela foi removida; a referência do 3,3 V é o **SHR2 (TL431)**, diferente do SHR1, que foi trocado em 11/dez; o R76 lido pelas cores dá cerca de 5,1 Ω a 1 % (confirmar no multímetro); as cores do R78 e do R84 estão apagadas e é preciso medi-los. O toroide de 4 pernas (mag-amp ou indutor de dois enrolamentos) foi retirado sem foto: anotar a orientação antes de recolocar.
 
 **14/dez, ~19h — Troca dos retificadores (RELATO do usuário):** os dois SBL3040PT foram trocados por MBR3045PT (Rua Vitória). Resultado: **nada mudou**, a falha de partida continua. Fica descartado o retificador Schottky de saída como causa.
+- 14/dez ~19h20 (RELATO): o toroide de 4 pernas (o de núcleo verde-claro, sobre Q4/D21/D22, foto 17) voltou para a placa. A orientação não foi documentada.
