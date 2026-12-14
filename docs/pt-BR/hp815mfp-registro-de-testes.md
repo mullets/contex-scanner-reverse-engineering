@@ -459,3 +459,7 @@ Instrumento: FNIRSI DSO152, X1, DC, trigger Single na borda de subida, 10–20 m
   - FATO — **MUDANÇA GRAVADA NA FLASH:** `set autoload timeout` sem número gravou **0 ms**. Antes era 1000 ms em todos os logs anteriores. Write counter do PMB passou de 1017 para 1018. Efeito provável: o papel é puxado sem a espera de 1 s ao ser inserido. Não afeta FireWire nem fonte. Para voltar: `set autoload timeout 1000` (sintaxe `<ms>`, research/j12-console/02), quando o usuário decidir.
   - FATO: `abs pos` e `fr test` rodaram (motor) → "dist= 0" e erro 50-122 "position unknown", porque o scanner está NOT_READY.
   - FATO: `cold boot` reiniciou normalmente. Config ROM idêntica (bus-info CRC continua errado). Contadores SafeRam: 2513 scans, 590 boots, 207149 erros, última calibração 4/12/2017.
+- **14/dez, 17h13 — Comandos `show` após o cold boot** (log: logs/console/2026-12-14-1713-comandos-show.txt).
+  - FATO: `show scsi status` → 2 nós no barramento, **nenhum login** (Login EUI64 FFFF…), **todos os contadores de erro em 0**. Idêntico aos logs de 8 e 9/dez. O FireWire do scanner está ativo; o cold boot não o desligou.
+  - DEDUÇÃO: zero erros e zero tentativas significam que o PC nem chegou a mandar comandos ao scanner. Combina com o Windows rejeitar a identificação (F4) antes de tentar o login.
+  - FATO: câmeras sem calibração (`show gm` e `show lpdisp` tudo 0; stitchwires nos valores de fábrica 1250/9600; "Readjust UNKNOWN"). `show adjust` mostra "Suspend adjust flags: ERROR" depois da falha do 32-144. `show lostpixels` exige trace mml 1 (não alterado).

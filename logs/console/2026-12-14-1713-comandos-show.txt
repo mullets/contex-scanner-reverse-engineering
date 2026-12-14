@@ -1,0 +1,287 @@
+# 14/dez 17h13 — comandos show depois do cold boot (GUID oculto). Ecos 'Ha!' = digitação errada, não rodou.
+Show csc OK!u
+Show gm OK!   n
+Showlostpixels Ha!i
+Show max move speed OK!   t
+Show setresolution OK!
+SetResolution, with compensation (CalcAdv) 1 (IDLE,IDLE)
+Bus ID 3FFh, node ID 0h of 2 nodes, EUI64: [GUID-OCULTO]h
+Login node ID: 3Fh, EUI64: FFFFFFFFFFFFFFFFh
+0 quads in CRF
+0 CRF wait loops
+0 DT errors
+0 DR errors
+0 AT errors
+0 MT errors
+0 CT1 errors
+0 CT2 errors
+0 saved scsi mail
+0 overwritten saved scsi mail
+Scanner not reserved
+psp idle
+
+dcd Readjust values for Wolfson gains (RGB)(cam A)  : (190,190,190)(even) (190,d,190)(odd)
+dcd Readjust values for Wolfson offsets (RGB)(cam A): (101,97,99)(even) (101,97,99)(odd)
+dcd Readjust values for External DACs (RGB)(cam A)  : (0,0,0)(even) (0,0,0)(odd)
+dcd Readjust values for Wolfson gains (RGB)(cam B)  : (190,190,190)(even) (190,d,190)(odd)
+dcd Readjust values for Wolfson offsets (RGB)(cam B): (101,99,101)(even) (101,99,101)(odd)
+dcd Readjust values for External DACs (RGB)(cam B)  : (0,0,0)(even) (0,0,0)(odd)
+
+dcd Readjust values for Wolfson gains (BW)(cam A)   : (170)(even) (170)(odd)
+dcd Readjust values for Wolfson offsets (BW)(cam A) : (110)(even) (110)(odd)
+dcd Readjust values for External DACs (BW)(cam A)   : (0)(even) (0)(odd)
+dcd Readjust values for Wolfson gains (BW)(cam B)   : (170)(even) (170)(odd)
+dcd Readjust values for Wolfson offsets (BW)(cam B) : (110)(even) (110)(odd)
+dcd Readjust values for External DACs (BW)(cam B)   : (0)(even) (0)(odd)
+
+LP displacement values:
+Camera A (red): 0
+Camera A (green): 0
+Camera A (blue): 0
+Camera A (mono): 0
+Camera B (red): 0
+Camera B (green): 0
+Camera B (blue): 0
+Camera B (mono): 0
+Suspend adjust flags: none 256 0 0 0 256 0 0 0 256
+GrayPoint 0: 
+   Color 0: 
+       Camera 0: Left= 0, Right= 0
+       Camera 1: Left= 0, Right= 0
+       Camera 2: Left= 0, Right= 0
+       Camera 3: Left= 0, Right= 0
+   Color 1: 
+       Camera 0: Left= 0, Right= 0
+       Camera 1: Left= 0, Right= 0
+       Camera 2: Left= 0, Right= 0
+       Camera 3: Left= 0, Right= 0
+   Color 2: 
+       Camera 0: Left= 0, Right= 0
+       Camera 1: Left= 0, Right= 0
+       Camera 2: Left= 0, Right= 0
+       Camera 3: Left= 0, Right= 0
+   Color 3: 
+       Camera 0: Left= 0, Right= 0
+       Camera 1: Left= 0, Right= 0
+       Camera 2: Left= 0, Right= 0
+       Camera 3: Left= 0, Right= 0
+GrayPoint 1: 
+   Color 0: 
+       Camera 0: Left= 0, Right= 0
+       Camera 1: Left= 0, Right= 0
+       Camera 2: Left= 0, Right= 0
+       Camera 3: Left= 0, Right= 0
+   Color 1: 
+       Camera 0: Left= 0, Right= 0
+       Camera 1: Left= 0, Right= 0
+       Camera 2: Left= 0, Right= 0
+       Camera 3: Left= 0, Right= 0
+   Color 2: 
+       Camera 0: Left= 0, Right= 0
+       Camera 1: Left= 0, Right= 0
+       Camera 2: Left= 0, Right= 0
+       Camera 3: Left= 0, Right= 0
+   Color 3: 
+       Camera 0: Left= 0, Right= 0
+       Camera 1: Left= 0, Right= 0
+       Camera 2: Left= 0, Right= 0
+       Camera 3: Left= 0, Right= 0
+GrayPoint 2: 
+   Color 0: 
+       Camera 0: Left= 0, Right= 0
+       Camera 1: Left= 0, Right= 0
+       Camera 2: Left= 0, Right= 0
+       Camera 3: Left= 0, Right= 0
+   Color 1: 
+       Camera 0: Left= 0, Right= 0
+       Camera 1: Left= 0, Right= 0
+       Camera 2: Left= 0, Right= 0
+       Camera 3: Left= 0, Right= 0
+   Color 2: 
+       Camera 0: Left= 0, Right= 0
+       Camera 1: Left= 0, Right= 0
+       Camera 2: Left= 0, Right= 0
+       Camera 3: Left= 0, Right= 0
+   Color 3: 
+       Camera 0: Left= 0, Right= 0
+       Camera 1: Left= 0, Right= 0
+       Camera 2: Left= 0, Right= 0
+       Camera 3: Left= 0, Right= 0
+Max. move speed (flash) = 9600 (9600) inch/1200/sec
+No valid profiles - Normal Stitch
+**** FAST MODE is OFF (bScanMode: 7 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Found wires:
+       Camera    Pixel   Width   Peak(G) (level: 170)
+ERROR 32-144: Stitching of Camera A/B failed (unable to stitch camera A: 0 wires found)
+ERROR 32-144: Stitching of Camera A/B failed (unable to stitch camera B: 0 wires found)
+ERROR 32-144: Stitching of Camera A/B failed (first pixel on camera B is outside stitching area)
+pss FATAL_ERROR: ADJUSTING->NOT_READY
+dcd stitch write
+pad ALERT: No AMP RAM banks are valid for scanning!
+Show scsistatus Ha!
+Show scsi satus Ha!
+Show scsi status OK!   
+1394 unit 1 (IDLE,IDLE)
+Bus ID 3FFh, node ID 0h of 2 nodes, EUI64: [GUID-OCULTO]h
+Login node ID: 3Fh, EUI64: FFFFFFFFFFFFFFFFh
+0 quads in CRF
+0 CRF wait loops
+0 DT errors
+0 DR errors
+0 AT errors
+0 MT errors
+0 CT1 errors
+0 CT2 errors
+0 saved scsi mail
+0 overwritten saved scsi mail
+Scanner not reserved
+psp idle
+Show readjust OK!
+                 Readjust UNKNOWN (median used).
+
+dcd Readjust values for Wolfson gains (RGB)(cam A)  : (190,190,190)(even) (190,d,190)(odd)
+dcd Readjust values for Wolfson offsets (RGB)(cam A): (101,97,99)(even) (101,97,99)(odd)
+dcd Readjust values for External DACs (RGB)(cam A)  : (0,0,0)(even) (0,0,0)(odd)
+dcd Readjust values for Wolfson gains (RGB)(cam B)  : (190,190,190)(even) (190,d,190)(odd)
+dcd Readjust values for Wolfson offsets (RGB)(cam B): (101,99,101)(even) (101,99,101)(odd)
+dcd Readjust values for External DACs (RGB)(cam B)  : (0,0,0)(even) (0,0,0)(odd)
+
+dcd Readjust values for Wolfson gains (BW)(cam A)   : (170)(even) (170)(odd)
+dcd Readjust values for Wolfson offsets (BW)(cam A) : (110)(even) (110)(odd)
+dcd Readjust values for External DACs (BW)(cam A)   : (0)(even) (0)(odd)
+dcd Readjust values for Wolfson gains (BW)(cam B)   : (170)(even) (170)(odd)
+dcd Readjust values for Wolfson offsets (BW)(cam B) : (110)(even) (110)(odd)
+dcd Readjust values for External DACs (BW)(cam B)   : (0)(even) (0)(odd)
+
+Show stchwires Ha!
+Show sttchwires Ha!
+Show stithwires Ha!
+Hw stitchwires Ha!
+Sow stitchwires Ha!
+Show stitchwires
+mmlStitchwire values:
+wStartPos   (RGB) - Camera A : 1250
+bStartWidth (RGB) - Camera A : 4
+wEndPos     (RGB) - Camera A : 9600
+bEndWidth   (RGB) - Camera A : 4
+
+wStartPos   (RGB) - Camera B : 1250
+bStartWidth (RGB) - Camera B : 4
+wEndPos     (RGB) - Camera B : 9600
+bEndWidth   (RGB) - Camera B : 4
+
+wStartPos   (BW) - Camera A : 1250
+bStartWidth (BW) - Camera A : 4
+wEndPos     (BW) - Camera A : 9600
+bEndWidth   (BW) - Camera A : 4
+
+wStartPos   (BW) - Camera B : 1250
+bStartWidth (BW) - Camera B : 4
+wEndPos     (BW) - Camera B : 9600
+bEndWidth   (BW) - Camera B : 4
+
+SoftStitch       - Camera A : 0
+
+SoftStitch       - Camera B : 0
+
+Show lpdisp
+LP displacement values:
+Camera A (red): 0
+Camera A (green): 0
+Camera A (blue): 0
+Camera A (mono): 0
+Camera B (red): 0
+Camera B (green): 0
+Camera B (blue): 0
+Camera B (mono): 0
+Show adjust OK!
+Suspend adjust flags: ERROR
+Show adjust OK!
+Suspend adjust flags: ERROR
+Show adjust OK!
+Suspend adjust flags: ERROR
+Show trace levels OK!
+Trace level ccd:  0
+Trace level err:  0
+Trace level hsu:  0
+Trace level hts:  0
+Trace level mml:  0
+Trace level pad:  0
+Trace level pio:  0
+Trace level pop:  0
+Trace level sci:  3
+Trace level sns:  0
+Trace level ppw:  0
+Trace level pcd:  0
+Show csc OK! 256 0 0 0 256 0 0 0 256
+Show gm OK!   
+GrayPoint 0: 
+   Color 0: 
+       Camera 0: Left= 0, Right= 0
+       Camera 1: Left= 0, Right= 0
+       Camera 2: Left= 0, Right= 0
+       Camera 3: Left= 0, Right= 0
+   Color 1: 
+       Camera 0: Left= 0, Right= 0
+       Camera 1: Left= 0, Right= 0
+       Camera 2: Left= 0, Right= 0
+       Camera 3: Left= 0, Right= 0
+   Color 2: 
+       Camera 0: Left= 0, Right= 0
+       Camera 1: Left= 0, Right= 0
+       Camera 2: Left= 0, Right= 0
+       Camera 3: Left= 0, Right= 0
+   Color 3: 
+       Camera 0: Left= 0, Right= 0
+       Camera 1: Left= 0, Right= 0
+       Camera 2: Left= 0, Right= 0
+       Camera 3: Left= 0, Right= 0
+GrayPoint 1: 
+   Color 0: 
+       Camera 0: Left= 0, Right= 0
+       Camera 1: Left= 0, Right= 0
+       Camera 2: Left= 0, Right= 0
+       Camera 3: Left= 0, Right= 0
+   Color 1: 
+       Camera 0: Left= 0, Right= 0
+       Camera 1: Left= 0, Right= 0
+       Camera 2: Left= 0, Right= 0
+       Camera 3: Left= 0, Right= 0
+   Color 2: 
+       Camera 0: Left= 0, Right= 0
+       Camera 1: Left= 0, Right= 0
+       Camera 2: Left= 0, Right= 0
+       Camera 3: Left= 0, Right= 0
+   Color 3: 
+       Camera 0: Left= 0, Right= 0
+       Camera 1: Left= 0, Right= 0
+       Camera 2: Left= 0, Right= 0
+       Camera 3: Left= 0, Right= 0
+GrayPoint 2: 
+   Color 0: 
+       Camera 0: Left= 0, Right= 0
+       Camera 1: Left= 0, Right= 0
+       Camera 2: Left= 0, Right= 0
+       Camera 3: Left= 0, Right= 0
+   Color 1: 
+       Camera 0: Left= 0, Right= 0
+       Camera 1: Left= 0, Right= 0
+       Camera 2: Left= 0, Right= 0
+       Camera 3: Left= 0, Right= 0
+   Color 2: 
+       Camera 0: Left= 0, Right= 0
+       Camera 1: Left= 0, Right= 0
+       Camera 2: Left= 0, Right= 0
+       Camera 3: Left= 0, Right= 0
+   Color 3: 
+       Camera 0: Left= 0, Right= 0
+       Camera 1: Left= 0, Right= 0
+       Camera 2: Left= 0, Right= 0
+       Camera 3: Left= 0, Right= 0
+Show lostixels Ha!
+Shw lostpixels Ha!
+Show lostpixels OK! (mml tracelevel 1 required) ... done
+Show lopixels Ha!
+Show max move speed OK!   
+Max. move speed (flash) = 9600 (9600) inch/1200/sec
+Show setresoltion Ha!
