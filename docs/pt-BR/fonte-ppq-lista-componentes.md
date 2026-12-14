@@ -340,3 +340,13 @@ Base: `research/psu/13-controller-startup-deep-dive.md` (casos C1–C10), `resea
   2. **Resistor da referência do regulador de 3,3 V que subiu de valor** (caso C4): o 3,3 V disparava na partida e a proteção desligava a fonte. Ação: medir fora da placa os resistores em volta do SVR2, do Q4 e de D21/D22 (R76, R77, R78, R85 e os do divisor do SVR2). Combina com a medição pendente do 3,3 V no CN3 na falha.
   3. **Zener de cerca de 15 V em curto intermitente** (caso C2): ele passava no teste de diodo. Ação: medir a tensão de zener do ZD8 e dos zeners do VCC sob corrente limitada (fonte de bancada com resistor), não só no teste de diodo.
   4. **FAN4803 falsificado** (relato Elektroda 2026): confirmar a procedência do que foi trocado em 11/dez.
+
+## 14/dez — Lista de compra: Rua Vitória (Ponto da Eletrônica, Rua Vitória 119, tel. (11) 3337-2066)
+| Qtd. | Peça | Para | Obs. |
+|---:|---|---|---|
+| 2 | **MBR3045PT** (TO-247, catodo comum, 45 V, 30 A), SKU 001959, R$ 28,80 | retificador do 3,3 V/5 V (no lugar do SBL3040PT), uma para cada fonte | no site havia 7 em estoque em 14/dez |
+| 2 | Mica isolante TO-247 | montar os MBR3045PT | |
+| 3 | **TL431** (TO-92), de preferência a versão A | **SHR2**, a referência do 3,3 V, que nunca foi trocada (+1 para a fonte do Vagner, +1 reserva) | conferir a pinagem do TO-92 contra a peça antiga antes de soldar |
+| 1 | FSF05B60 (opcional) | no lugar do FSF05A60 | só se for revisar tudo |
+
+**Achados de 14/dez na região do 3,3 V** (RELATO): havia cola sobre R76, R77, R78, D21, D22 e Q4, e ela foi removida; a referência do 3,3 V é o **SHR2 (TL431)**, diferente do SHR1, que foi trocado em 11/dez; o R76 lido pelas cores dá cerca de 5,1 Ω a 1 % (confirmar no multímetro); as cores do R78 e do R84 estão apagadas e é preciso medi-los. O toroide de 4 pernas (mag-amp ou indutor de dois enrolamentos) foi retirado sem foto: anotar a orientação antes de recolocar.
