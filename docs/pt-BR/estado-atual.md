@@ -1,5 +1,10 @@
 # HP 815mfp: estado atual
 
+## ATUALIZAÇÃO — 14/dez/2026
+- SVR1 da PPQ ajustado: 5 V de 5,48 V para 5,22 V de média, com carga. A falha de partida continuou.
+- Com as tensões certas, nenhuma troca de trilho do lado da fonte faz o scanner partir. **Reencaixar o J18 na placa principal faz.** Suspeitos: as soldas e o contato do J18 na placa e o reset da placa principal. Detalhes no registro de testes (14/dez).
+- Mapa do J18: cinza = 5 V, marrom = 3,3 V, azul = GND, vermelho = 12 V; o J18 não tem 24 V.
+
 ## PAUSA — 10/dez/2026, 15h51
 O Rafael pausou o projeto por tempo indeterminado. Este bloco resume onde tudo parou. O resumo de 7/dez continua abaixo como histórico.
 

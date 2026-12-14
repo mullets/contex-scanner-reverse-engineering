@@ -383,3 +383,24 @@ Log: `logs/console/2026-12-09-1020-PRIMEIRO-LOGIN-SBP-OK-imac-xp.txt`
 - **Fato (11:18):** com o PC W2000, após religar o scanner, 0x101c = 0416h. É o mesmo valor visto com o iMac, onde as leituras e o login funcionaram.
 - **Dedução:** o HdrErr nesse registrador não separa o PC do iMac; pode ser um bit que fica preso desde o boot. A diferença tende a estar no PC (controladora 1394 ou a pilha do Windows 2000).
 - **Fato (11:20):** desativar e reativar a controladora 1394 no Windows 2000 não mudou nada: continuam só os bus resets, sem ReadRequest.
+
+### 14/dez/2026 — Bancada: picos das saídas da PPQ, ajuste do SVR1 e isolamento de trilhos
+Instrumento: FNIRSI DSO152, X1, DC, trigger Single na borda de subida, 10–20 ms/div. Relatos do Rafael por voz.
+
+**Picos na partida, fonte SEM carga** (MEDIDO): 3,3 V → Vmax 3,84 V; 5 V → Vmax 5,91 V (média 5,35 V, Vpp 0,76 V); 12 V → Vmax 13,27 V; 24 V → Vmax 23,45 V.
+
+**Com o scanner como carga** (MEDIDO): 24 V → Vmax 20,4 V; 12 V → Vmax 13,0 V; 5 V → Vmax 5,81 V numa partida que falhou; 3,3 V → Vmax 3,44 V.
+
+**Ajuste do SVR1** (FATO): com o scanner ligado, a média do 5 V estava em 5,48 V. O SVR1 foi baixado até **5,22 V** de média, como na fonte do Vagner. Depois disso: pico de 5,27 V, ripple de 90 mVpp e uma componente de ~123 kHz. Resultado: **todas as partidas continuaram falhando**. DEDUÇÃO: a proteção de sobretensão do 5 V não explica a falha.
+
+**24 V** (MEDIDO): com o scanner funcionando, o pino do 24 V da PPQ ficou em **17,7 V** parado (Vpp 0,04 V). Ligando o 24 V por um conversor de 12→24 V a 24,5 V, a partida **continuou falhando**. O Rafael considera que o 24 V não tem defeito; o valor fica registrado como medido.
+
+**Isolamento de trilhos** (RELATO):
+- 3,3 V e 5 V pela ATX, o resto pela PPQ: não ligou (nem com o reencaixe; a montagem do teste ficou incerta).
+- Liga e desliga, do lado da fonte, só do 12 V, só do 24 V, do 5 V e de cada um dos três pinos de 3,3 V do CN3, um por vez: nenhum fez o scanner partir.
+- **Reencaixar o Molex J18 na placa principal**: ligou depois de três tentativas.
+
+**J18 (lado da placa principal)** (RELATO): 2 fios cinzas = 5 V, 2 marrons = 3,3 V, 3 azuis = GND, 1 vermelho = 12 V. **Não tem 24 V no J18.** Pinos sem escurecimento nem oxidação visível.
+
+**DEDUÇÃO:** os níveis de tensão não explicam a falha. O que faz o scanner ligar é mexer no J18 do lado da placa, e não nos conectores da fonte. Ficam dois suspeitos: o contato ou a solda do J18 na placa principal, e o reset da placa principal ao ligar.
+**Próximos passos:** olhar as soldas do J18 por baixo da placa principal; medir o 5 V e o 3,3 V direto nos pinos do J18, do lado da placa, numa partida que falha e depois numa que funciona, e comparar.
