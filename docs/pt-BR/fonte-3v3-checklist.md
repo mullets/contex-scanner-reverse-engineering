@@ -1,0 +1,22 @@
+# Fonte PPQ-1003D — checklist do circuito de 3,3 V (mag-amp)
+
+14/dez/2026. Não existe esquema oficial: as funções abaixo são **DEDUÇÃO** pela posição na placa (foto 17-IMG_5915) e pelo relato da placa irmã PPQ-1003-R4 (research/psu/14, linha da tabela "Placa irmã"). Os valores "esperados" só são FATO onde está escrito.
+
+Segurança: fonte desligada da tomada, C5 abaixo de 1 V antes de tocar.
+Método: medir primeiro no circuito. Se o valor medido for **maior** que o marcado, a peça está ruim com certeza. Se for menor, soltar uma perna e medir de novo.
+Referência: os mesmos pontos na fonte do Vagner. As duas falham igual, então a comparação só pega diferenças entre elas, não um defeito que as duas tenham.
+
+| Peça | Função provável | Valor esperado | Como checar |
+|---|---|---|---|
+| Toroide verde (4 pernas) | Reator do mag-amp ou indutor de saída do 3,3 V | Enrolamentos com décimos de ohm | Continuidade de cada enrolamento; sem continuidade entre enrolamentos diferentes |
+| SHR2 | TL431, amplificador de erro do 3,3 V | Trocado em 14/dez (FATO) | — |
+| Q4 | PNP 2SA1020, fonte da corrente de reset (FATO: trocado em 11/dez) | — | Teste de diodo: B-E e B-C ~0,6 V; C-E aberto |
+| D21, D22 | Diodo de reset em série e diodo de proteção | Direta 0,5–0,7 V; reversa aberta | Teste de diodo com uma perna solta. Ler a marcação (1N4148? zener?) |
+| R76 | Resistor do Q4 (emissor ou base) | ~5,1 Ω pelas cores (confirmar) | Ohmímetro |
+| R77, R78 | Polarização entre TL431 e Q4 | Ler as cores; R78 está apagado | Ohmímetro com uma perna solta |
+| R81, R82, R83 + SVR2 | Divisor que define o 3,3 V no pino de referência do TL431 (2,5 V) | Para 3,3 V: resistência de cima ≈ 0,32 × a de baixo | Medir cada um; SVR2: medir as pontas e ver se o cursor varia sem saltos |
+| C52 | Compensação do TL431 | Ler a marcação | Capacímetro/ESR fora da placa |
+| R85, D24 | Caminho da proteção (OVP) ou da pré-carga: função a confirmar | Ler as cores e a marcação | Ohmímetro e teste de diodo |
+| Resistor de potência em pé, junto ao CN3 | **Pré-carga do 3,3 V** (na placa irmã: 27 Ω sobre o 3,3 V) | Ler as cores | **Prioritário.** Se estiver aberto ou alto, o mag-amp fica sem carga mínima e o 3,3 V sobe demais em vazio (medimos 3,84 V de pico sem carga) |
+| R84 | Não aparece na foto 17; cores apagadas | — | Localizar e medir |
+| C44, C49, C51 | Saída 3,3 V/5 V, 1200 µF | Novos (FATO) | — |

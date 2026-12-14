@@ -354,3 +354,4 @@ Base: `research/psu/13-controller-startup-deep-dive.md` (casos C1–C10), `resea
 **14/dez, ~19h — Troca dos retificadores (RELATO do usuário):** os dois SBL3040PT foram trocados por MBR3045PT (Rua Vitória). Resultado: **nada mudou**, a falha de partida continua. Fica descartado o retificador Schottky de saída como causa.
 - 14/dez ~19h20 (RELATO): o toroide de 4 pernas (o de núcleo verde-claro, sobre Q4/D21/D22, foto 17) voltou para a placa. A orientação não foi documentada.
 - 14/dez (correção do usuário): o capacitor junto ao toroide vermelho (foto 17) hoje é de **1200 µF**. A foto de 8/dez mostra o antigo de 2200 µF, já trocado.
+- 14/dez: checklist completo do circuito de 3,3 V em docs/pt-BR/fonte-3v3-checklist.md.
