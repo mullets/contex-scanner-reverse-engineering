@@ -255,3 +255,6 @@ Não encontrado:
 - O CI controlador de PPS-125, PPD-100/125, PPS-200 e ASP-150.
 - Uma solução declarada para o caso da LPP-150-12 do rom.by, ou o documento da página 10 escondido no tópico da FSP300-601U.
 - Páginas que não puderam ser lidas: site ao vivo do rom.by (502/522, lido pelo arquivo em vez disso), página de conserto de PFC Mean Well do xunsouzaixian.com (403), cópia da FEB107 no octopart (robots), páginas arquivadas do elforum anteriores a 2025, busca de domínio no CDX da Wayback (serviço temporariamente fora do ar).
+
+## Atualização 14/dez/2026
+Nova busca rápida (inglês, russo, "PPQ-1003-R4", elektrotanya): só datasheets, nenhum esquema novo. As pistas continuam as do item "o que falta": anexos do elforum (exigem conta), o autor Cat6 (desenhou a placa inteira, não postou) e a Electronica Pascual (consertou 4 PPQ-1003-R4 de HP 815mfp).
