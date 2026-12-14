@@ -427,3 +427,13 @@ Instrumento: FNIRSI DSO152, X1, DC, trigger Single na borda de subida, 10–20 m
 - **FATO (registro, 4/dez):** com a PPQ, numa partida boa, a placa tinha +3 = 3,23 V. Com a **ATX**, a placa tinha +3 = **3,16 V**, abaixo do manual, e **mesmo assim partiu de primeira**.
 - **DEDUÇÃO:** o nível do 3,3 V sozinho não explica a falha (a ATX parte com 3,3 V mais baixo). O que muda quando o 3,3 V vem da ATX é **o momento em que ele sobe** em relação ao 5 V. Na PPQ, o 3,3 V sai de um mag-amp que tira energia do enrolamento do 5 V, e por isso tende a subir **depois** do 5 V. No reencaixe do J18 com a fonte já estável, os trilhos chegam juntos. Na ATX, o 3,3 V acompanha o 5 V. **Hipótese principal: atraso do 3,3 V em relação ao 5 V na partida (sequência), e não o nível.**
 - **Teste com o DSO152 de um canal** (o osciloscópio é a bateria, isolado): **USB desconectado**, ponta no 5 V e **garra no 3,3 V** (fios cinza e marrom do J18), DC, 1 V/div, 10 ms/div, Single, subida, cerca de 1 V. A tela mostra 5 V − 3,3 V. Em regime, cerca de 1,9 V. Se o 3,3 V atrasa, aparece um pico até ~5 V antes de cair para 1,9 V; a largura desse pico é o atraso. Repetir com o 3,3 V vindo da ATX e comparar. **Nunca fazer com o DSO152 ligado ao USB:** a garra passa a ser terra e dá curto no 3,3 V.
+
+### 14/dez/2026, 12h25 — CONFIRMADO: com o 3,3 V da ATX e o resto da PPQ, o scanner liga de primeira
+- **RELATO:** com as duas fontes na mesma régua (3,3 V pela ATX; 5 V, 12 V e 24 V pela PPQ), o scanner **ligou de primeira**, desligando e religando pela régua. O 3,3 V da ATX no J18 tinha média de 3,40 V, de 3,35 a 3,50 V, com 0,20 Vpp de ripple.
+- **RELATO:** só com o 3,3 V (a ATX ligada e a PPQ desligada), a lógica do scanner acendeu e o painel piscou a folha verde 1× e a pessoa vermelha 1×.
+- **Conclusão (forte):** o defeito de partida está no **trilho de 3,3 V da PPQ** (o mag-amp e o controle dele), ou na forma como ele sobe em relação ao 5 V.
+
+**Roteiro de diagnóstico do 3,3 V da PPQ (tudo pela PPQ, scanner como carga)**
+1. **Multímetro no J18 (fios marrons), com o scanner no estado de falha:** 3,3 V parado. Se estiver **baixo** (abaixo de ~3,2 V), a fonte não sustenta a carga do 3,3 V (reset de mais, falta de folga, retificador ou reator). Se estiver **normal**, o problema é o tempo de subida (sequência).
+2. **Osciloscópio na subida do 3,3 V** (CN3 ou J18), Single e 10 ms/div: procurar degrau, patamar ou subida lenta. Depois, o teste diferencial 5 V − 3,3 V (USB desconectado).
+3. **Desligado, fora do circuito:** R76, R77, R78 e R85; D21 e D22; SVR2 (as duas pontas e o cursor); o retificador do 3,3 V (um dos SBL3040PT) em teste de diodo; o reator do mag-amp (toroide de núcleo verde) sem continuidade com o resto; os eletrolíticos de saída do 3,3 V (ESR).
