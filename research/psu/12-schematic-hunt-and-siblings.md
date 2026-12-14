@@ -258,3 +258,4 @@ Não encontrado:
 
 ## Atualização 14/dez/2026
 Nova busca rápida (inglês, russo, "PPQ-1003-R4", elektrotanya): só datasheets, nenhum esquema novo. As pistas continuam as do item "o que falta": anexos do elforum (exigem conta), o autor Cat6 (desenhou a placa inteira, não postou) e a Electronica Pascual (consertou 4 PPQ-1003-R4 de HP 815mfp).
+- 14/dez 19h34: o usuário enviou o e-mail à Electronica Pascual (info@electronicapascual.com) perguntando que peças trocam e pedindo esquema (pago, se for o caso). Falta: mensagem ao Cat6 no elforum (texto pronto no chat; exige conta).
