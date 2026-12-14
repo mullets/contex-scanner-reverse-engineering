@@ -464,3 +464,4 @@ Instrumento: FNIRSI DSO152, X1, DC, trigger Single na borda de subida, 10–20 m
   - DEDUÇÃO: zero erros e zero tentativas significam que o PC nem chegou a mandar comandos ao scanner. Combina com o Windows rejeitar a identificação (F4) antes de tentar o login.
   - FATO: câmeras sem calibração (`show gm` e `show lpdisp` tudo 0; stitchwires nos valores de fábrica 1250/9600; "Readjust UNKNOWN"). `show adjust` mostra "Suspend adjust flags: ERROR" depois da falha do 32-144. `show lostpixels` exige trace mml 1 (não alterado).
 - **14/dez, ~17h25 — Autoload timeout restaurado.** O usuário digitou `set autoload timeout 1000`; o scanner respondeu ok (relato por voz, sem log colado). PENDENTE: no próximo boot, conferir que o PMB mostra "Autoload timeout [msec]: 1000". O Write counter deve passar de 1018 para 1019.
+- **14/dez, ~19h — Fonte:** os 2 SBL3040PT foram trocados por MBR3045PT. Sem mudança na falha de partida (relato).
