@@ -331,3 +331,12 @@ Nota: o MBR3045PT (onsemi) tem VF de 760 mV na ficha da Mouser, um pouco acima d
 - **Fato (partshere):** a fonte de reposição do scanner é a peça HP **Q1278-60072** (também Q1261-60001; a Q1277-60090 é da linha 4500/820). A descrição diz "power supply and the IC Power Filter, connect your existing switch".
 - **Fato (anúncios):** o filtro só aparece vendido **junto com a fonte**, como kit, e só nos EUA: LPS Computer (recondicionado), Partshere (a partir de US$ 139,93), Equipt (US$ 188,95 recondicionado, US$ 217,53 novo) e eBay (cerca de US$ 70). Não há venda no Brasil.
 - **Dedução:** "IC" deve ser "IEC". É o **filtro de linha da entrada AC** (módulo de tomada IEC com filtro EMI), por isso a instrução de ligar a chave existente. Ele filtra ruído da rede; **não tem relação conhecida com a partida**. Conferir se o scanner já tem esse módulo na entrada AC.
+
+## 14/dez — O que os relatos apontam e ainda não foi feito na nossa placa
+Base: `research/psu/13-controller-startup-deep-dive.md` (casos C1–C10), `research/psu/11`, `research/noite-2026-12-06/07-ppq-conserto.md`. Uma busca nova em 14/dez não achou relato novo de PPQ-1003.
+- **PPQ-1003D:** o único caso público é o tópico sueco (HP cc800ps): saídas ciclando, sem solução.
+- **Culpados confirmados na família do FAN4803 que ainda NÃO foram verificados aqui:**
+  1. **Resistores de alto valor do divisor do barramento do PFC (VFB) e da programação do VEAO, sob cola velha** (caso C1, Corsair CM6800): a cola ficou condutiva e eles mediam menos no circuito; limpar a cola resolveu. Ação: achar esses resistores perto do U5 (FAN4803), medir no circuito e fora dele, e raspar e limpar a cola amarelada.
+  2. **Resistor da referência do regulador de 3,3 V que subiu de valor** (caso C4): o 3,3 V disparava na partida e a proteção desligava a fonte. Ação: medir fora da placa os resistores em volta do SVR2, do Q4 e de D21/D22 (R76, R77, R78, R85 e os do divisor do SVR2). Combina com a medição pendente do 3,3 V no CN3 na falha.
+  3. **Zener de cerca de 15 V em curto intermitente** (caso C2): ele passava no teste de diodo. Ação: medir a tensão de zener do ZD8 e dos zeners do VCC sob corrente limitada (fonte de bancada com resistor), não só no teste de diodo.
+  4. **FAN4803 falsificado** (relato Elektroda 2026): confirmar a procedência do que foi trocado em 11/dez.
