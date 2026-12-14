@@ -1,0 +1,909 @@
+Type [C-a] [C-h] to see available commands
+Terminal ready
+
+Hello! My vocabulary is:
+who are you
+show stacks
+show status
+show pmb
+show errors
+show error list
+show trace levels
+show trace
+set autoload timeout
+set autoload
+set trace level
+show scsi ids
+set scsi id
+read scanner type
+reload cam
+reload
+eject
+to end
+unload
+abs pos
+show dist
+motor start stop
+fr test
+reboot
+reconnect
+test im
+cold boot
+boot mode
+erase parameter blocks
+erase profiles
+test pat
+test pattern
+cam out
+show adjust
+adjust once on
+adjust once off
+halt adjust on
+halt adjust off
+adjust
+unadjust
+calibrate
+load offset
+store calibration
+stitch
+avg lp norm
+avg lp ref
+ampdelay
+skipbasic
+setfixedampgain
+setfixedampoffset
+setwolf
+div0
+blink light
+oddeven start
+oddeven stop
+fail
+abort
+set freq
+set data rate
+set num
+set denom
+set kbd sw
+show db
+cbw
+get dummy line
+get bgr line
+show dummy
+poff
+pon
+gain
+show scsi status
+delete task
+fan
+warm
+default csc
+set csc
+show csc
+show saferam
+delete saferam now
+set readjust
+show readjust
+set max move speed
+store max move speed
+show max move speed
+show paper jam timeout
+set setresolution
+show setresolution
+set emc test
+out reg
+outw reg
+outb cam
+in reg
+inw reg
+in cam
+bank
+wp
+mr
+setextdac
+ignore paper
+start pop
+stop pop
+show lostpixels
+adjmethod
+set sn
+show sn
+speed control
+speed parms
+tr
+fs
+bta
+show lpdisp
+show stitchwires
+skipline
+hwservo
+born on
+show hol
+set sol feed
+set sol gear
+cam param
+paperhandling
+set reduced norm
+set reduced
+set hw test
+keys
+show keys
+show gm
+set gm values
+set gm mode
+reset stat
+reset all stat
+set dw
+guide
+test mode
+default cam
+lines
+req adj
+pcd status
+osc view
+fantest
+read lin ram
+read gamma ram
+set hq exp
+set hq
+ramp
+set jam
+show jam
+multi exp
+show lm
+lm com
+lifetest
+lifetest2
+marvin
+lpdisp
+powerdown
+selftest
+poweroff timer
+kbd power
+pwr timer
+cam reset
+set err
+stop limit
+freq limit
+vendor
+No valid profiles - Normal Stitch
+**** FAST MODE is OFF (bScanMode: 7 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Found wires:
+       Camera    Pixel   Width   Peak(G) (level: 170)
+ERROR 32-144: Stitching of Camera A/B failed (unable to stitch camera A: 0 wires found)
+ERROR 32-144: Stitching of Camera A/B failed (unable to stitch camera B: 0 wires found)
+ERROR 32-144: Stitching of Camera A/B failed (first pixel on camera B is outside stitching area)
+pss FATAL_ERROR: ADJUSTING->NOT_READY
+dcd stitch write
+pad ALERT: No AMP RAM banks are valid for scanning!
+Sow scsi ids Ha!
+Show scsi ids OK!
+SCSI CHIP 0 ID: 2
+SCSI CHIP 1 ID: 2
+Set csi id Ha!
+Et scsiid Ha!
+Set scsi id Ha1!
+Set scsi id Ha1!
+Setscsi id Ha!
+Set scsi id Ha1!
+Set scsi id1 Ha!
+Set scsi id Ha1!
+OK: 2, No card: 0, Error: 0    
+Show errors OK!
+
+ERROR 32-144: Stitching of Camera A/B failed
+Show error list OK!
+
+ERROR 0: Invalid entry in errorTable
+ERROR 1: Missing code
+ERROR 2: PROCESSOR EXCEPTION 0, divide by zero
+ERROR 3: PROCESSOR EXCEPTION 1, debug
+ERROR 4: PROCESSOR EXCEPTION 2, non-maskable interrupt
+ERROR 5: PROCESSOR EXCEPTION 3, break point
+ERROR 6: PROCESSOR EXCEPTION 4, overflow
+ERROR 7: PROCESSOR EXCEPTION 5, bound
+ERROR 8: PROCESSOR EXCEPTION 6, invalid opcode
+ERROR 9: PROCESSOR EXCEPTION 7, device not available
+ERROR 10: PROCESSOR EXCEPTION 8, double fault
+ERROR 11: PROCESSOR EXCEPTION 9, coprocessor segment overrun
+ERROR 12: PROCESSOR EXCEPTION 10, invalid TSS
+ERROR 13: PROCESSOR EXCEPTION 11, segment not present
+ERROR 14: PROCESSOR EXCEPTION 12, stack fault
+ERROR 15: PROCESSOR EXCEPTION 13, protection fault
+ERROR 16: PROCESSOR EXCEPTION 14, page fault
+ERROR 50-17: SUx, Register 1 error
+ERROR 50-18: SUx, Register 2 error
+ERROR 50-19: SUx, Register 3 error
+ERROR 50-20: SUx, Register 6 error
+ERROR 50-21: SUx, Register 8 error
+ERROR 50-22: SUx, FPGA01 register error
+ERROR 50-23: SUx, FPGA03 register error
+ERROR 50-24: SUx, FPGA04 register error
+ERROR 50-25: SUx, FPGA05 register error
+ERROR 50-26: SUx, FPGA06 register error
+ERROR 50-27: SUx, FPGA07 register error
+ERROR 50-28: SUx, FPGA08 register error
+ERROR 60-29: IMx, SCSI 0 reset error
+ERROR 60-30: IMx, SCSI 0 register error
+ERROR 60-31: IMx, SCSI 0 FIFO error
+ERROR 60-32: IMx, SCSI 1 reset error
+ERROR 60-33: IMx, SCSI 1 register error
+ERROR 60-34: IMx, SCSI 1 FIFO error
+ERROR 40-35: CBx, Camera A not found
+ERROR 40-36: CBx, Camera B not found
+ERROR 40-37: CBx, Camera C not found
+ERROR 40-38: CBx, Camera D not found
+ERROR 40-39: CBx, Camera A AMP RAM error
+ERROR 40-40: CBx, Camera B AMP RAM error
+ERROR 40-41: CBx, Camera C AMP RAM error
+ERROR 40-42: CBx, Camera D AMP RAM error
+ERROR 40-43: CBx, Camera A EVEN LINE RAM error
+ERROR 40-44: CBx, Camera B EVEN LINE RAM error
+ERROR 40-45: CBx, Camera C EVEN LINE RAM error
+ERROR 40-46: CBx, Camera D EVEN LINE RAM error
+ERROR 40-47: CBx, Camera A ODD LINE RAM error
+ERROR 40-48: CBx, Camera B ODD LINE RAM error
+ERROR 40-49: CBx, Camera C ODD LINE RAM error
+ERROR 40-50: CBx, Camera D ODD LINE RAM error
+ERROR 50-51: SUx, DB 0 reset error
+ERROR 50-52: SUx, DB 0 count error
+ERROR 50-53: SUx, DB 0 data error
+ERROR 50-54: SUx, DB 1 reset error
+ERROR 50-55: SUx, DB 1 count error
+ERROR 50-56: SUx, DB 1 data error
+ERROR 50-57: SUx, CNTL RAM error
+ERROR 50-58: SUx, LIN RAM error
+ERROR 50-59: SUx, GAMMA RAM error
+ERROR 50-60: SUx, INDEX RAM error
+ERROR 50-61: SUx, LUT ATBS error
+ERROR 50-62: SUx, LUT A error
+ERROR 50-63: SUx, LUT B error
+ERROR 50-64: SUx, LUT C error
+ERROR 50-65: SUx, Color space converter data error
+ERROR 50-66: SUx, Color space converter coefficient error
+ERROR 50-67: SUx, Position counter reset error
+ERROR 50-68: SUx, Position counter count error
+ERROR 50-69: SUx, Data path error
+ERROR 50-70: SUx, Data path length error
+ERROR 50-71: SUx, FPGA 8k status error
+ERROR 50-72: SUx, FPGA 8k done error
+ERROR 50-73: SUx, FPGA 10k status error
+ERROR 50-74: SUx, FPGA 10k done error
+ERROR 40-75: CBx, FPGA CB status error
+ERROR 40-76: CBx, FPGA CB done error
+ERROR 50-77: SUx, FPGA 6k status error
+ERROR 50-78: SUx, FPGA 6k done error
+ERROR 50-79: SUx, FPGA 20k status error
+ERROR 50-80: SUx, FPGA 20k done error
+ERROR 50-81: SUx, FPGA03 function error
+ERROR 60-82: IMx, USB chip error
+ERROR 60-83: IMx, wrong board version installed
+ERROR 40-84: CBx, Camera cables misplaced
+ERROR 60-85: IMx, 1394 chip error
+ERROR 70-86: MDAx, Unable to communicate with board
+ERROR 70-87: MDAx, Failure on ATAC movement
+ERROR 50-88: SUx, HW identification error
+ERROR 89: TBD
+ERROR 50-90: SUx, Sector in writeable area of FLASH locked
+ERROR 50-91: SUx, Parameter block erasure failed
+ERROR 50-92: SUx, Parameter block write failed
+ERROR 50-93: SUx, Profile block erasure failed
+ERROR 50-94: SUx, Profile block write failed
+ERROR 50-95: SUx, Flash block erasure failed
+ERROR 50-96: SUx, Flash block write failed
+ERROR 97: TBD
+ERROR 98: TBD
+ERROR 50-99: SUx, Unknown flash device type
+ERROR 50-100: pad task creation failed
+ERROR 50-101: pcd task creation failed
+ERROR 50-102: pbl task creation failed
+ERROR 50-103: err task creation failed
+ERROR 50-104: pio task creation failed
+ERROR 50-105: pop task creation failed
+ERROR 50-106: psn task creation failed
+ERROR 50-107: psc task creation failed
+ERROR 50-108: psi task creation failed
+ERROR 50-109: psp task creation failed
+ERROR 50-110: pts task creation failed
+ERROR 50-111: pto task creation failed
+ERROR 50-112: mbPad creation failed
+ERROR 50-113: mbPbl creation failed
+ERROR 50-114: mbPcd creation failed
+ERROR 50-115: mbPio creation failed
+ERROR 50-116: mbPsi creation failed
+ERROR 50-117: mbPsp creation failed
+ERROR 50-118: mbPts creation failed
+ERROR 50-119: mbPio pending
+ERROR 50-120: hmm out of memory
+ERROR 50-121: hmm un-allocated memory block
+ERROR 50-122: pop request failed, position unknown
+ERROR 50-123: pop request failed, invalid command
+ERROR 50-124: pio event
+ERROR 50-125: psi event
+ERROR 50-126: pcd event
+ERROR 50-127: psc event
+ERROR 50-128: psi message event
+ERROR 129: SCSI bus error
+ERROR 50-130: semPsp posted more than once
+ERROR 50-131: psp received unknown mail
+ERROR 50-132: mrsErrorTbl missing entry
+ERROR 50-133: unknown reboot command
+ERROR 40-134: Unable to basic calibrate
+ERROR 40-135: Unable to calibrate analog offset
+ERROR 40-136: Unable to calibrate analog gain
+ERROR 40-137: Unable to calibrate pixel offset
+ERROR 40-138: Timed-out on calibrating analog part
+ERROR 40-139: An IT8 white patch was 0
+ERROR 30-140: Correction of Camera A failed
+ERROR 30-141: Correction of Camera B failed
+ERROR 30-142: Correction of Camera C failed
+ERROR 30-143: Correction of Camera D failed
+ERROR 32-144: Stitching of Camera A/B failed
+ERROR 32-145: Stitching of Camera B/C failed
+ERROR 32-146: Stitching of Camera C/D failed
+ERROR 08-147: Invalid Scanner ID Switch setting
+ERROR 148: Invalid or no smart card detected
+ERROR 08-149: Invalid Smart Card for this scanner type
+ERROR 150: Invalid SCSI command
+ERROR 151: Invalid value in SCSI CDB
+ERROR 152: Invalid SCSI parameter list length
+ERROR 153: Invalid SCSI parameter field
+ERROR 154: Unsupported SCSI parameter
+ERROR 155: Invalid SCSI parameter value
+ERROR 156: SCSI command sequence error
+ERROR 157: SCSI time-out
+ERROR 158: SCSI command failed; user keyboard action
+ERROR 10-159: Paper jammed
+ERROR 160: SCSI command failed; not in test mode
+ERROR 161: SCSI command failed; in test mode
+ERROR 162: SCSI command failed; initializing
+ERROR 163: SCSI command failed; warming up
+ERROR 164: Cannot move backward due to extended thickness
+ERROR 165: SCSI command failed; basic calibration in progress
+ERROR 166: Invalid firmware CRC
+ERROR 167: SCSI command failed; in power down mode
+ERROR 168: Invalid identify message
+ERROR 169: Logical unit not supported
+ERROR 40-170: Camera A, Unable to calibrate analog offset
+ERROR 40-171: Camera B, Unable to calibrate analog offset
+ERROR 40-172: Camera C, Unable to calibrate analog offset
+ERROR 40-173: Camera D, Unable to calibrate analog offset
+ERROR 40-174: Camera A, Unable to calibrate analog gain
+ERROR 40-175: Camera B, Unable to calibrate analog gain
+ERROR 40-176: Camera C, Unable to calibrate analog gain
+ERROR 40-177: Camera D, Unable to calibrate analog gain
+ERROR 40-178: Camera A, Unable to calibrate pixel offset
+ERROR 40-179: Camera B, Unable to calibrate pixel offset
+ERROR 40-180: Camera C, Unable to calibrate pixel offset
+ERROR 40-181: Camera D, Unable to calibrate pixel offset
+ERROR 40-182: Camera A, Timed-out, calibrating analog part
+ERROR 40-183: Camera B, Timed-out, calibrating analog part
+ERROR 40-184: Camera C, Timed-out, calibrating analog part
+ERROR 40-185: Camera D, Timed-out, calibrating analog part
+ERROR 40-186: Camera A, Unable to calibrate ext. DAC
+ERROR 40-187: Camera B, Unable to calibrate ext. DAC
+ERROR 40-188: Camera C, Unable to calibrate ext. DAC
+ERROR 40-189: Camera D, Unable to calibrate ext. DAC
+ERROR 50-190: pbl received invalid mail
+ERROR 50-191: mbPss creation failed
+ERROR 50-192: pss task creation failed
+ERROR 50-193: mbPss pending
+ERROR 50-194: pss event
+ERROR 50-195: stitch write failed
+ERROR 50-196: pmb validation failed
+ERROR 50-197: pointer out of range
+ERROR 50-198: unknown camera board
+ERROR 50-199: unknown SUx/CCD combination
+ERROR 50-200: invalid timeout task
+ERROR 50-201: invalid data length
+ERROR 50-202: semPsp already owned by this SCSI unit
+ERROR 50-203: semPsp not released
+ERROR 50-204: new failed, out of memory
+ERROR 50-206: Light profile flash space overrun
+ERROR 50-207: pkb task creation failed
+ERROR 08-208: Keyboard check failed
+ERROR 50-209: ppw task creation failed
+ERROR 50-210: mbPpw creation failed
+ERROR 50-211: pus task creation failed
+ERROR 50-212: mbPus creation failed
+ERROR 50-213: pus event
+ERROR 50-214: psp task delete failed
+ERROR 50-215: pfi task creation failed
+ERROR 50-216: mbPfi creation failed
+ERROR 50-217: pfi event
+ERROR 217: Reject bin full or not open
+ERROR 70-219: Fan error
+ERROR 08-220: Lamp cartridge detached
+ERROR 70-221: LMx, board error
+ERROR 221: TBD
+ERROR 222: TBD
+ERROR 223: TBD
+ERROR 224: TBD
+ERROR 225: TBD
+ERROR 226: TBD
+ERROR 227: TBD
+ERROR 228: TBD
+ERROR 229: TBD
+ERROR 230: TBD
+ERROR 231: TBD
+ERROR 232: TBD
+ERROR 233: TBD
+ERROR 234: TBD
+ERROR 235: TBD
+ERROR 236: TBD
+ERROR 237: TBD
+ERROR 238: Smart card has been changed/removed
+ERROR 30-240: Correction of Camera A failed
+ERROR 30-241: Correction of Camera B failed
+ERROR 30-242: Correction of Camera C failed
+ERROR 30-243: Correction of Camera D failed
+ERROR 32-244: Stitching of Camera A/B failed
+ERROR 32-245: Stitching of Camera B/C failed
+ERROR 32-246: Stitching of Camera C/D failed
+Show staus Ha!
+Shw status Ha!
+Show statu Ha!
+Show status OK!
+Scanner mode: 03h (NOT_READY)
+Original status: 00h (pio state=IDLE, sense state=0000)
+Original position: 0 inch/1200 (Pos 12623)
+Adjust status: 00h
+Adjust errors: 00h
+Stitch errors: 01h
+Time since last adjustment: 329
+Time since boot: 329
+Warm-up time remaining: 0
+Number of pixels in next lines scanned: 64080
+Progress indication: 0
+Keyboard status: 00h
+Sensor status: 0000h
+Profiles not valid ()
+Calibration stamp: -1
+Color
+Fast
+Show stacks OK!
+mml stack: size=2048, used=319 
+err stack: size=2560, used=1095 
+sio0 stack: size=2048, used=0 
+ini stack: size=4096, used=999 
+pbl stack: size=2048, used=207 
+pio stack: size=2048, used=251 
+pop stack: size=2048, used=0
+pfi1 stack: size=2048, used=1039
+psp3 stack: size=6144, used=0 
+psn stack: size=2048, used=231 
+pto0 stack: size=2048, used=107 
+pto1 stack: size=2048, used=106 
+pto2 stack: size=2048, used=0 
+pto3 stack: size=2048, used=-1 
+pto4 stack: size=2048, used=-2 
+pts stack: size=2048, used=0 
+ppw stack: size=2048, used=203 
+pkb stack: size=2048, used=219 
+Se auoload timeout Ha!
+Set autoload timeout OK!
+
+Oa Ha!mml setting autoload: on
+mml setting autoload timeout [msec]: 0
+Abs pos OK!
+How dist Ha!
+Show dist OK
+Show dist!
+
+Fr test OK!
+      
+Measuring... INPUT OFF at 13843 OUTPUT OFF at 13843 dist= 0 mm/10  OK!
+
+Measuring... INPUT OFF at 13845 OUTPUT OFF at 13845 dist= 0 mm/10 
+pss FATAL_ERROR: NOT_READY->NOT_READY
+ERROR 50-122: pop request failed, position unknown
+Fr test OK!
+    99
+pss FATAL_ERROR: NOT_READY->NOT_READY
+ERROR 50-122: pop request failed, position unknown
+Reconnet Ha!
+Reconnect Ha!
+Reconnect Ha!
+Reconnctreconnect Ha!
+Cold boot OK!   
+dfi1 saving id: Contex   hp 815mfp       
+
+REBOOTING - COLD (0)
+
+
+
+
+Boot code  0041, Sep 20 2002, 09:49:32
+Firmware   0077, programmed Jan 01 1999, 03:19:42
+Executable 1335, Nov 05 2007, 15:46:47
+FPGA code  0021, Aug 29 2005, 09:19:47
+hsu initializing ports... done
+OS started
+err initializing... done
+pbl initializing... done
+mml initializing... 
+Hardware: SUCF00 
+Serial number:  ([SERIAL-OCULTO])
+Flash: AMD AM29LV160DB
+Switches: KBD: 1Bh, SCSI: D2h, VAR: 06h, REV: 00h
+Contex  Scanner Boot    
+pkb initializing... done
+CRC32(020000..0FFFFF,150000..1CFFFB)=B75E59D9 - OK
+hsu initializing ports... done
+
+REBOOTING - STARTING EXECUTABLE
+
+
+Starting exe...
+hsu initializing ports... done
+OS started
+err initializing... done
+pbl initializing... done
+ini Reading SafeRam.
+mml initializing... 
+Flash: AMD AM29LV160DB
+BOOT_FIRM_STAMP_TOP[5FFF8Ch]=FFFFFFFFh
+mmlGetPfbStartAdr=100000h
+mmlGetFpgaStartAdr=150000h
+mmlGetFlashBootStartAdr=1D0000h
+Firmware   0077, programmed Jan 01 1999, 03:19:42
+Boot code  0041, Sep 20 2002, 09:49:32
+Executable 1335, Nov 05 2007, 15:46:47
+FPGA code  0021, Aug 29 2005, 09:19:47
+mml default to a SUC board
+Hardware: SUCF00 
+Serial number:  ([SERIAL-OCULTO])
+Switches: KBD: 1Bh, SCSI: D2h, VAR: 06h, REV: 00h
+Smart card scanner type: 1840
+IMDB board with IEEE1394 present
+Changed model due to switch setting.
+Generic scanner support OFF (Vendor select Primary)
+Contex  hp 815mfp        (Generic name hp 815mfp       ) (LFS - CBIA) (USB id 37)
+Reading PMB block 400000h, succeeded 1. time
+Reading PMB block 408000h, succeeded 1. time
+Both PMB's valid, using PMB1
+Parameter block values (default):
+CRC32:                                BBEEEFFCh
+Write counter:                        1018
+Restore counter:                      0
+Format:                               2
+Size [bytes]:                         1592
+Keyboard switch:                      1Bh
+Autoload:                             on
+Autoload timeout [msec]:              0 (1000)
+Trace level ccd:                      0
+Trace level err:                      0
+Trace level hsu:                      0
+Trace level hts:                      0
+Trace level mml:                      0
+Trace level pad:                      0
+Trace level pio:                      0
+Trace level pop:                      0
+Trace level sci:                      3 (0)
+Trace level sns:                      0
+Trace level ppw:                      0
+Trace level pcd:                      0
+Error flags:                          None
+Number of reboots:                    0
+Y scale factor:                       0
+Edge adjust top/bottom/left/right:    0 0 0 0
+Stitch 0:                             0
+Stitch 1:                             0
+Stitch 2:                             0
+Stitch 3:                             0
+Stitch 4:                             0
+Stitch 5:                             0
+Stitch 6:                             0
+Stitch 7:                             0
+Stitch 8:                             0
+Stitch 9:                             0
+CSC matrix 0, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+CSC matrix 1, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+CSC matrix 2, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+CSC matrix 3, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+CSC matrix 4, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+CSC matrix 5, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+CSC matrix 6, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+CSC matrix 7, red:                    256 0 0
+              green:                  0 256 0
+              blue:                   0 0 256
+Camera A wolfson (exp0), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Camera B wolfson (exp0), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Camera C wolfson (exp0), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Camera D wolfson (exp0), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Camera A wolfson (exp1), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Camera B wolfson (exp1), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Camera C wolfson (exp1), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Camera D wolfson (exp1), red even, odd:      100/190, 100/190
+                         green even, odd:    100/190, 100/190
+                         blue even, odd:     100/190, 100/190
+                         mono even, odd:     110/170, 110/170
+Paper handling:                       0
+SCSI switch:                          D2h
+SCSI1 switch xor:                     00h
+Adjust once only:                     off
+Camera A background white point:      255, 255, 255
+Camera B background white point:      255, 255, 255
+Camera A IT8 white point:             255, 255, 255
+Camera B IT8 white point:             255, 255, 255
+Camera A stitch wires:                1250, 4, 9600, 4
+Camera B stitch wires:                1250, 4, 9600, 4
+Camera A stitch wires (BW):           1250, 4, 9600, 4
+Camera B stitch wires (BW):           1250, 4, 9600, 4
+Odd/even test running:                0
+Calibration time stamp:               -1
+Halt adjust on error:                 on (off)
+Camera A odd/even offset adjust:      0, 0, 0, 0
+Camera B odd/even offset adjust:      0, 0, 0, 0
+Camera C odd/even offset adjust:      0, 0, 0, 0
+Camera D odd/even offset adjust:      0, 0, 0, 0
+Fast profiles (exp0):                        invalid
+Fast profiles (exp1):                        invalid
+Barcode white point:                  230, 230, 230, 230
+Barcode black point:                  0, 0, 0, 0
+Max. move speed [inch/1200/sec]:      9600
+FPGA code:                            0021, Aug 29 2005, 09:19:47 (-)
+Mono profiles (exp0):                        invalid (valid)
+Mono profiles (exp1):                        invalid
+Color profiles (exp0):                       invalid (valid)
+Color profiles (exp1):                       invalid
+EMC test mode:                        0
+Data rate 1 [bytes/sec]:              18500000
+Data rate 2 [bytes/sec]:              18500000
+Data rate 3 [bytes/sec]:              18500000
+Data rate 4 [bytes/sec]:              18500000
+Lens correction mode:                 0
+Lens correction displacement              0 (Factor=100000)
+Graytone match mode:                  0
+HW test on cold boot is ON
+Normal speed reduction   : ((normal) 100 , (alternate) 100)
+Reduced speed reduction : ((normal) 25 , (alternate) 25)
+Stitchwire position (RGB):
+   Camera A:  (0, 0)
+   Camera B:  (0, 0)
+   Camera C:  (0, 0)
+   Camera D:  (0, 0)
+Stitchwire position (Gray):
+   Camera A:  (0, 0)
+   Camera B:  (0, 0)
+   Camera C:  (0, 0)
+   Camera D:  (0, 0)
+High quality HW exposure:   0
+High quality SW exposure:   2
+Profile method used:   00000200h (0)
+mml resetting calibration to FLASH values
+mml setting profiles to default values
+dfs checking PFB block 500000h (257928,FFFFFFFF): invalid
+mml profile FLASH values are not valid
+mml Using flash values for lostpixels.
+pss initializing... done
+pts initializing... done
+WARNING: FLASH boot sector is unprotected
+das initializing... done
+Testing hardware...
+SU registers... OK
+hsu initializing FPGAs...
+Loading FPGA 6k... OK
+Loading FPGA 20k... OK
+Loading FPGA CB... OK
+FPGA1 registers... OK
+FPGA3 registers... OK
+Checking motor stepper freq. (10kHz)... 10029Hz
+Checking direction... OK
+Checking halt... OK
+Checking position counter reset... OK
+Checking compare position... 81->1111->666->-444->-888->555->333->0
+FPGA CB registers... CBs found: AB OK
+Double buffer 1024 kbytes.. OK     
+CNTL RAM 32768 bytes... OK
+INDEX RAM 65536 bytes... OK        
+hts Gamma RAM test (Scan system is NOT stopped)
+hts Gamma RAM test (Scan system is NOT stopped. page 1, color 2
+GAMMA RAM 4096 bytes... OK                 
+LIN RAM 4096 bytes... OK        
+SD RAM init A ... done
+SD RAM init B ... done
+AMP RAM... 
+AMP-RAM test not complete for this scanner.... waiting for HW to produce new FPGA!!!!!
+LINE RAM... No support
+err SIO0 initializing...No support
+hpc initializing PIC..No Support!
+sci initializing... 
+IMDB board with IEEE1394 present
+REBOOTED
+hfi chip ID: 43008204 82044300
+1394 chip TSB43AA82 (4h) found
+pfi1 re-initializing
+dfi1 set configuration
+WRITE CONFIG ROM 00: 0420CD0B
+WRITE CONFIG ROM 04: 31333934
+WRITE CONFIG ROM 08: 00FF2000
+WRITE CONFIG ROM 0C: [GUID-OCULTO]
+WRITE CONFIG ROM 10: [GUID-OCULTO]
+WRITE CONFIG ROM 14: 00040F09
+WRITE CONFIG ROM 18: 030008C3
+WRITE CONFIG ROM 1C: 8100000E
+WRITE CONFIG ROM 20: 0C0083C0
+WRITE CONFIG ROM 24: D1000001
+WRITE CONFIG ROM 28: 000AEB10
+WRITE CONFIG ROM 2C: 1200609E
+WRITE CONFIG ROM 30: 13010483
+WRITE CONFIG ROM 34: 3800609E
+WRITE CONFIG ROM 38: 390104D8
+WRITE CONFIG ROM 3C: 54004000
+WRITE CONFIG ROM 40: 3A000A08
+WRITE CONFIG ROM 44: 3D000004
+WRITE CONFIG ROM 48: 14060000
+WRITE CONFIG ROM 4C: 17000025
+WRITE CONFIG ROM 50: 81000006
+WRITE CONFIG ROM 54: 0004FAD7
+WRITE CONFIG ROM 58: 00000000
+WRITE CONFIG ROM 5C: 00000000
+WRITE CONFIG ROM 60: 436F6E74
+WRITE CONFIG ROM 64: 65782020
+WRITE CONFIG ROM 68: 0006B260
+WRITE CONFIG ROM 6C: 00000000
+WRITE CONFIG ROM 70: 00000000
+WRITE CONFIG ROM 74: 68702038
+WRITE CONFIG ROM 78: 31356D66
+WRITE CONFIG ROM 7C: 70202020
+WRITE CONFIG ROM 80: 20202020
+READ CONFIG ROM 00: 0420CD0B
+READ CONFIG ROM 04: 31333934
+READ CONFIG ROM 08: 00FF2000
+READ CONFIG ROM 0C: [GUID-OCULTO]
+READ CONFIG ROM 10: [GUID-OCULTO]
+READ CONFIG ROM 14: 00040F09
+READ CONFIG ROM 18: 030008C3
+READ CONFIG ROM 1C: 8100000E
+READ CONFIG ROM 20: 0C0083C0
+READ CONFIG ROM 24: D1000001
+READ CONFIG ROM 28: 000AEB10
+READ CONFIG ROM 2C: 1200609E
+READ CONFIG ROM 30: 13010483
+READ CONFIG ROM 34: 3800609E
+READ CONFIG ROM 38: 390104D8
+READ CONFIG ROM 3C: 54004000
+READ CONFIG ROM 40: 3A000A08
+READ CONFIG ROM 44: 3D000004
+READ CONFIG ROM 48: 14060000
+READ CONFIG ROM 4C: 17000025
+READ CONFIG ROM 50: 81000006
+READ CONFIG ROM 54: 0004FAD7
+READ CONFIG ROM 58: 00000000
+READ CONFIG ROM 5C: 00000000
+READ CONFIG ROM 60: 436F6E74
+READ CONFIG ROM 64: 65782020
+READ CONFIG ROM 68: 0006B260
+READ CONFIG ROM 6C: 00000000
+READ CONFIG ROM 70: 00000000
+READ CONFIG ROM 74: 68702038
+READ CONFIG ROM 78: 31356D66
+READ CONFIG ROM 7C: 70202020
+READ CONFIG ROM 80: 20202020 done
+psn initializing... done
+pkb initializing... done
+ppw initializing... done
+pop initializing... done
+pad initializing... done
+pio initializing... done
+ccd initializing...
+SD RAM init A ... done
+SD RAM init B ... done
+Masking 676 and 966 pixels on camera A
+pfi1 bus reset
+pfi1 bus ID 3FFh, node ID 0h of 2 nodes, error code 0h
+pfi1 bus reset
+pfi1 bus ID 3FFh, node ID 0h of 2 nodes, error code 0h
+Masking 966 and 676 pixels on camera B
+Init GAMMARAM (Scan system is NOT stopped)
+Init GAMMARAM (Scan system is stopped)  done
+
+pad init adjust (no profile)...
+ccd Initializing adjustment... (bank 0)
+dcd unstitch write done
+ccd Initializing adjustment... (bank 0)
+dcd unstitch write done
+dcd stitch write
+dcd stitch write
+pio paper not detected
+pss CONTINUE: INITIALIZING->WARMING_UP
+pss CONTINUE: WARMING_UP->ADJUSTING
+dst SoftPower system :
+dst     Week timer current value 21474836 (sec. from midnight monday)
+dst                              Thursday, kl 13:13
+dst     Global PowerUp disabled
+dst     Global PowerDown disabled
+dst     Not used power down timer          2147483647 min (Enabled)
+dst     In use table power off delay timer 0 (0)
+dst     Day 1 :    PowerUp   disabled at 0 (sec. from midnight monday)
+dst     Day 1 :    PowerDown disabled at 0 (sec. from midnight monday)
+dst     Day 2 :    PowerUp   disabled at 0 (sec. from midnight monday)
+dst     Day 2 :    PowerDown disabled at 0 (sec. from midnight monday)
+dst     Day 3 :    PowerUp   disabled at 0 (sec. from midnight monday)
+dst     Day 3 :    PowerDown disabled at 0 (sec. from midnight monday)
+dst     Day 4 :    PowerUp   disabled at 0 (sec. from midnight monday)
+dst     Day 4 :    PowerDown disabled at 0 (sec. from midnight monday)
+dst     Day 5 :    PowerUp   disabled at 0 (sec. from midnight monday)
+dst     Day 5 :    PowerDown disabled at 0 (sec. from midnight monday)
+dst     Day 6 :    PowerUp   disabled at 0 (sec. from midnight monday)
+dst     Day 6 :    PowerDown disabled at 0 (sec. from midnight monday)
+dst     Day 7 :    PowerUp   disabled at 0 (sec. from midnight monday)
+dst     Day 7 :    PowerDown disabled at 0 (sec. from midnight monday)
+
+dst Statistics : (SafeRam used size: 352 (max size 1024)
+dst     No of scans (total)       : 2513
+dst     No of ext. scans          : 48
+dst     No of scanned inches      : 23468 (inch)
+dst     No of inches run through  : 52209 (inch)
+dst     Time, current on motor    : 55399 (sec)
+dcd stitch write
+dcd stitch write
+dst     Time, PowerDown           : 1733373 (sec)
+dst     Time, Light on            : 44431416 (sec)
+dst     Time, Warm add-on         : 0 (sec)
+dst     No of errors              : 207149
+dst     No of calibrations        : 102
+dst     Time, last calibration    : 4/12-2017 21:26:26 
+dst     No of writes to Flash PMB : 3144 
+dst     No of document loads      : 802
+dst     No of boots               : 590
+dst     No of cold boots          : 12
+dst     No of warm boots          : 153
+dst     Time, Camera motor        : A=12481 B=0 C=0 D=0(sec)
+dst     Length, ATAC movement     : 0 (inch)
+dst     Lifetest runtime          : 0 (sec)
+
+dst Usage:
+dst     Selftest status           : 0
+
+Born On Date 161799 
+
+pad NOT WAITING
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+Adjust OK (RGB)
+**** FAST MODE is OFF (bScanMode: 6 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+ccd Initializing adjustment... (bank 0)
+dcd unstitch write done
+ccd Loading pixel offset values... cancelled (no valid profile) done
+ccd Adjustment level: (230,230,230)
+ccd Unable to detect saved light profiles!
+ccd Using current light profile
+**** FAST MODE is OFF (bScanMode: 7 fFastModeCalib: 0 fColorGrayAdjustMode 0)
+ 
