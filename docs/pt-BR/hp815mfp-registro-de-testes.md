@@ -404,3 +404,20 @@ Instrumento: FNIRSI DSO152, X1, DC, trigger Single na borda de subida, 10–20 m
 
 **DEDUÇÃO:** os níveis de tensão não explicam a falha. O que faz o scanner ligar é mexer no J18 do lado da placa, e não nos conectores da fonte. Ficam dois suspeitos: o contato ou a solda do J18 na placa principal, e o reset da placa principal ao ligar.
 **Próximos passos:** olhar as soldas do J18 por baixo da placa principal; medir o 5 V e o 3,3 V direto nos pinos do J18, do lado da placa, numa partida que falha e depois numa que funciona, e comparar.
+
+### 14/dez/2026, 12h — Fontes misturadas (ATX + PPQ), na mesma régua, terras unidos
+(RELATO do Rafael, por voz)
+- 12 V pela ATX e o resto pela PPQ: **não ligou** de primeira.
+- 5 V pela ATX e o resto pela PPQ: **não ligou**; foram precisos 4 reencaixes do J18.
+- **3,3 V pela ATX** (a ATX deu **3,60 V**) e o resto pela PPQ: **ligou sozinho, sem mexer no conector, só que demorando mais.** Repetido pela régua: "demora mais, mas liga".
+- A ATX sozinha, alimentando tudo: liga.
+- Desligar o cabo da placa da lâmpada e do motor não mudou nada.
+
+**DEDUÇÃO:** o trilho que faz diferença é o **3,3 V**. Com o 3,3 V da PPQ a placa não sai do reset; com o 3,3 V da ATX, um pouco mais alto, ela sai. Isso combina com o relato de 2024 do próprio aparelho no Copytechnet (3,3 V em 2,9 V) e com a hipótese de um supervisor de reset da placa sensível ao nível ou à subida do 3,3 V.
+
+**Próximo teste (barato e reversível):**
+1. Com tudo pela PPQ, medir o 3,3 V **parado (AUTO)** nos fios **marrons do J18, do lado da placa**, numa partida que falha.
+2. Se estiver abaixo de ~3,3 V, marcar a posição do **SVR2** e subir um pouco até ~3,35–3,40 V no J18 (faixa do datasheet: 3,14–3,63 V; a OVP pode disparar a partir de 3,6 V, então não passar de ~3,45 V).
+3. Fazer 10 partidas.
+
+**Peças do 3,3 V da PPQ, se ele não segurar a tensão** (base: `research/psu/14`): reator do mag-amp (o toroide de núcleo verde), retificador do 3,3 V (um dos SBL3040PT), indutor e capacitores de saída do 3,3 V, Q4 (2SA1020, já trocado), D21, D22, R76, R77, R78, R85, SVR2 (cursor sujo) e a referência (TL431 ou metade do LM358).
