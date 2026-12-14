@@ -1,0 +1,167 @@
+# 14/dez/2026 17:00 — saída de "hello" no scanner (Executable 1335), colada pelo usuário no chat.
+# Comparada com a tabela do firmware 6G_1094 (analysis/pt-BR-raw/console.md):
+# a lista é a mesma do 1094 até "stop limit" (#163). NOVOS no 1335: "freq limit" e "vendor".
+Hello! My vocabulary is:
+who are you
+show stacks
+show status
+show pmb
+show errors
+show error list
+show trace levels
+show trace
+set autoload timeout
+set autoload
+set trace level
+show scsi ids
+set scsi id
+read scanner type
+reload cam
+reload
+eject
+to end
+unload
+abs pos
+show dist
+motor start stop
+fr test
+reboot
+reconnect
+test im
+cold boot
+boot mode
+erase parameter blocks
+erase profiles
+test pat
+test pattern
+cam out
+show adjust
+adjust once on
+adjust once off
+halt adjust on
+halt adjust off
+adjust
+unadjust
+calibrate
+load offset
+store calibration
+stitch
+avg lp norm
+avg lp ref
+ampdelay
+skipbasic
+setfixedampgain
+setfixedampoffset
+setwolf
+div0
+blink light
+oddeven start
+oddeven stop
+fail
+abort
+set freq
+set data rate
+set num
+set denom
+set kbd sw
+show db
+cbw
+get dummy line
+get bgr line
+show dummy
+poff
+pon
+gain
+show scsi status
+delete task
+fan
+warm
+default csc
+set csc
+show csc
+show saferam
+delete saferam now
+set readjust
+show readjust
+set max move speed
+store max move speed
+show max move speed
+show paper jam timeout
+set setresolution
+show setresolution
+set emc test
+out reg
+outw reg
+outb cam
+in reg
+inw reg
+in cam
+bank
+wp
+mr
+setextdac
+ignore paper
+start pop
+stop pop
+show lostpixels
+adjmethod
+set sn
+show sn
+speed control
+speed parms
+tr
+fs
+bta
+show lpdisp
+show stitchwires
+skipline
+hwservo
+born on
+show hol
+set sol feed
+set sol gear
+cam param
+paperhandling
+set reduced norm
+set reduced
+set hw test
+keys
+show keys
+show gm
+set gm values
+set gm mode
+reset stat
+reset all stat
+set dw
+guide
+test mode
+default cam
+lines
+req adj
+pcd status
+osc view
+fantest
+read lin ram
+read gamma ram
+set hq exp
+set hq
+ramp
+set jam
+show jam
+multi exp
+show lm
+lm com
+lifetest
+lifetest2
+marvin
+lpdisp
+powerdown
+selftest
+poweroff timer
+kbd power
+pwr timer
+cam reset
+set err
+stop limit
+freq limit
+vendor
