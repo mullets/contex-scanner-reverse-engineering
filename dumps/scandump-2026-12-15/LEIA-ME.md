@@ -52,7 +52,7 @@ As diferenças são as esperadas de dados ao vivo: tempos de luz e de energia, c
 | Boots | 598 (12 frios, 155 quentes; +1 quente entre 15:23 e 15:27) | |
 | Tabela "Length = 121" | índices 89–94 = ASCII **"161799"**; 109 = 35; 113 = 161; 117 = 175 | o WIDEsystem mostra Service ID 16179; significado dos outros: não verificado |
 
-**Dedução:** a calibração de 2017 consta do histórico, mas os parâmetros atuais estão no padrão ("Not yet adjusted"). Coerente com o registro de 7/dez, quando o firmware **regravou o PMB** ao encontrar outro formato: stitching e calibração voltaram ao padrão.
+**Dedução:** a calibração de 2017 consta do histórico, mas os parâmetros atuais estão no padrão ("Not yet adjusted"). Coerente com o que já se sabia do console: o PMB desta unidade está com os **valores padrão de fábrica** (mudança de formato 3→2, research/noite-2026-12-07/04-cameras-alinhamento.md), ou seja, stitching e calibração foram restaurados ao padrão em algum momento.
 
 ### LastError.txt
 Histórico do **PC** (programa da Contex), não da memória do scanner: "No supported scanner was found" (5 e 12/jan/2026) e "CBx board error 0xB008" (17/jul/2026, cinco vezes). O fim do arquivo é lixo de memória. Não dá para atribuir esses erros a este scanner sem saber qual scanner estava ligado nessas datas.
