@@ -56,3 +56,25 @@ Arquivo enviado pelo usuário; NÃO publicado no repositório (material de terce
 | **Carga mínima no 3,3 V** | **R20 6,2 Ω 2 W (~0,53 A)** | **27 Ω (~0,12 A), segundo o Cat6** |
 
 DEDUÇÃO: a ATX põe uma carga mínima ~4× maior no 3,3 V que a PPQ. Reforça o teste do resistor externo de 10 Ω / 5 W entre "3.3V" e "G".
+
+## Referência MAIS PRÓXIMA: ATX 250 W com PFC + forward (Vladimir Davydov / smpspowersupply), bloco "MAGAMP REGULATOR for 3.3V OUTPUT" (14/dez 22h)
+Arquivo enviado pelo usuário; NÃO publicado (material de terceiros). Mesma topologia da PPQ: PFC + forward de 1 chave + mag-amp único com TL431 discreto. Valores lidos na imagem:
+
+| Função | Ref. ATX-PFC (lido) | PPQ-1003-R4 (correspondente provável — DEDUÇÃO) |
+|---|---|---|
+| Reator mag-amp | L301 (5 espiras) | toroide verde |
+| PNP de reset | Q301 A673AC | Q4 2SA1020 |
+| Resistor de emissor | R303 10 Ω | R76 (~5,1 Ω) |
+| Base-emissor | R304 390 Ω | R77 ou R78 |
+| Compensação TL431 | R305 12 kΩ + C304 1 µF (105) | R7x + **C52** |
+| Referência | IC301 TL431 | SHR2 |
+| Divisor | R308 560 Ω (cima), R309 2 kΩ + VR301 500 Ω + R310 2,2 kΩ (baixo), C305 100 nF, R307/R311 10 Ω | R81/R82/R83 + SVR2 |
+| Diodos do circuito de reset | D301–D304 = 1N4148 (rápidos); Q302 2SB647 auxiliar com R315 390 Ω | D21, D22 (conferir se são rápidos) |
+| Snubber do retificador | R301 10 Ω + C301/C307 3,3 nF | procurar na placa |
+| **Carga mínima 3,3 V** | **R302 27 Ω** + C306 1 µF | **27 Ω** (mesmo valor!) |
+| Saída | C302/C303 3300 µF 10 V, L303 | 1200 µF ×3 |
+
+DEDUÇÕES:
+- A carga mínima de 27 Ω é o valor de projeto normal para este tipo de circuito; o resistor externo de 10 Ω segue útil como teste, mas a expectativa baixa. O principal é confirmar que o 27 Ω da placa não está aberto.
+- **C52 é forte suspeito**: na referência, o capacitor de compensação do TL431 é 1 µF. Se na PPQ for um eletrolítico pequeno (1 µF/50 V) e não estiver entre os trocados, um C52 seco deixa o laço lento na partida → sobretensão/atraso do 3,3 V. Conferir se foi trocado; se não, trocar.
+- D21/D22 devem ser rápidos (tipo 1N4148), como na referência.
