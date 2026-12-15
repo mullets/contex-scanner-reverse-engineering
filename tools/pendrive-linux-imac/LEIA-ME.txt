@@ -1,0 +1,57 @@
+PENDRIVE LINUX PARA O iMac5,1 (teste do login FireWire) - 15/dez/2026
+
+O que tem aqui:
+  EFI/BOOT/BOOTIA32.EFI  carregador GRUB de 32 bits (pacote oficial grub-efi-ia32 do Ubuntu),
+                         com menu embutido que da boot no Debian live do proprio pendrive.
+  extras/                linux-firewire-utils, lsscsi (.deb), sbp2_login_manual.py, config_rom_crc.py
+Falta copiar do ISO: as pastas live/ e .disk/ do debian-live-13.8.0-amd64-standard.iso
+  (SHA-256 fc9822eea307a45ad3ff0ab4649c977658710c681cadbf2ae5efef4347c67394)
+
+NO TERMINAL DO MAC MINI (pendrive de 4 GB ou mais; TUDO NELE SERA APAGADO):
+  diskutil list                      -> achar o pendrive (ex.: /dev/disk6). CONFERIR o tamanho!
+  diskutil eraseDisk FAT32 DEBIAN GPT /dev/disk6
+  cd ~/Downloads
+  shasum -a 256 debian-live-13.8.0-amd64-standard.iso   -> tem de bater com o valor acima
+  hdiutil attach debian-live-13.8.0-amd64-standard.iso
+  cp -RL /Volumes/d-live*/live /Volumes/DEBIAN/
+  cp -RL /Volumes/d-live*/.disk /Volumes/DEBIAN/
+  cp -R "Kiran Otter - software 815mfp/pendrive-linux-imac/EFI" /Volumes/DEBIAN/
+  cp -R "Kiran Otter - software 815mfp/pendrive-linux-imac/extras" /Volumes/DEBIAN/
+  ls -la /Volumes/DEBIAN/live /Volumes/DEBIAN/EFI/BOOT
+  hdiutil detach /Volumes/d-live*
+  diskutil eject /Volumes/DEBIAN
+(o nome do volume do ISO comeca com "d-live"; se for outro, ver com: ls /Volumes)
+
+NO iMac:
+  1. Scanner ligado, console J12 gravando (picocom -g ...). Cabo FireWire ja ligado.
+  2. Pendrive no iMac. Ligar o iMac segurando a tecla Option (alt).
+  3. Escolher o icone "EFI Boot" (o do pendrive). NAO escolher "Windows" nem "Macintosh HD".
+  4. Menu: opcao 1. Tela preta -> reiniciar e opcao 2. Trava no inicio -> opcao 3.
+  5. Entra sozinho (usuario "user", sudo sem senha). Trocar de tela: Ctrl+Alt+F2, F3...
+
+PRIMEIRO, CONFERIR (tudo so leitura):
+  sudo mkdir -p /mnt/p && sudo mount -L DEBIAN /mnt/p 2>/dev/null || sudo mount /dev/sdb1 /mnt/p
+  mkdir -p ~/fw && cd ~/fw
+  sudo dpkg -i /mnt/p/extras/*.deb
+  cp /mnt/p/extras/*.py .
+  uname -r ; cat /proc/cmdline
+  lspci -nnk | grep -A3 -i 1394          (esperado [11c1:5811] firewire_ohci)
+  lsmod | grep firewire                   (sbp2 NAO pode aparecer)
+  cat /sys/module/firewire_ohci/parameters/debug   (esperado 3)
+  lsfirewire
+  Num terminal separado deixar gravando: sudo dmesg -wT | tee ~/fw/dmesg.txt
+
+TESTE 1 - login automatico do Linux:
+  sudo modprobe firewire_sbp2
+  (esperar 15 s; olhar o dmesg e o console do scanner)
+
+TESTE 2 - login a mao (passo a passo):
+  sudo modprobe -r firewire_sbp2
+  sudo python3 sbp2_login_manual.py --log fw.txt
+  sudo python3 sbp2_login_manual.py --query-logins --confirmo --log fw.txt
+  sudo python3 sbp2_login_manual.py --login --confirmo --log fw.txt
+  (se der certo) sudo python3 sbp2_login_manual.py --login --inquiry --confirmo --log fw.txt
+
+NO FIM: copiar ~/fw para o pendrive:  sudo cp -r ~/fw /mnt/p/ && sync
+Nao publicar nada com o GUID do scanner (o dmesg mostra).
+Nada disso grava no disco do iMac (live roda da memoria).
