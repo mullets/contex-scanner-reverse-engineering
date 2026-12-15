@@ -38,3 +38,12 @@
 - **Cuidado (outro teste, Basic Calibration):** "Restore Light Profiles to scanner" e "Save to Flash" gravam na flash do scanner. Não usar sem decisão.
 
 O arquivo de referência é da Contex/HP e não é publicado aqui; só as posições foram anotadas.
+
+## Mais desenhos (15/dez 19h33)
+
+- Quem é quem, o que cada câmera vê e como aparece no Test 9: ![](../../hardware/maps/cameras/cameras-a-b-tudo.png)
+- Ajustes da câmera e o que cada um muda: ![](../../hardware/maps/cameras/ajustes-da-camera.png)
+- Efeito da alavanca de centro da A no Test 9: ![](../../hardware/maps/cameras/test9-efeito-do-centro.png)
+- Paralaxe: por que A e B veem o fio contra pontos diferentes do fundo: ![](../../hardware/maps/cameras/paralaxe-fio-fundo.png)
+
+Fatos: lado, motor, conector, número de série, pixels úteis, posição do fio. Deduções: campo de ~640 mm, sobreposição de ~140 mm, sentido dos pixels, efeito do centro e paralaxe (do manual §5.1).
