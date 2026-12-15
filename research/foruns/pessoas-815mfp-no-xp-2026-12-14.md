@@ -15,3 +15,11 @@ Só leitura; ninguém contatado. FATO = lido na página; NV = não verificado.
 ## Dedução
 - Os dois casos de sucesso real no XP (pgodfrey e rubensanchez01) usaram o **PC do painel original com XP** (provavelmente com o CD "Windows XP based" da HP ou os discos do Kiran), não um PC qualquer com driver genérico.
 - Contatos úteis: **pgodfrey** (perguntar de onde veio o software do XP e qual placa FireWire) e **Kiran Otter** (oferta dos discos WideImage, no próprio tópico da CAMP). Os dois exigem conta/mensagem no Copytechnet, que o Rafael já tem.
+
+## Resposta do Kiran Otter (Copytechnet, recebida na noite de 14→15/dez)
+- FATO: mandou o link de uma pasta compartilhada no Google Drive (link não reproduzido aqui: pasta privada de terceiro; material de fornecedor não se publica). Conteúdo listado:
+  - `Wide System Software.7z` (5,7 MB, out/2016) e `Wide System Tools.7z` (22,7 MB, out/2016) — segundo ele, "os dois zips são os CDs";
+  - `WIDEsystem391-38072.exe` (22,9 MB), `WIDEimage3012-26102.exe` (16,5 MB), `ScannerMaintenance242-44461.exe` (17 MB) — "exes soltos", ele não lembra para quê.
+- FATO: a placa FireWire dele era uma **Adaptec PCMCIA** (modelo não lembrado). Ele se aposentou e não mexe nisso há muito tempo.
+- DEDUÇÃO: são os CDs da Contex/WIDEsystem (não o recovery HP). O WIDEsystem 3.9.1 é o mesmo que o pgodfrey usou para forçar "HP Scanner (1394)" no Win7. Falta abrir os .7z (só leitura) e procurar o INF com `CMDSETID104D8` / `HP_815MFP`.
+- Nada baixado ainda (aguardando aprovação do usuário).
