@@ -101,3 +101,9 @@ DEDUÇÕES:
 
 **Faixas típicas (FATO, de 6 esquemas):** resistor de emissor 0–10 Ω (R76 ~5,1 Ω ok); compensação do TL431 0,1–4,7 µF (mais comum 0,47–1 µF); diodos de reset SEMPRE rápidos (FR10x, PR100x, 1N4148, UF), às vezes com 27–39 Ω em série; snubber 4,7–10 Ω com 1–10 nF; carga fixa no 3,3 V 10–200 Ω (27 Ω da PPQ dentro da faixa); saída 1000–4700 µF low-ESR.
 Outros esquemas só em imagem no índice https://elmedtech.com/schematics/power/comp.html (Delta DPS-200PB-59 forward; AcBel API4PC01 400 W e atx-300p4-pfc com PFC; FSP145-60SP) — abrir no navegador se precisar.
+
+## Fotos de 14/dez 22h30 (hardware/photos/2026-12-14_fonte-regiao-3v3) — leitura
+- FATO (foto): o lugar do **C52** (símbolo de capacitor entre R82 e R81, junto do CN3) está **vazio**, nas fotos de 14/dez e também na de 8/dez. DEDUÇÃO: provavelmente não montado de fábrica (footprint opcional). O capacitor de compensação real deve ser o **componente verde** ao lado (designador escondido, começa com "C5…").
+- FATO (foto): resistor grande em pé, entre o CN3 ("3.3V") e o toroide — candidato à **carga fixa de 27 Ω**. Cores parecem vermelho-violeta-preto, mas a foto não permite confirmar.
+- FATO (foto): ainda há um **bloco grande de cola antiga** sob o toroide verde, encostando na região de Q4/D21. DEDUÇÃO: o nó de reset é de alta impedância; cola envelhecida que conduz um pouco cria fuga justamente aí (culpado clássico nas fontes da família FAN4803). Remover.
+- D22 tem corpo de vidro vinho/marrom (tipo não legível); o corpo do D21 fica escondido sob o Q4. Ler a marcação dos dois, do componente verde e da peça retangular branca ao lado do SVR2.
