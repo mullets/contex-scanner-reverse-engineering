@@ -92,3 +92,12 @@ DEDUÇÕES:
 - **Retroalimentação:** com a PPQ, desconectar só o 3,3 V da placa e medir o trilho de 3,3 V do lado da placa com o 5 V ligado. Acima de ~0,5 V = a placa está sendo alimentada "por trás" pelo 5 V (diodos de proteção dos chips), o que atrapalha o reset interno.
 - **Somador para o DSO152 (1 canal):** 3,3 V → 10 kΩ e 5 V → 20 kΩ no mesmo nó, 10 kΩ do nó ao GND; disparo único mostra dois degraus = ordem e atraso entre 5 V e 3,3 V.
 - Fontes citadas: ADI "supervisors in multivoltage systems"; Magnetics Inc SR-6 (corridas na partida em mag-amp); US5521808 (mag-amp satura nos 1os ciclos → sobretensão); ST AN1007; Xilinx XAPP450 (FPGA precisa de rampa monotônica e corrente de surto); TI SLAA689 (retroalimentação por ESD); flash AM29LV160 opera 2,7–3,6 V, máx. absoluto 4,0 V.
+
+## Agente 3 (14/dez 22h35): mais 4 esquemas COM valores (elmedtech.com, só links; nada publicado)
+- Colors-IT 600T (PFC + forward 2 chaves, o mais parecido): PNP 2SB772, emissor 4,7 Ω; base 100 Ω ao TL431, 330 Ω catodo→3,3 V; compensação 100 nF + 1 kΩ (K–REF) e 100 nF + 1 kΩ (REF–sense); divisor 910 Ω/2,7 kΩ; diodos de reset FR104; snubber 4,7 Ω + 1 nF; carga fixa 200 Ω; saída 4700 + 3300 µF/10 V. https://elmedtech.com/schematics/power/comp/atx/Nuitek-colors_it-600t.pdf
+- Sirtec HPC-360-302DF (SG6105): PNP 2SB772, emissor 1 Ω; base 1 kΩ B–E, 100 Ω ao FB2, 1 µF base→GND; compensação 0,47 µF; diodos FR103; snubber 10 Ω + 2,2 nF; carga 7,5 Ω 3 W (leitura incerta). https://elmedtech.com/schematics/power/comp/atx/Sirtec_hpc-360-302df.pdf
+- Microlab 400 W (TL431): PNP 2SA928A sem resistor de emissor; base 10 Ω ao catodo, 100 Ω catodo→3,3 V; compensação 4,7 µF K–REF; diodos 1N4148 + 39 Ω; carga fixa 10 Ω. https://elmedtech.com/schematics/power/comp/atx/microlab_400w.pdf
+- Colors-IT 400U: PNP 2SA733, emissor 4,7 Ω; 1 kΩ B–E; 39 Ω ao FB2; compensação 2,7 kΩ + 100 nF; diodo FR104 + 27 Ω; snubber 4,7 Ω + 10 nF. https://elmedtech.com/schematics/power/comp/atx/Nuitek-colors_it-400u.pdf
+
+**Faixas típicas (FATO, de 6 esquemas):** resistor de emissor 0–10 Ω (R76 ~5,1 Ω ok); compensação do TL431 0,1–4,7 µF (mais comum 0,47–1 µF); diodos de reset SEMPRE rápidos (FR10x, PR100x, 1N4148, UF), às vezes com 27–39 Ω em série; snubber 4,7–10 Ω com 1–10 nF; carga fixa no 3,3 V 10–200 Ω (27 Ω da PPQ dentro da faixa); saída 1000–4700 µF low-ESR.
+Outros esquemas só em imagem no índice https://elmedtech.com/schematics/power/comp.html (Delta DPS-200PB-59 forward; AcBel API4PC01 400 W e atx-300p4-pfc com PFC; FSP145-60SP) — abrir no navegador se precisar.
