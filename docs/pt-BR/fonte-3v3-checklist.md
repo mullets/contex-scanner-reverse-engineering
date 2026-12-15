@@ -27,3 +27,11 @@ Ligar um resistor de **10 Ω / 5 W** (fio, cerâmico) entre o 3,3 V e o COM, na 
 - Se passar a ligar de primeira: a causa é carga mínima insuficiente no 3,3 V (resistor de pré-carga da placa aberto/alterado, ou característica do projeto com esta carga). Solução: medir/trocar a pré-carga da placa ou deixar o resistor externo.
 - Se não mudar: a carga mínima fica descartada; seguir com as medições da tabela.
 Não foi testado antes (conferido no registro).
+
+## Medida rápida das pré-cargas, sem desmontar (14/dez)
+FATO (RELATO do Cat6, research/psu/11, tabela D1): a placa PPQ-1003-R4 tem resistores de carga fixa de **27 Ω no 3,3 V, 51 Ω no 5 V e 270 Ω no 12 V** (2–3 W cada).
+Com a fonte fora da tomada, C5 descarregado e o J18 desconectado, medir com o ohmímetro nos pinos de saída (ponta vermelha no positivo, esperar a leitura estabilizar enquanto os capacitores carregam):
+- CN3 3,3 V (pinos 1–3) × COM (4–8): esperado **um pouco abaixo de 27 Ω**.
+- CN2 5 V (pinos 1–3) × COM: um pouco abaixo de 51 Ω.
+- CN2 12 V (pino 4) × COM: um pouco abaixo de 270 Ω.
+Se o 3,3 V der muito acima de 27 Ω (centenas de Ω ou kΩ), a pré-carga está aberta: é o defeito. Fazer o mesmo na fonte do Vagner para comparar.
