@@ -36,10 +36,37 @@ Origem: arquivo `WIDEsystem391-38072.exe` da pasta que o Kiran Otter compartilho
 
 ## O que isso muda (DEDUÇÕES)
 1. **Corrige a dedução de 14/dez (registro, linha ~445):** existe sim entrada exata para o nosso ID (`HP_815MFP`). A hipótese "o Windows caiu no genérico porque o ID não casa" fica fraca; o que falta é **ver qual entrada o Windows escolheu** (Gerenciador → Detalhes → "Chave do driver"/"Descrição do driver").
-2. **No XP, preferir a entrada "hp 815 mfp (1394)"** em vez da genérica "Hp Scanner (1394)" sugerida no `kit-xp-imac.md`. Mas a do 815mfp depende de uma seção `STI.SBP2Section` no `sti.inf` do próprio Windows. **NÃO VERIFICADO** se o `sti.inf` do XP SP3 tem essa seção. Se não tiver, o INF instala sem os serviços certos — candidato a explicar o Código 10. Teste grátis: no XP, abrir `C:\WINDOWS\inf\sti.inf` no Bloco de Notas e procurar `SBP2Section`.
+2. ~~(superado, ver estudo abaixo)~~ **No XP, preferir a entrada "hp 815 mfp (1394)"** em vez da genérica "Hp Scanner (1394)" sugerida no `kit-xp-imac.md`. Mas a do 815mfp depende de uma seção `STI.SBP2Section` no `sti.inf` do próprio Windows. **NÃO VERIFICADO** se o `sti.inf` do XP SP3 tem essa seção. Se não tiver, o INF instala sem os serviços certos — candidato a explicar o Código 10. Teste grátis: no XP, abrir `C:\WINDOWS\inf\sti.inf` no Bloco de Notas e procurar `SBP2Section`.
 3. Código 10 com zero logins no console (registro 14/dez) acontece **antes** do driver da Contex falar com o scanner (o login SBP-2 é do `sbp2port.sys` do Windows). O log do `ctx_scan_2000.ini` só ajuda depois que o dispositivo iniciar.
 
 ## Testes propostos (conferido: nenhum consta no registro)
 1. No XP do iMac: procurar `SBP2Section` em `C:\WINDOWS\inf\sti.inf`. Anotar se existe e o que ela instala (serviço e driver).
 2. Gerenciador de Dispositivos → scanner → Detalhes: anotar **"IDs de hardware" completos**, **"Descrição do driver"** e **"Chave do driver"**, para saber qual entrada do INF foi usada.
 3. Se foi a genérica: Atualizar driver → "Não pesquisar" → Com disco → pasta do INF da 3.9.1 → escolher **"hp 815 mfp (1394)"**. Repetir com "Hp Scanner (1394)" se a primeira der Código 10, e anotar a diferença.
+
+## Estudo aprofundado (15/dez, 08h40)
+
+### Pilha de drivers (FATO, pelas strings e INF)
+- No PC, o caminho é: controlador 1394 (ohci1394) → **sbp2port.sys** (do Windows: faz o LOGIN SBP-2 e apresenta o scanner como dispositivo SCSI) → **scsiscan.sys** (do Windows, função "scanner SCSI") → DLL da Contex em modo usuário (CtxWia.dll no XP; CtxScsi.dll no 2000), que manda comandos SCSI por `DeviceIoControl` → ctx_scan_2000.dll → WIDEsystem.
+- A Contex **não tem driver de kernel** para 1394. A DLL só fala com o scanner depois que o dispositivo inicia. As strings mostram "creating 1394 scanner"/"creating SCSIscanner", `DeviceIoControl`, `SendSCSICommand`, inquiry pages C0/C1, e o log `CTX_SCSI.log`/`CTX_SCAN.LOG`.
+- `ctx_scan_2000.dll` ainda tem um caminho alternativo **ASPI** (`Aspi32Scanner`), usado quando `[STILL_IMAGE]` está desligado no `ctx_scan_2000.ini`.
+
+### STI.SBP2Section (resolvido)
+- FATO (Microsoft, "INF Files for WIA Devices"): `Include=sti.inf / Needs=STI.SBP2Section` (e `.Services`) é a forma **padrão documentada** para scanners IEEE 1394/SBP-2. Nikon, Minolta e a própria Contex usam igual.
+- FATO (relato verificado de terceiros, repositório ls8000-ed-firmware-re): no sti.inf do Windows, `STI.SBP2Section` e `STI.SCSISection` são idênticas — só `AddService = scsiscan`.
+- **Conclusão: a hipótese "falta STI.SBP2Section no XP" CAI.** Entrada exata ou genérica, o resultado é o mesmo driver (scsiscan.sys). Escolher "hp 815 mfp (1394)" ou "Hp Scanner (1394)" muda só o nome e se o WIA fica ligado.
+
+### Versões nos CDs do Kiran (FATO)
+| Pacote | Versão/Build | Data |
+|---|---|---|
+| Wide System Software (WIDEimage) | 2.8.1, build 2048 | out/2003 |
+| Wide System Tools / Ws (WIDEsystem) | build 2744; INF DriverVer 2/19/2002 build 925; CtxWia.dll 18/10/2004 | out/2004 |
+| Wide System Tools / SM (Scanner Maintenance) | build 2588 | jul/2004 |
+| WIDEsystem391-38072.exe | 3.9.1, INF XP build 26726 (14/01/2009) | mar/2011 |
+- Os INF de 2002 já tinham `SBP2\Contex__&HP_815MFP_______&CmdSetId104d8` ("hp 815 mfp") e `HP_SCANNER_4200_`, com `STI.SBP2Section` no XP e no 2000. O suporte ao 815mfp nunca mudou de forma.
+- A pasta "Wide System Software" traz um arquivo de número de série de licença do WIDEimage — **não publicar**.
+
+### O que isso significa para o Código 10 (DEDUÇÃO forte)
+- Nenhuma versão do INF/driver da Contex resolve o Código 10: todas acabam no mesmo `scsiscan.sys` sobre o `sbp2port.sys` do Windows. O Código 10 com **zero tentativas de login** no console do scanner (registro 14/dez) acontece **na camada do Windows (sbp2port/1394)**, antes de qualquer arquivo da Contex.
+- Isso reforça a hipótese F4 (CRC da Config ROM errado: o Windows rejeita o nó antes do login) e tira o "driver errado" da lista de causas.
+- Teste que ainda separa as coisas: com o scanner em Código 10, ver se o Windows criou o nó "1394" do scanner com o ID `1394\Contex&hp_815mfp` (Gerenciador → Exibir → Dispositivos por conexão). Se o nó SBP-2 existe mas não inicia, o problema é login/ROM; se nem o nó 1394 aparece direito, é a leitura da Config ROM.
