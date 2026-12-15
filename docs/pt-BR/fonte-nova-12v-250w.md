@@ -28,6 +28,12 @@ Terra da fonte ─────────── terra comum de tudo ───�
 - **Medições pendentes que a montagem resolve:** corrente real de cada trilho (para dimensionar fusíveis e reguladores) e ripple/ruído do 3,3 V, suspeito na falha a S400 do FireWire.
 - **Proteção:** falha de um regulador pode jogar a entrada na saída. Fusível na entrada de cada trilho e proteção de sobretensão no 3,3 V e no 5 V antes de ligar ao scanner (ver a seção de proteção do plano anterior, ainda não validada).
 
+## Dimensionamento (15/dez 17h45)
+
+- **Fato (datasheet Mean Well, research/psu/01):** a PPQ-1003D entrega nominalmente **3,3 V 10 A, 5 V 10 A, 12 V 2 A e 24 V 0,3 A**. As cargas grandes são o 3,3 V e o 5 V; o 24 V é pequeno.
+- **Dedução:** a base de 12 V é a escolha certa (o step-up do 24 V só precisa de ~0,7 A na entrada para 0,3 A na saída). Uma base de 24 V só faria sentido se o 24 V fosse a carga grande, e não é.
+- **Módulo comprado: LM2596 com display** (anúncio: entrada 4–40 V, saída 1,25–37 V, **2 A contínuos**, 3 A com dissipador). **Não verificado** se basta para o 3,3 V e o 5,3 V: a corrente real do scanner ainda não foi medida (a PPQ é de 10 A nesses trilhos). Usar o LM2596 nesses trilhos só se a corrente medida ficar abaixo de ~1,5 A; acima disso, módulo buck de maior corrente (o plano anterior previa os de 20 A) e o LM2596 fica como mostrador/trilho auxiliar. O LM2596 é step-down: não serve para gerar 24 V a partir de 12 V.
+
 ## Ensaio antes de ligar ao scanner
 
 1. Cada trilho ajustado no voltímetro **sem o scanner**, com carga de teste.
