@@ -96,3 +96,11 @@ Rótulos: **FATO** = lido na fonte citada. **DEDUÇÃO** = conclusão minha. **I
 - Fórum ThinkPads, T61p: https://forum.thinkpads.com/viewtopic.php?t=92537
 - Mercado Livre (anúncios listados na seção B, vistos em 6/dez/2026, só trechos de busca)
 - Internas: relatórios 03, 04, 05 e 27 desta pasta; `research/projetos-abertos/hackaday.md`; `docs/pt-BR/sem-firewire.md`
+
+## Atualização 14/dez/2026 23h20 — placas FireWire sem VIA à venda no Brasil (Mercado Livre, vendedores no Brasil)
+- **Syba SD-PEX30009** (PCIe x1, 2× 1394b + 1× 1394a, **chipset Texas Instruments** pela descrição), R$ 789,86, vendedor FANTASTECH: https://www.mercadolivre.com.br/placa-firewire-low-profile-pcie-1394a394b-texas-instruments/p/MLB29295196
+- "Placa Pci-e 800/400 Firewire Ieee 1394 Texas Instruments", R$ 549, vendedor ESTÚDIO AZULÃO (título diz Texas; descrição não cita o chip): https://www.mercadolivre.com.br/placa-pci-e-800400-firewire-ieee-1394-texas-instruments/p/MLB2081776423 — pedir foto do chip antes.
+- **EVITAR (são VIA, apesar do título):** "Placa Firewire 800 Placa Pci-e 1394b E 1394a" R$ 298 (Fovore; descrição: "Chip VIA"); "Placa Firewire 400 Ieee 1394a Pci-e - 4 Portas" R$ 207 (CCA_NETWORK; "Chipset VIA"); "Firewire 1394 Pci-e, Chipset Via" R$ 195; Nodare R$ 189 (chip não informado). As de ~R$ 60–150 são importadas da China.
+- Não apareceu placa **PCI (convencional)** com chip TI de vendedor no Brasil; as TI à venda são todas PCIe x1.
+- Ao receber: Gerenciador de Dispositivos → controlador 1394 deve dizer "Texas Instruments" (ID PCI VEN_104C).
+- **Ressalva (registro, linhas 17/267/320):** o XP no iMac, com FireWire Lucent/Agere (não VIA), também deu Código 10. Uma placa TI tira o VIA da lista, mas pode não resolver sozinha.
