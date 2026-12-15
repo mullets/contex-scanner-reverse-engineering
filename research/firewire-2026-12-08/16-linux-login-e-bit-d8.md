@@ -100,3 +100,13 @@ Não gravar firmware pelo FireWire enquanto o bit errado não estiver explicado.
 As entradas de hoje no hp815mfp-registro-de-testes.md foram escritas numa cópia local e não chegaram ao GitHub (sem permissão de escrita nesta conversa). A entrada das 13h44 que está no GitHub, "quirks=8 sem mudança (presumido)", está errada: o quirks=8 não tinha sido aplicado naquele momento.
 
 Resolvido em 15/dez 14h20: as entradas foram registradas no GitHub e a linha das 13h44 foi corrigida.
+
+## 9. Leitura do firmware (15/dez 14h30, imagem 6G_1094; o scanner roda 1335, NÃO VERIFICADO se o código é idêntico)
+
+- **FATO** (HEX 39FC8, chamado pelo tratador do INQUIRY 2C408): a resposta é montada byte a byte na RAM: `[0]=06`, `[2]=02`, `[3]=02`, `[4]=1Fh` (imediato no código), `[7]=10h|01h` (+20h/60h conforme 551AC), vendor copiado em dwords de `[0x4865E]`, produto de `[0x48667]`. O 1Fh é constante do código: não vem de nenhuma tabela.
+- **FATO** (HEX BD5F8 e BD64E): para cada dword `b0 b1 b2 b3` (ordem na memória) o código escreve primeiro `(b2<<8)|b3` na porta do registrador (palavra baixa) e depois `(b0<<8)|b1` em porta+4 (palavra alta). A sequência de XOR (`al = b3^b1`, depois `eax ^= x>>8`) dá exatamente `b2<<8|b3`: a troca de bytes está correta. O quadlet que o chip recebe é `b0 b1 b2 b3` em big-endian, como o 1394 exige.
+- **DEDUÇÃO forte:** o firmware entrega os bytes certos ao chip; os bytes de posição par (b0, b2) passam pela metade alta do barramento, **D8–D15**, e o bit perdido é o **D8**. A hipótese "comportamento do próprio firmware" cai (para o 1094).
+- **DEDUÇÃO forte:** a origem na RAM também é improvável: no barramento de 16 bits do 386EX os bytes de endereço par ficam em **D0–D7** da memória; um D0 da RAM com defeito travaria a CPU. E o 1Fh vem de um imediato.
+- **Sobram:** (a) defeito interno do TSB43AA82 na entrada da fila DTF (registradores A4h/A8h); (b) D8 marginal (borda lenta, solda, conector J21) que só falha no ciclo de escrita da DTF, cujo tempo de amostragem pode ser mais apertado que o de outros registradores. Leituras (0x1014 = C500h, D8=1) e escrita da Config ROM (reg. FCh, "Contex" certo) funcionam.
+- **Teste que separa:** troca cruzada da IMDB. Com a IMDB do Vagner, "Contex" → defeito na nossa IMDB (chip ou D8 do lado dela); "Bontdx" → lado da placa principal (D8 em J21/placa SUCF) ou comum às duas.
+- **NÃO VERIFICADO:** o caminho dos pacotes de pedido/status (ATF, registradores 70h/74h/78h) também passa por PIO de 16 bits; se também perder D8, o byte 0 do bloco de status SBP-2 (campo len no bit 0) seria afetado, o que poderia importar para o Windows. O Linux não usa esse campo para o tamanho.
