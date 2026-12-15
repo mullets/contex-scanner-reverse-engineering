@@ -466,3 +466,4 @@ Instrumento: FNIRSI DSO152, X1, DC, trigger Single na borda de subida, 10–20 m
 - **14/dez, ~17h25 — Autoload timeout restaurado.** O usuário digitou `set autoload timeout 1000`; o scanner respondeu ok (relato por voz, sem log colado). PENDENTE: no próximo boot, conferir que o PMB mostra "Autoload timeout [msec]: 1000". O Write counter deve passar de 1018 para 1019.
 - **14/dez, ~19h — Fonte:** os 2 SBL3040PT foram trocados por MBR3045PT. Sem mudança na falha de partida (relato).
 - **14/dez, 23h05 — RELATO:** o usuário já rodou o "Rescue Disk" (o do manual de serviço para "No scanner found") em algum momento antes. Resultado e data não registrados; não repetir. Pendente: anotar quando foi e o que aconteceu.
+- **14/dez, 23h06 — RELATO:** o cabo FireWire também já foi trocado. Com o Rescue Disk, a troca de cabo e a IMDB do Vagner, a sequência do manual de serviço para "No scanner found" está esgotada.
