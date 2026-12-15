@@ -20,3 +20,10 @@ Referência: os mesmos pontos na fonte do Vagner. As duas falham igual, então a
 | Resistor de potência em pé, junto ao CN3 | **Pré-carga do 3,3 V** (na placa irmã: 27 Ω sobre o 3,3 V) | Ler as cores | **Prioritário.** Se estiver aberto ou alto, o mag-amp fica sem carga mínima e o 3,3 V sobe demais em vazio (medimos 3,84 V de pico sem carga) |
 | R84 | Não aparece na foto 17; cores apagadas | — | Localizar e medir |
 | C44, C49, C51 | Saída 3,3 V/5 V, 1200 µF | Novos (FATO) | — |
+
+## Teste novo proposto (14/dez): carga fictícia no 3,3 V
+Base: ST AN1007 (mag-amp com carga leve sobe e dá sobretensão na partida) + nossas medições (3,84 V de pico em vazio; o 3,3 V da ATX resolve).
+Ligar um resistor de **10 Ω / 5 W** (fio, cerâmico) entre o 3,3 V e o COM, na saída da fonte (CN3: pinos 1–3 = 3,3 V, 4–8 = COM). Corrente ≈ 0,33 A, dissipação ≈ 1,1 W (aquece, não encostar). Com o scanner ligado normal, testar a partida a frio várias vezes.
+- Se passar a ligar de primeira: a causa é carga mínima insuficiente no 3,3 V (resistor de pré-carga da placa aberto/alterado, ou característica do projeto com esta carga). Solução: medir/trocar a pré-carga da placa ou deixar o resistor externo.
+- Se não mudar: a carga mínima fica descartada; seguir com as medições da tabela.
+Não foi testado antes (conferido no registro).
