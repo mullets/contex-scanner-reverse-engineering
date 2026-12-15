@@ -23,7 +23,7 @@ Referência: os mesmos pontos na fonte do Vagner. As duas falham igual, então a
 
 ## Teste novo proposto (14/dez): carga fictícia no 3,3 V
 Base: ST AN1007 (mag-amp com carga leve sobe e dá sobretensão na partida) + nossas medições (3,84 V de pico em vazio; o 3,3 V da ATX resolve).
-Ligar um resistor de **10 Ω / 5 W** (fio, cerâmico) entre o 3,3 V e o COM, na saída da fonte (CN3: pinos 1–3 = 3,3 V, 4–8 = COM). Corrente ≈ 0,33 A, dissipação ≈ 1,1 W (aquece, não encostar). Com o scanner ligado normal, testar a partida a frio várias vezes.
+Ligar um resistor de **10 Ω / 5 W** (fio, cerâmico) entre o 3,3 V e o COM, na saída da fonte (CN3: usar a serigrafia "3.3V" e "G" ao lado do conector; ver correção abaixo). Corrente ≈ 0,33 A, dissipação ≈ 1,1 W (aquece, não encostar). Com o scanner ligado normal, testar a partida a frio várias vezes.
 - Se passar a ligar de primeira: a causa é carga mínima insuficiente no 3,3 V (resistor de pré-carga da placa aberto/alterado, ou característica do projeto com esta carga). Solução: medir/trocar a pré-carga da placa ou deixar o resistor externo.
 - Se não mudar: a carga mínima fica descartada; seguir com as medições da tabela.
 Não foi testado antes (conferido no registro).
@@ -31,7 +31,10 @@ Não foi testado antes (conferido no registro).
 ## Medida rápida das pré-cargas, sem desmontar (14/dez)
 FATO (RELATO do Cat6, research/psu/11, tabela D1): a placa PPQ-1003-R4 tem resistores de carga fixa de **27 Ω no 3,3 V, 51 Ω no 5 V e 270 Ω no 12 V** (2–3 W cada).
 Com a fonte fora da tomada, C5 descarregado e o J18 desconectado, medir com o ohmímetro nos pinos de saída (ponta vermelha no positivo, esperar a leitura estabilizar enquanto os capacitores carregam):
-- CN3 3,3 V (pinos 1–3) × COM (4–8): esperado **um pouco abaixo de 27 Ω**.
-- CN2 5 V (pinos 1–3) × COM: um pouco abaixo de 51 Ω.
-- CN2 12 V (pino 4) × COM: um pouco abaixo de 270 Ω.
+- 3,3 V × G (CN3): esperado **um pouco abaixo de 27 Ω**.
+- 5V × G (CN2): um pouco abaixo de 51 Ω.
+- V3 (12 V) × G (CN2): um pouco abaixo de 270 Ω.
 Se o 3,3 V der muito acima de 27 Ω (centenas de Ω ou kΩ), a pré-carga está aberta: é o defeito. Fazer o mesmo na fonte do Vagner para comparar.
+
+## CORREÇÃO da numeração dos pinos (14/dez, 21h45)
+FATO (manual Contex FSG/MTM/001, §3.3.2 e Fig. 3-1): CN3 pinos **6–8 = 3,3 V** e **1–5 = GND**; CN2 pinos **3–5 = 5 V**, **pino 2 = 12 V (V3)**, **pino 1 = 24 V (V4)**. É a numeração inversa da que usamos antes (datasheet/repo: CN3 1–3 = 3,3 V; CN2 1–3 = 5 V, 4 = 12 V, 5 = 24 V). Para não errar, **guiar-se pela serigrafia da placa ao lado dos conectores** ("3.3V", "G", "5V", "V3", "V4"), nunca pelo número do pino.
