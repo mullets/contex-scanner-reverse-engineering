@@ -15,6 +15,9 @@ O script cria `ohci1394s.sys`, uma cópia do `ohci1394.sys` com **2 bytes trocad
 | 64 bits (XP x64, 7 x64) | Não suportado: o Windows exige driver assinado |
 | 2000 | **Ainda não suportado**: o `ohci1394.sys` do 2000 não tem `SidSpeed`. O script detecta e não altera nada |
 
+## Pacote completo (driver + programas da HP)
+Para montar o pacote completo a partir da recuperação oficial da HP: [../pacote-815mfp](../pacote-815mfp/).
+
 ## Como usar
 1. Copie esta pasta para o PC (ex.: `C:\815mfp-firewire`).
 2. **Windows 7:** Gerenciador de dispositivos → Controladores de barramento IEEE 1394 → Atualizar driver → Procurar no computador → Escolher na lista → **"1394 OHCI Compliant Host Controller (Legacy)"**. Reinicie.

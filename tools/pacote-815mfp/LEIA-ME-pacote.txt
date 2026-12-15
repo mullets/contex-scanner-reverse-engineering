@@ -1,0 +1,31 @@
+Pacote de instalacao do HP Designjet 815mfp (Contex) - uso pessoal, NAO PUBLICAR
+==============================================================================
+Contem arquivos da HP, da Contex e da Microsoft (bibliotecas Visual C++ 2003/2010)
+e o numero de licenca do JETimage no registro.
+
+Windows XP SP3 32 bits  ->  instalar-XP.bat  (como Administrador)
+  1. backup duplo (C:\backup-815mfp-1 e -2)
+  2. bibliotecas Visual C++ 7.1 e 10 que faltarem
+  3. driver ctxhp.inf "hp 815 mfp (1394)" + CtxScsi.dll (o que funcionou em 15/dez)
+     em C:\815mfp-driver, que entra no caminho de busca de drivers do Windows
+  4. JETimage 6.2.10, WIDEsystem 3.3.6, Scanner Maintenance 2.0.6, SCANtest6 7.2.8
+  5. FireWire a S100: cria ohci1394s.sys (copia do ohci1394.sys com 4 bytes trocados,
+     conferida com FC /B) e aponta o servico ohci1394 para ela; SidSpeed=0 em todas
+     as controladoras OHCI. O ohci1394.sys original da Microsoft nao e tocado.
+     Versoes reconhecidas: 5.1.2600.5512 (SP3) e 5.1.2600.5706 (correcao de nov/2008).
+     Outra versao -> o script para sem alterar nada.
+  Depois: reiniciar com o scanner ligado. Desfazer o FireWire: desfazer-firewire.bat
+
+  Ordem sugerida num XP recem-formatado: instalar o driver da controladora FireWire
+  (no iMac o XP ja reconhece a Agere FW323), rodar instalar-XP.bat, reiniciar.
+
+Windows 2000 SP4  ->  instalar-2000.bat
+  Driver, WIDEsystem, Scanner Maintenance e SCANtest6 (sem JETimage: ele exige o
+  Visual C++ 2010, que nao roda no Windows 2000).
+  A correcao de velocidade do FireWire para o Windows 2000 AINDA NAO EXISTE: o
+  ohci1394.sys do 2000 e diferente e nao tem SidSpeed. O script guarda copias do
+  ohci1394.sys e do 1394bus.sys em C:\backup-815mfp-1 para a analise.
+  Caminhos do registro assumem "C:\Program Files" (Windows em ingles).
+
+Problema conhecido: o JETimage fecha com erro em ifl.dll ao ler a configuracao de
+impressora ("DeviceMode") quando nao ha impressora configurada. Ainda em analise.
