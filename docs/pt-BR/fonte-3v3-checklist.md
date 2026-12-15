@@ -38,3 +38,21 @@ Se o 3,3 V der muito acima de 27 Ω (centenas de Ω ou kΩ), a pré-carga está 
 
 ## CORREÇÃO da numeração dos pinos (14/dez, 21h45)
 FATO (manual Contex FSG/MTM/001, §3.3.2 e Fig. 3-1): CN3 pinos **6–8 = 3,3 V** e **1–5 = GND**; CN2 pinos **3–5 = 5 V**, **pino 2 = 12 V (V3)**, **pino 1 = 24 V (V4)**. É a numeração inversa da que usamos antes (datasheet/repo: CN3 1–3 = 3,3 V; CN2 1–3 = 5 V, 4 = 12 V, 5 = 24 V). Para não errar, **guiar-se pela serigrafia da placa ao lado dos conectores** ("3.3V", "G", "5V", "V3", "V4"), nunca pelo número do pino.
+
+## Referência de mesma topologia: fonte ATX 300 W (smpspowersupply.com), bloco "MAGAMP REGULATOR FOR 3.3V" (14/dez)
+Arquivo enviado pelo usuário; NÃO publicado no repositório (material de terceiros). Valores lidos por mim na imagem (FATO para aquela fonte, DEDUÇÃO o paralelo com a PPQ):
+
+| Função | ATX (valor lido) | PPQ-1003-R4 (correspondente provável) |
+|---|---|---|
+| Transistor PNP de reset | Q7 2SA1273 | Q4 2SA1020 (já trocado) |
+| Resistor de emissor | R33 1 Ω | R76 (~5,1 Ω pelas cores) |
+| Base-emissor do PNP | R34 1 kΩ | R77 ou R78 |
+| Base ← amplificador de erro | RC 33 Ω | R77 ou R78 |
+| Diodos de reset (rápidos) | D18, D28, D27 = PR1003 (1 A, recuperação rápida) | D21, D22 — conferir marcação: devem ser rápidos (FR10x/PR100x/UF400x), não 1N400x |
+| Referência + divisor | FB2/VREF2, R29 18 k 2 %, R35 96 k 2 %, R32 10 Ω | SHR2 (TL431) + R81/R82/R83 + SVR2 |
+| Compensação | C28 1 µF | C52 |
+| Snubber do retificador | R18/R19 10 Ω + C11/C12 2,2 nF, em cada metade | procurar resistor ~10 Ω + capacitor ~2,2 nF junto do retificador do 3,3 V; conferir |
+| Retificador | Q11 SBL3040PT | SBL3040PT (trocado por MBR3045PT) |
+| **Carga mínima no 3,3 V** | **R20 6,2 Ω 2 W (~0,53 A)** | **27 Ω (~0,12 A), segundo o Cat6** |
+
+DEDUÇÃO: a ATX põe uma carga mínima ~4× maior no 3,3 V que a PPQ. Reforça o teste do resistor externo de 10 Ω / 5 W entre "3.3V" e "G".
