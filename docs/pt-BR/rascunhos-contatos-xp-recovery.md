@@ -105,3 +105,7 @@ Before buying the HP Designjet 815MFP hard drive (p/n Q1277-60056), could you te
 Thank you!
 
 Rafael
+
+## Envio (14/dez ~23h15, aprovado pelo usuário: "Todas")
+- ENVIADAS pelo Copytechnet (conferido em Sent Items): 1 pgodfrey, 2 Kiran Otter, 3 wav.
+- PENDENTES (exigem login/conta do usuário): 4 rubensanchez01 (HP Community), 5 ABLublin (elektroda.pl), 6 roman4116 (forum.ixbt.com), 7 EVM Co (eBay — Chrome não está logado no eBay).
