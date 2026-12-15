@@ -78,3 +78,8 @@ DEDUÇÕES:
 - A carga mínima de 27 Ω é o valor de projeto normal para este tipo de circuito; o resistor externo de 10 Ω segue útil como teste, mas a expectativa baixa. O principal é confirmar que o 27 Ω da placa não está aberto.
 - **C52 é forte suspeito**: na referência, o capacitor de compensação do TL431 é 1 µF. Se na PPQ for um eletrolítico pequeno (1 µF/50 V) e não estiver entre os trocados, um C52 seco deixa o laço lento na partida → sobretensão/atraso do 3,3 V. Conferir se foi trocado; se não, trocar.
 - D21/D22 devem ser rápidos (tipo 1N4148), como na referência.
+
+## Mais referências (14/dez 22h10)
+- onsemi, "Inside the Power Supply" (C. Mullett), slides 63–64: circuito de reset típico com TLV431 e valores R1 24 Ω, R2 620 Ω, R3 1,3 kΩ, R4 2,05 kΩ, R5 1,25 kΩ (unidades de R1/R2 inferidas); CR8 leva a corrente de reset ao reator; **CR9 impede o transistor de reset de saturar quando CR8 não conduz**; um resistor é colocado "para deixar o circuito menos dependente das características do transistor". https://www.onsemi.com/site/pdf/inside_the_power_supply.pdf
+  DEDUÇÃO: na PPQ, D21 e D22 provavelmente fazem os papéis de CR8 e CR9. Se CR9 (anti-saturação) falhar aberto, o PNP satura e o reset fica errado; um diodo com fuga muda o reset.
+- smpspowersupply.com/atx-power-supply.html: ATX 450 W, forward de 2 chaves + PFC, 3,3 V por mag-amp L8 + Q15 + D14 + shunt M9. Esquema em https://www.smpspowersupply.com/powersupply_schematic.gif (bloqueado para nós; o usuário pode baixar).
