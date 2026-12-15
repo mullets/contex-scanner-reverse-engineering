@@ -71,7 +71,7 @@ A fonte tem primário de ~400 V. Meça só o secundário e, se precisar tocar no
 
 ## Situação
 
-Em andamento. O 815mfp não parte de forma confiável e o FireWire dá Código 10 no Windows; a causa ainda não foi isolada. O console J12 funciona (RS-232, 111607 baud); as câmeras carregam com a placa própria, mas há erro de stitching. O firmware regravou o PMB ao encontrar outro formato. Prioridade: [testes controlados de alimentação, reset e login FireWire](docs/pt-BR/hp815mfp-firewire-alimentacao-2026-12-07.md). A causa do Código 10 e eventual dano permanente continuam em aberto.
+Em andamento. **Código 10 resolvido no Windows XP (15/dez/2026):** o scanner não responde a S400 e o `SidSpeed` da Microsoft só valia para 1394b; com 4 bytes alterados numa cópia do `ohci1394.sys` o XP passa a S100 e comunica. Como chegamos lá: [docs/pt-BR/firewire-codigo-10-como-resolvemos.md](docs/pt-BR/firewire-codigo-10-como-resolvemos.md); correção: [tools/xp-ohci1394-s100](tools/xp-ohci1394-s100/). Seguem em aberto o erro de stitching (pouca luz nas câmeras) e a fonte PPQ-1003D, que vai ser substituída ([fonte nova](docs/pt-BR/fonte-nova-12v-250w.md)).
 
 ## Contribuir
 
