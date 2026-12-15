@@ -58,3 +58,9 @@
 - Manual de serviço HP CC800ps/815mfp/4200 (só a parte que o leitor de PDF extraiu; traz uma tabela de erros de BIOS da tela de toque, sem procedimento de recuperação): https://cdn.shopify.com/s/files/1/1083/1086/files/cc800ps_cc815mfp_4200_Service_Manuals.pdf
 - Documentos HP já citados no relatório 21: c00700927, c00046654, c00264132, c01371327
 - Repositório: `docs/pt-BR/hp815mfp-atualizacoes-2026-12-05.md` §4; `docs/pt-BR/kit-xp-imac.md`; `research/psu/10-firewire-and-supply-noise.md`; relatórios 01, 02, 21, 27 desta pasta
+
+## Atualização 14/dez/2026 23h — busca mundial (agente das línguas não inglesas)
+- FATO: elektroda.pl, tópico 4122165 (16/05/2025), https://www.elektroda.pl/rtvforum/topic4122165.html — o usuário **ABLublin** ("Photocopiers specialist") responde "Mam System Recovery cena to 1500,-" (tem o System Recovery, preço 1500, provavelmente PLN). Em 2013 vendia discos prontos para a DesignJet 800ps (topic2605882). Contato só por mensagem privada (exige conta). NÃO VERIFICADO: versão, se é CD original ou imagem.
+- FATO: forum.ixbt.com topic 13:51471 — usuário roman4116 (Moscou, dez/2025) tem um 815mfp funcionando e um T1100. Possível contato para comparar versão/imagem do disco do painel.
+- Sem achado em russo (rom.by, printeros, cartridge.ru, ru-board), alemão, espanhol, português, italiano, francês, chinês, japonês, coreano, turco; nenhum anúncio do CD em Mercado Livre, Avito, Allegro.
+- Pista para a frente inglesa: HP h30434 "System Recovery DVD T1100 MFP".
