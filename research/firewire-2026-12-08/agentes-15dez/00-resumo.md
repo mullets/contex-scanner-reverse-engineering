@@ -9,3 +9,4 @@
 7. **Océ:** usa o mesmo driver da Contex (entrada "Océ Scanner (1394)"); FireWire só em ME/2000/XP; nenhuma solução de Code 10.
 - **Página da HP do T1200 HD MFP (Windows XP):** imagens de **recuperação do sistema 24.1** (rev A/B, ~1 GB) e **25.1** (rev C, ~3 GB) para HD-SCANNER, T1xx0 HD-MFP, 45x0 e 820 MFP. Contêm a imagem do PC de painel dessa geração, com a pilha de scanner usada de fábrica. Não baixadas (aguardando o Rafael). Não publicar.
 - **Engenharia reversa:** ver ../12-engenharia-reversa-drivers.md.
+- **15/dez 09h31 — Baixado (não executado, não publicado):** REL24.1.part1.rar (734003200 B, SHA-256 8a183fd434dab20355ba55ad2bfe95ccbe3896ead236980b4e8636f90439e5c6) e REL24.1.part2.rar (326864959 B, SHA-256 c7705192dab539cb1a5d8a2914f34de055019118d082cb343a1ab72e8d8cefea), em Downloads/Kiran Otter - software 815mfp/HP recuperacao 24.1/ no Mac mini.
