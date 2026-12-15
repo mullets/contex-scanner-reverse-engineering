@@ -1,69 +1,38 @@
-# XP: forçar S100/S200 no FireWire (ohci1394.sys) — HP Designjet 815mfp / Contex
+# FireWire a S100 no Windows — HP Designjet 815mfp / scanners Contex (fim do Código 10)
+
+*English summary at the end.*
 
 ## O problema
-
-O scanner (PHY anuncia S400) **não responde a S400**; responde a S200 e S100. O Windows XP fala com ele a S400 → login SBP-2 sem resposta → evento sbp2port ID 4 (C0040004 / 0x438 / C0000185) → **Código 10**.
-
-O valor `SidSpeed` do registro (correção da Microsoft para FireWire 800) **não resolve sozinho**: no `ohci1394.sys` do XP SP3 ele só rebaixa nós que anunciam 1394b. Análise completa: [research/firewire-2026-12-08/17-sidspeed-ohci1394-xp.md](../../research/firewire-2026-12-08/17-sidspeed-ohci1394-xp.md).
+O scanner (PHY anuncia S400) **não responde a S400**; responde a S200 e S100. O Windows fala com ele a S400 → o login SBP-2 fica sem resposta → evento `sbp2port` ID 4 (C0040004 / 0x438 / C0000185) → **Código 10**. O valor `SidSpeed` da Microsoft não resolve sozinho: no `ohci1394.sys` do XP ele só rebaixa nós 1394b. Como chegamos a isso: [docs/pt-BR/firewire-codigo-10-como-resolvemos.md](../../docs/pt-BR/firewire-codigo-10-como-resolvemos.md).
 
 ## A correção
+O script cria `ohci1394s.sys`, uma cópia do `ohci1394.sys` com **2 bytes trocados** (`75 0E` → `90 90`) e o checksum recalculado, confere a cópia com o `FC /B` do próprio Windows e aponta o serviço `ohci1394` para ela. O `ohci1394.sys` da Microsoft **não é alterado** (a Proteção de Arquivos do Windows não interfere) e **nenhum arquivo da Microsoft, HP ou Contex está neste repositório**. Depois grava `SidSpeed=0` (S100) em todas as controladoras OHCI.
 
-Alterar 4 bytes do `ohci1394.sys` (2 no código + 2 no checksum) para o `SidSpeed` valer para **todos** os nós. Testado em 15/dez/2026 num iMac com XP SP3 (Agere FW323): o Windows passou a comunicar com o scanner.
+| Windows | Situação |
+|---|---|
+| XP SP3 32 bits (`ohci1394.sys` 5.1.2600.5512 e 5.1.2600.5706) | **Testado em 15/dez/2026** (iMac, Agere FW323): o XP passou a comunicar com o scanner |
+| 7 32 bits, driver "1394 OHCI Compliant Host Controller (Legacy)" | **Experimental, não testado.** O Windows 7 traz o driver antigo `ohci1394.sys` 6.1.7600; o script procura o mesmo trecho de código e só altera se achar exatamente o padrão esperado. O driver novo do 7 (`1394ohci.sys`) não tem ajuste de velocidade |
+| 64 bits (XP x64, 7 x64) | Não suportado: o Windows exige driver assinado |
+| 2000 | **Ainda não suportado**: o `ohci1394.sys` do 2000 não tem `SidSpeed`. O script detecta e não altera nada |
 
-**Este pacote não contém nenhum arquivo da Microsoft.** O script altera o arquivo que já está no seu XP, e só se o MD5 for de uma versão conhecida:
+## Como usar
+1. Copie esta pasta para o PC (ex.: `C:\815mfp-firewire`).
+2. **Windows 7:** Gerenciador de dispositivos → Controladores de barramento IEEE 1394 → Atualizar driver → Procurar no computador → Escolher na lista → **"1394 OHCI Compliant Host Controller (Legacy)"**. Reinicie.
+3. (Opcional) Coloque o driver do scanner numa subpasta `driver\`: `ctxhp.inf` + `CtxScsi.dll` (do WIDEsystem da Contex ou da recuperação da HP; não distribuídos aqui). O instalador copia para `C:\815mfp-driver`.
+4. Clique com o botão direito em `instalar.bat` → Executar como administrador. Ele confere a versão antes (`ohci_s100.vbs conferir`) e não altera nada se ela não for reconhecida.
+5. Reinicie com o scanner ligado. Driver do scanner: Gerenciador de dispositivos → Atualizar driver → `C:\815mfp-driver` (no XP, "hp 815 mfp (1394)" do `ctxhp.inf`).
+6. Desfazer: `desfazer.bat` (volta o serviço para o `ohci1394.sys` original) e reinicie.
 
-| Versão do ohci1394.sys | MD5 original | MD5 depois |
-|---|---|---|
-| 5.1.2600.5706 (correção KB de nov/2008) | 2553f7c60b8d291b5a812245e6d4da6e | 8868b181aaaf2a78231856677888d52d |
-| 5.1.2600.5512 (XP SP3 original) | ca33832df41afb202ee7aeb05145922f | 0349189f74f862e0c392524bbf42f26f |
+Cópias do original ficam em `C:\backup-815mfp-1` e `C:\backup-815mfp-2`.
 
-Outra versão → o script não altera nada.
+Alternativa pelo Linux (XP desligado, alterando o próprio `ohci1394.sys`): `patch_ohci1394.py` (versões 5512 e 5706, com `--conferir` e `--desfazer`).
 
-## Passo a passo
+## Efeitos
+Todos os aparelhos FireWire dessa controladora passam a S100 (mais lento para discos e câmeras). É um driver da Microsoft alterado, sem assinatura válida; no Windows de 32 bits ele carrega normalmente.
 
-Faça pelo **Linux** (pendrive live), com o **XP desligado** (não hibernado). Assim a Proteção de Arquivos do Windows não percebe a troca.
+---
 
-1. Descubra a partição do XP e monte para escrita:
-   ```
-   lsblk -f
-   sudo mkdir -p /mnt/xp
-   sudo mount -t ntfs3 /dev/sdaX /mnt/xp
-   ```
-2. Confira a versão (não grava nada):
-   ```
-   python3 patch_ohci1394.py /mnt/xp --conferir
-   ```
-3. Aplique (faz duas cópias do original em `C:\backup-ohci1` e `C:\backup-ohci2`, confere tudo antes e depois):
-   ```
-   sudo python3 patch_ohci1394.py /mnt/xp
-   sync
-   sudo umount /mnt/xp
-   ```
-   Guarde também uma terceira cópia do original fora do disco.
-4. No XP, `regedit`: `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\PCI\<sua controladora FireWire>\<instância>\Device Parameters` → DWORD **`SidSpeed`**:
-   - `0` = S100 (o que foi testado);
-   - `1` = S200.
-   Sem o valor, o driver usa 0.
-5. Reinicie no XP. O scanner deve aparecer sem o triângulo amarelo (driver ctxhp.inf "hp 815 mfp (1394)" ou o do WIDEsystem).
+## English summary
+**Problem:** the HP Designjet 815mfp (Contex) scanner's PHY advertises S400 but the scanner **does not answer at S400** (Linux probes fail at S400; full SBP-2 login works at S200). Windows talks to it at S400, so the post-login INQUIRY never gets an answer: `sbp2port` event 4 (0x438 / C0000185), **Code 10**. Microsoft's `SidSpeed` registry value (KB885222) does not help: in the XP `ohci1394.sys` it only rewrites the speed of self-IDs that advertise 1394b (speed code 11b).
 
-**Sem python3?** Versão 5706 com `dd` (confira o MD5 antes e depois):
-```
-printf '\xb5\x1c' | sudo dd of=/mnt/xp/WINDOWS/system32/drivers/ohci1394.sys bs=1 seek=$((0x128)) conv=notrunc
-printf '\x90\x90' | sudo dd of=/mnt/xp/WINDOWS/system32/drivers/ohci1394.sys bs=1 seek=$((0x3ad)) conv=notrunc
-```
-Para a 5512, troque `\xb5\x1c` por `\x34\x6d`.
-
-## Desfazer
-
-```
-sudo mount -t ntfs3 /dev/sdaX /mnt/xp
-sudo python3 patch_ohci1394.py /mnt/xp --desfazer
-sync
-sudo umount /mnt/xp
-```
-
-## Efeitos e riscos
-
-- **Todos** os aparelhos FireWire ligados nessa controladora passam a usar a velocidade do `SidSpeed` (S100 = mais lento para discos, câmeras etc.).
-- É um driver da Microsoft modificado (sem assinatura válida). O XP de 32 bits carrega normalmente; se não subir, desfaça pelo Linux.
-- Não mexe no scanner nem no firmware dele.
+**Fix:** `ohci_s100.vbs` makes a copy `ohci1394s.sys` with one conditional jump NOPed (`75 0E` → `90 90`, so `SidSpeed` applies to every node) plus the PE checksum, verifies it with `FC /B`, and points the `ohci1394` service `ImagePath` to it; `sidspeed.vbs` sets `SidSpeed=0` (S100). The original Microsoft file is untouched; no Microsoft/HP/Contex binaries are in this repository. Tested on Windows XP SP3 32-bit (ohci1394.sys 5.1.2600.5512 and 5706): the scanner works. Windows 7 32-bit with the "Legacy" 1394 driver: experimental, untested. 64-bit and Windows 2000: not supported yet.
