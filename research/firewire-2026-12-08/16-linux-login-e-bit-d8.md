@@ -1,6 +1,6 @@
 HP Designjet 815mfp — FireWire no Linux, 15/dez/2026 (13h44 às 14h17)
 
-Resumo do que foi descoberto nesta sessão de bancada. Bancada: iMac com pendrive Debian live 13.8 (kernel 6.12.117, EFI32), controladora FireWire OHCI v1.0 em 0000:04:03.0, scanner HP 815mfp com a IMDB própria reencaixada, mesmo cabo dos testes anteriores.
+Resumo do que foi descoberto nesta sessão de bancada. Bancada: iMac com pendrive Debian live 13.8 (kernel 6.12.117, EFI32), controladora FireWire OHCI v1.0 em 0000:04:03.0, scanner HP 815mfp com a IMDB do Vagner reencaixada (corrigido em 14h22; o texto original dizia "IMDB própria"), mesmo cabo dos testes anteriores.
 
 1. Conclusões em uma página
 #	Conclusão	Grau
@@ -91,7 +91,7 @@ sudo sg_requests -H /dev/sg3               # REQUEST SENSE
 sudo sg_raw -v /dev/sg3 00 00 00 00 00 00  # TEST UNIT READY
 sudo od -A d -t x1z /sys/class/scsi_generic/sg3/device/inquiry
 7. Próximos passos
-Troca cruzada da IMDB (scanner fora da tomada) e repetir sg_inq. "Contex" = defeito na IMDB que saiu. "Bontdx" = placa principal ou firmware.
+Troca cruzada: instalar a IMDB do Rafael (scanner fora da tomada) e repetir sg_inq. "Contex" = defeito na IMDB do Vagner. "Bontdx" = placa principal ou comum às duas.
 Ler no firmware as rotinas BD5F8/BD64E (PIO) e 2C408 (INQUIRY) para ver por onde os bytes passam e se o padrão pode ser do próprio código.
 Reiniciar o iMac com pendrive novo e repetir o login logo após o boot, para testar a hipótese do estado deixado pelo EFI.
 Não gravar firmware pelo FireWire enquanto o bit errado não estiver explicado.
