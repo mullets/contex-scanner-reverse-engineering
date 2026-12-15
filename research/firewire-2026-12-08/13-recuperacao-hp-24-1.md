@@ -25,3 +25,15 @@ Fonte: support.hp.com, página do T1200 HD MFP, Windows XP → Software → "Sof
 1. Backup do `C:\WINDOWS\system32\drivers\scsiscan.sys` e do `dllcache\scsiscan.sys` do XP.
 2. Desinstalar o scanner no Gerenciador ("Remover"), instalar o pacote da HP: ctxhp.inf + CtxScsi.dll + scsiscan.sys 2195.1 (a Proteção de Arquivos do Windows pode restaurar o do XP: trocar também no dllcache).
 3. Ligar o PC primeiro, depois o scanner; ver se aparece o login no console (sci=3) e se o Código 10 some.
+
+## Hardware para o qual a imagem XPe 24.1 foi feita (FATO, registro SYSTEM → Enum\PCI)
+- Dois tipos de PC de painel: **Intel 845G + ICH4 (82801DB, IDE)** e **Intel 945GME + ICH7-M (SATA/IDE)**; rede Intel PRO/100 VE e Marvell; CardBus Ricoh.
+- FireWire: **VIA VT6306 (VEN_1106 DEV_3044)** e Ricoh R5C552. → A HP usou de fábrica o mesmo chip VIA que está no PPC-153T. "Evitar VIA" fica mais fraco como causa.
+- Firmware de scanner na imagem: pastas Firmware/TCC e Firmware/SCC (geração HD/4500), não o 6G do 815mfp.
+
+## Dá para usar a 24.1 no PC de painel do 815mfp (Advantech PPC-153T)? (análise, 15/dez)
+- WinPE 3.0 (o instalador da 24.1) precisa de **512 MB de RAM** (Microsoft); o PPC-153T tem ~256 MB → o CD de instalação não deve dar partida.
+- A ISO tem 1,5 GB → precisa de DVD/USB; o PPC-153T tem leitor de CD.
+- O XPe foi gerado para chipset 845G/945GME; o PPC-153T (Pentium III 850, soquete 370) é de outra geração → risco de tela azul 0x7B na partida (driver de disco).
+- O software (JETimage 6.2.7, firmware TCC/SCC) é da linha 4500/HD; o suporte ao 815mfp no programa não está confirmado (o ctxhp.inf tem a linha do 815mfp).
+- Caminho possível, não testado: com o disco do painel no Mac (adaptador USB-IDE) e o backup duplo feito, gravar direto a partição do XPe (copiar o conteúdo do XPESYSTEM.7Z numa partição NTFS ativa de ≥ 5,4 GB e escrever o setor de boot do NT), sem passar pelo WinPE. Se der 0x7B, voltar o backup.
