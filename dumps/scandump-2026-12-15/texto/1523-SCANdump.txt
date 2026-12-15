@@ -1,0 +1,6 @@
+
+SCANdump: Error Text
+15/12-2026
+15:23:39
+SCANdump: Error Text END
+

@@ -1,0 +1,27 @@
+5/1-2026 11:53:50 - No supported scanner was found. Please verify that your scanner is properly connected, and then retry the operation.
+
+0xFFFFFF8B ( -117 )
+12/1-2026 16:32:12 - No supported scanner was found. Please verify that your scanner is properly connected, and then retry the operation.
+
+0xFFFFFF8B ( -117 )
+12/1-2026 16:32:45 - No supported scanner was found. Please verify that your scanner is properly connected, and then retry the operation.
+
+0xFFFFFF8B ( -117 )
+12/1-2026 16:32:53 - No supported scanner was found. Please verify that your scanner is properly connected, and then retry the operation.
+
+0xFFFFFF8B ( -117 )
+17/7-2026 10:02:41 - CBx board error
+
+0xB008 ( 45064 )
+17/7-2026 10:02:44 - CBx board error
+
+0xB008 ( 45064 )
+17/7-2026 10:02:45 - CBx board error
+
+0xB008 ( 45064 )
+17/7-2026 10:02:47 - CBx board error
+
+0xB008 ( 45064 )
+17/7-2026 10:02:48 - CBx board error
+
+0xB008 ( 45064 )

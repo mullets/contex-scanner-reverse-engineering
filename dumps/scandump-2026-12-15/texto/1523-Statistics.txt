@@ -1,0 +1,49 @@
+        2513 : Number of scans (total)
+          48 : Number of scans with extended thickness
+       23468 : Total length of scanned documents (in centimeters)
+       52209 : Total length of document movement in the scanner (in centimeters)
+       55502 : Total time of 'current on the motor' (in seconds)
+    44443472 : Total time of light on (in seconds)
+    69927078 : Total time of Power up state (in seconds)
+     1733373 : Total time of Power down state (in seconds)
+      207190 : Number of errors
+        3150 : Number of writes to flash parameter blocks
+         102 : Number of calibrations
+4/12-2017 21:26:26 : Time stamp of last calibration
+         802 : Number of document loads.
+          12 : Number of 'cold' boots
+         154 : Number of 'warm' boots
+         597 : Total number of boots
+Length = 121
+49 : index [89]
+54 : index [90]
+49 : index [91]
+55 : index [92]
+57 : index [93]
+57 : index [94]
+0 : index [95]
+0 : index [96]
+0 : index [97]
+0 : index [98]
+0 : index [99]
+0 : index [100]
+0 : index [101]
+0 : index [102]
+0 : index [103]
+0 : index [104]
+0 : index [105]
+0 : index [106]
+0 : index [107]
+0 : index [108]
+35 : index [109]
+0 : index [110]
+0 : index [111]
+0 : index [112]
+161 : index [113]
+0 : index [114]
+0 : index [115]
+0 : index [116]
+175 : index [117]
+0 : index [118]
+0 : index [119]
+0 : index [120]
