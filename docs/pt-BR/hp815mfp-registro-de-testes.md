@@ -542,3 +542,5 @@ Instrumento: FNIRSI DSO152, X1, DC, trigger Single na borda de subida, 10–20 m
 - **15/dez 14h46 — Outra troca de porta com o scanner ligado (IMDB do Vagner; RELATO: não entrou em boot mode):** 2 rodadas de login, 6× `ORB reply timed out` cada → `failed to login`; **nenhuma linha evt_** (o ack das escritas chega). Sem /dev/sg3. Console pendente.
   - **Fato:** mesmo padrão da queda das 14h31 (ack chega, scanner não completa o login), agora sem boot mode relatado.
 - **15/dez 14h48 — Cabo FireWire trocado (IMDB do Vagner):** sondagem S400 falha → `created device fw1 … S200`; login: 6× `ORB reply timed out` (sem evt_missing_ack nas escritas) → `failed to login`. **Fato:** o cabo não muda a falha de login atual. Console e se o scanner foi religado: pendentes.
+- **15/dez 14h54 — Scanner religado (Linux não reiniciou; cabo trocado; IMDB do Vagner, porta física 0 = selfID `[p-.]`):** self-ID S400 gc 63 → 5; sondagem S400 falha → S200; **login OK (0 retries) e INQUIRY correto: "Contex hp 815mfp 0077"**.
+  - **Fato:** depois do ciclo de energia o login voltou (como às 14h36), agora com o bit certo. As portas: `[-p.]` = porta 1, `[p-.]` = porta 0 da PHY do scanner.
