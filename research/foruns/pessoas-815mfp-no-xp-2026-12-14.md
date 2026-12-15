@@ -23,3 +23,4 @@ Só leitura; ninguém contatado. FATO = lido na página; NV = não verificado.
 - FATO: a placa FireWire dele era uma **Adaptec PCMCIA** (modelo não lembrado). Ele se aposentou e não mexe nisso há muito tempo.
 - DEDUÇÃO: são os CDs da Contex/WIDEsystem (não o recovery HP). O WIDEsystem 3.9.1 é o mesmo que o pgodfrey usou para forçar "HP Scanner (1394)" no Win7. Falta abrir os .7z (só leitura) e procurar o INF com `CMDSETID104D8` / `HP_815MFP`.
 - Nada baixado ainda (aguardando aprovação do usuário).
+- 15/dez 07h25: agradecimento enviado ao Kiran (mensagem privada), dizendo que vamos testar e retornar. Ainda **não** contamos a ele nem no tópico 1588840 (parado em nov/2024) o achado da fonte de 14/dez (3,3 V da ATX → liga de primeira).
