@@ -54,3 +54,6 @@ Rafael: a PPQ-1003D vai para o lixo. No lugar dela entra uma **fonte ATX**, usad
 
 ## 16/dez 18h25: saídas no padrão atual dentro da base v3
 A base passou para 184 × 70 mm. Ganhou uma aba de 15 mm do lado do 3,3 V, com a plaquinha de saída: **JST B8P-VH (CN3) + B5P-VH (CN2)**, os mesmos conectores da PPQ e na mesma ordem física, presa por 2 parafusos M2,5. A projeção está em `v3-projecao-A3-1-1.pdf` / `v3-projecao.png` (`projecao_v3.py`). O pino 1 e a posição ainda precisam ser conferidos na placa antiga.
+
+## 16/dez 18h35: fiação com cores padrão
+O diagrama está em `fiacao-A3.pdf` / `fiacao.png` (`fiacao.py`), com as cores do padrão ATX: 12 V amarelo, 5,3 V vermelho, 3,3 V laranja, GND preto, PS_ON verde. O 24 V usa branco, porque o ATX não tem cor para ele, e o 27 V interno usa marrom. O 12 V e o 24 V saem do step-up de 27 V, porque um buck não consegue regular 12 V a partir de 12 V. Os fusíveis são provisórios. LIMITE: cada LM2596 dá ~2–3 A; medir a corrente de cada trilho antes de ligar.
