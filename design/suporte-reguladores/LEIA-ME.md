@@ -27,3 +27,18 @@ Pedido do Rafael: **"0000" — 4 em série, deitados, girados 90°**, para ver o
 - Os 66 mm de fundo passam da faixa preta (~44 mm): a base avança ~13 mm para cada lado, **elevada 10 mm** em espaçadores M3 presos nos 4 furos da chapa. Conferir na folha impressa se o avanço bate em algo.
 - Altura total ≈ **35 mm** acima da chapa → precisa de ≥ 40 mm livres.
 - Arquivos: `v3-folha-1-1-A4.pdf`, `v3-base.dxf`, `v3-base.stl`, gerador `gerar_v3.py`.
+
+## Saídas no mesmo conector de hoje (16/dez 17h38)
+Pedido do Rafael: o chicote original (13 fios, CN3 + CN2 da Mean Well PPQ-1003D) tem que encaixar sem mudança. Solução: uma **plaquinha de saída** com os mesmos headers machos **JST B8P-VH (CN3)** e **JST B5P-VH (CN2)**, passo 3,96 mm, na mesma ordem física da fonte (CN3 à esquerda). Os 4 módulos ligam nela por fio.
+
+Ordem física (a partir da ponta do CN3), segundo datasheet + manual (`design/psu-v2/07-connectors-harness-mechanical.md` §1.2), **NÃO MEDIDA**:
+
+| Posição | Conector | Ligar em |
+|---|---|---|
+| 1–3 | CN3 | saída do módulo **3,3 V** |
+| 4–8 | CN3 | **GND** (negativo de todos os módulos e da fonte 12 V) |
+| 9–11 | CN2 | saída do módulo **5,3 V** |
+| 12 | CN2 | saída **12 V** |
+| 13 | CN2 | saída **24 V** |
+
+**Antes de ligar:** fotografar a marca de pino 1 da placa da PPQ original e conferir esta tabela com o multímetro no chicote (continuidade até J18/J10/J2), porque datasheet e manual numeram os pinos em sentidos opostos. Posição da plaquinha: onde o chicote alcança (a definir na foto); no 3D ela aparece na ponta do 3,3 V.
