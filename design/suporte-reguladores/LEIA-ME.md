@@ -42,3 +42,11 @@ Ordem física (a partir da ponta do CN3), segundo datasheet + manual (`design/ps
 | 13 | CN2 | saída **24 V** |
 
 **Antes de ligar:** fotografar a marca de pino 1 da placa da PPQ original e conferir esta tabela com o multímetro no chicote (continuidade até J18/J10/J2), porque datasheet e manual numeram os pinos em sentidos opostos. Posição da plaquinha: onde o chicote alcança (a definir na foto); no 3D ela aparece na ponta do 3,3 V.
+
+## Decisão 16/dez 17h42: fonte ATX no lugar da PPQ-1003D
+Rafael: a PPQ-1003D vai para o lixo. No lugar dela entra uma **fonte ATX**, usada só no **12 V**, que alimenta os 4 reguladores (mesmo esquema de `docs/pt-BR/solucao-barata-fonte.md`). Há também um cooler (o uso ainda não está definido).
+
+- FATO (padrão ATX/PS2): a caixa mede 150 × 86 × 140 mm e é fixada só pela face traseira, com 4 furos de rosca #6-32.
+- FATO (datasheet PPQ): a original ocupa 177,8 × 107,95 × 40 mm, com 4 furos de Ø3,96 mm no padrão 165,1 × 95,25 mm.
+- DEDUÇÃO: a ATX deitada passa ~32 mm da original no sentido de 140 mm e é ~46 mm mais alta. O suporte vai ser uma cantoneira em L: a base aparafusada nos 4 furos da original e a aba vertical nos 4 furos #6-32 da ATX.
+- FALTA MEDIR: a altura livre até a tampa e o espaço de cada lado da original.
