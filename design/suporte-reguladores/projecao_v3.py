@@ -58,9 +58,13 @@ dim(a, (0, D), (W, D), 13, f"{W:.0f}"); dim(a, (cx-FDX/2, D), (cx+FDX/2, D), 6, 
 dim(a, (0, 0), (0, D), -14, f"{D:.0f}", vert=True); dim(a, (0, cy-FDY/2), (0, cy+FDY/2), -6, f"{FDY:.0f}", vert=True)
 dim(a, (mods[3][0], 0), (mods[3][0]+MS, 0), -12, "39 (módulo)", fs=5); dim(a, (mods[0][0]+MS, 0), (mods[1][0], 0), -5, "3", fs=5)
 dim(a, (W, mods[0][1]), (W, mods[0][1]+ML), 6, "66 (módulo)", vert=True, fs=5)
+# step-up
+a.add_patch(Rectangle((g["SU"][0], g["SU"][1]), g["SU"][2], g["SU"][3], fc="white", ec=K, lw=V, zorder=4))
+for h in g["SUH"]: circ(a, *h, 1.6)
+a.text(g["SU"][0]+g["SU"][2]/2, cy, "STEP-UP\n12→27 V", fontsize=4.5, ha="center", va="center", rotation=90, zorder=6)
 # plaquinha de saída CN3 + CN2 (mesmos conectores da PPQ)
 a.add_patch(Rectangle((CB[0], CB[1]), CB[2], CB[3], fc="#e3efe3", ec=K, lw=V, zorder=4))
-for yy in g["CBH"]: circ(a, CB[0]+CB[2]/2, yy, 1.4)
+for yy in g["CBH"]: circ(a, g["CBX"], yy, 1.4)
 pin = 1
 for c, n, nm in [(CN3, 8, "CN3"), (CN2, 5, "CN2")]:
     rect(a, c[0], c[1], c[2], c[3], lw=V, fc="white", z=5)
@@ -107,7 +111,7 @@ b.text(290, 133, "LATERAL DIREITA", fontsize=9, weight="bold")
 # ---------- notas e carimbo ----------
 notas = ["NOTAS", "1. 4 módulos LM2596 com display, em série, girados 90°: display e trimpot para cima.",
  "2. Ordem: 24 V, 12 V, 5,3 V, 3,3 V. Entrada de cada módulo embaixo, saída em cima.",
- "3. Base 184 × 70 × 3 mm (aba de 15 mm para as saídas); rasgos de ±4 mm nos furos da chapa para ajuste.",
+ "3. Base 214 × 70 × 3 mm (abas: step-up 26 mm, saídas 19 mm); rasgos de ±4 mm nos furos da chapa para ajuste.",
  "4. A base passa a faixa preta (~7 mm nas pontas, ~13 mm no fundo), elevada 10 mm: conferir.",
  "5. Saídas CN3 + CN2 = mesmos JST VH da PPQ: o chicote original encaixa direto.",
  "6. Altura total ~35 mm acima da chapa: precisa de ≥ 40 mm livres.",

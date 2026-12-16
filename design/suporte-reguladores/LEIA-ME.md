@@ -60,3 +60,6 @@ O diagrama está em `fiacao-A3.pdf` / `fiacao.png` (`fiacao.py`), com as cores d
 
 ## Material (16/dez 18h57)
 A base v3 é uma peça única impressa. Use **ASA ou ABS** (amolecem perto de 95–100 °C). PETG (~75 °C) só como segunda opção. **PLA não** (amolece com ~55 °C). Para imprimir: 4 perímetros, 40% de preenchimento e 100% em volta dos furos, deitada.
+
+## Gabarito para acrílico (16/dez 19h)
+O Rafael vai furar uma chapa de acrílico de 3 mm usando o gabarito impresso: `gabarito-acrilico-A4-1-1.pdf` (`gabarito_acrilico.py`). A chapa mede 214 × 70 mm e leva os 4 módulos, o step-up (aba de 26 mm) e a plaquinha CN3/CN2 (aba de 19 mm). São 24 furos: A Ø3,2 ×16, B Ø3,2 ×2, C Ø2,7 ×2, D Ø3,4 ×4.
