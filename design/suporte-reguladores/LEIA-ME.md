@@ -48,5 +48,6 @@ Rafael: a PPQ-1003D vai para o lixo. No lugar dela entra uma **fonte ATX**, usad
 
 - FATO (padrão ATX/PS2): a caixa mede 150 × 86 × 140 mm e é fixada só pela face traseira, com 4 furos de rosca #6-32.
 - FATO (datasheet PPQ): a original ocupa 177,8 × 107,95 × 40 mm, com 4 furos de Ø3,96 mm no padrão 165,1 × 95,25 mm.
-- DEDUÇÃO: a ATX deitada passa ~32 mm da original no sentido de 140 mm e é ~46 mm mais alta. O suporte vai ser uma cantoneira em L: a base aparafusada nos 4 furos da original e a aba vertical nos 4 furos #6-32 da ATX.
-- FALTA MEDIR: a altura livre até a tampa e o espaço de cada lado da original.
+- Rafael: a ATX vai **dentro**, no lugar da PPQ; cabe.
+- **v4 (atual):** `gerar_v4.py`. Base de 177,8 × 148 × 3 mm presa nos 4 furos da PPQ, com 4 cantoneiras de 12 mm, 2 fitas de 25 mm e janelas de ar. Arquivos: `v4-suporte-atx-A3.pdf` (folha 1 = gabarito 1:1, folha 2 = projeções 1:2), `v4-suporte-atx.png`, `v4-suporte-atx.dxf/.stl`.
+- Os reguladores continuam na base v3 (faixa preta).
