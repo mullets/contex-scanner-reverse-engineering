@@ -63,3 +63,9 @@ A base v3 é uma peça única impressa. Use **ASA ou ABS** (amolecem perto de 95
 
 ## Gabarito para acrílico (16/dez 19h)
 O Rafael vai furar uma chapa de acrílico de 3 mm usando o gabarito impresso: `gabarito-acrilico-A4-1-1.pdf` (`gabarito_acrilico.py`). A chapa mede 214 × 70 mm e leva os 4 módulos, o step-up (aba de 26 mm) e a plaquinha CN3/CN2 (aba de 19 mm). São 24 furos: A Ø3,2 ×16, B Ø3,2 ×2, C Ø2,7 ×2, D Ø3,4 ×4.
+
+## Conversor 12→24 V (16/dez 19h01), decisão pendente
+O Rafael vai usar o conversor CPOWER 12→24 V fixo: 5 A / 120 W, entrada de 12–14 V, encapsulado em alumínio, 63 × 60 × 22 mm, 100 g (dados do anúncio, R$ 94,90). Ele **substitui o step-up**.
+- DEDUÇÃO: o LM2596 não consegue tirar 24 V de 24 V (precisa de ~2–3 V de folga). Então o 24 V sai direto do conversor, e o módulo de 12 V passa a ser alimentado pelos 24 V.
+- Proposta: fixar o conversor no chassi de metal, e não no acrílico. A chapa de acrílico perde a aba do step-up (fica com ~188 mm).
+- PENDENTE (Rafael): na 4ª posição, a do 24 V, vai (a) um voltímetro de painel ou (b) nada. O gabarito, a projeção e a fiação ainda mostram o step-up e serão refeitos depois dessa decisão.
