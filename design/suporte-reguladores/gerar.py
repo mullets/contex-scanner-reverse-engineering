@@ -12,8 +12,8 @@ CHAPA_FURO_DY = 21.0    # distancia vertical entre os 2 furos de cada lado
 FURO_FIX_D   = 3.4      # furo passante para parafuso M3
 RASGO_FOLGA  = 4.0      # +/- mm de folga nos rasgos (erro da estimativa)
 # --- modulo regulador (estimado pela foto IMG_6309, tipico 66x36 mm) ---
-MOD_W, MOD_H = 66.0, 36.0
-MOD_FURO_DX, MOD_FURO_DY = 60.0, 30.0   # furos dos cantos, centro a centro (estimado)
+MOD_W, MOD_H = 66.0, 39.0
+MOD_FURO_DX, MOD_FURO_DY = 60.0, 33.0   # furos dos cantos, centro a centro (estimado)
 # --- base ---
 GAP = 8.0; MARGEM = 8.0; ESP = 3.0
 BASE_W = 2*MOD_W + GAP + 2*MARGEM
@@ -97,7 +97,7 @@ for ring in [part.exterior, *part.interiors]:
     xs, ys = ring.xy; ax.plot(xs, ys, "k", lw=1)
 for (mx, my) in mods:
     ax.add_patch(plt.Rectangle((mx, my), MOD_W, MOD_H, fill=False, ls="--", ec="#1f5fbf"))
-    ax.text(mx+MOD_W/2, my+MOD_H/2, "LM2596\n66x36 (est.)", ha="center", va="center", fontsize=7, color="#1f5fbf")
+    ax.text(mx+MOD_W/2, my+MOD_H/2, "LM2596\n66x39 (est.)", ha="center", va="center", fontsize=7, color="#1f5fbf")
 ax.text(cx, yb-5.5, f"rasgos p/ chapa: {CHAPA_FURO_DX:.0f} x {CHAPA_FURO_DY:.0f} mm (est.) ±{RASGO_FOLGA:.0f}", ha="center", fontsize=8, color="#a33")
 for (txt, x, y) in etiquetas:
     ax.text(x, y, txt, ha="center", va="center", fontsize=10, weight="bold", color="#b35c00")
