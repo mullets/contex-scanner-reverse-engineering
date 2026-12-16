@@ -20,3 +20,10 @@ Correção do Rafael: **só a área preta da chapa pode ser usada** (retângulo 
 - Entre andares: 2 espaçadores M3 de 28 mm no vão entre os módulos.
 - Altura total ≈ **56 mm** acima da chapa (estimada) → precisa de ≥ 61 mm livres até a tampa.
 - Arquivos: `v2-folha-1-1-A4.pdf` (planta 1:1 + vista lateral com alturas), `v2-andar1.dxf/.stl`, `v2-andar2.dxf/.stl`, gerador `gerar_v2.py`.
+
+## v3 (16/dez 17h35) — vale esta (substitui v1 e v2)
+Pedido do Rafael: **"0000" — 4 em série, deitados, girados 90°**, para ver os displays e alcançar os trimpots (v2 em dois andares escondia o de baixo).
+- Base **169 × 70 × 3 mm**; módulos com 39 mm ao longo da faixa preta e 66 mm de fundo; ordem 24 V, 12 V, 5.3 V, 3.3 V.
+- Os 66 mm de fundo passam da faixa preta (~44 mm): a base avança ~13 mm para cada lado, **elevada 10 mm** em espaçadores M3 presos nos 4 furos da chapa. Conferir na folha impressa se o avanço bate em algo.
+- Altura total ≈ **35 mm** acima da chapa → precisa de ≥ 40 mm livres.
+- Arquivos: `v3-folha-1-1-A4.pdf`, `v3-base.dxf`, `v3-base.stl`, gerador `gerar_v3.py`.
