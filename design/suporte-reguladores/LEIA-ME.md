@@ -51,3 +51,6 @@ Rafael: a PPQ-1003D vai para o lixo. No lugar dela entra uma **fonte ATX**, usad
 - Rafael: a ATX vai **dentro**, no lugar da PPQ; cabe.
 - **v4 (atual):** `gerar_v4.py`. Base de 177,8 × 148 × 3 mm presa nos 4 furos da PPQ, com 4 cantoneiras de 12 mm, 2 fitas de 25 mm e janelas de ar. Arquivos: `v4-suporte-atx-A3.pdf` (folha 1 = gabarito 1:1, folha 2 = projeções 1:2), `v4-suporte-atx.png`, `v4-suporte-atx.dxf/.stl`.
 - Os reguladores continuam na base v3 (faixa preta).
+
+## 16/dez 18h25: saídas no padrão atual dentro da base v3
+A base passou para 184 × 70 mm. Ganhou uma aba de 15 mm do lado do 3,3 V, com a plaquinha de saída: **JST B8P-VH (CN3) + B5P-VH (CN2)**, os mesmos conectores da PPQ e na mesma ordem física, presa por 2 parafusos M2,5. A projeção está em `v3-projecao-A3-1-1.pdf` / `v3-projecao.png` (`projecao_v3.py`). O pino 1 e a posição ainda precisam ser conferidos na placa antiga.

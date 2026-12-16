@@ -9,7 +9,8 @@ AREA_W, AREA_H = 170.0, 44.0
 FURO_DX, FURO_DY = 112.0, 21.0
 MOD_L, MOD_S = 66.0, 39.0; MFL, MFS = 60.0, 33.0   # modulo: lado longo / curto; furos
 GAP = 3.0; ESP = 3.0; FOLGA = 4.0; MARG = 2.0
-W = 4*MOD_S + 3*GAP + 2*MARG        # ao longo da faixa
+CONN_W = 15.0                        # aba com a plaquinha das saídas CN3+CN2 (JST VH, igual à PPQ)
+W = 4*MOD_S + 3*GAP + 2*MARG + CONN_W   # ao longo da faixa
 D = MOD_L + 2*MARG                  # profundidade (passa da faixa preta)
 ROT = ["24 V", "12 V", "5.3 V", "3.3 V"]
 ALT = dict(chapa=1.5, esp_base=10.0, base=ESP, esp_mod=6.0, pcb=1.6, comp=13.0)
@@ -23,6 +24,12 @@ for i in range(4):
             cuts.append(slot((px, py-2), (px, py+2), 3.2))
     cuts.append(box(mx+9, my+12, mx+MOD_S-9, my+D/2-14))   # ventilacao (metade de baixo, longe dos rasgos)
     cuts.append(box(mx+9, my+D/2+14, mx+MOD_S-9, my+MOD_L-12))
+# plaquinha de saída 13 x 66 na aba (lado do 3,3 V), 2 furos M3
+CB = (W - CONN_W + 0.5, 0.5, 13.0, D - 1.0)
+VH = 3.96; L8 = 8*VH + 3.9; L5 = 5*VH + 3.9                       # carcaças B8P-VH / B5P-VH (aprox.)
+CN3 = (CB[0] + 1.6, CB[1] + 1.0, 9.8, L8); CN2 = (CB[0] + 1.6, CN3[1] + L8 + 4.0, 9.8, L5)
+CBH = [CN3[1] + L8 + 2.0, (CN2[1] + L5 + CB[1] + CB[3]) / 2]      # 2 furos M2,5 da plaquinha
+for yy in CBH: cuts.append(Point(CB[0] + CB[2]/2, yy).buffer(1.4))
 cx, cy = W/2, D/2
 for sx in (-1, 1):
     for sy in (-1, 1):
