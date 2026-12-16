@@ -13,3 +13,10 @@ Arquivos: `base-4-reguladores.dxf` (corte a laser, acrílico 3 mm), `base-4-regu
 Montagem (dedução): espaçadores M3 de ~10–15 mm entre a base e a chapa, para a base passar por cima do cabo flat; módulos sobre espaçadores M3 de 5–8 mm; janelas sob cada módulo e o ventilador abaixo para o ar circular; não tapar a grade do ventilador; manter os reguladores longe dos cabos das câmeras e da placa FireWire (ruído de chaveamento). Antes de imprimir, conferir a base em papel 1:1 sobre a chapa.
 
 Folha 1:1 e alturas (`folha-1-1-A4.pdf`, 2 páginas): página 1 = base em tamanho real com cotas e barra de 100 mm para conferir a impressão; página 2 = vista lateral 1:1 com todas as alturas (chapa 1,5 + espaçador 12 + base 3 + espaçador 6 + placa 1,6 + componentes ~13 ≈ **37 mm**, estimado). Precisa de ≥ 42 mm livres até a tampa. `montagem-3d.stl` abre em 3D no Mac (barra de espaço / Visualização Rápida). Módulo agora 66 × 39 mm (est.), furos 60 × 33 mm.
+
+## v2 (16/dez 17h31) — vale esta
+Correção do Rafael: **só a área preta da chapa pode ser usada** (retângulo ~170 × 44 mm, estimado). A v1 (156 × 131 mm) passava por cima do cabo flat e do ventilador e fica **obsoleta**.
+- Dois andares iguais de **146 × 42 × 3 mm**, cada um com 2 módulos: andar 1 = 5.3 V e 3.3 V (com os rasgos dos 4 furos da chapa, parafuso M3 escareado); andar 2 = 24 V e 12 V.
+- Entre andares: 2 espaçadores M3 de 28 mm no vão entre os módulos.
+- Altura total ≈ **56 mm** acima da chapa (estimada) → precisa de ≥ 61 mm livres até a tampa.
+- Arquivos: `v2-folha-1-1-A4.pdf` (planta 1:1 + vista lateral com alturas), `v2-andar1.dxf/.stl`, `v2-andar2.dxf/.stl`, gerador `gerar_v2.py`.
