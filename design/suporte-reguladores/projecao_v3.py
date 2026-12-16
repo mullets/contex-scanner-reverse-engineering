@@ -111,7 +111,8 @@ notas = ["NOTAS", "1. 4 módulos LM2596 com display, em série, girados 90°: di
  "4. A base passa a faixa preta (~7 mm nas pontas, ~13 mm no fundo), elevada 10 mm: conferir.",
  "5. Saídas CN3 + CN2 = mesmos JST VH da PPQ: o chicote original encaixa direto.",
  "6. Altura total ~35 mm acima da chapa: precisa de ≥ 40 mm livres.",
- "7. Todas as medidas foram estimadas por foto: medir antes de imprimir."]
+ "7. Peça única impressa em ASA ou ABS (aguenta ~95 °C); PETG só se não houver ASA/ABS; PLA NÃO.",
+ "8. Todas as medidas foram estimadas por foto: medir antes de imprimir."]
 for i, t in enumerate(notas): b.text(290, 262-5.4*i, t, fontsize=6.2 if i else 8, weight="bold" if i == 0 else "normal")
 rect(b, 250, 10, 160, 30, lw=V)
 for yy in (20, 30): b.plot([250, 410], [yy, yy], color=K, lw=.25)

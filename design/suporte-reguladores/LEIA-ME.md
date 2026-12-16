@@ -57,3 +57,6 @@ A base passou para 184 × 70 mm. Ganhou uma aba de 15 mm do lado do 3,3 V, com a
 
 ## 16/dez 18h35: fiação com cores padrão
 O diagrama está em `fiacao-A3.pdf` / `fiacao.png` (`fiacao.py`), com as cores do padrão ATX: 12 V amarelo, 5,3 V vermelho, 3,3 V laranja, GND preto, PS_ON verde. O 24 V usa branco, porque o ATX não tem cor para ele, e o 27 V interno usa marrom. O 12 V e o 24 V saem do step-up de 27 V, porque um buck não consegue regular 12 V a partir de 12 V. Os fusíveis são provisórios. LIMITE: cada LM2596 dá ~2–3 A; medir a corrente de cada trilho antes de ligar.
+
+## Material (16/dez 18h57)
+A base v3 é uma peça única impressa. Use **ASA ou ABS** (amolecem perto de 95–100 °C). PETG (~75 °C) só como segunda opção. **PLA não** (amolece com ~55 °C). Para imprimir: 4 perímetros, 40% de preenchimento e 100% em volta dos furos, deitada.
