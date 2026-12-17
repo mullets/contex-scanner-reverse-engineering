@@ -46,3 +46,10 @@ Resumo dos e-mails (texto próprio, não cópia). Endereços não vão para o gi
 
 - **AKAD** (São Paulo, revenda Contex): autora do procedimento de calibração do G36. Candidata a ter folha, arquivo .it8 ou técnico.
 - **Scan Systems**: distribuidora oficial Contex no Brasil.
+
+## Relatos públicos de usuários (busca de 17/dez/2026)
+
+- Buscas por "Hawk-Eye G36", "HawkEye", "Nova 36e", "HC68A", "Camera A not found", "40-76/40076", "FPGA CB done error", no Copytechnet e em fóruns gerais: **nenhum relato público de usuário** com defeito no G36. O mesmo resultado da busca de 6/dez.
+- O que existe publicamente: o guia técnico (que lista 40-76 e 40-35 como "erros da placa CBx", ordem de suspeita CBx → SUx → cabos), análises de lançamento (Cadalyst testou o G36 junto do Chameleon G600; preço de lançamento US$ 10.890 com WIDEimageNET) e lojas de peças.
+- **Os únicos relatos de campo são os do Graham** (Reprotec), acima: chicote problemático, ventilador parado, placas de câmera do G36 falhando mais que as do C36.
+- O guia de serviço do HD Ultra (pdfcoffee) também lista 100-40035 com "componentes prováveis: CBx; SUx; cabo".
