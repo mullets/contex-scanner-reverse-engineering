@@ -40,7 +40,7 @@ Rede ──► LMF (estágio próprio) ──────► 3,3 V ─► SUF ("
 | 7 | +12,5 V | ±0,5 |
 | 8 | +24 V | ±1 |
 
-- **Atenção a uma contradição do guia**: a tabela e a Fig. 2-2 dizem pinos 1–2 = **+5,3 V** e 3–6 = GND, mas a frase de abertura diz "medido em relação ao TB2 pino 1,2 (GND)". A figura e a tabela concordam entre si; a frase parece erro de digitação. **Confirmar com o multímetro antes de ligar qualquer coisa no TB2.**
+- **Atenção a uma contradição do guia**: a tabela e a Fig. 2-2 dizem pinos 1–2 = **+5,3 V** e 3–6 = GND, mas a frase de abertura diz "medido em relação ao TB2 pino 1,2 (GND)". A figura e a tabela concordam entre si; a frase parece erro de digitação. O guia irmão da série G600 (FSG/TSG/001, oficial no site da Contex) escreve "TB2, pin 1,2 (5.3V)", o que confirma: **pinos 1–2 = 5,3 V**. **Confirmar com o multímetro antes de ligar qualquer coisa no TB2.**
 - Trimpot **VR1** ajusta o 5,3 V. Regra: no máximo 5,3 V na fonte e no mínimo 5,1 V na placa da câmera.
 - Sem fusível trocável. **CON1 está na tensão da rede.**
 - Fabricante e modelo não aparecem no guia nem em lojas: **fotografar a etiqueta**.

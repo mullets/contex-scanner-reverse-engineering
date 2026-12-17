@@ -49,6 +49,12 @@ Resumo dos e-mails (texto próprio, não cópia). Endereços não vão para o gi
 
 ## Relatos públicos de usuários (busca de 17/dez/2026)
 
+- **Atualização 17/dez 00h31 (segunda busca, mais ampla, incluindo outras línguas e modelos irmãos):**
+  - **G36 com defeito no eBay (Irlanda, item 351193183881)**: vendido "para peças"; o WIDEsystem mostrava **100-50053 "SUx, DB 0 data error"** (erro da placa controladora SUF); o vendedor disse que "talvez precise de placa nova". Único relato de usuário achado com o G36.
+  - **Chameleon (mesma família)**, fixya: **100-40047 "CBx, Camera A"** (RAM de linha ímpar da câmera); sem solução útil no tópico.
+  - **HD3630 (usa a mesma placa de câmera CBMA)**, manual do usuário: "Correction of Camera X failed" costuma vir de vidro ou fundo branco sujo; Wait + Diagnostic piscando = limpar e rodar o Scanner Maintenance.
+  - Guia de serviço do HD Ultra: 100-40035 "Camera A not found" → componentes prováveis CBx, SUx, cabo; antes de trocar placa, apagar o bloco de parâmetros e calibrar.
+  - **Erros mais comuns na família (G36, G600, HD, 815mfp)**: perfil de luz/correção da câmera (30-140/30-240, sujeira, lâmpada, posição), placa da câmera (40-xxx), controladora (50-xxx), instalação ("Unknown device found" por ligar antes de instalar o WIDEsystem), FireWire Código 10, e fonte/partida (o nosso caso, e o do 815mfp).
 - Buscas por "Hawk-Eye G36", "HawkEye", "Nova 36e", "HC68A", "Camera A not found", "40-76/40076", "FPGA CB done error", no Copytechnet e em fóruns gerais: **nenhum relato público de usuário** com defeito no G36. O mesmo resultado da busca de 6/dez.
 - O que existe publicamente: o guia técnico (que lista 40-76 e 40-35 como "erros da placa CBx", ordem de suspeita CBx → SUx → cabos), análises de lançamento (Cadalyst testou o G36 junto do Chameleon G600; preço de lançamento US$ 10.890 com WIDEimageNET) e lojas de peças.
 - **Os únicos relatos de campo são os do Graham** (Reprotec), acima: chicote problemático, ventilador parado, placas de câmera do G36 falhando mais que as do C36.
