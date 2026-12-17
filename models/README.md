@@ -8,7 +8,7 @@ Uma pasta por scanner que possuímos e estudamos. Para um modelo novo, copie `_t
 | Contex HD Ultra i3650 (RA67G) | Temos, em uso; ainda não analisado | a criar |
 | Contex SD One Plus 36 | Temos; ainda não analisado | a criar |
 | Contex Flex A2 (de mesa) | Temos; ainda não analisado | a criar |
-| Contex Hawk-Eye G36 (HC68A) | Temos; usado só como referência de medida | a criar |
+| Contex Hawk-Eye G36 (HC68A) | Em foco desde 17/dez/2026: liga por USB, erro 40-76/40-35 (câmera) | [hawkeye-g36](hawkeye-g36/) |
 
 Lista de modelos conforme informada pelo dono; confira na etiqueta antes de registrar.
 
