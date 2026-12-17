@@ -20,4 +20,5 @@ Diário de bancada. Uma linha por teste: data/hora, o que foi feito, resultado, 
 | Data/hora | Teste | Resultado | Rótulo |
 |---|---|---|---|
 | 17/dez 00h18 (foto `fotos/2026-12-17-widesystem-erros-camera.png`) | WIDEsystem, aba Status, scanner "HAWK-EYE G36 (USB)" | Scanner mode "Not Ready. Error detected"; Original "Not ready. Original position unknown". Mensagens: **100-40076 CBx, FPGA CB done error** e **100-40035 CBx, Camera A not found**. Na área de trabalho do PC há um arquivo `fw60079-13…` (o pacote do firmware 79) | FATO (foto) |
+| 17/dez 00h25 | Relato do Rafael | Para o G36 ligar, foi preciso **tirar e pôr o molex da placa** várias vezes, como no 815mfp. Ele acredita que o defeito é de **alimentação**. Qual placa/qual molex: a anotar | RELATO |
 | 17/dez | Leitura dos manuais | FSG/TSG e FSG/MTM (mesma família): para 40-35 a 40-50 e 40-75/40-76, a sequência é **lâmpada acesa? → SCANtest Test 7 → conectores bem encaixados → cabos não trocados → tensões nas placas → trocar a placa da câmera**; ordem de suspeita: CBx, SUx, cabos | FATO (manual) |

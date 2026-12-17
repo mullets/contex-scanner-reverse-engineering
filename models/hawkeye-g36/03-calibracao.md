@@ -24,7 +24,7 @@ Fonte: https://suporte.akad.com.br/suporte/procedimentos/contex/Como-calibrar-e-
 
 - **FATO** (guia técnico): limpar o vidro, o fundo branco e os espelhos antes.
 - **FATO** (guia técnico): o ganho e o offset da CBM são ajustados pelo Scanner Maintenance. Não há ajuste manual.
-- **Lição do 815mfp (16/dez)**: o nível de luz da lâmpada é ajustado no **driver da lâmpada (LMF)** quando a lâmpada é nova. No 815mfp é o P2 da LME, com LED3/LED4 ou TP7 a −300 mV (manual FSG/MTM §3.4.2). Para a LMF do Hawk, conferir no guia FSH/TSG se o procedimento é o mesmo antes de mexer.
+- **FATO** (guia FSH/TSG §2.5.2): no G36 **não existe ajuste do driver da lâmpada**. A LMF trabalha com o cartucho LCAA, que vem calibrado. (No 815mfp existe o P2 da LME; aqui não.)
 - **Evitar** "Erase Parameter Blocks" com o SM 2.1.
 
 ## Alvos mecânicos (só se alguém mexer na câmera)

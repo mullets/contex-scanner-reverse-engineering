@@ -31,7 +31,7 @@ Rede ──► LMF (estágio próprio) ──────► 3,3 V ─► SUF ("
 - **DEDUÇÃO fraca**: um anúncio do eBay chama a LMFA de "Power Supply Board ... Kohsel Transformer". A LMF teria estágio próprio ligado à rede.
 - **DEDUÇÃO** (relatório 49): o 3,3 V e o 5,3 V chegam à SUF por **fontes físicas diferentes**, sem sequência garantida. A ordem de subida é mais aleatória que no 815mfp. Bom suspeito para "só liga reconectando".
 
-### Borne TB2 da SMPS tipo 2 (FATO, guia)
+### Borne TB2 da SMPS tipo 2 (FATO, guia FSH/TSG/001 §2.4, texto lido em 17/dez via pdfcoffee)
 
 | Pino | Tensão | Tolerância |
 |---|---|---|
@@ -40,32 +40,46 @@ Rede ──► LMF (estágio próprio) ──────► 3,3 V ─► SUF ("
 | 7 | +12,5 V | ±0,5 |
 | 8 | +24 V | ±1 |
 
+- **Atenção a uma contradição do guia**: a tabela e a Fig. 2-2 dizem pinos 1–2 = **+5,3 V** e 3–6 = GND, mas a frase de abertura diz "medido em relação ao TB2 pino 1,2 (GND)". A figura e a tabela concordam entre si; a frase parece erro de digitação. **Confirmar com o multímetro antes de ligar qualquer coisa no TB2.**
 - Trimpot **VR1** ajusta o 5,3 V. Regra: no máximo 5,3 V na fonte e no mínimo 5,1 V na placa da câmera.
 - Sem fusível trocável. **CON1 está na tensão da rede.**
 - Fabricante e modelo não aparecem no guia nem em lojas: **fotografar a etiqueta**.
 - **FATO** (Graham, 13/nov): as fontes do G36 eram **mais confiáveis** que as do C36.
 
-### Pontos de teste
+### Pontos de teste (FATO, guia §2.5, §2.7, §2.9, §2.11)
 
-| Placa | Ponto | Valor | Rótulo |
-|---|---|---|---|
-| LMF | TP8 | 3,3 V | FATO |
-| LMF | TP9 | 5,3 V | FATO |
-| LMF | TP10, TP15 | 12 V | FATO |
-| LMF | TP16 | 5,0 V | FATO |
-| LMF | TP18 | 24 V | FATO |
-| LMF | TP4, TP12, TP13, TP17 | GND | FATO |
-| LMF | **TP5–TP7** | **±200 V da lâmpada (PERIGO)** | FATO |
-| SUF | 12V_CAM | 12 V (+1/−0) | FATO |
-| SUF | 5V_CAM | 5,3 V (+0/−0,2) | FATO |
-| SUF | "+3" | 3,3 V ±0,1 | FATO |
-| SUF | "+5" | 5,1 V | FATO |
-| SUF | APEX_SUP / APEX_PLL | 1,8 V | FATO |
-| CBM | D3 baixo / cima | 5,3 V / 5,0 V | FATO |
-| CBM | D4 baixo | 12 V | FATO |
-| CBM | C301 / D308 | 3,3 V / 1,8 V | FATO |
+**LMF** (referência TP4/12/13/17 = GND):
 
-- LMF: J1, J7 e a área hachurada estão na tensão da rede. Fusível F1 **T2,0 AH / 250 V**. Jumper **JP1** aberto (fechado = lâmpada sempre acesa).
+| Ponto | Valor |
+|---|---|
+| TP8 | +3,3 V ±0,1 |
+| TP9 | +5,3 V +0/−0,2 |
+| TP10 | +12,0 V +1/−0 |
+| TP18 | +24,0 V ±2 |
+| TP16 | +5,0 V ±0,15 |
+| TP15 | +12,0 V ±0,3 |
+| **TP5–TP7 / TP7–TP6** | **+200 V / −200 V ±20 (lâmpada, PERIGO)** |
+
+**CBM** (câmera; os pontos ficam **dentro da gaiola EMC**, só acessíveis com a placa fora da câmera; GND = J701 pinos 3,4):
+
+| Ponto | Valor | Origem |
+|---|---|---|
+| D3 baixo | +5,3 V +0/−0,2 | da SUF/SMPS |
+| D3 cima | +5,0 V ±0,2 | feito do 5,3 V |
+| D2 cima | +5,0 V ±0,2 | feito do 5,3 V |
+| D4 baixo | +12,0 V +1/−0 | da SUF/SMPS, para o CCD |
+| D4 cima | +11,6 V ±0,6 | feito do 12 V |
+| C301 baixo | **+3,3 V ±0,1** | **da SUF / LMF** |
+| C308 baixo | +1,8 V ±0,1 | feito do 3,3 V (FPGA) |
+
+**SUF** (referência GND2): 12V_CAM +12 V +1/−0 (câmera); 5V_CAM +5,3 V +0/−0,2 (câmera); "+3" +3,3 V ±0,1 (da LMF); "+5" +5,1 V +0,1/−0,2 (feito do 5,3 V); APEX_SUP +1,8 V ±0,1; APEX_PLL +1,8 V ±0,05.
+
+**IMG** (referência GND_T1): R34 cima +5,3 V; +5V0_D1 +5,2 V +0/−0,2; +3V3_D1 +3,3 V ±0,1.
+
+- LMF: J1, J7 e a área hachurada estão na tensão da rede. Fusível F1 **T2,0 AH / 250 V** (IEC 127-2/5). Jumper **JP1** aberto (fechado = lâmpada sempre acesa).
+- LMF: **não há ajuste do driver da lâmpada** (o cartucho LCAA vem calibrado) nem da referência do motor (guia §2.5.2–2.5.3). Diferente do 815mfp.
+- LMF, J11 (sinais da SUF): pino 2 lâmpada liga/desliga (LOW = liga); pino 8 passo do motor; pino 11 sentido (LOW = para frente). Motor no J10: enrolamentos azul–marrom(verde) e amarelo–vermelho, ~3,7 Ω cada.
+- **DEDUÇÃO importante para o 40-76**: o 3,3 V da câmera (C301) vem **da LMF, passando pela SUF**, e o 1,8 V do FPGA da câmera (C308) é feito desse 3,3 V. Se o 3,3 V da LMF chega fraco ou intermitente (cabo LMF↔SUF, o 6833A106, ou o "molex"), o FPGA da câmera não configura → 40-76 → 40-35. Bate com a suspeita de alimentação.
 - Os nomes dos pontos da SUF são **os mesmos** da SUCF01 do 815mfp.
 
 ## 3. O cabo 6833A106
@@ -113,7 +127,10 @@ Rede ──► LMF (estágio próprio) ──────► 3,3 V ─► SUF ("
 | 40-174 | Câmera A, não calibrou o ganho analógico |
 | 50-xxx | SUx |
 | 60-xxx | IMx (60-82 = chip USB) |
-| 20221 | Comunicação SUx–LMF: ver o cabo plano |
+| 20221 | Comunicação SUx–LMF: tensões da LMF, **cabo plano SUx–LMF**, trocar LMF |
+| 3062 | Ventilador: cabo, ventilador travado, **tensão na LMF**, trocar ventilador ou LMF |
+| 8147 | Scanner ID inválido (chave DIP do painel ou mau contato SUx–painel) |
+| 8220 | Cartucho da lâmpada solto |
 
 ## 7. Peças (referência, todas descontinuadas)
 
@@ -126,8 +143,15 @@ Rede ──► LMF (estágio próprio) ──────► 3,3 V ─► SUF ("
 | Cartucho da lâmpada LCAA | 6840A001R01 | Hess (só Hawk G36 / Nova 36) |
 | Vidro | 6873A107R01 | Hess |
 | Chicote LMF–SUF–IMG | **6833A106** | Reprotec (Graham tem 1) |
+| Placa FireWire/USB (IMG) | — | Paradigm/thelargeformatstore: US$ 781 (17/dez) |
+| LMFA | 6834A001R01 | Paradigm: sem preço (indisponível) |
+| Cartucho LCAA 36" | 6840A001R01 | Paradigm: US$ 904 |
+| Vidro | — | Paradigm: US$ 987 |
 | Folha de calibração | 6799D171 | ver 03-calibracao.md |
 
+- **FATO** (Contexparts): a **CBMA 6749D001R01** também é a câmera dos HD **KD67E, KE67E, KF67E, KH67E, KK67E, KM67E, KN67E** (HD3630/3650/4230/4230i/4250/5430/5450). Esses scanners são **doadores possíveis** de placa de câmera. Preço novo de referência: US$ 1.172 (Optimized Imaging).
+- **FATO** (Paradigm/thelargeformatstore): Nova 36e produzido de **ago/2006 a ago/2008**; fim da produção de peças em **ago/2013**.
+- **FATO** (guia §7.3): a placa de câmera de reposição vem com a parte de baixo da gaiola EMC, a placa de montagem e o CCD. Depois de trocar: centralizar o CCD, posição vertical, conferir largura de leitura e rodar o Scanner Maintenance.
 - **FATO** (Graham, 13/nov): as **placas de câmera do G36 falhavam mais** que as do C36. Um erro de câmera "pode ser defeito real".
 - **FATO** (Graham): a Reprotec guarda "peças usadas e testadas em abundância"; ofereceu ver o estoque.
 - Regra da CAMP: compras só no Brasil. Peça do exterior só como doação ou via contato pessoal.
