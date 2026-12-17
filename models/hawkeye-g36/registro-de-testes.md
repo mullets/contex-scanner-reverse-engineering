@@ -15,10 +15,12 @@ Diário de bancada. Uma linha por teste: data/hora, o que foi feito, resultado, 
 - **DEDUÇÃO**: 40-76 vem primeiro. A SUF tenta carregar a configuração no FPGA da placa da câmera (CBM) e o pino DONE do FPGA nunca sobe. Sem FPGA configurado, a câmera não responde, e daí sai o 40-35. O defeito está **na CBM, na alimentação dela ou no cabo SUF↔CBM**.
 - **A confirmar**: o firmware 79 foi gravado neste scanner recentemente? A configuração do FPGA da câmera vem no pacote de firmware; um firmware errado ou gravação incompleta também daria 40-76.
 
+- **DEDUÇÃO (17/dez 00h29)**: o molex da SUF é a entrada de energia da controladora. Pelo guia, por ele (ou junto dele) entram o 5,3 V e o 12 V da SMPS. O 3,3 V vem da LMF. É o mesmo quadro do 815mfp: lá, reencaixar o J18 da SUCF01 fazia ligar, e a fonte ATX resolveu de vez. Duas hipóteses: (a) a SUF trava quando os trilhos sobem devagar ou fora de ordem, e o reencaixe a quente dá uma subida rápida; (b) mau contato no próprio molex (pino oxidado/frouxo).
+
 ## Testes
 
 | Data/hora | Teste | Resultado | Rótulo |
 |---|---|---|---|
 | 17/dez 00h18 (foto `fotos/2026-12-17-widesystem-erros-camera.png`) | WIDEsystem, aba Status, scanner "HAWK-EYE G36 (USB)" | Scanner mode "Not Ready. Error detected"; Original "Not ready. Original position unknown". Mensagens: **100-40076 CBx, FPGA CB done error** e **100-40035 CBx, Camera A not found**. Na área de trabalho do PC há um arquivo `fw60079-13…` (o pacote do firmware 79) | FATO (foto) |
-| 17/dez 00h25 | Relato do Rafael | Para o G36 ligar, foi preciso **tirar e pôr o molex da placa** várias vezes, como no 815mfp. Ele acredita que o defeito é de **alimentação**. Qual placa/qual molex: a anotar | RELATO |
+| 17/dez 00h25 | Relato do Rafael | Para o G36 ligar, foi preciso **tirar e pôr o molex da placa** várias vezes, como no 815mfp. Ele acredita que o defeito é de **alimentação**. Qual molex: **o da placa-mãe (SUF)** (resposta 00h29) | RELATO |
 | 17/dez | Leitura dos manuais | FSG/TSG e FSG/MTM (mesma família): para 40-35 a 40-50 e 40-75/40-76, a sequência é **lâmpada acesa? → SCANtest Test 7 → conectores bem encaixados → cabos não trocados → tensões nas placas → trocar a placa da câmera**; ordem de suspeita: CBx, SUx, cabos | FATO (manual) |
