@@ -664,3 +664,7 @@ Instrumento: FNIRSI DSO152, X1, DC, trigger Single na borda de subida, 10–20 m
 - **FATO (drwtsn32.log)**: em 15/dez o `ctx_oj.ocx` carregava de `C:\Program Files\HP\JETimage`. A partir de 16/dez ele passou a carregar da cópia em `Desktop\HP-JETimage-815mfp\...`, e o `ifl.dll` vinha junto de lá. Por isso a troca do ifl.dll em Program Files não fazia efeito, mesmo com o ji.exe rodando de Program Files: o componente ActiveX estava registrado no Windows apontando para a cópia da Área de Trabalho.
 - **FATO**: o offset msvcr100 0x8d7dd (10.0.40219.473) fica dentro de `abort()`: encerramento proposital, não violação de memória.
 - **DEDUÇÃO**: com a cópia da Área de Trabalho apagada, o registro COM aponta para arquivos que não existem; o JETimage não consegue criar o controle e aborta. Correção: registrar de novo os 12 componentes COM a partir de Program Files (`registrar-jetimage.bat`, regsvr32).
+
+### 18/dez 16h39–16h42 — JETimage abre; segundo ponto no ifl.dll
+- **FATO**: depois do `registrar-jetimage.bat`, o JETimage **abriu**; com o ifl.dll original, erro no ifl.dll; com a correção 1 carregada de verdade, novo erro ifl.dll **0001ada5**.
+- **FATO (desmontagem)**: 0x1001ad10 é a função que copia o fim de um texto (Right); com texto de origem NULL e tamanho 0 ela copia de NULL. É o passo seguinte do mesmo laço do DeviceMode. Correção 2: `jecxz` em 0x1001ada3 (arquivo 0x1A1A1, 14 bytes). Versão v3 entregue (carimbo 0x20261813).
