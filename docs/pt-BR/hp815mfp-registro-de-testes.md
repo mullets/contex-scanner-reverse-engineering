@@ -632,3 +632,10 @@ Instrumento: FNIRSI DSO152, X1, DC, trigger Single na borda de subida, 10–20 m
 - **FATO (foto, leitura aproximada)**: **câmera B** melhorou: ponta interna de ~35–40% para ~**47%**, pico ~73%, ponta externa ~53%; o arco ficou mais plano. **Câmera A** quase igual a 13h41: sobe de ~35% (ponta externa) até ~77% no meio-esquerdo e desce para ~41% na ponta interna (domo com as duas pontas baixas).
 - **FATO (foto)**: fio visível nas duas câmeras e nas duas janelas de detalhe. Na câmera B aparece um segundo vale estreito no meio da curva (às 13h41 havia um parecido em outro ponto).
 - **DEDUÇÃO**: B no caminho certo (falta subir a ponta interna mais um pouco). A precisa de ajuste: pelas notas de 16/dez, domo com as duas pontas escuras = a linha da câmera cruza a faixa de luz em diagonal → mais inclinação. O vale extra em B pode ser sujeira no vidro (não é o fio).
+
+### 18/dez 14h34 — erro novo 100-50195 (foto `hardware/maps/cameras/fotos/2026-12-18-1434-widesystem-50195.jpg`)
+- **FATO (foto)**: WIDEsystem, "hp 815mfp (1394)": Scanner mode "Not Ready. Error detected"; Original "Ready. Original has been loaded"; mensagem **100-50195: stitch write failed**. O 100-32144 não aparece mais nessa lista.
+- **FATO (manual FSG/MTM, lista de erros e p. 154)**: 50-195 = "stitch write failed", dentro da faixa **50-100 a 50-217, "erros ligados ao firmware"**. Ação do manual: atualizar firmware → apagar blocos de parâmetros (seção 3.2.1) → rodar Scanner Maintenance.
+- **RELATO** (Copytechnet, HP 4200, 2018; `research/foruns/README.md` F11): mesmo 50-195 depois de um técnico deixar as câmeras soltas; Kiran apontou o o-ring da correia do ajuste da câmera. Sem conserto confirmado.
+- **DEDUÇÃO**: o scanner calculou uma costura nova (provavelmente na partida, depois do ajuste das câmeras) e **não conseguiu gravá-la**. Ou o valor saiu fora da faixa aceita (câmeras ainda desalinhadas), ou a gravação na flash falhou. Apagar blocos de parâmetros é a ação do manual, mas **antes**: 2 SCANdumps novos.
+- A perguntar: o que foi feito entre 14h11 e 14h34 (reinício? Scanner Maintenance? Test 11?).
