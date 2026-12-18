@@ -644,3 +644,9 @@ Instrumento: FNIRSI DSO152, X1, DC, trigger Single na borda de subida, 10–20 m
 - **RELATO**: o Rafael gravou o firmware **079** (pacote `fw60079-1345`, o mesmo oferecido para o Hawk-Eye G36) no 815mfp. O erro **100-50195 continua**. Versão anterior registrada: Executable 1335 (nov/2007). Conferir a nova na aba Info do WIDEsystem.
 - **FATO (manual FSG/MTM §3.2.1, p. 26)**: "Erase Parameter Blocks" fica no menu do botão direito na barra de título do **CtxPrgm** (o programa de gravação de firmware). Apaga stitching, calibração básica, calibração de cor etc. da flash da SUC e **salva tudo no arquivo `backup.pmb`** na pasta TEMP. "Restore Parameter Blocks" devolve o conteúdo a partir do `backup.pmb`.
 - **DEDUÇÃO**: como existe o `backup.pmb` e o Restore, o apagamento **pode ser desfeito**, desde que o `backup.pmb` seja copiado para fora da TEMP antes de qualquer outra coisa. Próximo passo do manual: Erase Parameter Blocks → Scanner Maintenance. Antes: 2 SCANdumps novos + 2 cópias do `backup.pmb`.
+
+### 18/dez 15h28 — Erase Parameter Blocks
+- **RELATO**: o Rafael rodou o "Erase Parameter Blocks" e disse "foi" (o 100-50195 deixou de aparecer, a confirmar na aba Status). `backup.pmb`: confirmar que foi copiado para fora da TEMP.
+- **RELATO**: depois disso, o **JETimage não abre** e dá erro.
+- **FATO** (análise de 16/dez 11h56 neste registro): o JETimage (ifl.dll 1.0.0.5) trava em 0x71608 ao ler o valor "DeviceMode" de um formato de impressão (CIPrintFormat) quando ele está vazio. Contorno anotado: configurar uma impressora no JETimage ou evitar a aba Copy.
+- **DEDUÇÃO**: se ele agora trava já ao abrir, a causa provável é a mesma (sem impressora válida no Windows/JETimage). Contorno: instalar uma impressora no Windows (por ex. "Generic / Text Only" na porta FILE:) e deixá-la como padrão, depois abrir o JETimage de novo. A confirmar com a mensagem de erro exata.
