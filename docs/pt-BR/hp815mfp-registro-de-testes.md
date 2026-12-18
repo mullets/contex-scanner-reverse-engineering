@@ -639,3 +639,8 @@ Instrumento: FNIRSI DSO152, X1, DC, trigger Single na borda de subida, 10–20 m
 - **RELATO** (Copytechnet, HP 4200, 2018; `research/foruns/README.md` F11): mesmo 50-195 depois de um técnico deixar as câmeras soltas; Kiran apontou o o-ring da correia do ajuste da câmera. Sem conserto confirmado.
 - **DEDUÇÃO**: o scanner calculou uma costura nova (provavelmente na partida, depois do ajuste das câmeras) e **não conseguiu gravá-la**. Ou o valor saiu fora da faixa aceita (câmeras ainda desalinhadas), ou a gravação na flash falhou. Apagar blocos de parâmetros é a ação do manual, mas **antes**: 2 SCANdumps novos.
 - A perguntar: o que foi feito entre 14h11 e 14h34 (reinício? Scanner Maintenance? Test 11?).
+
+### 18/dez 14h59 — firmware atualizado para 79, erro continua
+- **RELATO**: o Rafael gravou o firmware **079** (pacote `fw60079-1345`, o mesmo oferecido para o Hawk-Eye G36) no 815mfp. O erro **100-50195 continua**. Versão anterior registrada: Executable 1335 (nov/2007). Conferir a nova na aba Info do WIDEsystem.
+- **FATO (manual FSG/MTM §3.2.1, p. 26)**: "Erase Parameter Blocks" fica no menu do botão direito na barra de título do **CtxPrgm** (o programa de gravação de firmware). Apaga stitching, calibração básica, calibração de cor etc. da flash da SUC e **salva tudo no arquivo `backup.pmb`** na pasta TEMP. "Restore Parameter Blocks" devolve o conteúdo a partir do `backup.pmb`.
+- **DEDUÇÃO**: como existe o `backup.pmb` e o Restore, o apagamento **pode ser desfeito**, desde que o `backup.pmb` seja copiado para fora da TEMP antes de qualquer outra coisa. Próximo passo do manual: Erase Parameter Blocks → Scanner Maintenance. Antes: 2 SCANdumps novos + 2 cópias do `backup.pmb`.
