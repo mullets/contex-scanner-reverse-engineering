@@ -654,3 +654,8 @@ Instrumento: FNIRSI DSO152, X1, DC, trigger Single na borda de subida, 10–20 m
 ### 18/dez 15h31–15h45 — JETimage continua travando; correção no ifl.dll
 - **RELATO**: com a impressora "Generic / Text Only" instalada, o JETimage dá o **mesmo erro** ao abrir. O Rafael quer usar o JETimage.
 - **FATO (desmontagem)**: a rotina 0x100715f0 testa o tamanho, não o ponteiro; o chamador 0x10071670 (que lê "DeviceMode" 0x9c vezes, um byte do DEVMODE por volta) passa ponteiro NULL quando o valor falta. Correção de 10 bytes em `tools/jetimage-patch/` (script + LEIA-ME; o binário não vai para o git). Testada só por desmontagem aqui, **não no XP** ainda.
+
+### 18/dez 15h57–16h19 — JETimage: a correção não estava sendo carregada
+- **FATO**: depois da troca, o erro continuou em ifl.dll 00071608. O `fc /b` mostrou as 10 diferenças em `C:\Program Files\HP\JETimage`, mas o JETimage abriu e travou igual mesmo **sem nenhum ifl.dll** nessa pasta. A pesquisa no C: achou uma segunda cópia do pacote na Área de Trabalho (`Desktop\HP-JETimage-815mfp\...`, ifl.dll original de 12/6/2014); o atalho abria essa cópia. O Rafael apagou a cópia da Área de Trabalho.
+- **FATO**: abrindo `C:\Program Files\HP\JETimage\ji.exe` com o ifl.dll corrigido (v2, TimeDateStamp marcado 0x20261218), o travamento **mudou**: `msvcr100.dll` 10.0.40219.473, offset 0008d7dd. A correção do ifl.dll funciona; o programa para mais adiante.
+- **DEDUÇÃO**: o DEVMODE zerado (valor "DeviceMode" ausente) provavelmente é o que derruba o passo seguinte. Próximo passo: ver o conteúdo de `HKCU\Software\Ctx\Ji\Appl\Printers` no regedit.
