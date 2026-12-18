@@ -14,3 +14,6 @@ Efeito: com "DeviceMode" ausente, o DEVMODE fica zerado em vez de travar. Nada m
 O `ifl.dll` é da HP/Contex e **não vai para o repositório**; só o script `patch_ifl.py`.
 
 **Instalar (XP):** fechar o JETimage → renomear `C:\Program Files\HP\JETimage\ifl.dll` para `ifl.dll.orig` → copiar o corrigido para a mesma pasta. Para desfazer: apagar o corrigido e voltar o nome do `.orig`. Não mexer no `ifl.dll` da pasta do Scanner Maintenance.
+
+## Correção completa no XP (`corrigir-tudo-XP.bat`)
+Script do kit privado `Correcao-815mfp-XP` (o kit leva arquivos da HP/Contex e não está no repositório): backup duplo, chaves do JETimage que faltarem (configuração de fábrica da imagem de recuperação HP 24.1), ifl.dll com as 2 correções, novo registro dos componentes COM a partir de Program Files, driver ctxhp e FireWire a S100. Testado aos poucos em 18/dez; o JETimage abriu.
