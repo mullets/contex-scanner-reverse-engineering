@@ -650,3 +650,7 @@ Instrumento: FNIRSI DSO152, X1, DC, trigger Single na borda de subida, 10–20 m
 - **RELATO**: depois disso, o **JETimage não abre** e dá erro.
 - **FATO** (análise de 16/dez 11h56 neste registro): o JETimage (ifl.dll 1.0.0.5) trava em 0x71608 ao ler o valor "DeviceMode" de um formato de impressão (CIPrintFormat) quando ele está vazio. Contorno anotado: configurar uma impressora no JETimage ou evitar a aba Copy.
 - **DEDUÇÃO**: se ele agora trava já ao abrir, a causa provável é a mesma (sem impressora válida no Windows/JETimage). Contorno: instalar uma impressora no Windows (por ex. "Generic / Text Only" na porta FILE:) e deixá-la como padrão, depois abrir o JETimage de novo. A confirmar com a mensagem de erro exata.
+
+### 18/dez 15h31–15h45 — JETimage continua travando; correção no ifl.dll
+- **RELATO**: com a impressora "Generic / Text Only" instalada, o JETimage dá o **mesmo erro** ao abrir. O Rafael quer usar o JETimage.
+- **FATO (desmontagem)**: a rotina 0x100715f0 testa o tamanho, não o ponteiro; o chamador 0x10071670 (que lê "DeviceMode" 0x9c vezes, um byte do DEVMODE por volta) passa ponteiro NULL quando o valor falta. Correção de 10 bytes em `tools/jetimage-patch/` (script + LEIA-ME; o binário não vai para o git). Testada só por desmontagem aqui, **não no XP** ainda.
