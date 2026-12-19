@@ -668,3 +668,7 @@ Instrumento: FNIRSI DSO152, X1, DC, trigger Single na borda de subida, 10–20 m
 ### 18/dez 16h39–16h42 — JETimage abre; segundo ponto no ifl.dll
 - **FATO**: depois do `registrar-jetimage.bat`, o JETimage **abriu**; com o ifl.dll original, erro no ifl.dll; com a correção 1 carregada de verdade, novo erro ifl.dll **0001ada5**.
 - **FATO (desmontagem)**: 0x1001ad10 é a função que copia o fim de um texto (Right); com texto de origem NULL e tamanho 0 ela copia de NULL. É o passo seguinte do mesmo laço do DeviceMode. Correção 2: `jecxz` em 0x1001ada3 (arquivo 0x1A1A1, 14 bytes). Versão v3 entregue (carimbo 0x20261813).
+
+### 18/dez 16h45 — JETimage digitaliza de ponta a ponta
+- **FATO**: com o ifl.dll v3, o registro de fábrica e os componentes COM registrados de Program Files, o JETimage abriu e digitalizou uma folha de calibração; vídeo da pré-visualização e foto do TIF (`20261218164516MyImage001.TIF`) em `hardware/maps/cameras/fotos/2026-12-18-1645-jetimage-primeira-digitalizacao.jpg`.
+- **OBSERVADO na foto da tela** (precisa do TIF para medir): na emenda entre as câmeras, a faixa preta da metade direita está alguns pixels mais alta que a da esquerda (desalinhamento vertical entre câmeras); a metade esquerda tem brilho desigual (manchas claras na faixa preta) e a direita é mais uniforme; uma linha vertical fina dentro da metade direita (já vista no Test 9: sujeira no vidro?); a borda esquerda da folha saiu cortada ("…TION SHEET"). O moiré da foto é da tela, não da digitalização.
