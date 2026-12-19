@@ -49,6 +49,9 @@ cscript //nologo "%ORIG%scripts\ohci_s100.vbs"
 IF ERRORLEVEL 1 ECHO ATENCAO: o patch do FireWire NAO foi aplicado. Leia a mensagem acima.
 cscript //nologo "%ORIG%scripts\sidspeed.vbs" 0
 
+ECHO *** 6. JETimage: registro, ifl.dll corrigido e componentes COM ***
+CALL "%ORIG%correcao-jetimage\corrigir-tudo-XP.bat"
+
 ECHO.
 ECHO Pronto. REINICIE o Windows com o scanner ligado e conectado.
 ECHO Quando aparecer "Novo hardware encontrado", escolha instalar automaticamente.

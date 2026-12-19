@@ -30,7 +30,7 @@ If InStr(1, s, ChrW(83) & ChrW(0) & ChrW(105) & ChrW(0) & ChrW(100) & ChrW(0) & 
 ' mov eax,0C00000h ... mov ebx,edx / and ebx,eax / cmp ebx,eax / jne +0E
 pos = AcharUnico(s, Hx("8BDA23D83BD8750E"))
 If pos = 0 Then
-  If AcharUnico(s, Hx("8BDA23D83BD89090")) > 0 Then Falha "Este arquivo ja esta alterado."
+  If AcharUnico(s, Hx("8BDA23D83BD89090")) > 0 Then WScript.Echo "OK: este ohci1394.sys ja esta corrigido (S100). Nada a fazer.": WScript.Quit 0
   Falha "Trecho do SidSpeed nao encontrado (ou repetido): versao nao suportada. Nada foi alterado."
 End If
 If InStr(1, Mid(s, IIf(pos > 16, pos - 16, 1), 16), Hx("B80000C000"), 0) = 0 Then Falha "Contexto inesperado: versao nao suportada. Nada foi alterado."

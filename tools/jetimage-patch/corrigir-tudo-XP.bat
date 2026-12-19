@@ -72,7 +72,7 @@ ECHO    ok ^(pasta C:\815mfp-driver^)
 
 ECHO.
 ECHO *** 6. FireWire a S100 ***
-cscript //nologo "%ORIG%scripts\ohci_patch.vbs"
+cscript //nologo "%ORIG%scripts\ohci_s100.vbs"
 IF ERRORLEVEL 1 ECHO    ATENCAO: o FireWire NAO foi alterado. Leia a mensagem acima.
 cscript //nologo "%ORIG%scripts\sidspeed.vbs" 0
 

@@ -8,7 +8,9 @@ de instalacao que usamos em 15/dez/2026:
 
   driver ctxhp.inf "hp 815 mfp (1394)" + CtxScsi.dll, JETimage 6.2.10, WIDEsystem 3.3.6,
   Scanner Maintenance 2.0.6, SCANtest6 7.2.8, bibliotecas Visual C++ 7.1 e 10,
-  correcao do FireWire a S100 (scripts deste repositorio) e os instaladores .bat.
+  correcao do FireWire a S100 (scripts deste repositorio), os instaladores .bat e a pasta
+  correcao-jetimage (configuracao de fabrica do JETimage tirada do usuario "scanneruser" da imagem,
+  ifl.dll com as 2 correcoes de tools/jetimage-patch e corrigir-tudo-XP.bat).
 
 Uso (Linux ou macOS):
   python3 montar_pacote.py PASTA_COM_OS_RAR PASTA_DE_SAIDA
@@ -97,6 +99,35 @@ def exportar_registro(hive, destino):
         f.write("\r\n".join(linhas) + "\r\n")
 
 
+def exportar_hkcu_jetimage(ntuser, pasta):
+    """Gera appl-fabrica.reg e ifl-printoptions.reg a partir do NTUSER.DAT do usuario de fabrica."""
+    try:
+        from regipy.registry import RegistryHive
+    except ImportError:
+        print("AVISO: regipy nao instalado; correcao-jetimage sem a configuracao de fabrica")
+        return
+    h = RegistryHive(ntuser)
+    esc = lambda s: s.replace("\\", "\\\\").replace('"', '\\"')
+    def gerar(raiz, destino):
+        linhas = ["Windows Registry Editor Version 5.00", ""]
+        def walk(k, path):
+            linhas.append("[HKEY_CURRENT_USER\\Software\\Ctx\\Ji%s]" % path)
+            for v in k.iter_values():
+                n = "@" if v.name in ("", "(default)") else '"%s"' % esc(v.name)
+                if v.value_type == "REG_DWORD":
+                    linhas.append("%s=dword:%08x" % (n, int(v.value) & 0xffffffff))
+                else:
+                    linhas.append('%s="%s"' % (n, esc(str(v.value).split("\x00")[0])))
+            linhas.append("")
+            for sk in k.iter_subkeys():
+                walk(sk, path + "\\" + sk.name)
+        walk(h.get_key("\\Software\\Ctx\\Ji" + raiz), raiz)
+        with open(destino, "w", encoding="utf-16", newline="\r\n") as f:
+            f.write("\n".join(linhas) + "\n")
+    gerar("\\Appl", os.path.join(pasta, "appl-fabrica.reg"))
+    gerar("\\ifl", os.path.join(pasta, "ifl-printoptions.reg"))
+
+
 def main():
     if len(sys.argv) != 3:
         sys.exit(__doc__)
@@ -120,7 +151,8 @@ def main():
         os.remove(os.path.join(tmp, "REL24.1.iso"))
         img = os.path.join(tmp, "img")
         alvos = PASTAS + list(CONFERIR) + ["WINDOWS/ctx_scan_2000.ini", "WINDOWS/system32/CtxUsb.dll",
-                                           "WINDOWS/system32/config/SOFTWARE"]
+                                           "WINDOWS/system32/config/SOFTWARE",
+                                           "Documents and Settings/scanneruser/NTUSER.DAT"]
         alvos += ["WINDOWS/system32/" + f for f in RUNTIME71 + RUNTIME100]
         run([z, "x", "-y", "-o" + img, os.path.join(tmp, "XPESYSTEM.7Z")] + alvos)
         for rel, h in CONFERIR.items():
@@ -149,6 +181,24 @@ def main():
             shutil.copy2(os.path.join(fw, f), os.path.join(pk, "scripts"))
         for f in ("instalar-XP.bat", "instalar-2000.bat", "desfazer-firewire.bat", "LEIA-ME-pacote.txt"):
             shutil.copy2(os.path.join(AQUI, f), pk)
+        # correcao do JETimage (18/dez/2026): registro de fabrica, ifl.dll corrigido, componentes COM
+        cj = os.path.join(pk, "correcao-jetimage")
+        for d in ("jetimage", "driver", "scripts"):
+            os.makedirs(os.path.join(cj, d))
+        exportar_hkcu_jetimage(os.path.join(img, "Documents and Settings/scanneruser/NTUSER.DAT"),
+                               os.path.join(cj, "jetimage"))
+        if os.path.exists(os.path.join(pk, "software", "registro-hp-jetimage.reg")):
+            shutil.copy2(os.path.join(pk, "software", "registro-hp-jetimage.reg"),
+                         os.path.join(cj, "jetimage", "hklm-ctx.reg"))
+        jp = os.path.join(AQUI, "..", "jetimage-patch")
+        run([sys.executable, os.path.join(jp, "patch_ifl.py"),
+             os.path.join(img, "Program Files/HP/JETimage/ifl.dll"), os.path.join(cj, "jetimage", "ifl.dll")])
+        for f in os.listdir(os.path.join(pk, "driver")):
+            shutil.copy2(os.path.join(pk, "driver", f), os.path.join(cj, "driver"))
+        for f in ("ohci_s100.vbs", "sidspeed.vbs"):
+            shutil.copy2(os.path.join(fw, f), os.path.join(cj, "scripts"))
+        shutil.copy2(os.path.join(jp, "corrigir-tudo-XP.bat"), cj)
+        shutil.copy2(os.path.join(AQUI, "desfazer-firewire.bat"), cj)
         print("\nPacote pronto em", pk)
         print("Copie a pasta para o Windows e rode instalar-XP.bat (ou instalar-2000.bat) como Administrador.")
     finally:

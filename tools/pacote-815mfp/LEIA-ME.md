@@ -48,3 +48,6 @@ Copie a pasta para o PC e rode **instalar-XP.bat** como Administrador; reinicie 
 **Uso pessoal.** O pacote gerado contém software e o número de licença do JETimage da HP: não redistribua.
 
 Por que funciona: [docs/pt-BR/firewire-codigo-10-como-resolvemos.md](../../docs/pt-BR/firewire-codigo-10-como-resolvemos.md).
+
+## Correção do JETimage (18/dez/2026)
+O pacote gerado agora traz a pasta `correcao-jetimage`, que o `instalar-XP.bat` roda no fim: a configuração de fábrica do JETimage (exportada do usuário `scanneruser` da própria imagem da HP), o `ifl.dll` com as 2 correções de [../jetimage-patch](../jetimage-patch/) e o novo registro dos componentes COM a partir de Program Files. Como chegamos a isso: registro de testes de 18/dez.

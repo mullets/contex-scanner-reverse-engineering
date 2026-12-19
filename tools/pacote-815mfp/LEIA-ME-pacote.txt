@@ -27,5 +27,6 @@ Windows 2000 SP4  ->  instalar-2000.bat
   ohci1394.sys e do 1394bus.sys em C:\backup-815mfp-1 para a analise.
   Caminhos do registro assumem "C:\Program Files" (Windows em ingles).
 
-Problema conhecido: o JETimage fecha com erro em ifl.dll ao ler a configuracao de
-impressora ("DeviceMode") quando nao ha impressora configurada. Ainda em analise.
+JETimage (18/dez/2026): o instalar-XP.bat chama no fim correcao-jetimage\corrigir-tudo-XP.bat
+(configuracao de fabrica do JETimage, ifl.dll com 2 correcoes, componentes COM registrados de
+Program Files). Essa pasta tambem serve sozinha num XP que ja tem os programas.
