@@ -2,6 +2,8 @@
 
 22 de dezembro de 2026 • Estudo de bancada • Nenhuma das três provas foi validada no equipamento.
 
+O [estudo de gama do 1335 e SM 02747](gamma815) atualiza o ensaio anterior. O programa pede gama 1,0, marcador a 200 ppi e carta a 424 ppi. Com os coeficientes das portas do firmware, a R24 com perfil sRGB incorporado atingiu ALE 2,061 e 9,016 em emulação. A curva real da unidade e a impressão continuam sem medição.
+
 A [simulação com estado preservado](integrada) liga o teste 27, o alinhamento da R24 e as duas verificações de cor. O firmware 1335 declara capacidade 3. O RGB direto parou no ALE NTSC de 20,174. A resposta linearizada passou nos dois modos em emulação. A validação da impressão no aparelho continua pendente.
 
 O [roteiro de bancada](sequencia815) resume a ordem do teste 27, a troca de padrões e a manutenção após o reinício. A nova rodada inclui os três alvos, controles de inclinação e o efeito da redução indevida para 40 polegadas.

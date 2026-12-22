@@ -1,0 +1,65 @@
+﻿Serie;Arquivo;Estados de origem;Carta ppi;Modelo;Ajuste de branco;Matriz apos LUT;Contador inicial;ALE NTSC;ALE sRGB;Resultado;Erro
+portas;CAMP_HP815_4200_Contex_R24.pdf;050pp;424;srgb;FA02;0;0;2,058131;9,014998;passa;0
+portas;CAMP_HP815_4200_Contex_R24.pdf;050pn;424;srgb;FA02;0;0;2,058131;9,014998;passa;0
+portas;CAMP_HP815_4200_Contex_R24.pdf;050np + 100np;424;srgb;FA02;0;0;2,058131;9,014998;passa;0
+portas;CAMP_HP815_4200_Contex_R24.pdf;050nn + 100nn;424;srgb;FA02;0;0;2,058131;9,014998;passa;0
+portas;CAMP_HP815_4200_Contex_R24.pdf;100pp;424;srgb;FA02;0;0;2,058131;9,014998;passa;0
+portas;CAMP_HP815_4200_Contex_R24.pdf;100pn;424;srgb;FA02;0;0;2,058131;9,014998;passa;0
+portas;CAMP_HP815_4200_Contex_R24_sRGB.pdf;050pp;424;srgb;FA02;0;0;2,060695;9,015840;passa;0
+portas;CAMP_HP815_4200_Contex_R24_sRGB.pdf;050pn;424;srgb;FA02;0;0;2,060695;9,015840;passa;0
+portas;CAMP_HP815_4200_Contex_R24_sRGB.pdf;050np + 100np;424;srgb;FA02;0;0;2,060695;9,015840;passa;0
+portas;CAMP_HP815_4200_Contex_R24_sRGB.pdf;050nn + 100nn;424;srgb;FA02;0;0;2,060695;9,015840;passa;0
+portas;CAMP_HP815_4200_Contex_R24_sRGB.pdf;100pp;424;srgb;FA02;0;0;2,060695;9,015840;passa;0
+portas;CAMP_HP815_4200_Contex_R24_sRGB.pdf;100pn;424;srgb;FA02;0;0;2,060695;9,015840;passa;0
+portas;CAMP_HP815_4200_Contex_R24.pdf;050pp;424;direto;FA02;0;0;24,669718;;ALE;1
+portas;CAMP_HP815_4200_Contex_R24.pdf;050pp;424;dupla;FA02;0;0;29,852813;;ALE;1
+portas;CAMP_HP815_4200_Contex_R24.pdf;050pp;424;pot22;FA02;0;0;3,031203;8,721357;passa;0
+portas;CAMP_HP815_4200_Contex_R24.pdf;050pp;424;papel;FA02;0;0;5,700009;10,596514;passa;0
+portas;CAMP_HP815_4200_Contex_R24.pdf;050pp;424;menos10;FA02;0;0;3,076284;9,020287;passa;0
+portas;CAMP_HP815_4200_Contex_R24.pdf;050pp;424;mais10;FA02;0;0;2,837747;9,833789;passa;0
+portas;CAMP_HP815_4200_Contex_R24.pdf;050pp;424;srgb;FA02;1;0;2,221645;9,136141;passa;0
+portas;CAMP_HP815_4200_Contex_R24.pdf;050pp;424;srgb;FA02;0;7;2,058131;9,014998;passa;0
+sensibilidade;CAMP_HP815_4200_Contex_R24_sRGB.pdf;050pp;424;primeira22;FA02;0;0;2,793835;9,015840;passa;0
+sensibilidade;CAMP_HP815_4200_Contex_R24_sRGB.pdf;050pp;424;fixa22;FA02;0;0;16,558096;19,766968;passa;0
+sensibilidade;CAMP_HP815_4200_Contex_R24_sRGB.pdf;050pp;424;papel_icc;FA02;0;0;5,699376;10,597101;passa;0
+sensibilidade;CAMP_HP815_4200_Contex_R24_sRGB.pdf;050pp;424;transposta;FA02;0;0;17,092983;14,187712;passa;0
+acoplada;CAMP_HP815_4200_Contex_R24.pdf;050pp;424;srgb;FA02;0;0;2,012837;9,053388;passa;0
+acoplada;CAMP_HP815_4200_Contex_R24.pdf;050pn;424;srgb;FA02;0;0;2,012837;9,053388;passa;0
+acoplada;CAMP_HP815_4200_Contex_R24.pdf;050np + 100np;424;srgb;FA02;0;0;2,012837;9,053388;passa;0
+acoplada;CAMP_HP815_4200_Contex_R24.pdf;050nn + 100nn;424;srgb;FA02;0;0;2,012837;9,053388;passa;0
+acoplada;CAMP_HP815_4200_Contex_R24.pdf;100pp;424;srgb;FA02;0;0;2,012837;9,053388;passa;0
+acoplada;CAMP_HP815_4200_Contex_R24.pdf;100pn;424;srgb;FA02;0;0;2,012837;9,053388;passa;0
+acoplada;CAMP_HP815_4200_Contex_R24_sRGB.pdf;050pp;424;srgb;FA02;0;0;2,015402;9,055252;passa;0
+acoplada;CAMP_HP815_4200_Contex_R24_sRGB.pdf;050pn;424;srgb;FA02;0;0;2,015402;9,055252;passa;0
+acoplada;CAMP_HP815_4200_Contex_R24_sRGB.pdf;050np + 100np;424;srgb;FA02;0;0;2,015402;9,055252;passa;0
+acoplada;CAMP_HP815_4200_Contex_R24_sRGB.pdf;050nn + 100nn;424;srgb;FA02;0;0;2,015402;9,055252;passa;0
+acoplada;CAMP_HP815_4200_Contex_R24_sRGB.pdf;100pp;424;srgb;FA02;0;0;2,015402;9,055252;passa;0
+acoplada;CAMP_HP815_4200_Contex_R24_sRGB.pdf;100pn;424;srgb;FA02;0;0;2,015402;9,055252;passa;0
+variar;CAMP_HP815_4200_Contex_R24.pdf;050pp;424;direto;FA02;0;0;24,500092;;ALE;1
+variar;CAMP_HP815_4200_Contex_R24.pdf;050pp;424;dupla;FA02;0;0;29,852813;;ALE;1
+variar;CAMP_HP815_4200_Contex_R24.pdf;050pp;424;pot22;FA02;0;0;3,006251;8,716607;passa;0
+variar;CAMP_HP815_4200_Contex_R24.pdf;050pp;424;papel;FA02;0;0;5,754863;10,753315;passa;0
+variar;CAMP_HP815_4200_Contex_R24.pdf;050pp;424;menos10;FA02;0;0;3,090576;9,023586;passa;0
+variar;CAMP_HP815_4200_Contex_R24.pdf;050pp;424;mais10;FA02;0;0;2,793044;9,860920;passa;0
+variar;CAMP_HP815_4200_Contex_R24.pdf;050pp;424;srgb;FA02;1;0;2,176292;9,154984;passa;0
+variar;CAMP_HP815_4200_Contex_R24.pdf;050pp;424;srgb;FA02;0;7;2,012837;9,053388;passa;0
+principal;CAMP_HP815_4200_Contex_R24.pdf;050pp;424;srgb;fixo;0;0;4,366733;8,978285;passa;0
+principal;CAMP_HP815_4200_Contex_R24.pdf;050pn;424;srgb;fixo;0;0;4,366733;8,978285;passa;0
+principal;CAMP_HP815_4200_Contex_R24.pdf;050np + 100np;424;srgb;fixo;0;0;4,366733;8,978285;passa;0
+principal;CAMP_HP815_4200_Contex_R24.pdf;050nn + 100nn;424;srgb;fixo;0;0;4,366733;8,978285;passa;0
+principal;CAMP_HP815_4200_Contex_R24.pdf;100pp;424;srgb;fixo;0;0;4,366733;8,435371;passa;0
+principal;CAMP_HP815_4200_Contex_R24.pdf;100pn;424;srgb;fixo;0;0;4,406898;8,978285;passa;0
+principal;CAMP_HP815_4200_Contex_R24.pdf;050pp;421;srgb;fixo;0;0;4,366733;8,978285;passa;0
+principal;CAMP_HP815_4200_Contex_R24.pdf;050pn;421;srgb;fixo;0;0;4,366733;8,978285;passa;0
+principal;CAMP_HP815_4200_Contex_R24.pdf;050np + 100np;421;srgb;fixo;0;0;4,366733;8,978285;passa;0
+principal;CAMP_HP815_4200_Contex_R24.pdf;050nn + 100nn;421;srgb;fixo;0;0;4,366733;8,978285;passa;0
+principal;CAMP_HP815_4200_Contex_R24.pdf;100pp;421;srgb;fixo;0;0;4,366733;8,977180;passa;0
+principal;CAMP_HP815_4200_Contex_R24.pdf;100pn;421;srgb;fixo;0;0;4,366733;8,978285;passa;0
+controle;CAMP_HP815_4200_Contex_R24.pdf;050pp;424;direto;fixo;0;0;20,145737;;ALE;1
+controle;CAMP_HP815_4200_Contex_R24.pdf;050pp;424;pot22;fixo;0;0;5,010056;8,498290;passa;0
+controle;CAMP_HP815_4200_Contex_R24.pdf;050pp;424;dupla;fixo;0;0;31,608549;;ALE;1
+controle;CAMP_HP815_4200_Contex_R24.pdf;050pp;424;papel;fixo;0;0;6,108913;10,550358;passa;0
+controle;CAMP_HP815_4200_Contex_R24.pdf;050pp;424;menos10;fixo;0;0;6,168862;9,261377;passa;0
+controle;CAMP_HP815_4200_Contex_R24.pdf;050pp;424;mais10;fixo;0;0;2,876847;9,055129;passa;0
+controle;CAMP_HP815_4200_Contex_R24.pdf;050pp;424;srgb;proporcional;0;0;4,445012;9,074358;passa;0
+controle;CAMP_HP815_4200_Contex_R24.pdf;050pp;424;srgb;fixo;1;0;4,529604;9,124047;passa;0

@@ -1,0 +1,20 @@
+{
+  "gs": "10.05.1",
+  "campos": 288,
+  "perfis": {
+    "sRGB.icc": "2a92d4bae450b76d8b0aa42193df974d75f62738ecebf74f01c5e75b12a95796",
+    "compatibleWithAdobeRGB1998.icc": "76f4ad83ad4726d33e2291a5b3e3bf4f30b2f723c65a583b74a9365e30e097c7"
+  },
+  "original": {
+    "diferentes": 286,
+    "delta_max": 88
+  },
+  "incorporado": {
+    "diferentes": 0,
+    "delta_max": 0
+  },
+  "ambos_srgb": {
+    "diferentes": 0,
+    "delta_max": 0
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "original": "aac64ad8245aef630ee2dbbcbf2d4db0b5b9c59af5634afeaf98647dbec6ba23",
+  "arquivo": "a34158fd9578b51f4f2bf2ae7c5f2af738509a929f5a6881da05d6551ff475f7",
+  "icc": "2a92d4bae450b76d8b0aa42193df974d75f62738ecebf74f01c5e75b12a95796",
+  "mm": [
+    1066.8,
+    600.0
+  ],
+  "campos": 288,
+  "72": {
+    "componentes": 15431472,
+    "diferentes": 5417,
+    "maximo": 1
+  },
+  "200": {
+    "componentes": 6720000,
+    "diferentes": 42247,
+    "maximo": 1
+  },
+  "424": {
+    "componentes": 30211272,
+    "diferentes": 190126,
+    "maximo": 1
+  }
+}
