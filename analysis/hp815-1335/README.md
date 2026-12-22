@@ -2,7 +2,7 @@
 
 22 de dezembro de 2026 • Estudo de bancada • Nenhuma das três provas foi validada no equipamento.
 
-No teste 27, a análise local sai ao verificar a origem zero de A, inclusive com a referência HP. O assistente continua. Consulte a [inicialização e os controles do teste 27](inicializacao27). A R20 tem um marcador decodificável em condições simuladas. A leitura de um nome IT8 ou o encerramento do teste 11 não demonstram uma calibração válida. Não usar estes PDFs para gravar parâmetros de cor, mover câmeras ou autorizar produção em série.
+No teste 27, a análise local sai ao verificar a origem zero de A, inclusive com a referência HP. O assistente continua. Consulte a [inicialização e os controles do teste 27](inicializacao27). Os [ensaios das etapas 13 e 14](etapas13-14) reproduzem o falso positivo de fios e o diagnóstico de SWU inválido em 17. A R20 tem um marcador decodificável em condições simuladas. A leitura de um nome IT8 ou o encerramento do teste 11 não demonstram uma calibração válida. Não usar estes PDFs para gravar parâmetros de cor, mover câmeras ou autorizar produção em série.
 
 | Prova experimental | Formato em mm | O que foi medido |
 |---|---|---|
