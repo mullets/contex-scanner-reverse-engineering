@@ -6,6 +6,12 @@ Notas abertas, medições e ferramentas do reparo e da engenharia reversa de sca
 
 English version: [README.en.md](README.en.md)
 
+## HD Ultra i3650s · Full Calibration
+
+[Prova R01 em PDF](models/hd-ultra-i3650s/CAMP_HD_Ultra_Full_Calibration_R01.pdf?raw=true) · [Medições, código e testes](models/hd-ultra-i3650s/)
+
+Folha 6779G014, lote R220702, em escala de 1.105 × 593 mm. Ensaios digitais concluídos. A impressão ainda precisa de verificação física e colorimétrica antes da calibração.
+
 ## HP 815mfp · Folhas para impressão e manual técnico
 
 [Abrir o kit completo](HP-815mfp/) · [Português](HP-815mfp/pt-BR/) · [English](HP-815mfp/en/)

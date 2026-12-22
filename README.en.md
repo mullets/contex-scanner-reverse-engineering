@@ -6,6 +6,12 @@ Open notes, measurements and tools from repairing and reverse engineering Contex
 
 Portuguese version (main): [README.md](README.md)
 
+## HD Ultra i3650s · Full Calibration
+
+[R01 proof PDF](models/hd-ultra-i3650s/CAMP_HD_Ultra_Full_Calibration_R01.pdf?raw=true) · [Measurements, code and tests in Portuguese](models/hd-ultra-i3650s/)
+
+Sheet 6779G014, lot R220702, at 1,105 × 593 mm. Digital tests passed. Verify the physical print and measure its colors before calibration.
+
 ## HP 815mfp · Print sheets and technical manual
 
 [Open the complete kit](HP-815mfp/) · [English](HP-815mfp/en/) · [Português](HP-815mfp/pt-BR/)
