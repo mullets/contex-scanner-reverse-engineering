@@ -1,5 +1,7 @@
 # Contex HD Ultra i3650s · Full Calibration R01
 
+> **Revisão anterior.** Use a [R02](R02/) e consulte o [relatório de ensaios](R02/testes/CAMP_HD_Ultra_Ensaios_R02.pdf). A R02 corrige a posição das linhas. A impressão e a aceitação pelo equipamento ainda precisam de validação.
+
 **CAMP · 22 de dezembro de 2026 · Prova experimental em escala real**
 
 [PDF para a gráfica](CAMP_HD_Ultra_Full_Calibration_R01.pdf) · [Prévia SVG](CAMP_HD_Ultra_Full_Calibration_R01.svg) · [Ensaios digitais](testes/resultado.txt) · [Centros para medição](dados/posicoes.csv)
@@ -14,7 +16,7 @@ A R01 reconstrói a frente da folha **6779G014** do HD Ultra, família RA67G. O 
 2. A referência física foi descrita em papel fotográfico semibrilho. Use um conjunto de impressora, tinta e papel com perfil ICC medido. Preserve Lab D50 no RIP, faça uma única conversão de cor para a saída e verifique se o papel permite reproduzir o branco. A prévia SVG usa sRGB, com recorte de cores fora da gama.
 3. Confira **1.000 mm** entre as marcas **10 e 110** da régua. Confira também **60 × 30 mm** nas bordas externas do marcador e **90 mm** de altura na faixa escura. Verifique as linhas verticais com lupa. Se houver falhas ou uniões, ajuste a impressão. No verso, marque o centro da borda superior a **552,5 mm** de cada lateral. A borda superior é a que fica junto à carta e ao marcador.
 4. Após estabilizar a impressão, meça os 288 campos com espectrofotômetro, em Lab D50, observador de 2° e fundo branco, com abertura menor que o campo. Use os [centros em mm](dados/posicoes.csv) a partir do canto superior esquerdo. Meça também as duas faixas em vários pontos ao longo da largura. Registre a variação espacial em separado. Compare cada série com os alvos W e B.
-5. Faça uma digitalização comum da prova, sem correção automática. Confira as linhas e a identificação do marcador pelo leitor abaixo. A leitura pelo utilitário é independente do WIDEsystem. Para ensaio posterior no equipamento, consulte o procedimento do fabricante e verifique a orientação da folha. O relato da referência indica a face impressa para baixo, com a borda superior primeiro, centralizada.
+5. Faça uma digitalização comum da prova, sem correção automática. Confira as linhas e a identificação do marcador pelo leitor abaixo. A leitura pelo utilitário é independente do WIDEsystem. Para ensaio posterior no equipamento, consulte o procedimento do fabricante e verifique a orientação da folha. O relato de campo diverge do [manual do HD Ultra, p. 45](https://contex.com/wp-content/uploads/2018/06/UG_HD_Ultra-2.pdf#page=45), que indica face impressa para cima e seta centralizada. Consulte o assistente do equipamento antes de alimentar a folha.
 
 ## Como as medidas foram escolhidas
 

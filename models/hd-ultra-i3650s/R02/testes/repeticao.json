@@ -1,0 +1,18 @@
+{
+  "tiff_analisado": true,
+  "regeracao_pdf_svg_posicoes_identica": true,
+  "iguais_aos_resultados_arquivados": {
+    "carta.json": true,
+    "controles.json": true,
+    "geometria.csv": true,
+    "geometria.json": true,
+    "marcador_ensaios.csv": true,
+    "marcador_resumo.json": true,
+    "motores.json": true,
+    "negativos_carta.json": true,
+    "prova_a4.json": true,
+    "resultado.txt": true,
+    "setores_1200.json": true,
+    "trama.json": true
+  }
+}

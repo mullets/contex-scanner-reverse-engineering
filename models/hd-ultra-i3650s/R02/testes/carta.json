@@ -1,0 +1,59 @@
+{
+  "escopo": "Comparação digital de ordem e posição. Não mede Lab nem Delta E da impressão.",
+  "pdf": {
+    "ids_e_lab_exatos": 288,
+    "centros_verificados": 288,
+    "ppi_render": 150,
+    "cinzas_estritamente_decrescentes": 24,
+    "mupdf": "1.26.11"
+  },
+  "grade_tiff": {
+    "x": {
+      "bordas": 177,
+      "passo_mm": 6.52723,
+      "rms_mm": 0.04192
+    },
+    "y": {
+      "bordas": 173,
+      "passo_mm": 6.50759,
+      "rms_mm": 0.04219
+    },
+    "desvio_maximo_bruto_por_eixo_mm": [
+      0.935,
+      0.3496
+    ],
+    "area_central_px": [
+      70,
+      70
+    ],
+    "centros_estimados": 288,
+    "centros_gs_extrapolados": 24
+  },
+  "orientacao_264_campos_spearman_medio_rgb": {
+    "direta": 0.98732,
+    "espelho_horizontal": 0.17065,
+    "espelho_vertical": 0.39993,
+    "giro_180": 0.21472,
+    "coluna_menos_1": 0.5835,
+    "coluna_mais_1": 0.59233,
+    "linha_menos_1": 0.91979,
+    "linha_mais_1": 0.92217
+  },
+  "tiff": {
+    "perfil_icc": false,
+    "mediana_com_algum_canal_zero": 132,
+    "mediana_com_algum_canal_255": 0,
+    "mediana_com_tres_canais_zero": 33,
+    "cinzas_distintos_por_mediana": 18,
+    "cinzas_com_mediana_preta": [
+      "GS17",
+      "GS18",
+      "GS19",
+      "GS20",
+      "GS21",
+      "GS22",
+      "GS23"
+    ]
+  },
+  "limite": "A correlação avalia a ordem global. Células com RGB igual não são diferenciáveis pelo TIFF."
+}

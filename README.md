@@ -8,9 +8,9 @@ English version: [README.en.md](README.en.md)
 
 ## HD Ultra i3650s · Full Calibration
 
-[Prova R01 em PDF](models/hd-ultra-i3650s/CAMP_HD_Ultra_Full_Calibration_R01.pdf?raw=true) · [Medições, código e testes](models/hd-ultra-i3650s/)
+[Prova R02 em PDF](models/hd-ultra-i3650s/R02/CAMP_HD_Ultra_Full_Calibration_R02.pdf?raw=true) · [Medições, código e testes](models/hd-ultra-i3650s/R02/) · [Relatório dos ensaios](models/hd-ultra-i3650s/R02/testes/CAMP_HD_Ultra_Ensaios_R02.pdf?raw=true)
 
-Folha 6779G014, lote R220702, em escala de 1.105 × 593 mm. Ensaios digitais concluídos. A impressão ainda precisa de verificação física e colorimétrica antes da calibração.
+Folha 6779G014, lote R220702, em escala de 1.105 × 593 mm. A R02 corrige a posição dos traços. A prova impressa, a medição de cor e a aceitação pelo scanner continuam pendentes.
 
 ## HP 815mfp · Folhas para impressão e manual técnico
 

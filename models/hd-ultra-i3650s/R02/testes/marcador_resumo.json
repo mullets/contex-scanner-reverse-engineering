@@ -1,0 +1,40 @@
+{
+  "pdf": "CAMP_HD_Ultra_Full_Calibration_R02.pdf",
+  "semente": 220702,
+  "tiff": {
+    "modulos": 800,
+    "diferentes": 0,
+    "campos_com_erro": 0
+  },
+  "inversao_individual_via_leitor": {
+    "barra": {
+      "total": 160,
+      "rejeitados_pela_matriz": 160,
+      "alertas_controle": 0,
+      "alertas_barras": 160
+    },
+    "dados": {
+      "total": 512,
+      "rejeitados_pela_matriz": 512,
+      "alertas_controle": 303,
+      "alertas_barras": 0
+    },
+    "controle": {
+      "total": 128,
+      "rejeitados_pela_matriz": 128,
+      "alertas_controle": 128,
+      "alertas_barras": 0
+    }
+  },
+  "inversao_dupla_matriz_em_memoria": {
+    "pares": 319600,
+    "sem_alerta_dos_controles": 67374,
+    "sem_alerta_dos_controles_e_barras": 21214
+  },
+  "ensaios_do_pdf": 179,
+  "saida_0_1_2": {
+    "0": 107,
+    "1": 64,
+    "2": 8
+  }
+}

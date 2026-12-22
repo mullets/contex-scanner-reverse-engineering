@@ -1,0 +1,147 @@
+{
+  "quantidade": 30,
+  "controles": [
+    "PDF tem página única e sem rotação",
+    "PDF sem criptografia",
+    "Caixas de página coincidentes",
+    "Sem ações de abertura, dados anexos ou anotações",
+    "Duas fontes incorporadas",
+    "Rótulos de peça e lote presentes",
+    "Área vetorial sem imagens raster",
+    "Todos os textos dentro da página",
+    "290 referências Lab na ordem dos operadores PDF sem depender de comentários",
+    "Tabela IT8 vazia recusada",
+    "Outro lote recusado",
+    "Tabela de referência truncada recusada",
+    "Uma cor alterada na tabela recusada",
+    "Todas as leituras nominais resultam em zero",
+    "A ordem das linhas do CSV é indiferente",
+    "Desvio conhecido ΔE76 de cinco unidades",
+    "Leitura recusada para ID ausente",
+    "Leitura recusada para Faixa ausente",
+    "Leitura recusada para ID repetido",
+    "Leitura recusada para ID desconhecido",
+    "Leitura recusada para Linha curta",
+    "Leitura recusada para Coluna excedente",
+    "Leitura recusada para Medida vazia",
+    "Leitura recusada para L* negativo",
+    "Leitura recusada para L* maior que 100",
+    "Leitura recusada para NaN",
+    "Leitura recusada para Infinito",
+    "Cabeçalho incompatível recusado",
+    "O gerador bloqueia matriz de origem alterada",
+    "Sem substituição da tabela por um lote incorreto"
+  ],
+  "escala": [
+    {
+      "escala_pct": 97,
+      "formato_mm": [
+        1071.85,
+        575.21
+      ],
+      "regua_mm": 970.0,
+      "marcador_mm": 58.2,
+      "largura_menor_ou_igual_a_1120": true
+    },
+    {
+      "escala_pct": 98,
+      "formato_mm": [
+        1082.9,
+        581.14
+      ],
+      "regua_mm": 980.0,
+      "marcador_mm": 58.8,
+      "largura_menor_ou_igual_a_1120": true
+    },
+    {
+      "escala_pct": 99,
+      "formato_mm": [
+        1093.95,
+        587.07
+      ],
+      "regua_mm": 990.0,
+      "marcador_mm": 59.4,
+      "largura_menor_ou_igual_a_1120": true
+    },
+    {
+      "escala_pct": 99.5,
+      "formato_mm": [
+        1099.475,
+        590.035
+      ],
+      "regua_mm": 995.0,
+      "marcador_mm": 59.7,
+      "largura_menor_ou_igual_a_1120": true
+    },
+    {
+      "escala_pct": 99.9,
+      "formato_mm": [
+        1103.895,
+        592.407
+      ],
+      "regua_mm": 999.0,
+      "marcador_mm": 59.94,
+      "largura_menor_ou_igual_a_1120": true
+    },
+    {
+      "escala_pct": 100,
+      "formato_mm": [
+        1105.0,
+        593.0
+      ],
+      "regua_mm": 1000.0,
+      "marcador_mm": 60.0,
+      "largura_menor_ou_igual_a_1120": true
+    },
+    {
+      "escala_pct": 100.1,
+      "formato_mm": [
+        1106.105,
+        593.593
+      ],
+      "regua_mm": 1001.0,
+      "marcador_mm": 60.06,
+      "largura_menor_ou_igual_a_1120": true
+    },
+    {
+      "escala_pct": 100.5,
+      "formato_mm": [
+        1110.525,
+        595.965
+      ],
+      "regua_mm": 1005.0,
+      "marcador_mm": 60.3,
+      "largura_menor_ou_igual_a_1120": true
+    },
+    {
+      "escala_pct": 101,
+      "formato_mm": [
+        1116.05,
+        598.93
+      ],
+      "regua_mm": 1010.0,
+      "marcador_mm": 60.6,
+      "largura_menor_ou_igual_a_1120": true
+    },
+    {
+      "escala_pct": 102,
+      "formato_mm": [
+        1127.1,
+        604.86
+      ],
+      "regua_mm": 1020.0,
+      "marcador_mm": 61.2,
+      "largura_menor_ou_igual_a_1120": false
+    },
+    {
+      "escala_pct": 103,
+      "formato_mm": [
+        1138.15,
+        610.79
+      ],
+      "regua_mm": 1030.0,
+      "marcador_mm": 61.8,
+      "largura_menor_ou_igual_a_1120": false
+    }
+  ]
+}
