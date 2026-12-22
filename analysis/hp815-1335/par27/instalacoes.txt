@@ -1,0 +1,9 @@
+4716 C:\Program Files\hp\SCANtest6\CamAdjWz.dll 2004-10-18 11:59:08 UTC
+4719 C:\Program Files\hp\SCANtest6\SCANtst6.exe 2004-10-18 11:59:22 UTC
+4721 C:\Program Files\hp\SCANtest6\SCANtst6.ini 2003-09-19 12:30:32 UTC
+25224 C:\Program Files\Contex\SCANtest6\CamAdjWz.dll 2005-03-07 12:49:54 UTC
+25230 C:\Program Files\Contex\SCANtest6\SCANtst6.exe 2005-03-07 12:50:08 UTC
+25232 C:\Program Files\Contex\SCANtest6\SCANtst6.ini 2003-09-19 12:30:32 UTC
+20851 C:\Documents and Settings\All Users\Start Menu\Programs\Scanner Test program\SCANtest6.lnk 2002-12-03 11:55:03.415528 UTC
+Destino do atalho C:\Program Files\Contex\SCANtest6\SCANtst6.exe
+App Paths C:\Program Files\Contex\SCANtest6\SCANtst6.exe

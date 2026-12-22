@@ -1,0 +1,8 @@
+4716 Program Files/hp/SCANtest6/CamAdjWz.dll
+4719 Program Files/hp/SCANtest6/SCANtst6.exe
+2905 desktop/Unpacked Firmware/6G_1335.fir
+20851 Documents and Settings/All Users/Start Menu/Programs/Scanner Test program/SCANtest6.lnk
+25224 Program Files/Contex/SCANtest6/CamAdjWz.dll
+25230 Program Files/Contex/SCANtest6/SCANtst6.exe
+29137 desktop/Unpacked Firmware Old cc800ps/6G_0621.fir
+SCANtest6.lnk -> C:\Program Files\Contex\SCANtest6\SCANtst6.exe
