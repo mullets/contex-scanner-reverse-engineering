@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>CAMP · Conferência do marcador R220702 · R04B</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#162f37;font:15px/1.47 Arial,sans-serif}main{max-width:1180px;margin:auto;padding:24px 34px}
+header{border-bottom:2px solid #133b40;display:flex;align-items:center;justify-content:space-between;padding-bottom:15px;font-size:12px;letter-spacing:.1em}header b{font-size:23px;letter-spacing:-.04em}h1{font-size:clamp(26px,4vw,40px);line-height:1.12;letter-spacing:-.04em;margin:24px 0 7px}h2{font-size:18px;margin:0 0 8px}p{margin:0 0 14px}small,footer,.desc{color:#425c62}button,.open{display:inline-block;padding:10px 15px;border:1px solid #b4c4c0;border-radius:5px;color:#1d393f;background:#fff;font:600 14px/1.3 Arial;cursor:pointer;min-height:41px}button:hover,.open:hover{background:#e5f1eb}button:disabled{opacity:.48;cursor:default}.open,.open:hover{background:#006455;color:white;border-color:#006455}.open:hover{background:#00483f}
+input[type=file]{position:absolute;clip:rect(0 0 0 0);width:1px}input:focus+.open,button:focus-visible{outline:3px solid #d88a20;outline-offset:2px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 18px}section{background:white;padding:21px 22px;border:1px solid #d5ddda;border-radius:7px;min-width:0}article{display:grid;grid-template-columns:1.38fr 1fr;gap:17px}.badge{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#126455}
+#filelabel{overflow-wrap:anywhere}#viewwrap{position:relative;background:#edf0eb;margin:12px 0;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #d6ddd8;min-height:160px}canvas{display:block;max-width:100%;height:auto}#v{cursor:crosshair;touch-action:none;height:auto;width:100%}#status{font-weight:bold;margin-top:5px;font-size:20px;line-height:1.25;letter-spacing:-.015em}#box{padding:12px;background:#e7f3ee;color:#125349;border-left:4px solid #00776a;overflow-wrap:anywhere}#box[data-state=incerto]{color:#784711;background:#fdf1db;border-color:#ae680e}#box[data-state=falha]{color:#8d2c1b;background:#ffebe5;border-color:#a33f27}#facts{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:17px 0}#facts span{font-size:12px;color:#405a62}#facts b{display:block;font-size:24px;font-variant-numeric:tabular-nums}#map{width:100%;border:1px solid #e0e6e4}i{display:inline-block;width:10px;height:10px;background:#d24220;margin-right:6px}i.yellow{background:#f7af30}#detail{overflow-wrap:anywhere;max-height:126px;overflow:auto;font-size:13px}#hint{min-height:23px;color:#075e51;font-weight:bold}i.part{background:#7955ad}.key{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 15px;font-size:13px}.sub{font-size:13px;line-height:1.45}.help{margin-top:18px;padding-top:16px;border-top:1px solid #d6dfda}footer{padding:17px 0;font-size:13px}.step{font-weight:700;color:#006455;margin-right:8px}#err{color:#a52c1a;font-weight:700}#err:empty{display:none}#crop{min-height:2em}#zoom{position:absolute;display:none;width:125px;max-width:38%;border:2px solid #006455;background:#fff;pointer-events:none;top:10px}
+@media(max-width:780px){main{padding:16px 14px}article{grid-template-columns:1fr}section{padding:15px}header{font-size:10px;letter-spacing:0}#v{max-height:none;width:100%}.row{gap:7px}button,.open{font-size:13px;padding:9px 10px}#facts b{font-size:23px}header b{font-size:20px}}
+</style>
+<main>
+<header><b>CAMP</b><span>LABORATÓRIO DE DIGITALIZAÇÃO &nbsp; / &nbsp; R04B</span></header>
+<h1>Conferência do marcador</h1>
+<p class="desc">Contex HD Ultra i3650s &nbsp;·&nbsp; Folha 6779G014 &nbsp;·&nbsp; IT8 R220702 &nbsp;·&nbsp; Lote 180119</p>
+<div class="row">
+<input id="take" type="file" accept="image/jpeg,image/png,image/webp"><label class="open" for="take">Abrir foto do marcador</label>
+<button id="demo">Exemplo correto</button><button id="damaged">Inverter célula</button><button id="stain">Simular risco</button>
+</div>
+<p id="err" role="alert"></p>
+<article>
+<section>
+<h2><span class="step">01</span> Enquadramento</h2>
+<p class="sub">Fotografe de frente as duas barras e a área entre elas. Deixe uma margem clara em volta. Procure obter pelo menos 600 px de largura nas barras. Use JPG, PNG ou WebP e mantenha a legenda embaixo.</p>
+<div class="badge" id="filelabel"></div>
+<div id="viewwrap"><canvas id="v" width="960" height="520" aria-label="Imagem de entrada e posição dos quatro cantos"></canvas><canvas id="zoom" width="250" height="250"></canvas></div>
+<p id="hint" role="status"></p>
+<div class="row"><button id="manual">Marcar cantos</button><button id="undo">Desfazer</button><button id="rotate">Girar 90°</button><button id="auto">Detectar</button></div>
+<div class="help sub"><strong>Se precisar marcar à mão</strong><p>Toque nos cantos externos das duas barras, na ordem indicada. Mantenha o dedo pressionado e arraste para ajustar. Solte para confirmar. Os quatro pontos definem a perspectiva.</p><small>A leitura é feita neste navegador. Nenhuma foto é enviada. Para arquivos grandes, recorte a região do marcador antes de abrir.</small></div>
+</section>
+<section>
+<h2><span class="step">02</span> Leitura de 40 × 20 células</h2>
+<div id="box" data-state="incerto" aria-live="polite"><div id="origin" class="badge"></div><div id="status"></div></div>
+<div id="facts"><div><span>Coincidem</span><b id="ok">—</b></div><div><span>Divergem</span><b id="diff">—</b></div><div><span>Incertas</span><b id="amb">—</b></div></div>
+<canvas width="800" height="400" id="map" aria-label="Matriz lida ou matriz de referência"></canvas>
+<div class="key"><span><i></i>Divergência</span><span><i class="yellow"></i>Incerteza</span><span><i class="part"></i>Irregularidade</span></div><p class="sub" id="area" role="status"></p>
+<p id="detail"></p><button id="save" disabled>Baixar resultado em JSON</button>
+</section></article>
+<footer><b>Uso experimental.</b> A inspeção pode deixar passar defeitos finos ou próximos às bordas. A correspondência do marcador não comprova as medidas, a fidelidade das cores, a uniformidade das faixas ou a aceitação pelo WIDEsystem. Não grave uma calibração com base nesta leitura.</footer>
+<script>
+'use strict'
+const ref='11111111111111111111111111111111111111111111111111111111111111111111111111111111000000000000011100100000000001010010001001011111011100001000000000000011001000101000000001110011010100000000001100100010000000100100110000110000000000110000000100010111111111011010000000000011011101001000000000001010001000000000001100000001100000001101010001000000000000110010001000000000001010010010000000000010000000000011000100111000010100000000000000000000001100000011000101000000000000000000000000110001001110010110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111111111111111111111'.split('').map(Number),$=id=>document.getElementById(id),v=$('v'),ctx=v.getContext('2d'),source=document.createElement('canvas'),s=source.getContext('2d',{willReadFrequently:true}),map=$('map').getContext('2d');
+let w,h,L,points=[],exemplo=true,result=null,active=null,method='',serial=0,displayName='';
+const nomes=['superior esquerdo','superior direito','inferior direito','inferior esquerdo'];
+function matrix(a=ref,bad=[],unc=[],spots=[]){
+ for(let k=0;k<800;k++){
+  map.fillStyle=bad.includes(k)?'#d24220':unc.includes(k)?'#f7af30':spots.includes(k)?'#7955ad':a[k]?'#16323a':'#eff3ef';
+  map.fillRect((k%40)*20,Math.floor(k/40)*20,19,19)
+ }
+}
+function clear(msg){
+ $('area').textContent='';result=null;$('save').disabled=true;$('box').dataset.state='incerto';$('origin').textContent=exemplo?'Exemplo simulado':'Imagem local';
+ $('status').textContent=msg;for(const id of ['ok','diff','amb'])$(id).textContent='—';matrix();
+ $('detail').textContent='A grade exibe a referência até concluir a leitura.'
+}
+function draw(temp){
+ v.width=w;v.height=h;ctx.drawImage(source,0,0);
+ let r=Math.max(2,Math.max(w,h)/145),P=temp?[...points,temp]:points;ctx.lineWidth=r*.43;ctx.strokeStyle='#00987f';ctx.fillStyle='#00987f';
+ if(P.length){ctx.beginPath();P.forEach(([x,y],k)=>k?ctx.lineTo(x,y):ctx.moveTo(x,y));if(P.length===4)ctx.closePath();ctx.stroke()}
+ for(const [x,y]of P){ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=r*.24;ctx.stroke()}
+ $('undo').disabled=!points.length;
+}
+function ask(){
+ draw();clear('Aguardando os quatro cantos');$('hint').textContent='Ponto '+(points.length+1)+' de 4 · canto '+nomes[points.length]+'.'
+}
+function project(P){
+ const [[a,b],[c,d],[e,f],[g,h]]=P;
+ const u=c-e,v=g-e,r=d-f,t=h-f,k=a-c+e-g,j=b-d+f-h,D=u*t-v*r;
+ if(Math.abs(D)<1e-5)return null;
+ const z=(k*t-v*j)/D,l=(u*j-k*r)/D;
+ return (x,y)=>[(a+(c-a+z*c)*x+(g-a+l*g)*y)/(1+z*x+l*y),(b+(d-b+z*d)*x+(h-b+l*h)*y)/(1+z*x+l*y)]
+}
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+function val(x,y){
+ x-=.5;y-=.5;
+ if(x<0||y<0||x>=w-1||y>=h-1)return NaN;
+ let a=Math.floor(x),b=Math.floor(y),i=a+b*w,X=x-a,Y=y-b;
+ return (L[i]*(1-X)+L[i+1]*X)*(1-Y)+(L[i+w]*(1-X)+L[i+w+1]*X)*Y
+}
+const med=a=>a.slice().sort((x,y)=>x-y)[Math.floor(a.length/2)];
+function read(P){
+ let T=project(P);if(!T)return {error:'Cantos sobrepostos.'};
+ const edge=P.map((q,i)=>dist(q,P[(i+1)%4]));
+ if(Math.min(edge[0],edge[2])<120||Math.min(edge[1],edge[3])<60)return {error:'Poucos pixels. Aproxime a câmera.'};
+ for(let i=0;i<4;i++){
+  const [a,b]=P[i],[c,d]=P[(i+1)%4],[e,f]=P[(i+2)%4];
+  if((c-a)*(f-d)-(d-b)*(e-c)<=0)return {error:'Confira a ordem dos quatro cantos.'}
+ }
+ const V=[];
+ for(let k=0;k<800;k++){
+  let sm=0;
+  for(const i of [-.18,0,.18])for(const j of [-.18,0,.18])sm+=val(...T((k%40+.5+i)/40,(Math.floor(k/40)+.5+j)/20));
+  V.push(sm/9)
+ }
+ if(!V.every(Number.isFinite))return {error:'Enquadramento incompleto.'}
+ let b=med(V.slice(0,80).concat(V.slice(720))),p=med(V.slice(520,720)),c=p-b;
+ if(c<45)return {error:'Contraste baixo ou orientação incorreta.'};
+ const limit=(p+b)/2,obs=V.map(t=>+(t<limit)),bad=[],unc=[];
+ obs.forEach((u,k)=>{if(u!==ref[k])bad.push(k);if(Math.abs(V[k]-limit)<c*.14)unc.push(k)});
+ return {bad,unc,obs,contraste:+c.toFixed(1),...interior(T,P,obs,limit,c)}
+}
+// Segunda inspeção. O resultado dos 800 bits permanece separado da uniformidade.
+// Testa uma grade interna, sem aproveitar a matriz nominal para alinhar a imagem.
+function interior(T,P,obs,limit,c){
+ let menor=Infinity;
+ for(const i of [0,39])for(const j of [0,19]){
+   const a=T(i/40,j/20),u=T((i+1)/40,j/20),v=T(i/40,(j+1)/20);
+   const area=Math.abs((u[0]-a[0])*(v[1]-a[1])-(u[1]-a[1])*(v[0]-a[0]));
+   menor=Math.min(menor,area/Math.max(dist(a,u),dist(a,v)))
+ }
+ if(!Number.isFinite(menor)||menor<11.95)return {min:menor,parciais:[],suficiente:false};
+ const grade=Math.min(48,1+Math.ceil(.8*menor)),step=.7/(grade-1);
+ let parciais=[];
+ for(let k=0;k<800;k++){
+   let n=0;
+   for(let y=0;y<grade;y++)for(let x=0;x<grade;x++){
+     const [px,py]=T((k%40+.15+step*x)/40,(Math.floor(k/40)+.15+step*y)/20);
+     const v=val(px,py);
+     if(!Number.isFinite(v))return {min:menor,parciais:[],suficiente:false};
+     if((v-limit)*(obs[k]?1:-1)>.035*c)n++
+   }
+   if(n>=Math.max(6,Math.ceil(.03*grade*grade)))parciais.push(k)
+ }
+ return {min:menor,parciais,grade,suficiente:true}
+}
+
+function finish(){
+ draw();let data=read(points);
+ if(data.error){clear(data.error);$('hint').textContent='Ajuste os cantos ou refaça a foto.';return}
+ let {bad,unc,obs,parciais,suficiente,min}=data;
+ let state=unc.length?'incerto':bad.length?'falha':'ok';
+ if(bad.length)state='falha';
+ else if(parciais.length||!suficiente)state='incerto';
+ $('origin').textContent=(exemplo?'Exemplo simulado':'Imagem local')+' · '+method;
+ $('status').textContent=bad.length?'Matriz divergente':unc.length?'Leitura inconclusiva':parciais.length?'Bits iguais, área irregular':!suficiente?'Bits iguais, pouca resolução':'Matriz coincidente';
+ $('area').textContent=(suficiente?'Grade de '+data.grade+' × '+data.grade+' amostras por célula. '+(parciais.length?'Irregularidades em '+parciais.length+' célula(s). Refaça a foto e verifique o papel.':'Sem irregularidade detectada na área central.'):'Aproxime a câmera. Para avaliar riscos, são necessários cerca de 12 pixels por célula.')+' Menor passo estimado nos cantos de '+min.toFixed(1).replace('.',',')+' px.';
+ $('box').dataset.state=state;$('ok').textContent=800-bad.length;$('diff').textContent=bad.length;$('amb').textContent=unc.length;
+ matrix(obs,bad,unc,parciais);$('hint').textContent='Confira se os pontos verdes estão nos cantos externos.';
+ const pos=k=>[Math.floor(k/40)+1,k%40+1];
+ let tags=[...new Set([...bad,...unc,...parciais])].map(k=>'L'+pos(k)[0]+' C'+pos(k)[1]);
+ $('detail').textContent='Contraste de '+data.contraste.toLocaleString('pt-BR')+' níveis em 255. '+(tags.length?'Reveja '+tags.slice(0,18).join(', ')+(tags.length>18?' e mais '+(tags.length-18):'')+'. As células incertas também entram na comparação.':'Os 800 módulos coincidem com a referência digital.');
+ result={leitor:'R04B',exemplo,inspecao_interna:suficiente,amostras_por_eixo:data.grade??null,menor_passo_px:+min.toFixed(2),irregularidades:parciais.map(pos),modo:method,estado:state,controle:'R220702 / 180119',contraste:data.contraste,cantos_px:points,divergencias:bad.map(pos),incertas:unc.map(pos),coincidencias:800-bad.length,matriz:obs.join(''),uso:'Somente conferência do marcador. Não valida calibração.'};
+ $('save').disabled=false
+}
+// Estima a inclinação pelas bordas externas. Só usa geometria e contraste.
+// Amostra central em X para evitar as pontas das barras. Admite margens claras.
+function barras(threshold){
+ if(w<122||h<62||h>w)return null;
+ const top=[],bot=[];
+ for(let x=Math.ceil(.23*w);x<.77*w;x++){
+   let a=0,b=h;
+   while(a<h&&L[a*w+x]>=threshold)a++;
+   while(b>0&&L[(b-1)*w+x]>=threshold)b--;
+   if(b-a<.275*w)continue;
+   top.push([x+.5,a]);bot.push([x+.5,b])
+ }
+ if(top.length<.4*w)return null;
+ function fit(p){
+   const n=p.length,k=Math.floor(n/2);
+   let slope=med(p.slice(k).map(([x,y],i)=>(y-p[i][1])/(x-p[i][0])));
+   let offset=med(p.map(([x,y])=>y-x*slope));
+   for(let j=0;j<2;j++){
+     const good=p.filter(([x,y])=>Math.abs(y-offset-slope*x)<Math.max(1.6,.004*w));
+     if(good.length<.75*n)return null;
+     let a=0,b=0,c=0,d=0;
+     for(const [x,y]of good){a+=x;b+=y;c+=x*x;d+=x*y}
+     let m=good.length;
+     slope=(m*d-a*b)/(m*c-a*a);offset=(b-slope*a)/m
+   }
+   return {slope,offset}
+ }
+ const t=fit(top),b=fit(bot);
+ if(!t||!b||Math.abs(t.slope-b.slope)>.035||Math.max(Math.abs(t.slope),Math.abs(b.slope))>.15)return null;
+ function ends(line,side){
+   const {slope:m,offset:q}=line,ls=[],rs=[];
+   for(let k=3;k<=15;k++){
+     const d=k*.002*w*side;let lo=-1,hi=0,count=0;
+     for(let x=0;x<w;x++){
+       const y=Math.floor(m*(x+.5)+q+d);
+       if(y>=0&&y<h&&L[y*w+x]<threshold){if(lo===-1)lo=x;hi=x+1;count++}
+     }
+     if(lo<1||hi>=w-1||count<.92*(hi-lo)||hi-lo<w*.55)continue;
+     ls.push(lo+m*d/(1+m*m));rs.push(hi+m*d/(1+m*m))
+   }
+   if(ls.length<9)return null;
+   return [med(ls),med(rs)].map(x=>[x,q+m*x])
+ }
+ const a=ends(t,1),z=ends(b,-1);if(!a||!z)return null;
+ const P=[a[0],a[1],z[1],z[0]];
+ if(P.some(([x,y])=>x<1||x>w-1||y<1||y>h-1))return null;
+ const W=dist(...a),H=dist(a[0],z[0]);
+ if(Math.abs(dist(...z)/W-1)>.08||Math.abs(H/W-.5)>.05||Math.abs(a[0][0]-z[0][0])>.12*W)return null;
+ return P
+}
+
+function detect(){
+ points=[];method='automático';
+ const hs=new Uint32Array(256);for(const t of L)hs[t]++;
+ let q=(n)=>{let j=0;for(let k=0;k<256;k++){j+=hs[k];if(j>=L.length*n)return k}return 255};
+ let low=q(.015),hi=q(.95),threshold=(low+hi)/2,rows=[];
+ const corners=hi-low>=45?barras(threshold):null;
+ if(corners){points=corners;finish();return}
+ if(hi-low>=45)for(let y=0;y<h;y++){
+  let best=0,start=0;
+  for(let x=0;x<w;){if(L[y*w+x]>=threshold){x++;continue}
+   let i=x;while(x<w&&L[y*w+x]<threshold)x++;
+   if(x-i>best){best=x-i;start=i}
+  }
+  if(best<.28*w||best<120||start<1||start+best>=w-1)continue;
+  const last=rows.at(-1);
+  if(last&&last.y1===y&&Math.abs(last.left.at(-1)-start)<.04*w){last.y1++;last.left.push(start);last.right.push(start+best)}
+  else rows.push({y0:y,y1:y+1,left:[start],right:[start+best]})
+ }
+ let bars=rows.map(r=>({x:med(r.left),u:med(r.right),y:r.y0,v:r.y1})).filter(r=>(r.v-r.y)/(r.u-r.x)>.035&&(r.v-r.y)/(r.u-r.x)<.065),cand=[];
+ for(const a of bars)for(const b of bars){
+  const W=a.u-a.x;
+  if(Math.abs((b.v-a.y)/W-.5)>.045||Math.abs(b.x-a.x)>.04*W||Math.abs(b.u-a.u)>.04*W||a.y<1||b.v>=h-1)continue;
+  cand.push([[a.x,a.y],[a.u,a.y],[b.u,b.v],[b.x,b.v]])
+ }
+ if(cand.length===1){points=cand[0];finish()}else{method='manual';ask();$('err').textContent='Não encontrei um par único de barras horizontais. Marque os cantos manualmente.'}
+}
+function ready(){
+ w=source.width;h=source.height;const rgb=s.getImageData(0,0,w,h).data;L=new Uint8Array(w*h);
+ for(let i=0;i<L.length;i++)L[i]=(rgb[i*4]+2*rgb[i*4+1]+rgb[i*4+2])>>2;
+ $('filelabel').textContent=displayName+' · '+w+' × '+h+' px';$('err').textContent='';detect()
+}
+function sample(broken,risco=false){
+ serial++;exemplo=true;displayName=broken?'Exemplo com erro':'Exemplo de referência';source.width=1080;source.height=580;
+ s.fillStyle='#fff';s.fillRect(0,0,1080,580);s.fillStyle='#16191a';
+ if(risco)displayName='Exemplo com risco';
+ ref.forEach((bit,k)=>{if(bit^(broken&&k===257))s.fillRect(60+(k%40)*24,50+Math.floor(k/40)*24,24,24)});
+ if(risco){s.fillStyle=ref[257]?'#fff':'#111';s.fillRect(60+17*24+4,50+6*24,4,24)}
+ ready()
+}
+$('stain').onclick=()=>sample(false,true);
+$('demo').onclick=()=>sample(false);$('damaged').onclick=()=>sample(true);
+$('take').onchange=async ev=>{
+ const file=ev.target.files[0];ev.target.value='';if(!file)return;
+ let who=++serial;clear('Abrindo imagem…');
+ const url=URL.createObjectURL(file);
+ try{
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>36e6)throw Error('Use JPG, PNG ou WebP de até 36 MB.');
+  const im=new Image();im.src=url;await im.decode();if(who!==serial)return;
+  let k=Math.min(1,2800/Math.max(im.width,im.height));source.width=Math.round(im.width*k);source.height=Math.round(im.height*k);
+  s.fillStyle='white';s.fillRect(0,0,source.width,source.height);s.drawImage(im,0,0,source.width,source.height);exemplo=false;displayName=file.name;ready()
+ }catch(e){if(who===serial){$('err').textContent='Não foi possível abrir a foto. Use JPG, PNG ou WebP de até 36 MB.';clear('Arquivo não lido');$('hint').textContent='O quadro conserva a imagem anterior.'}}
+ finally{URL.revokeObjectURL(url)}
+}
+$('rotate').onclick=()=>{
+ let old=document.createElement('canvas');old.width=w;old.height=h;old.getContext('2d').drawImage(source,0,0);
+ source.width=h;source.height=w;s.save();s.translate(h,0);s.rotate(Math.PI/2);s.drawImage(old,0,0);s.restore();ready()
+}
+$('auto').onclick=()=>{$('err').textContent='';detect()};
+$('manual').onclick=()=>{points=[];method='manual';$('err').textContent='';ask()};
+$('undo').onclick=()=>{points.pop();method='manual';ask()};
+function where(e){let b=v.getBoundingClientRect();return [Math.max(0,Math.min(w,(e.clientX-b.left)*w/b.width)),Math.max(0,Math.min(h,(e.clientY-b.top)*h/b.height))]}
+function move(e){
+ if(e.pointerId!==active)return;
+ let p=where(e),[x,y]=p;draw(p);let z=$('zoom'),pen=z.getContext('2d');z.style.display='block';z.style.left=x>w/2?'0':'auto';z.style.right=x>w/2?'auto':'0';
+ pen.fillStyle='white';pen.fillRect(0,0,250,250);pen.imageSmoothingEnabled=false;
+ let d=Math.max(7,w*.057);pen.drawImage(source,x-d,y-d,d*2,d*2,0,0,250,250);
+ pen.strokeStyle='#de4817';pen.lineWidth=2;pen.beginPath();pen.moveTo(0,125);pen.lineTo(250,125);pen.moveTo(125,0);pen.lineTo(125,250);pen.stroke()
+}
+v.onpointerdown=e=>{if(points.length===4||active!==null)return;e.preventDefault();active=e.pointerId;v.setPointerCapture(active);move(e)};
+v.onpointermove=move;
+v.onpointerup=e=>{if(active!==e.pointerId)return;active=null;$('zoom').style.display='none';points.push(where(e));method='manual';if(points.length===4)finish();else ask()};
+v.onpointercancel=()=>{active=null;$('zoom').style.display='none';draw()};
+$('save').onclick=()=>{if(!result)return;let el=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));el.href=url;el.download='CAMP_R04B_'+(result.exemplo?'exemplo':'leitura')+'.json';el.click();setTimeout(()=>URL.revokeObjectURL(url),3000)};
+sample(false);
+</script></html>

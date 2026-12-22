@@ -1,0 +1,64 @@
+ensaio,valor,estado,bits,incertos,irregulares,resolucao
+limpo,0,ok,0,0,0,True
+plano,0,sem leitura,,,,
+plano,17,sem leitura,,,,
+plano,63,sem leitura,,,,
+plano,127,sem leitura,,,,
+plano,205,sem leitura,,,,
+plano,255,sem leitura,,,,
+negativo,0,sem leitura,,,,
+espelho,0,falha,166,0,0,True
+inversao_y,0,falha,190,0,0,True
+meia_volta,0,falha,214,0,0,True
+corte_esquerda,1,ok,0,0,0,True
+corte_esquerda,2,ok,0,0,0,True
+corte_esquerda,4,ok,0,0,0,True
+corte_esquerda,10,incerto,0,0,89,True
+corte_esquerda,20,falha,32,8,100,True
+corte_esquerda,30,falha,89,3,96,True
+corte_esquerda,60,falha,106,0,94,True
+corte_direita,1,ok,0,0,0,True
+corte_direita,2,ok,0,0,0,True
+corte_direita,4,ok,0,0,0,True
+corte_direita,10,incerto,0,0,59,True
+corte_direita,20,falha,39,9,106,True
+corte_direita,30,falha,43,10,93,True
+corte_direita,60,falha,107,0,82,True
+corte_cima,1,ok,0,0,0,True
+corte_cima,2,ok,0,0,0,True
+corte_cima,4,ok,0,0,0,True
+corte_cima,10,incerto,0,0,142,True
+corte_cima,20,falha,73,0,154,True
+corte_cima,30,sem leitura,,,,
+corte_cima,60,sem leitura,,,,
+corte_baixo,1,ok,0,0,0,True
+corte_baixo,2,ok,0,0,0,True
+corte_baixo,4,ok,0,0,0,True
+corte_baixo,10,incerto,0,0,78,True
+corte_baixo,20,falha,40,0,134,True
+corte_baixo,30,sem leitura,,,,
+corte_baixo,60,sem leitura,,,,
+sombra_0,0,ok,0,0,0,True
+sombra_0,10,ok,0,0,0,True
+sombra_0,20,ok,0,0,0,True
+sombra_0,40,ok,0,0,0,True
+sombra_0.15,0,ok,0,0,0,True
+sombra_0.15,10,ok,0,0,0,True
+sombra_0.15,20,ok,0,0,0,True
+sombra_0.15,40,ok,0,0,0,True
+sombra_0.3,0,ok,0,0,0,True
+sombra_0.3,10,ok,0,0,0,True
+sombra_0.3,20,ok,0,0,0,True
+sombra_0.3,40,ok,0,0,0,True
+sombra_0.45,0,ok,0,0,0,True
+sombra_0.45,10,ok,0,0,0,True
+sombra_0.45,20,ok,0,0,0,True
+sombra_0.45,40,incerto,0,1,0,True
+sombra_0.6,0,sem leitura,,,,
+sombra_0.6,10,sem leitura,,,,
+sombra_0.6,20,incerto,0,42,0,True
+sombra_0.6,40,incerto,0,43,52,True
+sombra_0.75,0,sem leitura,,,,
+sombra_0.75,10,sem leitura,,,,
+sombra_0.75,20,sem leitura,,,,
+sombra_0.75,40,sem leitura,,,,

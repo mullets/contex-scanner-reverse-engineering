@@ -1,0 +1,82 @@
+{
+  "sha256": "37eafa3967f1198c122f700db954971c2f975f34601bbe4a6726921a5d7f1b70",
+  "mupdf": "1.26.11",
+  "pymupdf": "1.26.6",
+  "scipy": "1.17.0",
+  "numpy": "2.3.5",
+  "tracos": 3625,
+  "passo_mm": 0.3048,
+  "largura_mm": 0.1524,
+  "desvio_max_x_um": 0.2143,
+  "amostras_mupdf": {
+    "300": {
+      "minimo": 32,
+      "maximo": 255,
+      "diferenca_max_entre_setores": 0,
+      "n_px": 90,
+      "sha256_centro": "d802640520db6357bb6a155cb6ea9cb35632779ba053f3e9faba0a385bec0698"
+    },
+    "600": {
+      "minimo": 32,
+      "maximo": 255,
+      "diferenca_max_entre_setores": 0,
+      "n_px": 180,
+      "sha256_centro": "923f0f302ea21d2203f3c2a7094b6126ed1bdb8859687e0911f91f14af47f2dd"
+    },
+    "1200": {
+      "minimo": 32,
+      "maximo": 255,
+      "diferenca_max_entre_setores": 0,
+      "n_px": 360,
+      "sha256_centro": "814d9cf7b746cf70e9b9b7c2967b7cdc434909f9ccee4f8ab1560ff1fb33ee59"
+    }
+  },
+  "periodos": 25,
+  "fases": 16,
+  "grade_ppi": 24000,
+  "limiares": [
+    0.4,
+    0.5,
+    0.6
+  ],
+  "combinacoes": 4116,
+  "leituras": 65856,
+  "controle_48000_ppi": {
+    "escuro_medio": {
+      "max_diferenca": 0.0,
+      "combinacoes_diferentes": 0
+    },
+    "n_min_50": {
+      "max_diferenca": 0.0,
+      "combinacoes_diferentes": 0
+    },
+    "n_max_50": {
+      "max_diferenca": 0.0,
+      "combinacoes_diferentes": 0
+    },
+    "fases_25_50": {
+      "max_diferenca": 0.0,
+      "combinacoes_diferentes": 0
+    },
+    "fases_25_3_lim": {
+      "max_diferenca": 1.0,
+      "combinacoes_diferentes": 2
+    },
+    "fases_escuro_total_50": {
+      "max_diferenca": 0.0,
+      "combinacoes_diferentes": 0
+    },
+    "amp_min": {
+      "max_diferenca": 9.9e-05,
+      "combinacoes_diferentes": 2800
+    },
+    "amp_med": {
+      "max_diferenca": 0.000115,
+      "combinacoes_diferentes": 2789
+    },
+    "amp_max": {
+      "max_diferenca": 0.000129,
+      "combinacoes_diferentes": 2889
+    }
+  }
+}

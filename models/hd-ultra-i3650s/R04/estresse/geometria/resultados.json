@@ -1,0 +1,283 @@
+{
+  "pdf": {
+    "sha256": "5c7abaf3f333a1d8624aa0c84645af53ac9e972f46c580fb6f72280940411782",
+    "ppi": 508,
+    "juncoes": {
+      "A": {
+        "x_y_mm": [
+          6.45,
+          72.499967
+        ],
+        "bracos_esq_dir_cima_baixo": [
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      "B": {
+        "x_y_mm": [
+          603.150049,
+          72.499967
+        ],
+        "bracos_esq_dir_cima_baixo": [
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      "C": {
+        "x_y_mm": [
+          603.150049,
+          1072.499997
+        ],
+        "bracos_esq_dir_cima_baixo": [
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "D": {
+        "x_y_mm": [
+          6.45,
+          1072.499997
+        ],
+        "bracos_esq_dir_cima_baixo": [
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "E": {
+        "x_y_mm": [
+          54.799998,
+          13.999921
+        ],
+        "bracos_esq_dir_cima_baixo": [
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "F": {
+        "x_y_mm": [
+          554.799986,
+          13.999921
+        ],
+        "bracos_esq_dir_cima_baixo": [
+          1,
+          0,
+          1,
+          1
+        ]
+      },
+      "G": {
+        "x_y_mm": [
+          554.799986,
+          1130.999957
+        ],
+        "bracos_esq_dir_cima_baixo": [
+          1,
+          0,
+          1,
+          1
+        ]
+      },
+      "H": {
+        "x_y_mm": [
+          54.799998,
+          1130.999957
+        ],
+        "bracos_esq_dir_cima_baixo": [
+          0,
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "simulacao": {
+    "desvios_pct": [
+      -0.5,
+      -0.2,
+      -0.1,
+      -0.05,
+      0,
+      0.05,
+      0.1,
+      0.2,
+      0.5
+    ],
+    "angulos_graus": [
+      89.5,
+      89.8,
+      89.9,
+      89.95,
+      89.98,
+      89.99,
+      90,
+      90.01,
+      90.02,
+      90.05,
+      90.1,
+      90.2,
+      90.5
+    ],
+    "erros_maximos_mm": [
+      0.05,
+      0.1,
+      0.2,
+      0.5
+    ],
+    "semente": 3650,
+    "grade": {
+      "desvio_compativel_com_modelo_afim": 8386,
+      "indistinguivel_do_nominal_nos_pontos": 38
+    },
+    "total_grade": 8424,
+    "intervalos_contendo_valor_real": 25272,
+    "subconjunto_esquadro_puro": {
+      "desvio_compativel_com_modelo_afim": 81,
+      "indistinguivel_do_nominal_nos_pontos": 15
+    },
+    "comparacao_linprog": {
+      "com_solucao": 174,
+      "sem_solucao": 126
+    },
+    "invalidos_rejeitados": 25,
+    "deslocamento_1mm_entre_quadros": "incompativel_com_modelo_afim",
+    "deformacao_interna_1mm": "invisível aos pontos externos",
+    "exemplo": {
+      "aviso": "Diagnóstico geométrico dos pontos externos. Não verifica o miolo, as cores, o corte, a identificação dos pontos ou a aceitação pelo scanner. Os intervalos dependem dos erros informados.",
+      "medidas": {
+        "AD": {
+          "nominal_mm": 1000.0,
+          "lido_mm": 1000.0,
+          "erro_maximo_mm": 0.2,
+          "desvio_mm": 0.0
+        },
+        "BC": {
+          "nominal_mm": 1000.0,
+          "lido_mm": 1000.0,
+          "erro_maximo_mm": 0.2,
+          "desvio_mm": 0.0
+        },
+        "EF": {
+          "nominal_mm": 500.0,
+          "lido_mm": 500.0,
+          "erro_maximo_mm": 0.2,
+          "desvio_mm": 0.0
+        },
+        "HG": {
+          "nominal_mm": 500.0,
+          "lido_mm": 500.0,
+          "erro_maximo_mm": 0.2,
+          "desvio_mm": 0.0
+        },
+        "AB": {
+          "nominal_mm": 596.7,
+          "lido_mm": 596.7,
+          "erro_maximo_mm": 0.2,
+          "desvio_mm": 0.0
+        },
+        "DC": {
+          "nominal_mm": 596.7,
+          "lido_mm": 596.7,
+          "erro_maximo_mm": 0.2,
+          "desvio_mm": 0.0
+        },
+        "EH": {
+          "nominal_mm": 1117.0,
+          "lido_mm": 1117.0,
+          "erro_maximo_mm": 0.2,
+          "desvio_mm": 0.0
+        },
+        "FG": {
+          "nominal_mm": 1117.0,
+          "lido_mm": 1117.0,
+          "erro_maximo_mm": 0.2,
+          "desvio_mm": 0.0
+        },
+        "AC": {
+          "nominal_mm": 1164.495981,
+          "lido_mm": 1165.39,
+          "erro_maximo_mm": 0.2,
+          "desvio_mm": 0.894019
+        },
+        "BD": {
+          "nominal_mm": 1164.495981,
+          "lido_mm": 1163.601,
+          "erro_maximo_mm": 0.2,
+          "desvio_mm": -0.894981
+        },
+        "EG": {
+          "nominal_mm": 1223.801046,
+          "lido_mm": 1224.597,
+          "erro_maximo_mm": 0.2,
+          "desvio_mm": 0.795954
+        },
+        "FH": {
+          "nominal_mm": 1223.801046,
+          "lido_mm": 1223.004,
+          "erro_maximo_mm": 0.2,
+          "desvio_mm": -0.797046
+        },
+        "AE": {
+          "nominal_mm": 75.894483,
+          "lido_mm": 75.829,
+          "erro_maximo_mm": 0.2,
+          "desvio_mm": -0.065483
+        },
+        "BF": {
+          "nominal_mm": 75.894483,
+          "lido_mm": 75.96,
+          "erro_maximo_mm": 0.2,
+          "desvio_mm": 0.065517
+        },
+        "CG": {
+          "nominal_mm": 75.894483,
+          "lido_mm": 75.829,
+          "erro_maximo_mm": 0.2,
+          "desvio_mm": -0.065483
+        },
+        "DH": {
+          "nominal_mm": 75.894483,
+          "lido_mm": 75.96,
+          "erro_maximo_mm": 0.2,
+          "desvio_mm": 0.065517
+        }
+      },
+      "pares_afastados_do_nominal": [
+        "AC",
+        "BD",
+        "EG",
+        "FH"
+      ],
+      "diferencas_diagonais_mm": {
+        "AC menos BD": 1.789,
+        "EG menos FH": 1.593
+      },
+      "desvio_transversal_pct": [
+        -0.033518,
+        0.033518
+      ],
+      "desvio_longitudinal_pct": [
+        -0.017906,
+        0.017906
+      ],
+      "angulo_direita_baixo_graus": [
+        89.877554,
+        89.922384
+      ],
+      "efeitos_isolados": [
+        "desvio de esquadro"
+      ],
+      "diagnostico": "desvio_compativel_com_modelo_afim"
+    }
+  }
+}

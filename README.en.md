@@ -12,6 +12,8 @@ Portuguese version (main): [README.md](README.md)
 
 Sheet 6779G014, lot R220702, at 1,105 × 593 mm. R04 corrects the grayscale strip and adds a 24-inch roll layout, offline marker reader and ICC tests. Physical print checks, color measurements and scanner acceptance are pending.
 
+[R04B tests, marker inspection and roll measurement tools (PT)](models/hd-ultra-i3650s/R04/estresse/)
+
 ## HP 815mfp · Print sheets and technical manual
 
 [Open the complete kit](HP-815mfp/) · [English](HP-815mfp/en/) · [Português](HP-815mfp/pt-BR/)

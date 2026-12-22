@@ -12,6 +12,8 @@ English version: [README.en.md](README.en.md)
 
 Folha 6779G014, lote R220702, em escala de 1.105 × 593 mm. A R04 corrige a escala de cinzas e inclui uma versão para bobina de 24 polegadas, leitor de fotos e ensaios ICC. A prova impressa, a medição de cor e a aceitação pelo scanner continuam pendentes.
 
+[Ensaios R04B, leitor de defeitos e calculadora de esquadro](models/hd-ultra-i3650s/R04/estresse/)
+
 ## HP 815mfp · Folhas para impressão e manual técnico
 
 [Abrir o kit completo](HP-815mfp/) · [Português](HP-815mfp/pt-BR/) · [English](HP-815mfp/en/)

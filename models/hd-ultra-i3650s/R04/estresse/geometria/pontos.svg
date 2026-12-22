@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 680" width="840" height="680" role="img" aria-labelledby="title desc">
+ <title id="title">Réguas da bobina R04 antes do corte</title>
+ <desc id="desc">A e D são as junções na régua esquerda. B e C ficam na régua direita. E e F ficam no topo. H e G ficam embaixo. As diagonais AC e BD pertencem ao quadro lateral. EG e FH pertencem ao quadro transversal.</desc>
+ <rect width="840" height="680" fill="#F6F8F8"/>
+ <g font-family="sans-serif" fill="#193743">
+ <text x="34" y="39" font-size="15" letter-spacing="2" font-weight="bold">CAMP    /    HD ULTRA    /    R04</text>
+ <text x="34" y="79" font-size="26" font-weight="bold">Onde medir antes do corte</text>
+ <rect x="56" y="119" width="296" height="499" fill="white" stroke="#728B94" stroke-width="1.5"/>
+ <rect x="72" y="145" width="264" height="447" fill="#F6F8F8" stroke="#C4D2D3" stroke-dasharray="5 5"/>
+ <g stroke="#136095" fill="none">
+  <path d="M64 172V565 M54 172H74 M54 565H74 M344 172V565 M334 172H354 M334 565H354" stroke-width="3"/>
+  <path d="M64 172L344 565 M344 172L64 565" stroke-width="2" stroke-dasharray="6 3"/>
+ </g>
+ <g stroke="#A14724" fill="none">
+  <path d="M109 132H299 M109 123V141 M299 123V141 M109 605H299 M109 596V614 M299 596V614" stroke-width="3"/>
+  <path d="M109 132L299 605 M299 132L109 605" stroke-width="2" stroke-dasharray="6 3"/>
+ </g>
+ <path d="M64 172L109 132 M344 172L299 132 M344 565L299 605 M64 565L109 605" stroke="#00705E" stroke-width="3" stroke-dasharray="3 3" fill="none"/>
+ <g font-weight="bold" font-size="20" text-anchor="middle">
+  <g fill="#136095"><text x="38" y="179">A</text><text x="370" y="179">B</text><text x="370" y="572">C</text><text x="38" y="572">D</text></g>
+  <g fill="#A14724"><text x="109" y="113">E</text><text x="299" y="113">F</text><text x="299" y="643">G</text><text x="109" y="643">H</text></g>
+ </g>
+ <g font-size="16">
+ <text x="420" y="146" fill="#136095" font-weight="bold" font-size="20">Réguas laterais</text>
+ <text x="420" y="179">AD e BC</text><text x="650" y="179">1.000 mm</text>
+ <text x="420" y="207">AB e DC</text><text x="650" y="207">596,7 mm</text>
+ <text x="420" y="235">Diagonais AC e BD</text><text x="650" y="235">1.164,496 mm</text>
+ <text x="420" y="289" fill="#A14724" font-weight="bold" font-size="20">Réguas transversais</text>
+ <text x="420" y="322">EF e HG</text><text x="650" y="322">500 mm</text>
+ <text x="420" y="350">EH e FG</text><text x="650" y="350">1.117 mm</text>
+ <text x="420" y="378">Diagonais EG e FH</text><text x="650" y="378">1.223,801 mm</text>
+ <text x="420" y="432" fill="#00705E" font-weight="bold" font-size="20">Ligações curtas</text>
+ <text x="420" y="465">AE, BF, CG e DH</text><text x="650" y="465">75,894 mm</text>
+ <path d="M420 502H797" stroke="#C4D2D3"/>
+ <text x="420" y="539" font-weight="bold">Meça do centro de um T ao outro.</text>
+ <text x="420" y="568">Os tracejados indicam as medições.</text>
+ <text x="420" y="596">As letras e as diagonais são deste guia.</text>
+ <text x="420" y="636" font-size="14" font-weight="bold">ESQUEMA SEM ESCALA</text>
+ </g>
+ </g>
+</svg>
