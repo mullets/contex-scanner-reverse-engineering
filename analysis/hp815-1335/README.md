@@ -2,6 +2,8 @@
 
 22 de dezembro de 2026 • Estudo de bancada • Nenhuma das três provas foi validada no equipamento.
 
+A [revisão R24 e os ensaios de cor do Scanner Maintenance](sm02747) documentam a falha da R20, a regressão da R23, a nova moldura e o reteste da R03. A R24 é uma prova de alinhamento e leitura. A calibração de cor permanece sem validação física.
+
 A [bateria conjunta da 02885](bateria02885) reúne os ensaios de foco, ajuste óptico e emenda e a identificação da R20 no Scanner Maintenance. Com o ajuste fino simulado, o teste 11 atingiu o critério de bancada em 20 de 20 combinações. A calibração de cor e o equipamento real seguem sem validação.
 
 A [comparação das builds 02746 e 02885](par27) corrige a conclusão anterior sobre o índice zero. O atalho da imagem HP abre a 02885. Em bancada, a R03 com foco R01 atingiu o resultado positivo para A e B na etapa 54 após ajuste óptico simulado. A verificação física segue pendente.

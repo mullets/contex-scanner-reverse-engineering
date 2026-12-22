@@ -1,0 +1,25 @@
+dpi,dx_mm,dy_mm,giro_graus,minimo,maximo,saida,medias,erro_max_rgb_escalado,evento
+200,-5,-10,-0.4,0,255,0x440d54,312,0.99906,Found FiducialCorners 2 1516 1069
+200,-5,-10,-0.4,60,190,0x440d54,312,0.97859,Found FiducialCorners 2 1516 1069
+200,-5,-10,-0.4,40,230,0x440d54,312,1.21122,Found FiducialCorners 2 1516 1069
+200,-5,-10,0.4,0,255,0x440d54,312,0.99906,Found FiducialCorners 2 1521 1059
+200,-5,-10,0.4,60,190,0x440d54,312,0.97859,Found FiducialCorners 2 1521 1059
+200,-5,-10,0.4,40,230,0x440d54,312,1.21122,Found FiducialCorners 2 1521 1059
+200,-5,10,-0.4,0,255,0x440d54,312,0.99906,Found FiducialCorners 2 1517 912
+200,-5,10,-0.4,60,190,0x440d54,312,0.97859,Found FiducialCorners 2 1517 912
+200,-5,10,-0.4,40,230,0x440d54,312,1.21122,Found FiducialCorners 2 1517 912
+200,-5,10,0.4,0,255,0x440d54,312,0.99906,Found FiducialCorners 2 1520 902
+200,-5,10,0.4,60,190,0x440d54,312,0.97859,Found FiducialCorners 2 1520 902
+200,-5,10,0.4,40,230,0x440d54,312,1.21122,Found FiducialCorners 2 1520 902
+200,5,-10,-0.4,0,255,0x440d54,312,0.99906,Found FiducialCorners 2 1437 1069
+200,5,-10,-0.4,60,190,0x440d54,312,0.97859,Found FiducialCorners 2 1437 1069
+200,5,-10,-0.4,40,230,0x440d54,312,1.21122,Found FiducialCorners 2 1437 1069
+200,5,-10,0.4,0,255,0x440d54,312,0.99906,Found FiducialCorners 2 1442 1060
+200,5,-10,0.4,60,190,0x440d54,312,0.97859,Found FiducialCorners 2 1442 1060
+200,5,-10,0.4,40,230,0x440d54,312,1.21122,Found FiducialCorners 2 1442 1060
+200,5,10,-0.4,0,255,0x440d54,312,0.99906,Found FiducialCorners 2 1438 912
+200,5,10,-0.4,60,190,0x440d54,312,0.97859,Found FiducialCorners 2 1438 912
+200,5,10,-0.4,40,230,0x440d54,312,1.21122,Found FiducialCorners 2 1438 912
+200,5,10,0.4,0,255,0x440d54,312,0.99906,Found FiducialCorners 2 1441 903
+200,5,10,0.4,60,190,0x440d54,312,0.97859,Found FiducialCorners 2 1441 903
+200,5,10,0.4,40,230,0x440d54,312,1.21122,Found FiducialCorners 2 1441 903

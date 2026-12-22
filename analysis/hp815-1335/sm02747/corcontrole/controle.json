@@ -1,0 +1,28 @@
+{
+  "sha256_it8": "d0ba3a13845e3bc9d638622a388d4320ebedabb4c7e2f4ad305a531f401b2c5e",
+  "sha256_pdf": "35b27be2ea3787b577a17cee67ea45b697afbe5aa1463509888b54c740c439b0",
+  "lcms": 2160,
+  "pymupdf": "1.26.6",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "n": 288,
+  "fora": 34,
+  "abaixo_por_canal": [
+    26,
+    0,
+    8
+  ],
+  "acima_por_canal": [
+    0,
+    0,
+    0
+  ],
+  "RGB_unicos_8bits": 286,
+  "diferenca_max_digital_8bits": 0.99906,
+  "diferenca_max_200_600": 0.0,
+  "RGB_unicos_vetor": 288,
+  "pares_repetidos_DE00": [
+    0.100769,
+    0.221735
+  ]
+}

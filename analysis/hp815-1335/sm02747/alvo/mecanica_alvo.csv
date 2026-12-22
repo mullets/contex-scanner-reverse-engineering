@@ -1,0 +1,17 @@
+folha,dpi,series,x_mm,y_mm,sigma_mm,minimo,maximo,saida,medias,erro_max_rgb_escalado,evento
+R20,200,pp/pn,0.1,0.4,0.05,0,255,0x440dd6,0,,FindBlackCornerPoints::FindDarkUp
+R20,200,pp/pn,0.1,0.4,0.05,45,195,0x440dd6,0,,iGrayBorderLimit = 130
+R20,200,np/nn,-0.2,-0.3,0.05,0,255,0x440dd6,0,,FindBlackCornerPoints::FindDarkUp
+R20,200,np/nn,-0.2,-0.3,0.05,45,195,0x440dd6,0,,iGrayBorderLimit = 130
+R22,200,pp/pn,0.1,0.4,0.05,0,255,0x440d54,312,0.99906,Found FiducialCorners 2 1478 982
+R22,200,pp/pn,0.1,0.4,0.05,45,195,0x440d54,312,1.05485,Found FiducialCorners 2 1477 983
+R22,200,np/nn,-0.2,-0.3,0.05,0,255,0x440d54,312,0.99906,Found FiducialCorners 2 1480 988
+R22,200,np/nn,-0.2,-0.3,0.05,45,195,0x440d54,312,1.05485,Found FiducialCorners 2 1480 988
+R20,421,pp/pn,0.1,0.4,0.05,0,255,0x440dd6,0,,FindBlackCornerPoints::FindDarkUp
+R20,421,pp/pn,0.1,0.4,0.05,45,195,0x440dd6,0,,iGrayBorderLimit = 130
+R20,421,np/nn,-0.2,-0.3,0.05,0,255,0x440dd6,0,,FindBlackCornerPoints::FindDarkUp
+R20,421,np/nn,-0.2,-0.3,0.05,45,195,0x440dd6,0,,iGrayBorderLimit = 130
+R22,421,pp/pn,0.1,0.4,0.05,0,255,0x440d54,312,0.99906,Found FiducialCorners 2 3111 2068
+R22,421,pp/pn,0.1,0.4,0.05,45,195,0x440d54,312,1.05485,Found FiducialCorners 2 3111 2067
+R22,421,np/nn,-0.2,-0.3,0.05,0,255,0x440d54,312,0.99906,Found FiducialCorners 2 3116 2079
+R22,421,np/nn,-0.2,-0.3,0.05,45,195,0x440d54,312,1.05485,Found FiducialCorners 2 3116 2079
