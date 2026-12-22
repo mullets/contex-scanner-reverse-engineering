@@ -1,0 +1,13 @@
+largura_ativa_pol,folha,dpi,origem_janela_pol,inicio_no_pdf_pol,marcador200,pc,medias,evento
+42,integral,100,3.3,3.3,,0x440d54,312,Found FiducialCorners 2 739 493
+42,integral,200,3.3,3.3,1,0x440d54,312,Found FiducialCorners 2 1478 985
+42,integral,421,3.3,3.3,,0x440d54,312,Found FiducialCorners 2 3112 2074
+40,integral,100,2.6,3.6,,0x440d54,312,Found FiducialCorners 2 709 493
+40,integral,200,2.6,3.6,1,0x440d54,312,Found FiducialCorners 2 1418 985
+40,integral,421,2.6,3.6,,0x440d54,312,Found FiducialCorners 2 2986 2074
+42,corte_lateral,100,3.3,3.3,,0x440d54,312,Found FiducialCorners 2 739 493
+42,corte_lateral,200,3.3,3.3,1,0x440d54,312,Found FiducialCorners 2 1478 985
+42,corte_lateral,421,3.3,3.3,,0x440d54,312,Found FiducialCorners 2 3112 2074
+42,reduzida,100,3.3,2.415,,0x440dd6,0,FindBlackCornerPoints::FindDarkRight
+42,reduzida,200,3.3,2.415,1,0x440dd6,0,FindBlackCornerPoints::FindDarkRight
+42,reduzida,421,3.3,2.415,,0x440dd6,0,FindBlackCornerPoints::FindDarkRight

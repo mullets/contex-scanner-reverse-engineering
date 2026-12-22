@@ -1,0 +1,16 @@
+modelo,localizador,modo,leitura,pc,ALE,limite20
+rgb,0x440d54,NTSC,releitura,0x43f4e9,20.011170953455547,fora
+rgb,0x440d54,NTSC,transporte,0x43f4e9,20.011170953455547,fora
+rgb,0x440d54,sRGB,releitura,0x43f593,23.897659891021675,fora
+rgb,0x440d54,sRGB,transporte,0x43f593,23.897659891021675,fora
+linear,0x440d54,NTSC,releitura,0x43f516,3.9438274145958565,dentro
+linear,0x440d54,NTSC,transporte,0x43f516,3.9438274145958565,dentro
+linear,0x440d54,sRGB,releitura,0x43f5e0,9.051468377241301,dentro
+linear,0x440d54,sRGB,transporte,0x43f5e0,9.051468377241301,dentro
+60a190,0x440d54,NTSC,releitura,0x43f4e9,23.413440608143695,fora
+60a190,0x440d54,NTSC,transporte,0x43f4e9,23.413440608143695,fora
+60a190,0x440d54,sRGB,,0x4417f8,,matriz_recusada
+40a230,0x440d54,NTSC,releitura,0x43f4e9,23.89613481858358,fora
+40a230,0x440d54,NTSC,transporte,0x43f4e9,23.89613481858358,fora
+40a230,0x440d54,sRGB,releitura,0x43f593,27.471776029829485,fora
+40a230,0x440d54,sRGB,transporte,0x43f593,27.471776029829485,fora

@@ -2,6 +2,8 @@
 
 22 de dezembro de 2026 • Estudo de bancada • Nenhuma das três provas foi validada no equipamento.
 
+O [roteiro de bancada](sequencia815) resume a ordem do teste 27, a troca de padrões e a manutenção após o reinício. A nova rodada inclui os três alvos, controles de inclinação e o efeito da redução indevida para 40 polegadas.
+
 A [revisão R24 e os ensaios de cor do Scanner Maintenance](sm02747) documentam a falha da R20, a regressão da R23, a nova moldura e o reteste da R03. A R24 é uma prova de alinhamento e leitura. A calibração de cor permanece sem validação física.
 
 A [bateria conjunta da 02885](bateria02885) reúne os ensaios de foco, ajuste óptico e emenda e a identificação da R20 no Scanner Maintenance. Com o ajuste fino simulado, o teste 11 atingiu o critério de bancada em 20 de 20 combinações. A calibração de cor e o equipamento real seguem sem validação.
