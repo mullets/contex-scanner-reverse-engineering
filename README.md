@@ -6,6 +6,19 @@ Notas abertas, medições e ferramentas do reparo e da engenharia reversa de sca
 
 English version: [README.en.md](README.en.md)
 
+## HP 815mfp · Folhas para impressão e manual técnico
+
+[Abrir o kit completo](HP-815mfp/) · [Português](HP-815mfp/pt-BR/) · [English](HP-815mfp/en/)
+
+| Português / PDF | English / PDF | Impressão |
+|---|---|---|
+| [**M03 · Manual técnico**](HP-815mfp/pt-BR/815-M03_Manual_A4.pdf?raw=true) | [**M03 · Technical manual**](HP-815mfp/en/815-M03_Manual_A4_EN.pdf?raw=true) | A4 · 9 páginas |
+| [01 · R03 · Ajuste óptico](HP-815mfp/pt-BR/815-01-R03.pdf?raw=true) | [01 · R03 · Optical adjustment](HP-815mfp/en/815-01-R03_EN.pdf?raw=true) | 1100 × 120 mm |
+| [02 · R01 · Foco fino](HP-815mfp/pt-BR/815-02-R01.pdf?raw=true) | [02 · R01 · Fine focus](HP-815mfp/en/815-02-R01_EN.pdf?raw=true) | 1066,8 × 240 mm |
+| [03 · R24 · Alinhamento e cor](HP-815mfp/pt-BR/815-03-R24.pdf?raw=true) | [03 · R24 · Alignment and color](HP-815mfp/en/815-03-R24_EN.pdf?raw=true) | 1066,8 × 600 mm · 42″ |
+
+**Imprima as três folhas em escala de 100%.** A R24 de 42″ é a prova selecionada. A R25 serve apenas para comparação. Monte a R03 no suporte. Nunca a introduza solta. Os testes foram simulados e as cores impressas ainda precisam de medição.
+
 ## Por que isto existe
 
 Estes scanners têm 20 anos, o fabricante não tem caminho prático de suporte e quem os possui (aqui: uma instituição sem fins lucrativos de acervos de arquitetura, em São Paulo) não consegue comprar placa de reposição nem manual de serviço com esquemas. Quando um quebra, ou vai para o lixo, ou alguém aprende como ele funciona. Este repositório é a opção "aprender como funciona", escrita para o próximo dono não começar do zero.

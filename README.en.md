@@ -6,6 +6,19 @@ Open notes, measurements and tools from repairing and reverse engineering Contex
 
 Portuguese version (main): [README.md](README.md)
 
+## HP 815mfp · Print sheets and technical manual
+
+[Open the complete kit](HP-815mfp/) · [English](HP-815mfp/en/) · [Português](HP-815mfp/pt-BR/)
+
+| Português / PDF | English / PDF | Print size |
+|---|---|---|
+| [**M03 · Manual técnico**](HP-815mfp/pt-BR/815-M03_Manual_A4.pdf?raw=true) | [**M03 · Technical manual**](HP-815mfp/en/815-M03_Manual_A4_EN.pdf?raw=true) | A4 · 9 pages |
+| [01 · R03 · Ajuste óptico](HP-815mfp/pt-BR/815-01-R03.pdf?raw=true) | [01 · R03 · Optical adjustment](HP-815mfp/en/815-01-R03_EN.pdf?raw=true) | 1100 × 120 mm |
+| [02 · R01 · Foco fino](HP-815mfp/pt-BR/815-02-R01.pdf?raw=true) | [02 · R01 · Fine focus](HP-815mfp/en/815-02-R01_EN.pdf?raw=true) | 1066.8 × 240 mm |
+| [03 · R24 · Alinhamento e cor](HP-815mfp/pt-BR/815-03-R24.pdf?raw=true) | [03 · R24 · Alignment and color](HP-815mfp/en/815-03-R24_EN.pdf?raw=true) | 1066.8 × 600 mm · 42″ |
+
+**Print the three targets at 100%.** R24 is the selected 42-inch proof. R25 is a comparison only. Mount R03 on its holder. Never feed it loose. Results are simulated and the printed colors are unmeasured.
+
 ## Why this exists
 
 These scanners are 20 years old, the manufacturer has no practical support path for them, and the people who own them (here: a heritage-archive nonprofit digitizing architectural drawings in São Paulo, Brazil) cannot buy a replacement board or a service manual with schematics. When one fails, the only options are scrap, or learn how it works. This repository is the "learn how it works" option, written down so the next owner does not start from zero.

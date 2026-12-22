@@ -1,5 +1,7 @@
 # HP 815mfp • SCANtest 02746 e 02885, Scanner Maintenance 02747 e firmware 6G 1335
 
+**[Folhas de impressão e manual técnico · Print sheets and technical manual](../../HP-815mfp/)** · [Português](../../HP-815mfp/pt-BR/) · [English](../../HP-815mfp/en/) · R03 / R01 / R24 / M03
+
 22 de dezembro de 2026 • Estudo de bancada • A validação física no equipamento continua pendente.
 
 **[R24 de 42″ e R25 de 40″](largura815)** · A R24 foi escolhida para a prova física. O 815mfp aceita originais de 43″. A comparação preservou os ajustes do 27 e do 9, repetiu o teste 11 e executou a manutenção com duas sequências. Consulte os [48 registros](largura815/resultados.csv) e os [limites da simulação](largura815/README.md).

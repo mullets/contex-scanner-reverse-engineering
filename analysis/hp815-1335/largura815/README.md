@@ -1,5 +1,7 @@
 # HP 815mfp • Área de leitura, largura do papel e calibração
 
+[**Folhas e manual em português e inglês / Print sheets and technical manual**](../../../HP-815mfp/) · [Verificação das traduções / English validation](bilingual/)
+
 **A folha selecionada para prova é a [R24 de 42″](kit/815-03-R24.pdf).** A [R25 de 40″](kit/815-04-R25.pdf) é uma variante de comparação. As duas são experimentais. A numeração maior não indica a folha para impressão.
 
 [Comparação em A4](815-R24_Comparativo_A4.pdf) · [Resultados por cenário](resultados.csv) · [Medidas vetoriais](medidas.json)
@@ -65,3 +67,9 @@ cd ..
 python -B conferir.py
 ```
 
+
+## Manuais públicos / Public manuals
+
+[Português](manual_pt_BR.py) · [English](manual_en.py). Os scripts geram manuais de nove páginas e 25 campos com ilustrações vetoriais próprias. Aponte INTER_FOLDER para a pasta das fontes Inter_400Regular.ttf e Inter_700Bold.ttf e MONO_TTF para o arquivo DejaVuSansMono.ttf. Execute em pasta de saída com Python, PyMuPDF e ReportLab.
+
+Both scripts generate nine-page A4 manuals with 25 form fields and original vector diagrams. Run from an output directory with Python, PyMuPDF and ReportLab. Set INTER_FOLDER to the directory containing Inter_400Regular.ttf and Inter_700Bold.ttf, and MONO_TTF to the DejaVuSansMono.ttf file.
