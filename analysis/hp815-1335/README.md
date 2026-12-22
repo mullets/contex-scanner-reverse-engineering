@@ -2,6 +2,8 @@
 
 22 de dezembro de 2026 • Estudo de bancada • Nenhuma das três provas foi validada no equipamento.
 
+A [revisão M02 do teste 9](foco815) corrige o resultado anterior. O cálculo contínuo das barras da R01 expôs duas falhas em AB. O refinamento pelo contraste de A e a releitura do 27 levaram os oito pares a 0,990741. O teste 9 passou em 520 variações de posição e escala e as duas vias concluíram em memória virtual. [Registros por cenário](foco815/resultados.csv).
+
 O [kit 815-M01](kit815) reúne as três provas numeradas, os testes 27, 9, 10 e 11 e o Scanner Maintenance com e sem o 11 prévio. Em oito estados por percurso, a emulação preservou os ajustes e completou as duas gravações de cor em RAM virtual. Em dois pares, a transição AB ficou no limite. O teste 10 é visual. Consulte a [guia de pressão e a ordem dos alvos](kit815/BANCADA.md) e os [resultados por cenário](kit815/resultados.csv).
 
 O [estudo de gama do 1335 e SM 02747](gamma815) atualiza o ensaio anterior. O programa pede gama 1,0, marcador a 200 ppi e carta a 424 ppi. Com os coeficientes das portas do firmware, a R24 com perfil sRGB incorporado atingiu ALE 2,061 e 9,016 em emulação. A curva real da unidade e a impressão continuam sem medição.
