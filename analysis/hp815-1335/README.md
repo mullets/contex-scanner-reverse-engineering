@@ -2,6 +2,8 @@
 
 22 de dezembro de 2026 • Estudo de bancada • Nenhuma das três provas foi validada no equipamento.
 
+A [simulação com estado preservado](integrada) liga o teste 27, o alinhamento da R24 e as duas verificações de cor. O firmware 1335 declara capacidade 3. O RGB direto parou no ALE NTSC de 20,174. A resposta linearizada passou nos dois modos em emulação. A validação da impressão no aparelho continua pendente.
+
 O [roteiro de bancada](sequencia815) resume a ordem do teste 27, a troca de padrões e a manutenção após o reinício. A nova rodada inclui os três alvos, controles de inclinação e o efeito da redução indevida para 40 polegadas.
 
 A [revisão R24 e os ensaios de cor do Scanner Maintenance](sm02747) documentam a falha da R20, a regressão da R23, a nova moldura e o reteste da R03. A R24 é uma prova de alinhamento e leitura. A calibração de cor permanece sem validação física.

@@ -1,0 +1,120 @@
+[
+  {
+    "indice": 38,
+    "entrada": "0x4cbe90",
+    "perfil": "0x4ca5e0",
+    "produto": "hp 815mfp",
+    "tamanho": 116,
+    "campos": {
+      "0x03": 112,
+      "0x08": 1,
+      "0x13": 2,
+      "0x1c_be32": 50400,
+      "0x44": 3,
+      "0x55": 1
+    },
+    "sm_42f690": 3,
+    "sm_42f6d0": 1,
+    "controles": [
+      {
+        "offset": "0x3",
+        "valor": 60,
+        "sm": [
+          1,
+          0
+        ]
+      },
+      {
+        "offset": "0x44",
+        "valor": 1,
+        "sm": [
+          1,
+          0
+        ]
+      },
+      {
+        "offset": "0x44",
+        "valor": 2,
+        "sm": [
+          2,
+          1
+        ]
+      },
+      {
+        "offset": "0x44",
+        "valor": 4,
+        "sm": [
+          4,
+          1
+        ]
+      },
+      {
+        "offset": "0x44",
+        "valor": 5,
+        "sm": [
+          5,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "indice": 39,
+    "entrada": "0x4cbeec",
+    "perfil": "0x4ca5e0",
+    "produto": "hp 815mfp",
+    "tamanho": 116,
+    "campos": {
+      "0x03": 112,
+      "0x08": 1,
+      "0x13": 2,
+      "0x1c_be32": 50400,
+      "0x44": 3,
+      "0x55": 1
+    },
+    "sm_42f690": 3,
+    "sm_42f6d0": 1,
+    "controles": [
+      {
+        "offset": "0x3",
+        "valor": 60,
+        "sm": [
+          1,
+          0
+        ]
+      },
+      {
+        "offset": "0x44",
+        "valor": 1,
+        "sm": [
+          1,
+          0
+        ]
+      },
+      {
+        "offset": "0x44",
+        "valor": 2,
+        "sm": [
+          2,
+          1
+        ]
+      },
+      {
+        "offset": "0x44",
+        "valor": 4,
+        "sm": [
+          4,
+          1
+        ]
+      },
+      {
+        "offset": "0x44",
+        "valor": 5,
+        "sm": [
+          5,
+          1
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,33 @@
+﻿partida;par;resposta;teste27;marcador;vertical_px;juncao_px;X_B;Y_A;Y_B;ALE_NTSC;ALE_sRGB;resultado;linha_firmware
+050;pp;rgb;OK;V2;0,0;-0,029804;2;0;0;20,173865;;erro NTSC;1
+050;pp;linear;OK;V2;0,0;-0,029804;2;0;0;3,907717;8,968693;passou na simulação;2
+050;pp;40a230;OK;V2;0,0;-0,029804;2;0;0;24,095406;;erro NTSC;3
+050;pp;60a190;OK;V2;0,0;-0,029804;2;0;0;;;matriz sRGB recusada;4
+050;pn;rgb;OK;V2;-0,053489;0,293562;0;5,474803;0;20,173865;;erro NTSC;5
+050;pn;linear;OK;V2;-0,053489;0,293562;0;5,474803;0;3,907717;8,968693;passou na simulação;6
+050;np;rgb;OK;V2;0,029733;-0,358385;4;-5,474803;0;20,173865;;erro NTSC;7
+050;np;linear;OK;V2;0,029733;-0,358385;4;-5,474803;0;3,907717;8,968693;passou na simulação;8
+050;nn;rgb;OK;V2;0,0;-0,035454;2;0;0;20,173865;;erro NTSC;9
+050;nn;linear;OK;V2;0,0;-0,035454;2;0;0;3,907717;8,968693;passou na simulação;10
+100;pp;rgb;OK;V2;0,023572;-0,010933;2;3,687402;0;20,173865;;erro NTSC;11
+100;pp;linear;OK;V2;0,023572;-0,010933;2;3,687402;0;3,907717;8,968693;passou na simulação;12
+100;pn;rgb;OK;V2;-0,107521;0,234865;0;9,079528;0;20,173865;;erro NTSC;13
+100;pn;linear;OK;V2;-0,107521;0,234865;0;9,079528;0;3,907717;8,968693;passou na simulação;14
+100;np;rgb;OK;V2;0,029733;-0,358385;4;-5,474803;0;20,173865;;erro NTSC;7
+100;np;linear;OK;V2;0,029733;-0,358385;4;-5,474803;0;3,907717;8,968693;passou na simulação;8
+100;nn;rgb;OK;V2;0,0;-0,035454;2;0;0;20,173865;;erro NTSC;9
+100;nn;linear;OK;V2;0,0;-0,035454;2;0;0;3,907717;8,968693;passou na simulação;10
+120;pp;;parou na etapa 13;;;;;;;;;interrompido;
+120;pn;;parou na etapa 13;;;;;;;;;interrompido;
+120;np;;parou na etapa 13;;;;;;;;;interrompido;
+120;nn;;parou na etapa 13;;;;;;;;;interrompido;
+rec;pp;rgb;OK;V2;0,0;-0,029804;2;0;0;20,173865;;erro NTSC;1
+rec;pp;linear;OK;V2;0,0;-0,029804;2;0;0;3,907717;8,968693;passou na simulação;2
+rec;pp;40a230;OK;V2;0,0;-0,029804;2;0;0;24,095406;;erro NTSC;3
+rec;pp;60a190;OK;V2;0,0;-0,029804;2;0;0;;;matriz sRGB recusada;4
+rec;pn;rgb;OK;V2;-0,053489;0,293562;0;5,474803;0;20,173865;;erro NTSC;5
+rec;pn;linear;OK;V2;-0,053489;0,293562;0;5,474803;0;3,907717;8,968693;passou na simulação;6
+rec;np;rgb;OK;V2;0,029733;-0,358385;4;-5,474803;0;20,173865;;erro NTSC;7
+rec;np;linear;OK;V2;0,029733;-0,358385;4;-5,474803;0;3,907717;8,968693;passou na simulação;8
+rec;nn;rgb;OK;V2;0,0;-0,035454;2;0;0;20,173865;;erro NTSC;9
+rec;nn;linear;OK;V2;0,0;-0,035454;2;0;0;3,907717;8,968693;passou na simulação;10
