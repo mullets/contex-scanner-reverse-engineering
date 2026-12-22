@@ -8,9 +8,9 @@ Portuguese version (main): [README.md](README.md)
 
 ## HD Ultra i3650s · Full Calibration
 
-[R02 proof PDF](models/hd-ultra-i3650s/R02/CAMP_HD_Ultra_Full_Calibration_R02.pdf?raw=true) · [Measurements, code and tests in Portuguese](models/hd-ultra-i3650s/R02/) · [Test report (PT)](models/hd-ultra-i3650s/R02/testes/CAMP_HD_Ultra_Ensaios_R02.pdf?raw=true)
+[R03 proof PDF](models/hd-ultra-i3650s/R03/CAMP_HD_Ultra_Full_Calibration_R03.pdf?raw=true) · [Measurements, code and tests in Portuguese](models/hd-ultra-i3650s/R03/) · [Test report (PT)](models/hd-ultra-i3650s/R03/testes/CAMP_HD_Ultra_Ensaios_R03.pdf?raw=true)
 
-Sheet 6779G014, lot R220702, at 1,105 × 593 mm. R02 corrects line placement. Physical print checks, color measurements and scanner acceptance are pending.
+Sheet 6779G014, lot R220702, at 1,105 × 593 mm. R03 corrects the zigzag pattern and adds automated marker and stitching tests. Physical print checks, color measurements and scanner acceptance are pending.
 
 ## HP 815mfp · Print sheets and technical manual
 

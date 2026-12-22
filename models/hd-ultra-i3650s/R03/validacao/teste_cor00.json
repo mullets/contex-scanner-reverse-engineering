@@ -1,0 +1,17 @@
+{
+  "csv_simulado": {
+    "identidade_290_em_ordem_inversa": "OK",
+    "L_mais_3_290_entradas": "OK",
+    "sem_W": "recusado",
+    "repetido": "recusado",
+    "desconhecido": "recusado",
+    "nao_finito": "recusado",
+    "luminosidade": "recusado",
+    "cabecalho_incorreto": "recusado"
+  },
+  "comparacao_littlecms": {
+    "versao": 2160,
+    "pares": 290,
+    "erro_maximo": 3.6e-14
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "passo_nominal_px": 7.2,
+  "fontes": {
+    "PDF600": {
+      "sem_injecao": {
+        "colunas_validas": 25503,
+        "p99_abs_x_px": 0.001,
+        "p99_abs_y_px": 0.0,
+        "max_norma_px": 0.001,
+        "picos_acima_de_meio_pixel": 0,
+        "primeiros_picos_por_amplitude": []
+      },
+      "sem_salto": {
+        "n": 10,
+        "mediana_erro_px": 0.002,
+        "p95_erro_px": 0.0128,
+        "maximo_erro_px": 0.014,
+        "so_trama_menor_025_px": 10,
+        "erro_menor_025_px": 10,
+        "erro_no_pico_abaixo_025": 10,
+        "pico_a_12px_ou_menos": 0
+      },
+      "ate_3px": {
+        "n": 180,
+        "mediana_erro_px": 0.005,
+        "p95_erro_px": 0.0495,
+        "maximo_erro_px": 0.0496,
+        "so_trama_menor_025_px": 180,
+        "erro_menor_025_px": 180,
+        "erro_no_pico_abaixo_025": 180,
+        "pico_a_12px_ou_menos": 180
+      },
+      "acima_de_meio_periodo": {
+        "n": 140,
+        "mediana_erro_px": 0.0072,
+        "p95_erro_px": 0.0221,
+        "maximo_erro_px": 0.0403,
+        "so_trama_menor_025_px": 1,
+        "erro_menor_025_px": 140,
+        "erro_no_pico_abaixo_025": 140,
+        "pico_a_12px_ou_menos": 140
+      },
+      "aleatorio": {
+        "n": 120,
+        "mediana_erro_px": 0.0192,
+        "p95_erro_px": 0.0421,
+        "maximo_erro_px": 0.0478,
+        "so_trama_menor_025_px": 24,
+        "erro_menor_025_px": 120,
+        "erro_no_pico_abaixo_025": 120,
+        "pico_a_12px_ou_menos": 120
+      }
+    },
+    "TIFF600": {
+      "sem_injecao": {
+        "colunas_validas": 25722,
+        "p99_abs_x_px": 0.4189,
+        "p99_abs_y_px": 0.1205,
+        "max_norma_px": 1.0148,
+        "picos_acima_de_meio_pixel": 3,
+        "primeiros_picos_por_amplitude": [
+          {
+            "x_px": 24953,
+            "dx_px": 1.01,
+            "dx_diagonais_px": 1.08,
+            "dy_px": 0.094
+          },
+          {
+            "x_px": 675,
+            "dx_px": 0.745,
+            "dx_diagonais_px": 0.938,
+            "dy_px": -0.014
+          },
+          {
+            "x_px": 1242,
+            "dx_px": 0.67,
+            "dx_diagonais_px": 0.713,
+            "dy_px": 0.061
+          }
+        ]
+      },
+      "sem_salto": {
+        "n": 10,
+        "mediana_erro_px": 0.0786,
+        "p95_erro_px": 0.0954,
+        "maximo_erro_px": 0.0993,
+        "so_trama_menor_025_px": 10,
+        "erro_menor_025_px": 10,
+        "erro_no_pico_abaixo_025": 7,
+        "pico_a_12px_ou_menos": 0
+      },
+      "ate_3px": {
+        "n": 180,
+        "mediana_erro_px": 0.0779,
+        "p95_erro_px": 0.1095,
+        "maximo_erro_px": 0.133,
+        "so_trama_menor_025_px": 179,
+        "erro_menor_025_px": 180,
+        "erro_no_pico_abaixo_025": 180,
+        "pico_a_12px_ou_menos": 180
+      },
+      "acima_de_meio_periodo": {
+        "n": 140,
+        "mediana_erro_px": 0.0847,
+        "p95_erro_px": 0.2204,
+        "maximo_erro_px": 0.3229,
+        "so_trama_menor_025_px": 1,
+        "erro_menor_025_px": 134,
+        "erro_no_pico_abaixo_025": 134,
+        "pico_a_12px_ou_menos": 140
+      },
+      "aleatorio": {
+        "n": 120,
+        "mediana_erro_px": 0.1134,
+        "p95_erro_px": 0.2185,
+        "maximo_erro_px": 0.4583,
+        "so_trama_menor_025_px": 26,
+        "erro_menor_025_px": 115,
+        "erro_no_pico_abaixo_025": 115,
+        "pico_a_12px_ou_menos": 120
+      }
+    }
+  },
+  "semente": 3650,
+  "semente_validacao": 6798016
+}

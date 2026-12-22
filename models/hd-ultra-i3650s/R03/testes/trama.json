@@ -1,0 +1,302 @@
+[
+  {
+    "motor": "MuPDF",
+    "ppi": 200,
+    "contagens_96_128_160": [
+      2900,
+      3625,
+      3625
+    ],
+    "cobertura_limiar_128": 0.49994
+  },
+  {
+    "motor": "PDFium",
+    "ppi": 200,
+    "contagens_96_128_160": [
+      2840,
+      3625,
+      3625
+    ],
+    "cobertura_limiar_128": 0.44673
+  },
+  {
+    "motor": "Poppler",
+    "ppi": 200,
+    "contagens_96_128_160": [
+      3625,
+      3625,
+      3625
+    ],
+    "cobertura_limiar_128": 0.49994
+  },
+  {
+    "motor": "Ghostscript",
+    "ppi": 200,
+    "contagens_96_128_160": [
+      1450,
+      1450,
+      1450
+    ],
+    "cobertura_limiar_128": 0.83324
+  },
+  {
+    "motor": "Inkscape-SVG",
+    "ppi": 200,
+    "contagens_96_128_160": [
+      3408,
+      3625,
+      3388
+    ],
+    "cobertura_limiar_128": 0.5027
+  },
+  {
+    "motor": "MuPDF",
+    "ppi": 300,
+    "contagens_96_128_160": [
+      3625,
+      3625,
+      3625
+    ],
+    "cobertura_limiar_128": 0.49992
+  },
+  {
+    "motor": "PDFium",
+    "ppi": 300,
+    "contagens_96_128_160": [
+      3625,
+      3625,
+      3625
+    ],
+    "cobertura_limiar_128": 0.46292
+  },
+  {
+    "motor": "Poppler",
+    "ppi": 300,
+    "contagens_96_128_160": [
+      3625,
+      3625,
+      3625
+    ],
+    "cobertura_limiar_128": 0.49992
+  },
+  {
+    "motor": "Ghostscript",
+    "ppi": 300,
+    "contagens_96_128_160": [
+      3625,
+      3625,
+      3625
+    ],
+    "cobertura_limiar_128": 0.72217
+  },
+  {
+    "motor": "Inkscape-SVG",
+    "ppi": 300,
+    "contagens_96_128_160": [
+      3625,
+      3625,
+      3625
+    ],
+    "cobertura_limiar_128": 0.50019
+  },
+  {
+    "motor": "MuPDF",
+    "ppi": 400,
+    "contagens_96_128_160": [
+      3625,
+      3625,
+      3625
+    ],
+    "cobertura_limiar_128": 0.49994
+  },
+  {
+    "motor": "PDFium",
+    "ppi": 400,
+    "contagens_96_128_160": [
+      3625,
+      3625,
+      3625
+    ],
+    "cobertura_limiar_128": 0.47328
+  },
+  {
+    "motor": "Poppler",
+    "ppi": 400,
+    "contagens_96_128_160": [
+      3625,
+      3625,
+      3625
+    ],
+    "cobertura_limiar_128": 0.49994
+  },
+  {
+    "motor": "Ghostscript",
+    "ppi": 400,
+    "contagens_96_128_160": [
+      3625,
+      3625,
+      3625
+    ],
+    "cobertura_limiar_128": 0.66705
+  },
+  {
+    "motor": "Inkscape-SVG",
+    "ppi": 400,
+    "contagens_96_128_160": [
+      3625,
+      3625,
+      3625
+    ],
+    "cobertura_limiar_128": 0.50029
+  },
+  {
+    "motor": "MuPDF",
+    "ppi": 508,
+    "contagens_96_128_160": [
+      3625,
+      3625,
+      3625
+    ],
+    "cobertura_limiar_128": 0.48027
+  },
+  {
+    "motor": "PDFium",
+    "ppi": 508,
+    "contagens_96_128_160": [
+      3625,
+      3625,
+      3625
+    ],
+    "cobertura_limiar_128": 0.47756
+  },
+  {
+    "motor": "Poppler",
+    "ppi": 508,
+    "contagens_96_128_160": [
+      3625,
+      3625,
+      3625
+    ],
+    "cobertura_limiar_128": 0.49995
+  },
+  {
+    "motor": "Ghostscript",
+    "ppi": 508,
+    "contagens_96_128_160": [
+      3625,
+      3625,
+      3625
+    ],
+    "cobertura_limiar_128": 0.66294
+  },
+  {
+    "motor": "Inkscape-SVG",
+    "ppi": 508,
+    "contagens_96_128_160": [
+      3625,
+      3625,
+      3625
+    ],
+    "cobertura_limiar_128": 0.49995
+  },
+  {
+    "motor": "MuPDF",
+    "ppi": 600,
+    "contagens_96_128_160": [
+      3625,
+      3625,
+      3625
+    ],
+    "cobertura_limiar_128": 0.49994
+  },
+  {
+    "motor": "PDFium",
+    "ppi": 600,
+    "contagens_96_128_160": [
+      3625,
+      3625,
+      3625
+    ],
+    "cobertura_limiar_128": 0.48194
+  },
+  {
+    "motor": "Poppler",
+    "ppi": 600,
+    "contagens_96_128_160": [
+      3625,
+      3625,
+      3625
+    ],
+    "cobertura_limiar_128": 0.49994
+  },
+  {
+    "motor": "Ghostscript",
+    "ppi": 600,
+    "contagens_96_128_160": [
+      3625,
+      3625,
+      3625
+    ],
+    "cobertura_limiar_128": 0.61106
+  },
+  {
+    "motor": "Inkscape-SVG",
+    "ppi": 600,
+    "contagens_96_128_160": [
+      3625,
+      3625,
+      3625
+    ],
+    "cobertura_limiar_128": 0.5008
+  },
+  {
+    "motor": "MuPDF",
+    "ppi": 1200,
+    "contagens_96_128_160": [
+      3625,
+      3625,
+      3625
+    ],
+    "cobertura_limiar_128": 0.49995
+  },
+  {
+    "motor": "PDFium",
+    "ppi": 1200,
+    "contagens_96_128_160": [
+      2223,
+      2223,
+      2223
+    ],
+    "cobertura_limiar_128": 0.29991
+  },
+  {
+    "motor": "Poppler",
+    "ppi": 1200,
+    "contagens_96_128_160": [
+      3625,
+      3625,
+      3625
+    ],
+    "cobertura_limiar_128": 0.49995
+  },
+  {
+    "motor": "Ghostscript",
+    "ppi": 1200,
+    "contagens_96_128_160": [
+      3625,
+      3625,
+      3625
+    ],
+    "cobertura_limiar_128": 0.55755
+  },
+  {
+    "motor": "Inkscape-SVG",
+    "ppi": 1200,
+    "contagens_96_128_160": [
+      0,
+      0,
+      0
+    ],
+    "cobertura_limiar_128": 0.0
+  }
+]
