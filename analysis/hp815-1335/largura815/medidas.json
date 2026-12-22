@@ -1,0 +1,48 @@
+[
+  {
+    "codigo": "815-04-R25",
+    "sha256": "d9b5b8085b1d825b9ee18ef2f29c0e79b60133bdc1e76444c956706181a6c422",
+    "mm": [
+      1016.0,
+      600
+    ],
+    "icc": "2a92d4bae450b76d8b0aa42193df974d75f62738ecebf74f01c5e75b12a95796",
+    "regua_mm": 1000,
+    "marcas": 1001,
+    "numeros": 101,
+    "centro_cm": 50,
+    "cruzes_mm": 1000.0,
+    "laterais_mm": [
+      200.0,
+      200.0
+    ],
+    "passo_mm": 1.0,
+    "maior_desvio_pdf_mm": 0.000162,
+    "marcas_poppler": 1001,
+    "sobreposicoes_texto": 0,
+    "ghostscript": "OK"
+  },
+  {
+    "codigo": "815-03-R24",
+    "sha256": "7e354c5a083eefe49140a3592721c7f89015b4b2be09ba483a15b602de9b154d",
+    "mm": [
+      1066.8,
+      600
+    ],
+    "icc": "2a92d4bae450b76d8b0aa42193df974d75f62738ecebf74f01c5e75b12a95796",
+    "regua_mm": 1040,
+    "marcas": 1041,
+    "numeros": 105,
+    "centro_cm": 52,
+    "cruzes_mm": 1000.0,
+    "laterais_mm": [
+      200.0,
+      200.0
+    ],
+    "passo_mm": 1.0,
+    "maior_desvio_pdf_mm": 0.000183,
+    "marcas_poppler": 1041,
+    "sobreposicoes_texto": 0,
+    "ghostscript": "OK"
+  }
+]

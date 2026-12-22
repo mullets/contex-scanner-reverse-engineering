@@ -1,6 +1,8 @@
 # HP 815mfp • SCANtest 02746 e 02885, Scanner Maintenance 02747 e firmware 6G 1335
 
-22 de dezembro de 2026 • Estudo de bancada • Nenhuma das três provas foi validada no equipamento.
+22 de dezembro de 2026 • Estudo de bancada • A validação física no equipamento continua pendente.
+
+**[R24 de 42″ e R25 de 40″](largura815)** · A R24 foi escolhida para a prova física. O 815mfp aceita originais de 43″. A comparação preservou os ajustes do 27 e do 9, repetiu o teste 11 e executou a manutenção com duas sequências. Consulte os [48 registros](largura815/resultados.csv) e os [limites da simulação](largura815/README.md).
 
 A [revisão M02 do teste 9](foco815) corrige o resultado anterior. O cálculo contínuo das barras da R01 expôs duas falhas em AB. O refinamento pelo contraste de A e a releitura do 27 levaram os oito pares a 0,990741. O teste 9 passou em 520 variações de posição e escala e as duas vias concluíram em memória virtual. [Registros por cenário](foco815/resultados.csv).
 

@@ -1,0 +1,40 @@
+[
+  {
+    "codigo": "815-01-R03",
+    "mm": [
+      1100.0,
+      120.0
+    ],
+    "original": "0d46d354f050f8475ec1d3fabe2166937d50f000f84e04525ff8a30b46faa44c",
+    "pdf": "66a8b1e2f4bbed80a2c2c559ebe2e9193921ce02b1d31200280f2fa627d5ad66"
+  },
+  {
+    "codigo": "815-02-R01",
+    "mm": [
+      1066.8,
+      240.0
+    ],
+    "original": "85141b9762e13de557f55a46f309d8a14af2132cebcc54137d56b572e5320049",
+    "pdf": "9370bae3278530d16a505a23ba07cedc1528ac2d78bc2063bb85c65a0badc9ff"
+  },
+  {
+    "codigo": "815-03-R24",
+    "mm": [
+      1066.8,
+      600.0
+    ],
+    "original": "a34158fd9578b51f4f2bf2ae7c5f2af738509a929f5a6881da05d6551ff475f7",
+    "pdf": "7e354c5a083eefe49140a3592721c7f89015b4b2be09ba483a15b602de9b154d",
+    "icc": "2a92d4bae450b76d8b0aa42193df974d75f62738ecebf74f01c5e75b12a95796"
+  },
+  {
+    "codigo": "815-04-R25",
+    "mm": [
+      1016.0,
+      600
+    ],
+    "original": "7e354c5a083eefe49140a3592721c7f89015b4b2be09ba483a15b602de9b154d",
+    "pdf": "d9b5b8085b1d825b9ee18ef2f29c0e79b60133bdc1e76444c956706181a6c422",
+    "icc": "2a92d4bae450b76d8b0aa42193df974d75f62738ecebf74f01c5e75b12a95796"
+  }
+]
