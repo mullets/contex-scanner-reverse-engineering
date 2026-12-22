@@ -1,0 +1,11 @@
+PDF vetorial, 1 página, 1105 × 593 mm, escala automática desabilitada.
+IT8 R220702, 288/288 amostras Lab D50 e 288 centros conferidos. Branco e preto conferidos.
+Marcador a 150 ppi, 800/800 módulos e 32/32 controles.
+Marcador a 200 ppi, 800/800 módulos e 32/32 controles.
+Marcador a 300 ppi, 800/800 módulos e 32/32 controles.
+Marcador a 600 ppi, 800/800 módulos e 32/32 controles.
+Controle negativo com um bit alterado, 1 divergência detectada.
+Distância renderizada de 10 a 110 cm a 600 ppi, 999.998 mm.
+Trama vertical a 1200 ppi, passo médio de 0.3048 mm.
+Leituras simuladas, erro conhecido em A1 recuperado como ΔE76 = 5.
+Aprovação digital. Sem ensaio físico, espectrofotometria ou execução do WIDEsystem.

@@ -1,0 +1,146 @@
+{
+  "Ghostscript": "10.05.1",
+  "MuPDF": "1.26.11",
+  "entrada": "CAMP_HD_Ultra_Full_Calibration_R04.pdf",
+  "origem": {
+    "largura_mm": 1104.99984,
+    "altura_mm": 593.00004,
+    "rotacao": 0,
+    "PrintScaling": "/None",
+    "espaco_Lab": "Lab_nativo",
+    "comandos_Lab": 290
+  },
+  "referencia_marcador": 800,
+  "diagnosticos": {
+    "branco_sem_documento": {
+      "aviso_cmap": false,
+      "aviso_reparacao": false,
+      "aviso_cidfmap": true
+    },
+    "CAMP_HD_Ultra_Full_Calibration_R04.pdf": {
+      "maior_bloco_bfchar": 100,
+      "entradas_bfchar": 256,
+      "aviso_cmap": false,
+      "aviso_reparacao": false,
+      "aviso_cidfmap": true
+    },
+    "CAMP_HD_Ultra_Prova_Grafica_A4_R04.pdf": {
+      "maior_bloco_bfchar": 100,
+      "entradas_bfchar": 256,
+      "aviso_cmap": false,
+      "aviso_reparacao": false,
+      "aviso_cidfmap": true
+    },
+    "CAMP_HD_Ultra_Full_Calibration_R03.pdf": {
+      "maior_bloco_bfchar": 128,
+      "entradas_bfchar": 256,
+      "aviso_cmap": true,
+      "aviso_reparacao": true,
+      "aviso_cidfmap": true
+    },
+    "CAMP_HD_Ultra_Prova_Grafica_A4_R03.pdf": {
+      "maior_bloco_bfchar": 128,
+      "entradas_bfchar": 256,
+      "aviso_cmap": true,
+      "aviso_reparacao": true,
+      "aviso_cidfmap": true
+    }
+  },
+  "rotas": [
+    {
+      "modo": "LeaveColorUnchanged",
+      "largura_mm": 1104.99878,
+      "altura_mm": 592.99828,
+      "rotacao": 0,
+      "PrintScaling": "ausente",
+      "espaco_Lab": "ICCBased_Lab",
+      "comandos_Lab": 290,
+      "aviso_cmap": false,
+      "aviso_reparacao": false,
+      "aviso_cidfmap": true,
+      "modulos_corretos": 800,
+      "trios_Lab_exatos_na_ordem": 1,
+      "diferenca_maxima_componente_Lab": 0.06,
+      "centros_RGB_distintos": 49,
+      "maior_diferenca_canal": 1,
+      "id_maior_diferenca": "A4",
+      "erro_absoluto_medio_canal": 0.064815
+    },
+    {
+      "modo": "UseDeviceIndependentColor",
+      "largura_mm": 1104.99878,
+      "altura_mm": 592.99828,
+      "rotacao": 0,
+      "PrintScaling": "ausente",
+      "espaco_Lab": "ICCBased_Lab",
+      "comandos_Lab": 290,
+      "aviso_cmap": false,
+      "aviso_reparacao": false,
+      "aviso_cidfmap": true,
+      "modulos_corretos": 800,
+      "trios_Lab_exatos_na_ordem": 1,
+      "diferenca_maxima_componente_Lab": 0.06,
+      "centros_RGB_distintos": 49,
+      "maior_diferenca_canal": 1,
+      "id_maior_diferenca": "A4",
+      "erro_absoluto_medio_canal": 0.064815
+    },
+    {
+      "modo": "RGB",
+      "largura_mm": 1104.99878,
+      "altura_mm": 592.99828,
+      "rotacao": 0,
+      "PrintScaling": "ausente",
+      "espaco_Lab": "ausente",
+      "comandos_Lab": 0,
+      "aviso_cmap": false,
+      "aviso_reparacao": false,
+      "aviso_cidfmap": true,
+      "modulos_corretos": 800,
+      "trios_Lab_exatos_na_ordem": null,
+      "diferenca_maxima_componente_Lab": null,
+      "centros_RGB_distintos": 263,
+      "maior_diferenca_canal": 20,
+      "id_maior_diferenca": "F13",
+      "erro_absoluto_medio_canal": 0.990741
+    },
+    {
+      "modo": "Gray",
+      "largura_mm": 1104.99878,
+      "altura_mm": 592.99828,
+      "rotacao": 0,
+      "PrintScaling": "ausente",
+      "espaco_Lab": "ausente",
+      "comandos_Lab": 0,
+      "aviso_cmap": false,
+      "aviso_reparacao": false,
+      "aviso_cidfmap": true,
+      "modulos_corretos": 800,
+      "trios_Lab_exatos_na_ordem": null,
+      "diferenca_maxima_componente_Lab": null,
+      "centros_RGB_distintos": 286,
+      "maior_diferenca_canal": 195,
+      "id_maior_diferenca": "K15",
+      "erro_absoluto_medio_canal": 27.41088
+    },
+    {
+      "modo": "CMYK",
+      "largura_mm": 1104.99878,
+      "altura_mm": 592.99828,
+      "rotacao": 0,
+      "PrintScaling": "ausente",
+      "espaco_Lab": "ausente",
+      "comandos_Lab": 0,
+      "aviso_cmap": false,
+      "aviso_reparacao": false,
+      "aviso_cidfmap": true,
+      "modulos_corretos": 800,
+      "trios_Lab_exatos_na_ordem": null,
+      "diferenca_maxima_componente_Lab": null,
+      "centros_RGB_distintos": 286,
+      "maior_diferenca_canal": 51,
+      "id_maior_diferenca": "E8",
+      "erro_absoluto_medio_canal": 3.704861
+    }
+  ]
+}

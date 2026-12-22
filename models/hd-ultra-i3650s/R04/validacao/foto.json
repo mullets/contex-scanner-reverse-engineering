@@ -1,0 +1,156 @@
+{
+  "geral": {
+    "largura": 1536,
+    "altura": 709,
+    "variantes_sem_diferenca": 4,
+    "apenas_diagnostico": true,
+    "ensaios": [
+      {
+        "escala": 1,
+        "ordem": 0,
+        "estado": "nao_localizado"
+      },
+      {
+        "escala": 2,
+        "ordem": 1,
+        "diferentes": 0,
+        "duvidosos": 3,
+        "angulo_graus": -0.011,
+        "cantos_px": [
+          [
+            1247.44,
+            77.6
+          ],
+          [
+            1319.03,
+            77.59
+          ],
+          [
+            1319.14,
+            113.34
+          ],
+          [
+            1247.55,
+            113.35
+          ]
+        ],
+        "contraste": 203.0,
+        "estado": "incerto"
+      },
+      {
+        "escala": 2,
+        "ordem": 3,
+        "diferentes": 0,
+        "duvidosos": 0,
+        "angulo_graus": -0.011,
+        "cantos_px": [
+          [
+            1247.4,
+            77.7
+          ],
+          [
+            1319.08,
+            77.69
+          ],
+          [
+            1319.09,
+            113.34
+          ],
+          [
+            1247.41,
+            113.35
+          ]
+        ],
+        "contraste": 211.7,
+        "estado": "matriz_exata"
+      },
+      {
+        "escala": 3,
+        "ordem": 1,
+        "diferentes": 0,
+        "duvidosos": 0,
+        "angulo_graus": -0.026,
+        "cantos_px": [
+          [
+            1247.41,
+            77.63
+          ],
+          [
+            1319.08,
+            77.6
+          ],
+          [
+            1319.09,
+            113.43
+          ],
+          [
+            1247.42,
+            113.47
+          ]
+        ],
+        "contraste": 204.9,
+        "estado": "matriz_exata"
+      },
+      {
+        "escala": 3,
+        "ordem": 3,
+        "diferentes": 0,
+        "duvidosos": 0,
+        "angulo_graus": -0.075,
+        "cantos_px": [
+          [
+            1247.38,
+            77.68
+          ],
+          [
+            1319.2,
+            77.59
+          ],
+          [
+            1319.25,
+            113.39
+          ],
+          [
+            1247.42,
+            113.48
+          ]
+        ],
+        "contraste": 210.3,
+        "estado": "matriz_exata"
+      }
+    ]
+  },
+  "detalhe": {
+    "largura": 709,
+    "altura": 1536,
+    "variantes_sem_diferenca": 0,
+    "apenas_diagnostico": true,
+    "ensaios": [
+      {
+        "escala": 1,
+        "ordem": 0,
+        "estado": "nao_localizado"
+      },
+      {
+        "escala": 2,
+        "ordem": 1,
+        "estado": "nao_localizado"
+      },
+      {
+        "escala": 2,
+        "ordem": 3,
+        "estado": "nao_localizado"
+      },
+      {
+        "escala": 3,
+        "ordem": 1,
+        "estado": "nao_localizado"
+      },
+      {
+        "escala": 3,
+        "ordem": 3,
+        "estado": "nao_localizado"
+      }
+    ]
+  }
+}

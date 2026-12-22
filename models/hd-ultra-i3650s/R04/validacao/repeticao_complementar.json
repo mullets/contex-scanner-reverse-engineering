@@ -1,0 +1,18 @@
+{
+  "tiff": true,
+  "referencias_externas": true,
+  "lcms": true,
+  "iguais_byte_a_byte": {
+    "cabecalho.json": true,
+    "cor00.json": true,
+    "emendas.csv": true,
+    "emendas.json": true,
+    "janela.json": true,
+    "localizador.csv": true,
+    "localizador.json": true,
+    "sensibilidade_zigue.json": true,
+    "teste_cor00.json": true,
+    "zigue.csv": true,
+    "zigue.json": true
+  }
+}

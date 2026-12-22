@@ -1,0 +1,73 @@
+{
+  "semente": 180119,
+  "tiff": {
+    "diferentes": 0,
+    "duvidosos": 0,
+    "angulo_graus": 0.0,
+    "cantos_px": [
+      [
+        22622.23,
+        1528.12
+      ],
+      [
+        24039.77,
+        1528.12
+      ],
+      [
+        24039.77,
+        2235.12
+      ],
+      [
+        22622.23,
+        2235.12
+      ]
+    ],
+    "contraste": 212.7,
+    "estado": "matriz_exata"
+  },
+  "pdf_72ppi": {
+    "diferentes": 0,
+    "duvidosos": 0,
+    "angulo_graus": 0.0,
+    "cantos_px": [
+      [
+        2708.64,
+        182.94
+      ],
+      [
+        2878.36,
+        182.94
+      ],
+      [
+        2878.36,
+        267.97
+      ],
+      [
+        2708.64,
+        267.97
+      ]
+    ],
+    "contraste": 223.0,
+    "estado": "matriz_exata"
+  },
+  "inversoes_800": {
+    "divergente": 735,
+    "nao_localizado": 65
+  },
+  "exato": {
+    "matriz_exata": 82
+  },
+  "rejeitar": {
+    "nao_localizado": 88,
+    "divergente": 736,
+    "multiplos_candidatos": 1,
+    "sem_contraste": 2
+  },
+  "medir": {
+    "matriz_exata": 44,
+    "nao_localizado": 10,
+    "incerto": 1,
+    "divergente": 2
+  },
+  "total": 966
+}

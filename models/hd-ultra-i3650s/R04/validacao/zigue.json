@@ -1,0 +1,957 @@
+{
+  "pdf": "CAMP_HD_Ultra_Full_Calibration_R04.pdf",
+  "limiar": 138,
+  "TIFF600": {
+    "par": {
+      "n": 110,
+      "p05_mediana_p95": {
+        "altura_barra_mm": [
+          25.315333,
+          25.357667,
+          25.357667
+        ],
+        "largura_barra_mm": [
+          0.263308,
+          0.272466,
+          0.279469
+        ],
+        "largura_interna_mm": [
+          0.191425,
+          0.197665,
+          0.201519
+        ],
+        "razao_larguras": [
+          0.692116,
+          0.725015,
+          0.760532
+        ],
+        "angulo_abs_graus": [
+          44.905114,
+          44.997842,
+          45.080952
+        ],
+        "semiamplitude_mm": [
+          2.043939,
+          2.049593,
+          2.055479
+        ],
+        "extremo_esq_mm": [
+          0.440909,
+          0.449313,
+          0.457714
+        ],
+        "extremo_dir_mm": [
+          4.542144,
+          4.549538,
+          4.556643
+        ],
+        "inicio_x_estimado_mm": [
+          0.433871,
+          0.451651,
+          0.465438
+        ],
+        "fim_x_estimado_mm": [
+          0.433023,
+          0.44608,
+          0.462637
+        ],
+        "inicio_y_mm": [
+          0.021202,
+          0.02122,
+          0.063606
+        ],
+        "fim_y_mm": [
+          24.827546,
+          24.848287,
+          24.86995
+        ],
+        "periodo_mm": [
+          8.19388,
+          8.199515,
+          8.207756
+        ],
+        "fase_y_mm": [
+          0.125157,
+          0.142556,
+          0.162815
+        ],
+        "altura_eixo_3_ciclos_mm": [
+          24.581641,
+          24.598545,
+          24.623267
+        ],
+        "primeiro_vertice_y_mm": [
+          4.228417,
+          4.244263,
+          4.262536
+        ],
+        "ultimo_vertice_y_mm": [
+          20.629049,
+          20.646235,
+          20.657861
+        ],
+        "primeira_travessia_y_mm": [
+          2.175535,
+          2.192939,
+          2.212458
+        ],
+        "ultima_travessia_y_mm": [
+          22.675664,
+          22.691709,
+          22.706758
+        ],
+        "desvio_travessias_mm": [
+          -0.002329,
+          -0.000414,
+          0.001617
+        ],
+        "max_abs_travessias_mm": [
+          0.002898,
+          0.005981,
+          0.011218
+        ],
+        "travessias_interiores": [
+          6.0,
+          6.0,
+          6.0
+        ],
+        "fase_alternada": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "vertices_internos": [
+          5.0,
+          5.0,
+          5.0
+        ],
+        "erro_rms_retas_mm": [
+          0.006176,
+          0.008075,
+          0.009301
+        ],
+        "vao_minimo_mm": [
+          0.127165,
+          0.168974,
+          0.169971
+        ],
+        "linhas_com_toque": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "componentes_grandes": [
+          3.0,
+          3.0,
+          3.0
+        ],
+        "falhas_internas": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "impar": {
+      "n": 110,
+      "p05_mediana_p95": {
+        "altura_barra_mm": [
+          25.315333,
+          25.357667,
+          25.357667
+        ],
+        "largura_barra_mm": [
+          0.265034,
+          0.272616,
+          0.279139
+        ],
+        "largura_interna_mm": [
+          0.190965,
+          0.197123,
+          0.200407
+        ],
+        "razao_larguras": [
+          0.698407,
+          0.72198,
+          0.745482
+        ],
+        "angulo_abs_graus": [
+          44.908548,
+          45.018295,
+          45.103801
+        ],
+        "semiamplitude_mm": [
+          2.044995,
+          2.052276,
+          2.057408
+        ],
+        "extremo_esq_mm": [
+          0.441503,
+          0.447308,
+          0.456697
+        ],
+        "extremo_dir_mm": [
+          4.543866,
+          4.551197,
+          4.559309
+        ],
+        "inicio_x_estimado_mm": [
+          2.487388,
+          2.504458,
+          2.523432
+        ],
+        "fim_x_estimado_mm": [
+          2.475464,
+          2.49446,
+          2.511975
+        ],
+        "inicio_y_mm": [
+          0.021202,
+          0.02122,
+          0.063606
+        ],
+        "fim_y_mm": [
+          24.86995,
+          24.912354,
+          24.912354
+        ],
+        "periodo_mm": [
+          8.196894,
+          8.201731,
+          8.212012
+        ],
+        "fase_y_mm": [
+          0.116024,
+          0.135004,
+          0.153672
+        ],
+        "altura_eixo_3_ciclos_mm": [
+          24.590681,
+          24.605192,
+          24.636037
+        ],
+        "primeiro_vertice_y_mm": [
+          2.162686,
+          2.181513,
+          2.203023
+        ],
+        "ultimo_vertice_y_mm": [
+          22.677237,
+          22.694055,
+          22.710888
+        ],
+        "primeira_travessia_y_mm": [
+          4.222248,
+          4.238058,
+          4.252862
+        ],
+        "ultima_travessia_y_mm": [
+          20.621893,
+          20.639176,
+          20.654504
+        ],
+        "desvio_travessias_mm": [
+          -0.002409,
+          6e-05,
+          0.00386
+        ],
+        "max_abs_travessias_mm": [
+          0.00363,
+          0.006796,
+          0.013392
+        ],
+        "travessias_interiores": [
+          5.0,
+          5.0,
+          5.0
+        ],
+        "fase_alternada": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "vertices_internos": [
+          6.0,
+          6.0,
+          6.0
+        ],
+        "erro_rms_retas_mm": [
+          0.006481,
+          0.007887,
+          0.008974
+        ],
+        "vao_minimo_mm": [
+          0.167686,
+          0.169024,
+          0.170003
+        ],
+        "linhas_com_toque": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "componentes_grandes": [
+          3.0,
+          3.0,
+          3.0
+        ],
+        "falhas_internas": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "celulas": 220,
+    "quebras_de_fase": 0,
+    "celulas_com_toque": 0,
+    "celulas_com_falha": 0,
+    "celulas_com_componentes_diferentes_de_3": 0
+  },
+  "PDF600": {
+    "par": {
+      "n": 109,
+      "p05_mediana_p95": {
+        "altura_barra_mm": [
+          25.4,
+          25.4,
+          25.4
+        ],
+        "largura_barra_mm": [
+          0.232069,
+          0.254237,
+          0.254237
+        ],
+        "largura_interna_mm": [
+          0.174666,
+          0.17931,
+          0.179689
+        ],
+        "razao_larguras": [
+          0.687023,
+          0.706777,
+          0.772656
+        ],
+        "angulo_abs_graus": [
+          44.905826,
+          45.026751,
+          45.026751
+        ],
+        "semiamplitude_mm": [
+          2.041154,
+          2.051554,
+          2.055085
+        ],
+        "extremo_esq_mm": [
+          0.434359,
+          0.444949,
+          0.468991
+        ],
+        "extremo_dir_mm": [
+          4.535898,
+          4.553442,
+          4.562528
+        ],
+        "inicio_x_estimado_mm": [
+          0.419492,
+          0.457989,
+          0.483725
+        ],
+        "fim_x_estimado_mm": [
+          0.426846,
+          0.450928,
+          0.477735
+        ],
+        "inicio_y_mm": [
+          0.105833,
+          0.105833,
+          0.148167
+        ],
+        "fim_y_mm": [
+          24.786167,
+          24.786167,
+          24.786167
+        ],
+        "periodo_mm": [
+          8.187959,
+          8.199967,
+          8.212667
+        ],
+        "fase_y_mm": [
+          0.127,
+          0.154517,
+          0.167946
+        ],
+        "altura_eixo_3_ciclos_mm": [
+          24.563876,
+          24.5999,
+          24.638
+        ],
+        "primeiro_vertice_y_mm": [
+          4.233333,
+          4.2545,
+          4.254506
+        ],
+        "ultimo_vertice_y_mm": [
+          20.637494,
+          20.658667,
+          20.658672
+        ],
+        "primeira_travessia_y_mm": [
+          2.180167,
+          2.190813,
+          2.2225
+        ],
+        "ultima_travessia_y_mm": [
+          22.669452,
+          22.711833,
+          22.711871
+        ],
+        "desvio_travessias_mm": [
+          -0.004216,
+          -0.0,
+          0.00529
+        ],
+        "max_abs_travessias_mm": [
+          0.0,
+          0.024211,
+          0.02885
+        ],
+        "travessias_interiores": [
+          6.0,
+          6.0,
+          6.0
+        ],
+        "fase_alternada": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "vertices_internos": [
+          5.0,
+          5.0,
+          5.0
+        ],
+        "erro_rms_retas_mm": [
+          0.0,
+          1e-06,
+          0.002485
+        ],
+        "vao_minimo_mm": [
+          0.211863,
+          0.211864,
+          0.254237
+        ],
+        "linhas_com_toque": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "componentes_grandes": [
+          3.0,
+          3.0,
+          3.0
+        ],
+        "falhas_internas": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "impar": {
+      "n": 110,
+      "p05_mediana_p95": {
+        "altura_barra_mm": [
+          25.4,
+          25.4,
+          25.4
+        ],
+        "largura_barra_mm": [
+          0.232069,
+          0.254237,
+          0.254237
+        ],
+        "largura_interna_mm": [
+          0.176093,
+          0.179688,
+          0.180444
+        ],
+        "razao_larguras": [
+          0.692631,
+          0.706777,
+          0.772657
+        ],
+        "angulo_abs_graus": [
+          44.905544,
+          45.026751,
+          45.026989
+        ],
+        "semiamplitude_mm": [
+          2.041359,
+          2.051554,
+          2.055102
+        ],
+        "extremo_esq_mm": [
+          0.430845,
+          0.450076,
+          0.472838
+        ],
+        "extremo_dir_mm": [
+          4.533919,
+          4.549122,
+          4.571127
+        ],
+        "inicio_x_estimado_mm": [
+          2.486784,
+          2.494048,
+          2.519162
+        ],
+        "fim_x_estimado_mm": [
+          2.484297,
+          2.49889,
+          2.523438
+        ],
+        "inicio_y_mm": [
+          0.105833,
+          0.105833,
+          0.148167
+        ],
+        "fim_y_mm": [
+          24.786167,
+          24.786167,
+          24.786167
+        ],
+        "periodo_mm": [
+          8.192105,
+          8.197889,
+          8.206619
+        ],
+        "fase_y_mm": [
+          0.139594,
+          0.154113,
+          0.161371
+        ],
+        "altura_eixo_3_ciclos_mm": [
+          24.576314,
+          24.593667,
+          24.619857
+        ],
+        "primeiro_vertice_y_mm": [
+          2.20133,
+          2.201333,
+          2.208289
+        ],
+        "ultimo_vertice_y_mm": [
+          22.690667,
+          22.69473,
+          22.711865
+        ],
+        "primeira_travessia_y_mm": [
+          4.222804,
+          4.2545,
+          4.254551
+        ],
+        "ultima_travessia_y_mm": [
+          20.637469,
+          20.6375,
+          20.679864
+        ],
+        "desvio_travessias_mm": [
+          -0.007321,
+          0.001915,
+          0.011486
+        ],
+        "max_abs_travessias_mm": [
+          0.014878,
+          0.024353,
+          0.028561
+        ],
+        "travessias_interiores": [
+          5.0,
+          5.0,
+          5.0
+        ],
+        "fase_alternada": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "vertices_internos": [
+          6.0,
+          6.0,
+          6.0
+        ],
+        "erro_rms_retas_mm": [
+          0.0,
+          1e-06,
+          0.002841
+        ],
+        "vao_minimo_mm": [
+          0.211863,
+          0.211864,
+          0.254237
+        ],
+        "linhas_com_toque": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "componentes_grandes": [
+          3.0,
+          3.0,
+          3.0
+        ],
+        "falhas_internas": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "celulas": 219,
+    "quebras_de_fase": 0,
+    "celulas_com_toque": 0,
+    "celulas_com_falha": 0,
+    "celulas_com_componentes_diferentes_de_3": 0,
+    "n_pares_com_TIFF": 219,
+    "erro_absoluto_mediano_contra_TIFF": {
+      "periodo_mm": 0.005747,
+      "fase_y_mm": 0.016119,
+      "altura_eixo_3_ciclos_mm": 0.01724,
+      "extremo_esq_mm": 0.007865,
+      "extremo_dir_mm": 0.009562,
+      "primeiro_vertice_y_mm": 0.014512,
+      "ultimo_vertice_y_mm": 0.011368,
+      "primeira_travessia_y_mm": 0.014114,
+      "ultima_travessia_y_mm": 0.012943,
+      "angulo_abs_graus": 0.049615,
+      "largura_barra_mm": 0.018846,
+      "largura_interna_mm": 0.018523,
+      "razao_larguras": 0.024722
+    }
+  },
+  "PDF1200": {
+    "par": {
+      "n": 109,
+      "p05_mediana_p95": {
+        "altura_barra_mm": [
+          25.4,
+          25.4,
+          25.4
+        ],
+        "largura_barra_mm": [
+          0.243129,
+          0.254237,
+          0.254237
+        ],
+        "largura_interna_mm": [
+          0.176035,
+          0.179499,
+          0.179689
+        ],
+        "razao_larguras": [
+          0.696971,
+          0.706777,
+          0.738286
+        ],
+        "angulo_abs_graus": [
+          44.966122,
+          45.026648,
+          45.026786
+        ],
+        "semiamplitude_mm": [
+          2.046339,
+          2.05155,
+          2.052465
+        ],
+        "extremo_esq_mm": [
+          0.442565,
+          0.450203,
+          0.459822
+        ],
+        "extremo_dir_mm": [
+          4.544663,
+          4.550775,
+          4.555107
+        ],
+        "inicio_x_estimado_mm": [
+          0.438065,
+          0.454446,
+          0.460272
+        ],
+        "fim_x_estimado_mm": [
+          0.44596,
+          0.451389,
+          0.457612
+        ],
+        "inicio_y_mm": [
+          0.09525,
+          0.09525,
+          0.116417
+        ],
+        "fim_y_mm": [
+          24.79675,
+          24.79675,
+          24.79675
+        ],
+        "periodo_mm": [
+          8.195733,
+          8.201587,
+          8.202083
+        ],
+        "fase_y_mm": [
+          0.147108,
+          0.149224,
+          0.155564
+        ],
+        "altura_eixo_3_ciclos_mm": [
+          24.5872,
+          24.604762,
+          24.60625
+        ],
+        "primeiro_vertice_y_mm": [
+          4.243917,
+          4.254499,
+          4.255928
+        ],
+        "ultimo_vertice_y_mm": [
+          20.648082,
+          20.648085,
+          20.658665
+        ],
+        "primeira_travessia_y_mm": [
+          2.190765,
+          2.196057,
+          2.211901
+        ],
+        "ultima_travessia_y_mm": [
+          22.695965,
+          22.701249,
+          22.706536
+        ],
+        "desvio_travessias_mm": [
+          -0.001715,
+          4e-06,
+          0.002112
+        ],
+        "max_abs_travessias_mm": [
+          0.007338,
+          0.008991,
+          0.013221
+        ],
+        "travessias_interiores": [
+          6.0,
+          6.0,
+          6.0
+        ],
+        "fase_alternada": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "vertices_internos": [
+          5.0,
+          5.0,
+          5.0
+        ],
+        "erro_rms_retas_mm": [
+          0.0,
+          0.0,
+          0.001439
+        ],
+        "vao_minimo_mm": [
+          0.232559,
+          0.23305,
+          0.253486
+        ],
+        "linhas_com_toque": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "componentes_grandes": [
+          3.0,
+          3.0,
+          3.0
+        ],
+        "falhas_internas": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "impar": {
+      "n": 110,
+      "p05_mediana_p95": {
+        "altura_barra_mm": [
+          25.4,
+          25.4,
+          25.4
+        ],
+        "largura_barra_mm": [
+          0.243129,
+          0.254237,
+          0.254237
+        ],
+        "largura_interna_mm": [
+          0.178846,
+          0.179689,
+          0.181443
+        ],
+        "razao_larguras": [
+          0.705299,
+          0.706778,
+          0.739663
+        ],
+        "angulo_abs_graus": [
+          44.966101,
+          45.026646,
+          45.02681
+        ],
+        "semiamplitude_mm": [
+          2.046009,
+          2.051546,
+          2.053315
+        ],
+        "extremo_esq_mm": [
+          0.441398,
+          0.451023,
+          0.457092
+        ],
+        "extremo_dir_mm": [
+          4.54237,
+          4.551465,
+          4.558611
+        ],
+        "inicio_x_estimado_mm": [
+          2.482632,
+          2.506578,
+          2.51187
+        ],
+        "fim_x_estimado_mm": [
+          2.487242,
+          2.500582,
+          2.506883
+        ],
+        "inicio_y_mm": [
+          0.09525,
+          0.09525,
+          0.116417
+        ],
+        "fim_y_mm": [
+          24.79675,
+          24.79675,
+          24.79675
+        ],
+        "periodo_mm": [
+          8.196209,
+          8.199915,
+          8.201865
+        ],
+        "fase_y_mm": [
+          0.146855,
+          0.150486,
+          0.156103
+        ],
+        "altura_eixo_3_ciclos_mm": [
+          24.588628,
+          24.599744,
+          24.605594
+        ],
+        "primeiro_vertice_y_mm": [
+          2.1994,
+          2.201333,
+          2.201335
+        ],
+        "ultimo_vertice_y_mm": [
+          22.695958,
+          22.70125,
+          22.701252
+        ],
+        "primeira_travessia_y_mm": [
+          4.243903,
+          4.248859,
+          4.265057
+        ],
+        "ultima_travessia_y_mm": [
+          20.642796,
+          20.648087,
+          20.66158
+        ],
+        "desvio_travessias_mm": [
+          -0.003233,
+          -0.000748,
+          0.002178
+        ],
+        "max_abs_travessias_mm": [
+          0.005431,
+          0.008813,
+          0.014102
+        ],
+        "travessias_interiores": [
+          5.0,
+          5.0,
+          5.0
+        ],
+        "fase_alternada": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "vertices_internos": [
+          6.0,
+          6.0,
+          6.0
+        ],
+        "erro_rms_retas_mm": [
+          0.0,
+          0.0,
+          0.001253
+        ],
+        "vao_minimo_mm": [
+          0.232559,
+          0.23305,
+          0.25346
+        ],
+        "linhas_com_toque": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "componentes_grandes": [
+          3.0,
+          3.0,
+          3.0
+        ],
+        "falhas_internas": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "celulas": 219,
+    "quebras_de_fase": 0,
+    "celulas_com_toque": 0,
+    "celulas_com_falha": 0,
+    "celulas_com_componentes_diferentes_de_3": 0,
+    "n_pares_com_TIFF": 219,
+    "erro_absoluto_mediano_contra_TIFF": {
+      "periodo_mm": 0.003585,
+      "fase_y_mm": 0.012699,
+      "altura_eixo_3_ciclos_mm": 0.010754,
+      "extremo_esq_mm": 0.004689,
+      "extremo_dir_mm": 0.004518,
+      "primeiro_vertice_y_mm": 0.01306,
+      "ultimo_vertice_y_mm": 0.007937,
+      "primeira_travessia_y_mm": 0.012236,
+      "ultima_travessia_y_mm": 0.010398,
+      "angulo_abs_graus": 0.052081,
+      "largura_barra_mm": 0.019361,
+      "largura_interna_mm": 0.017862,
+      "razao_larguras": 0.020938
+    }
+  }
+}

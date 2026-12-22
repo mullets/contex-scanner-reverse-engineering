@@ -1,0 +1,155 @@
+{
+  "pdf": "CAMP_HD_Ultra_Full_Calibration_R01.pdf",
+  "estacoes": 110,
+  "ppi": 600,
+  "medidas": {
+    "marcas_cm": {
+      "TIFF": 110,
+      "PDF": 110
+    },
+    "marcas_totais": {
+      "TIFF": 1106,
+      "PDF": 1104
+    },
+    "marcas_ausentes_entre_10_e_1100_mm": {
+      "TIFF": [],
+      "PDF": []
+    },
+    "marcas_duplicadas_entre_10_e_1100_mm": {
+      "TIFF": 0,
+      "PDF": 0
+    },
+    "largura_marca_mm": {
+      "TIFF": 0.25785,
+      "PDF": 0.249973
+    },
+    "altura_marca_curta_mm": {
+      "TIFF": 1.989667,
+      "PDF": 2.032
+    },
+    "altura_marca_longa_mm": {
+      "TIFF": 4.953,
+      "PDF": 4.995333
+    },
+    "rms_regua_ajuste_global_mm": {
+      "TIFF": 0.123516,
+      "PDF": 0.010544
+    },
+    "escala_x_px_mm": {
+      "TIFF": 23.669084,
+      "PDF": 23.62208
+    },
+    "altura_regua_centro_mm": {
+      "TIFF": 458.385333,
+      "PDF": 458.300667
+    },
+    "barras_zigue": {
+      "TIFF": 221,
+      "PDF": 220
+    },
+    "largura_barra_zigue_mm": {
+      "TIFF": 0.249863,
+      "PDF": 0.249766
+    },
+    "passo_zigue_mm": {
+      "TIFF": 4.999188,
+      "PDF": 5.000001
+    },
+    "linhas_trama": {
+      "TIFF": 3628,
+      "PDF": 3625
+    },
+    "passo_trama_mm": {
+      "TIFF": 0.304834,
+      "PDF": 0.3048
+    },
+    "largura_linha_trama_mm": {
+      "TIFF": 0.145147,
+      "PDF": 0.1524
+    },
+    "passo_horizontal_diagonal_mm": {
+      "TIFF": 2.828462,
+      "PDF": 2.828422
+    },
+    "passo_normal_diagonal_mm": {
+      "TIFF": 2.000024,
+      "PDF": 1.999996
+    },
+    "largura_diagonal_mm": {
+      "TIFF": 0.266031,
+      "PDF": 0.250092
+    },
+    "trama_inicio_rel_regua_mm": {
+      "TIFF": -41.8465,
+      "PDF": -41.783
+    },
+    "trama_altura_mm": {
+      "TIFF": 25.4,
+      "PDF": 25.357667
+    },
+    "separador_inicio_rel_regua_mm": {
+      "TIFF": 4.804833,
+      "PDF": 4.826
+    },
+    "separador_altura_mm": {
+      "TIFF": 0.381,
+      "PDF": 0.338667
+    },
+    "diagonais_inicio_rel_regua_mm": {
+      "TIFF": 7.471833,
+      "PDF": 7.577667
+    },
+    "diagonais_altura_mm": {
+      "TIFF": 19.981333,
+      "PDF": 19.854333
+    },
+    "zigue_inicio_rel_regua_mm": {
+      "TIFF": 38.438667,
+      "PDF": 38.438667
+    },
+    "zigue_altura_mm": {
+      "TIFF": 25.357667,
+      "PDF": 25.4
+    },
+    "zigue_desvio_horizontal_mm": {
+      "TIFF": -0.020068,
+      "PDF": -0.0
+    },
+    "zigue_ciclos_em_25_mm": {
+      "TIFF": 3.0,
+      "PDF": 3.0
+    },
+    "zigue_fase_ciclos": {
+      "TIFF": 0.012566,
+      "PDF": 0.002479
+    },
+    "zigue_largura_interna_mm": {
+      "TIFF": 0.19678,
+      "PDF": 0.1781
+    },
+    "trama_fase_x_mm": {
+      "TIFF": 0.074623,
+      "PDF": 0.153317
+    },
+    "diagonais_fase_x_mm": {
+      "TIFF": 2.486016,
+      "PDF": 2.151621
+    },
+    "branco_inicio_rel_regua_mm": {
+      "TIFF": -257.852333,
+      "PDF": -258.085167
+    },
+    "branco_altura_mm": {
+      "TIFF": 89.577333,
+      "PDF": 90.000667
+    },
+    "preto_inicio_rel_regua_mm": {
+      "TIFF": -154.537833,
+      "PDF": -154.559
+    },
+    "preto_altura_mm": {
+      "TIFF": 90.212333,
+      "PDF": 90.000667
+    }
+  }
+}

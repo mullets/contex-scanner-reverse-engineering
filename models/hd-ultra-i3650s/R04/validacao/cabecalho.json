@@ -1,0 +1,75 @@
+{
+  "folhas_independentes": 1,
+  "identificador": "R220702 / 180119",
+  "palavras_esquerda": [
+    "0007",
+    "5F70",
+    "8073",
+    "024C",
+    "17FD",
+    "800A",
+    "80D4",
+    "0029"
+  ],
+  "contagens_16_bits": [
+    3,
+    9,
+    6,
+    4,
+    11,
+    3,
+    5
+  ],
+  "soma": 41,
+  "campo_extra": 41,
+  "intervalos_contiguos_com_a_mesma_soma": [
+    [
+      1,
+      7
+    ]
+  ],
+  "inversoes_individuais_que_rompem_a_igualdade": 128,
+  "referencia_impressa": [
+    "95.4",
+    "-0.5",
+    "2.3",
+    "24.0",
+    "-0.0",
+    "-0.8"
+  ],
+  "hipoteses_fracao": {
+    "254": [
+      "95.4",
+      "-0.5",
+      "2.3",
+      "24.0",
+      "-0.0",
+      "-0.8"
+    ],
+    "255": [
+      "95.4",
+      "-0.5",
+      "2.3",
+      "24.0",
+      "-0.0",
+      "-0.8"
+    ],
+    "256": [
+      "95.4",
+      "-0.4",
+      "2.3",
+      "24.0",
+      "-0.0",
+      "-0.8"
+    ]
+  },
+  "divisores_inteiros_compativeis_testados_de_1_a_1024": [
+    250,
+    251,
+    252,
+    253,
+    254,
+    255
+  ],
+  "conclusao": "A igualdade é observada. O papel do campo e a regra de conversão interna continuam desconhecidos."
+}

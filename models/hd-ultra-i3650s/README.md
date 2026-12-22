@@ -1,6 +1,6 @@
 # Contex HD Ultra i3650s · Full Calibration R01
 
-> **Revisão anterior.** Use a [R03](R03/) e o [relatório de ensaios](R03/testes/CAMP_HD_Ultra_Ensaios_R03.pdf). A R03 corrige o zigue-zague, inclui um leitor automático e preserva o histórico da [R02](R02/). A impressão e a aceitação pelo equipamento ainda precisam de validação.
+> **Revisão anterior.** Use a [R04](R04/) e o [relatório de ensaios](R04/testes/CAMP_HD_Ultra_Ensaios_R04.pdf). A R04 corrige a escala de cinzas e inclui uma versão para plotter. [R03](R03/) e [R02](R02/) preservadas. A validação física continua pendente.
 
 **CAMP · 22 de dezembro de 2026 · Prova experimental em escala real**
 
