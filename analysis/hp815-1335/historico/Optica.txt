@@ -1,0 +1,27 @@
+CAMP   /   HP 815mfp   /   Óptica R01   /   Provas de bancada
+22 de dezembro de 2026
+
+DECISÃO
+Imprimir a folha de foco como prova. O molde de ajuste serve para comparação com o gabarito. A validação física está pendente. Não alterar a posição das câmeras com base apenas no molde. Não inserir o molde solto nem improvisar um suporte metálico no scanner.
+
+IMPRESSÃO
+Saída vetorial em preto sobre branco, escala 100% em ambos os eixos, sem encaixe automático, expansão sem borda, interpolação ou ajuste de contraste. Papel branco fosco estável, plano, sem laminação. Pode girar a página inteira em 90 graus. Conferir os 100 mm entre eixos e a largura total após secar. Conferir com lupa se as barras e os vãos centrais de 0,15 mm continuam separados. A tela reduzida produz moiré. No molde, conferir também 1024,8 mm entre os centros dos dois quartetos a ±512,4 mm. Essa é uma dimensão do desenho, sujeita a confirmação na peça.
+
+REFERÊNCIAS E ESCOLHAS
+HP Designjet Scanner Series Service Manual, capítulo 5, pp. 5-16 a 5-25, https://www.scribd.com/document/518970983/cc800-815-4200-series
+01   1066,8 × 240 mm. O manual indica a faixa central de 3,33 pares/mm e o perfil corrigido azul. Passo adotado de 0,300 mm. As faixas de 4 e 2,5 pares/mm são comparativas. Formato, margens e altura são escolhas de projeto. Não substitui a folha de calibração de cor.
+02   1100 × 120 mm. A peça HP Q1261-60038 é rígida. O PDF reproduz um perfil de leitura inferido e inclui áreas para anotações impressas fora da pista. Dimensão da página, posição de montagem, forma e degrau vertical de 0,7 mm, extensão e passo do foco grosso são hipóteses. Uma única linha de referência não permite reconstruir a altura de cada barra. O guia especifica verde sem correção. Oito barras de posição são visíveis por conjunto na linha central. Cada quarteto de largura tem quatro barras pretas e três espaços. As marcas internas adicionais a ±512,4 mm foram mantidas pelo sinal observado. As externas a ±537,8 mm usam a diferença de 25,4 mm entre os vãos de 30,3 e 4,9 mm. A malha central espelhada respeita o vão de 11,8 mm entre quartetos e 3,5 mm até a posição vertical. A tabela parcial depois do segundo quarteto contém também um vão de 2,8 mm. A simetria adotada prioriza os grupos completos observados em cada câmera.
+
+RASTREAMENTO PARCIAL   /   SCANtest 6 build 02746, imagem HP V8
+SCANtst6.ini associa hp 815mfp aos dois módulos e ao G6C2W42_OpticalAdjustpattern.CON. A captura distribuída tem cabeçalho hp 800mfp, geração 6, duas câmeras, build 01460. Não é uma leitura da máquina da CAMP.
+09   Cam_Ajst.dll, recurso 631, entrada 11052210, ramo geração 6 em 11052290, construção em 11066730. A tabela W42 sai de 11054DA0 com seletor 2. Medição local de contraste em 11058FB0 até antes de 11059180. Parâmetros de construção de 30 extremos e ordem 10. A leitura do scanner, a escolha das janelas e o julgamento final ficam fora da emulação.
+10   Recurso 601, entrada 11053F40. Para geração 6 o caminho em 11054134 constrói o diálogo e associa o objeto em 11065480. Esse trecho isolado não fornece aprovação. Não foi demonstrada a exibição da janela ou a execução de uma conferência automática no 815. Nenhum resultado de outro teste foi atribuído ao 10.
+27   CamAdjWz.dll, recursos 6200 e 6203. O assistente menciona ainda a folha de calibração. Contraste entre 10021340 e 10021510. Em 10013720, ambos os SWU devem ser não negativos e somar de 5,75 a 6,25. Em 100137B0 a soma deve ficar entre 5 e 7, diferença absoluta até 1, VPU de 4 a 12 por lado e diferença até 3. São verificações distintas. As entradas de largura e posição foram estimadas em Python e passadas ao x86. Não foi emulada a localização automática pelo assistente.
+
+RESULTADOS
+288 perfis de 1000 amostras, quatro pistas, duas janelas, quatro fases, três níveis de desfoque e três rasterizações. Os dois núcleos x86 deram valores iguais. Com níveis simulados 20 a 230, a faixa central deu máximos de 196–208, 108–118 e 10–12 conforme o desfoque aumentou. Controle constante 128 deu máximo zero. Branco saturado 255 deu falso máximo 255 no núcleo isolado. Evitar saturação e conferir a modulação visualmente.
+108 combinações por câmera, pose, escala e resolução no total. Seis de seis casos ideais passaram nas duas verificações. As janelas ideais foram definidas para três unidades de cada lado. Erros de escala de ±0,1% falharam no limite estreito em posição central. A inclinação simulada com extremos de ±1,4 mm produziu 10 e 6 barras e falhou no limite conjunto.
+Outra hipótese usa como bordas os extremos não nulos do CON. Ajuste linear de sete centros estimados por câmera, com resíduos abaixo de 1,42 amostra nos próprios pontos de ajuste. A soma estimada foi 6,11 em A e 6,64 em B. B falha no limite estreito. Ambas atendem ao limite conjunto com oito barras por lado. Os extremos do arquivo podem diferir da janela real. Não corrigir o molde com base nessa hipótese sem medir a peça e o perfil real.
+
+REPRODUÇÃO
+No mesmo diretório dos scripts e PDFs, colocar Cam_Ajst.dll, CamAdjWz.dll e o CON indicado, do pacote SCANtest6 recuperado. Usar Python 3, numpy, scipy, reportlab, PyMuPDF e unicorn 2.1.4, com fonte Liberation Sans no caminho de draw.py. Rodar python recursos.py, python tests.py e python ref.py. draw.py regenera os PDFs se necessário. A emulação substitui apenas serviços auxiliares de log e formatação por retornos. Os CSV registram sinais simulados. A comunicação FireWire, o transporte, o programa Windows completo e a resposta óptica real permanecem sem teste.

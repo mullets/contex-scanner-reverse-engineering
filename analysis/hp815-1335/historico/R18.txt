@@ -1,0 +1,10 @@
+CAMP    /    Identificação da folha    /    HP 815mfp e 4200
+
+A foto do Hawk G36 forneceu R080302.it8, versão aparente 3. Os três contrastes reproduziram o mesmo nome e os mesmos seis valores Lab. A leitura independente usou uma grade de 40 × 20 e conferiu a contagem dos bits de cada campo. As coordenadas da foto foram estimadas manualmente e a escala foi normalizada pela dimensão do controle HD Ultra. A posição do marcador na folha do Hawk não foi medida. O arquivo IT8 em si não foi recuperado.
+
+Emulação x86 do SM.exe 2.1 build 3185. Chamada 42B38A para 425330. A entrada em 425729 simula aquisição bem-sucedida de cinza a 200 dpi, na janela direita de 8 polegadas de uma folha de 42. A classe inicial é zero. O registro de mensagens e a liberação de memória foram substituídos. O teste termina em 425983 ou 425AD3, após a extração em 422620 e antes da conversão de cor quando há barras. Os campos 4B0 e 4B1 ainda não são resultados finais. Não executamos a aquisição física, a calibração completa ou o Teste 11.
+
+Em 42576D, mais de 13 polegadas levam à classe 2 (CTX_CALIBRATION_SHEET_2001) e restringem a busca às primeiras 8 polegadas. A página branca também dá classe 2. Em 42599A há uma linha candidata. Em 4259F0 a geometria acionou o leitor. Em 42596F nenhuma linha candidata foi aceita. Classe 0 significa indefinida.
+
+resultados.txt inclui 45 casos centrais e 16 deslocados. Sufixos x indicam pixels de deslocamento da janela. semQR é uma máscara de controle na R17. R18 é o PDF efetivamente renderizado. Em 2600 linhas o QR da R17 acionou o leitor com Lab zerado. A R18 não acionou o leitor em nenhum dos 17 casos. A R18 é uma prova geométrica sem identificação de lote. Não gravar calibração com ela.
+lab.txt compara R17 e R18 ao marcador HD isolado. verificacao.txt inclui as leituras da foto do Hawk e os bytes com o nome do IT8.

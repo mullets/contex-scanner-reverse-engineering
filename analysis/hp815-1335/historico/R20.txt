@@ -1,0 +1,22 @@
+CAMP    /    HP 815mfp e Scanner 4200    /    R20
+22 de dezembro de 2026
+
+Decisão
+A versão 2 foi a mais antiga das três a ler o nome IT8DATA.it8 diretamente. O build HP 02747 reconhece vários formatos. A versão exata da folha original Q1278-60014 continua indeterminada. A R20 é uma prova de identificação e alinhamento. Não use para gravar correções de cor ou substituir uma folha certificada.
+
+Proveniência
+Recuperei SM.exe de 487.424 bytes da imagem de recuperação HP V8.0, por descompressão de oito unidades NTFS iniciadas em 310329344 no fluxo descompactado. O recurso FileVersion indica Build 02747. A versão instalada no scanner da CAMP permanece desconhecida. O IT8DATA.IT8 de 20.231 bytes recuperado da imagem na posição 896056320 é idêntico ao arquivo padrão do build 3185. O conteúdo identifica Agfa C40209xx. A referência descreve uma cartela de outro lote. A reprodução das 288 amostras XYZ em sRGB é aproximada. Branco e preto Lab 95/0/0 e 21/0/0 são parâmetros de ensaio herdados da R19, sem medição da impressão.
+
+Ensaios antes da R20
+real1 a real3 contêm os testes da HP no desenho R19 com a versão e o campo 9 controlados. Foram 12 casos por versão com código 1 e dois casos extras com 13 e 18. O leitor retornou os quatro indicadores válidos nos 42 casos. V1 escolheu C90701xx, C90540xx e C90458xx, respectivamente. V2 e V3 retornaram IT8DATA.it8 nos 14 casos de cada. real4 é um controle adicional, pois a inicialização coloca 4 no campo da versão antes da leitura. Isso não estabelece uma exigência de V4. Os arquivos v1 a v3 registram a comparação com o build 3185.
+neg1 a neg3 usam o nome alternativo C40209xx e depois a inversão de um bit de conferência. O indicador ZF em 43FE7D ficou ativo com a falha na V2 e V3. V1 ignorou o nome nas duas condições.
+
+Código da HP
+O construtor em 40C370 inicializa o limiar 100. A emulação começa após aquisição em 423DA3 e segue até 424111. O leitor 424990 chama 40C720, que verifica branco, preto, versão e nome. A rotina 40C7D0 seleciona o arquivo por código na V1 e lê caracteres a partir da palavra 22 na V2. A partir de V3 existe um ramo adicional condicionado pelo estado do scanner. Usei o ramo de cor com indicador zero. A leitura do PDF final também foi submetida à decisão 43FE52 até 440185. Registros e liberação de buffers foram simulados, assim como a conversão _ftol. A interface, o carregamento do IT8, o perfil de cor e a aquisição física ficaram fora do ensaio.
+
+Firmware 6G_1345
+O código 430A34 e 430A4E entrega dois trios de bytes a 43D558 e 43D618. Emulação isolada das rotinas com saída de log suprimida. Quatro trios válidos aceitos e seis casos inválidos rejeitados. Branco rejeita zero em qualquer canal e preto rejeita 255. Essas rotinas não recebem a versão. Não há conclusão sobre outras versões de firmware nem sobre todos os caminhos do equipamento.
+
+PDF R20
+Imprimir em 1.066,8 × 600 mm, escala 100%, sem ajustar à página. Conferir 1.000 mm entre cruzes e 200 mm nas laterais. Entrada pela seta. Marcador de 60 × 30 mm em x 937 e y 65 mm. Em r20.txt, 24 testes em cinza a 200 ppi, janela direita de oito polegadas, alturas de 1600, 2600, 2601 e 3200 linhas, deslocamentos de 0 e ±80 pixels e desfoque de 0 ou 1,5 pixel. A versão, o nome e os valores Lab foram lidos em todos. A classe 2 isolada não basta para afirmar reconhecimento.
+Em stitch.txt, oito grupos de 12 ensaios de Stitch.dll, 200 a 600 ppi. O vetor [1,1,1,3,3] indica detecção, medida bilateral, diagonais e três marcas por lado. A janela é central, sem o marcador. O Teste 11 completo e a validação no scanner físico continuam pendentes.

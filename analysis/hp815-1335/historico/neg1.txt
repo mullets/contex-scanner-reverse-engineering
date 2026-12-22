@@ -1,0 +1,6 @@
+v1_bad0 3200 2 1600 1 0 0x424111 0x423fc0,0x424019,0x424111
+1 [1, 1, 1, 1] b'c90701xx.it8'
+wizard_ZF False 0x43fe7d
+v1_bad1 3200 2 1600 1 0 0x424111 0x423fc0,0x424019,0x424111
+1 [1, 1, 1, 1] b'c90701xx.it8'
+wizard_ZF False 0x43fe7d

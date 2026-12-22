@@ -1,0 +1,37 @@
+CAMP    /    HP 815mfp    /    SCANtest 6    /    R20
+22 de dezembro de 2026
+
+RESULTADO
+O alvo superior da R20 acionou a detecção da linha e forneceu três marcas verticais por lado e diagonais válidas. A diferença final foi zero nas quatro resoluções nominais com duas câmeras ideais. O Teste 11 completo no scanner continua pendente. O software pode sair da repetição mesmo com erro residual ou sem diagonais válidas. Uma saída sem aviso, isoladamente, é insuficiente.
+
+ARQUIVOS RECUPERADOS
+A pasta SCANtest6 contém arquivos extraídos da imagem HP V8.0. SCANtst6.exe, build 02746, tem 122.938 bytes. Reconstrução do registro NTFS em 393025536 e do conteúdo comprimido a partir de 393026560 no fluxo descompactado. Incluí os módulos, os utilitários, a referência G6C2W42, a biblioteca de comunicação e os recursos de CamAdjWz recuperados. Agrupamento para diagnóstico, sem instalador. A estrutura foi recomposta. Não substitua arquivos de uma instalação funcional. As bibliotecas de sistema do Windows e os drivers da estação não estão incluídos. Binários originais sem alterações no pacote. Não foi verificada a inicialização no XP nem a comunicação FireWire.
+
+LEITURA DO PROGRAMA
+SCANtst6.exe consulta USES DLL em 0040EE50 e resolve MakeInstanceOfDerrivedClass em 0040F4EA. SCANtst6.ini, seção hp 815mfp, seleciona Stitch.dll para o 11. O ajuste óptico usa G6C2W42_OpticalAdjustpattern.CON, registro de osciloscópio de duas câmeras, 42 polegadas, geração 6. O cabeçalho cita hp 800mfp. O INI remete o 815mfp a esse mesmo arquivo. Não é uma arte para impressão.
+
+TESTE 11    /    Endereços relativos à base 111E0000 de Stitch.dll
+1BF0 e 7160    Aquisição e procura de uma faixa escura nas extremidades da janela. Se falhar, 1CDD habilita outra leitura. A segunda falha leva à mensagem de que a linha não foi localizada. O leitor de IT8 do Scanner Maintenance não aparece nessa decisão.
+43A0 a 45D5    Para 42 polegadas e duas câmeras no ramo adotado, janela central de 4 × 4 polegadas iniciada em x 19 e y 4,2 polegadas. O segundo ramo usa y 19,5 e altura 2,5. Essas duas janelas foram reproduzidas numericamente. A origem física e o avanço não foram medidos.
+5DA0 e 61A0    Consulta de limites e preparo do equipamento. Ficam fora da emulação.
+1931, 6DB0 e 5EF0    A rotina obtém alturas da linha nas duas câmeras. 6BA0, 56E0 e 5AC0 contam as verticais e estimam a primeira correção horizontal. São três marcas por lado no alvo principal. A rotina 5E00 comunica ajustes ao scanner.
+1952, 6DE0 e 6440    Outra captura, nova medição vertical, leitura das diagonais e segunda correção. A captura seguinte ocorre em 198E. A rotina 7270 reavalia o alinhamento e chama 6820. Essa medição tem comparação própria com ±1 pixel.
+75B0 e 1A12    Calculam a diferença esquerda menos direita mais um pixel. O programa marca repetição fora de −0,75 a +0,75 pixel. Em 1AA3 compara o contador com três. 1AA8 solicita nova tentativa. 1ACE encerra o ciclo, inclusive quando esgota as tentativas. 765D é a saída por diagonal ausente. 606E indica perda da medição horizontal. Não interprete valores numéricos depois de uma saída antecipada.
+
+ENSAIOS
+Os quatro CSV contêm 76 casos, 19 por resolução. Há 24 casos nominais ou com variações moderadas, incluindo avanço de ±3 mm, duas compensações de câmera e desfoque. Todos atingiram a decisão sem pedido de repetição e com resíduo zero. Os 32 desvios persistentes de ±1 e ±2 pixels em X ou Y pediram repetição na primeira passagem. Com uma segunda captura ideal imposta, quatro casos voltaram a zero. Quatro testes com o contador inicializado na terceira tentativa encerraram com erro de um pixel. Quatro brancos falharam na entrada. Em quatro casos com avanço de −20 mm a linha saiu da faixa válida. Com +20 mm a decisão foi alcançada em quatro casos.
+Os 20 controles em controles.txt incluem a segunda janela, detectada separadamente com duas verticais por lado, e supressões de marcas. Sem linha, gate_fail. Sem diagonais, 765D. Sem verticais, contagem zero. O papel em branco foi testado na janela principal. As duas aquisições do caminho de reserva não foram executadas automaticamente em sequência.
+
+LIMITES DA EMULAÇÃO
+Unicorn x86 sobre a DLL original, sem iniciar a interface Windows. O código de ensaio substitui em memória as chamadas de registro, interface, leitura e gravação no equipamento. Geração 6 e duas câmeras fornecidas por simulação. Limites de correção amplos de ±1000 para evitar saturação artificial. Não são especificações HP. Reutilizei o raster nas releituras salvo nos casos com captura ideal imposta. Isso verifica a decisão em imagens controladas, sem provar convergência real. Os valores ajusteV e ajusteD são correções calculadas pelas marcas verticais e diagonais. Não devem ser gravados manualmente. Os ensaios não medem óptica, ruído, inclinação real ou tolerância da gráfica.
+Para reproduzir, na pasta Ensaios use Python com numpy, scipy, PyMuPDF e unicorn 2.1.4. Execute python batch.py 200 e repita com 300, 400 e 600. Para os controles execute python second.py. Os scripts não enviam comandos ao scanner.
+
+OUTROS TESTES E FOLHAS
+04    Sensor de original e espessura. Necessita passagem de mídia. A arte não valida o sensor.
+06    Motor. Exige acionamento real. Não encontrei um padrão gráfico específico.
+09 e 10    Cam_Ajst.dll inclui ajuste e verificação das câmeras. A referência óptica e a folha de foco são distintas da R20. A presença de uma rotina na DLL não garante disponibilidade do item 10 no menu efetivo do 815.
+12    Escala Y. Requer comparar avanço real com distância física conhecida. A régua transversal não valida o avanço. As cotas laterais servem apenas para conferência externa.
+20    Noise.dll solicita folha em scanner colorido. NoiseTest=5 no INI. O teste deriva o perfil de luz da captura. Não há como medir ruído do CCD com um PDF. Não foi confirmada compatibilidade das faixas da R20 com a área de medição.
+21    Scan Dump. Captura dados do scanner. Não identifiquei exigência de alvo gráfico dedicado.
+27    CamAdjWz.dll distingue Optical Adjustment Pattern, Focus Adjustment Pattern e Calibration Sheet. Consulte CamAdjWz/AdjustmentPattern_C2_W42.bmp, FocusPattern.bmp, InsertFocusSheet.bmp e CalibrationSheet.bmp. São ilustrações do assistente, sem escala para fabricação. A R20 não substitui os alvos de foco e óptico.
+Os módulos BasicCal e TsBasCal estão na mídia, fora da lista USES DLL do 815mfp. Não contabilizei 16 e 26 como testes habilitados. Os demais itens do perfil não mostraram exigência de desenho específico.

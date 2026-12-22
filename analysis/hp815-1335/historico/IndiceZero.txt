@@ -1,0 +1,33 @@
+CAMP   /   HP Designjet 815mfp   /   R03   /   Auditoria do teste 27
+22 de dezembro de 2026
+
+CONCLUSÃO
+A R03 não gerou medidas válidas no caminho emulado da CamAdjWz.dll original. A mesma parada ocorreu na captura de referência da HP e nos perfis RGB do scanner de 15 de dezembro. A falha antecede o julgamento da geometria. Logo, estes ensaios não permitem classificar a folha como incorreta nem atestar reconhecimento automático. A causa imediata é a verificação de um índice de início igual a zero. A intenção do fabricante e o comportamento do conjunto real em execução no Windows permanecem em aberto.
+
+O QUE FOI VERIFICADO
+A DLL local confere com a cópia do pacote SCANtest6 build 02746 recuperado. Não há certificação independente do fabricante. O PDF R03 é o mesmo da entrega anterior. A seção .text foi carregada do PE, marcada para leitura e execução sem escrita e comparada byte por byte antes e depois de cada ensaio. O SHA-256 do código permaneceu b0b4f73e88b56f51a1153371c8af84bdb54100d40cc50aae608322c8fee94c2b. Nenhuma instrução original foi modificada. A tabela de importação em memória liga a funções externas simuladas. A tela, o driver, o hardware, as respostas do scanner, o ambiente de execução do Windows, a alocação e os serviços auxiliares não são reproduzidos integralmente.
+Foram executados os construtores em 100198A0 e 1001F660. O modelo preenche descritores de perfil e interfaces de dispositivo. A entrada 10019B00 seleciona o padrão 2 para 42 polegadas e duas câmeras. O início de A é zerado em 10019DC3 e armazenado em +34 por 10019E9F. A passagem seguinte também escreve zero em 1001A105. A busca localiza separadamente a primeira amostra útil em +3C. A primeira amostra ativa de A vale 676 nos dois dumps. O programa usa +34 na comparação 1001A5B3 a 1001A5DC. TEST define ZF para zero e a escrita intermediária não altera esse indicador. JLE toma o desvio para 1001A89E. A rotina grava estado 6 e a verificação posterior em 1001DEA2 grava 7 por falta de medidas. O valor 4294967295 representa -1. Os retornos externos 1 e 2 das outras rotas não confirmam aceitação. A segunda rota pode gravar 24 nos campos do assistente, sem recuperar as medições.
+Validação independente em CPU x86-64 com o bloco original de 1001A5B3 até antes de 1001A5F4, sem interpretação pelo Unicorn. O suporte externo fornece endereços baixos, limites e saídas observáveis. Em cpu.txt as colunas são início, continuação e marcador escrito. Zero e -1 falham, 1, 676, 10680 e 21359 passam, 21360 falha. Isto confirma a semântica da comparação, não a execução nativa da DLL inteira.
+
+CONTAGEM
+bateria.csv contém 76 execuções R03, 24 com a referência HP e 4 controles. A R03 usa duas geometrias simuladas, 600/1200/2400 dpi, desfoque de 0,035/0,060/0,090 mm, seleção A ou B e variações de rota, escala, posição vertical e amostragem. Os parâmetros são hipóteses. O caso totalmente nulo dá estado 7 sem chegar à mesma comparação.
+ensaios_dumps.csv inclui 12 leituras dos canais RGB ajustados e brutos e 12 simulações da R03 com os intervalos ativos medidos nos dois dumps. Os dois dumps apresentam as mesmas bordas RGB. mascaras_R03.csv inclui 6 ensaios com as máscaras reproduzidas do firmware e 18 controles retirando mascaramento de uma ou das duas câmeras no sinal sintético. O índice inicial de A permaneceu zero em todos eles. O total é de 152 execuções, 112 com sinais derivados da R03. São variações de bancada, não leituras físicas independentes. Em 0 das 112 a análise prosseguiu além desse desvio.
+
+FIRMWARE E DUMPS
+https://github.com/mullets/contex-scanner-reverse-engineering/tree/main/dumps/scandump-2026-12-15
+https://github.com/mullets/contex-scanner-reverse-engineering/blob/main/logs/console/2026-12-15-1234-boot-IM-board-NOT-present.txt
+O arquivo 6G_1335.fir foi recuperado da imagem de instalação HP, registro no deslocamento 273670144 do fluxo local. Os 28150 registros Intel HEX passaram no checksum. Os dumps indicam revisão 77 e build 1335. A coincidência de build não comprova identidade binária com a flash do aparelho. Nenhuma escrita no equipamento.
+Foram executados trechos de cálculo dos argumentos da mensagem de máscara em três pontos do firmware. Duas tabelas candidatas compatíveis com a saída do console e dois índices de câmera forneceram os mesmos resultados. Não executamos o boot nem a aquisição por FPGA. Em 10680 amostras por câmera, A descarta 676 à esquerda e 966 à direita. B descarta 966 e 676. Os intervalos previstos, inclusivos e locais a cada câmera, são A 676–9713 e B 966–10003. Nos dois dumps A coincide, B vai de 966 a 10033. Esses 30 valores adicionais representam dados não nulos e não necessariamente 30 pixels ópticos úteis. A causa da divergência não foi estabelecida. O perfil sem correção tem mediana 15/255 nos dois lados. Os dumps não são digitalizações da R03 e não registram o estado atual das câmeras. Diferenças de campo calculadas em análises anteriores não devem orientar ajustes mecânicos.
+
+REPRODUÇÃO
+Fornecer os arquivos listados em entradas.sha256. Os binários proprietários e os dumps com identificadores não acompanham o pacote. Linux x86-64, GCC, Python 3, Unicorn 2.1.4, NumPy, PyMuPDF e SciPy. Executar os comandos na pasta extraída. A bateria recria os CSV.
+sha256sum -c entradas.sha256
+python audit.py
+python confirmar.py
+python dumps.py
+python mascaras.py
+python cruzar.py
+gcc -O2 -no-pie verificar.c decisao.S -o verificar
+./verificar
+
+Para discriminar o ambiente real do modelo, a evidência mais útil é a versão e o hash da CamAdjWz.dll da estação XP, junto de um perfil verde sem correção com o gabarito instalado e do log da mesma execução do assistente. Não há justificativa nestes ensaios para atualizar firmware, alterar a DLL instalada, mexer nas câmeras ou pagar nova impressão.

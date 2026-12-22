@@ -1,0 +1,14 @@
+CAMP    /    HP 815mfp e 4200    /    R19
+Prova de identificação e alinhamento. Entrada pela seta superior. Imprimir em 100%, sem ajuste, a 1.066,8 × 600 mm. Conferir as cruzes de 1.000 mm e as cotas de 200 mm. Não salvar calibração de cor nem ajustes no equipamento com base nesta prova.
+
+O que o Scanner Maintenance 2.1 build 3185 fornece
+A chamada 0x44BF2F executa UseDefaultCalibrationParameterValues em 0x4208E0. Sua execução independente devolveu IT8data.it8 e Lab 95/0/0 e 21/0/0. O arquivo da instalação é idêntico byte por byte a C40209xx.it8, FotoTune Agfa de 1994. O marcador pode indicar outro lote. 0x40DFA0 lê versão, branco, preto e nome. 0x40DD60 trata o nome e 0x40DEB9 acrescenta a extensão. Nenhum vínculo exclusivo entre o modelo HP e o lote Agfa foi comprovado.
+
+Escolhas da R19
+Marcador experimental 40 × 20, 60 × 30 mm, x 937 mm e y 65 mm a partir do topo esquerdo. A versão 3 vem do formato observado no Hawk G36. Os valores vêm do padrão do SM. Os 288 campos foram aproximados em sRGB a partir dos dados XYZ D50 do arquivo. Papel, tintas e perfil podem mudar as cores. Não se trata de alvo certificado. O IT8 de fábrica do exemplar HP permanece desconhecido.
+
+Ensaios em Unicorn x86 com aquisição simulada
+marker.txt    200 ppi, janela direita de 8 polegadas, 1600, 2600, 2601 e 3200 linhas, deslocamentos de 0 e ±80 pixels e desfoque de 0 e 1,5 pixel. As 24 leituras de 0x425729 até 0x425AD3 devolveram versão 3, quatro campos válidos, IT8DATA.it8 e as referências previstas. O zero com sinal negativo é numericamente zero. Não houve carregamento do arquivo pela interface, reconhecimento da cartela ou conversão de perfil.
+controle.txt    Ao apagar o marcador a classe continuou 2 com 3200 linhas e caiu para 0 com 2600. O nome ficou vazio em ambos. A classe isolada não comprova identificação.
+regua*.csv    200, 300, 400 e 600 ppi, duas janelas e câmeras A e B simuladas. 16 originais e 32 com avanço ±3 mm deram 52 centros por câmera. Os 16 controles brancos deram zero.
+stitch.txt    Na Stitch.dll do conjunto SCANtest, 96 amostras com duas janelas centrais, quatro resoluções, três desfocagens e quatro fases deram [1,1,1,3,3]. Indicam detecção, medida bilateral, diagonais e três marcas de cada lado. O recorte central não abrange o marcador. Não foi executado o Teste 11 completo com o motor, as câmeras ou a gravação dos parâmetros. O ensaio não comprova aceitação pelo equipamento.

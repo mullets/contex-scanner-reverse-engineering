@@ -1,0 +1,13 @@
+CAMP    /    HP 815mfp e 4200    /    Scanner Maintenance 2.1, build 3185
+22 de dezembro de 2026
+
+O que a rotina faz
+O fluxo em SM.exe chama a detecção de marcas (0x41B3E0), depois Enforce_CM_Rule (0x41C520) e em seguida outro processamento (0x41AE80). O passo de referência é a resolução em dpi dividida por 2,54. Se dois centros válidos distam mais de 1,5 passo, a rotina pode inserir centros intermediários. Estima a quantidade de intervalos arredondando a distância dividida pelo passo. Há condições de borda e capacidade da lista. O retorno 1 indica fim da rotina, inclusive com lista vazia. Não representa aprovação da folha. O ensaio com espaçamento de apenas 1 mm também devolveu 1 sem ajustar a sequência.
+
+Como testamos
+Emulação x86 do bloco de busca de traços a partir de 0x41BDC0 até 0x41C327, incluindo o localizador 0x42CE00, seguida pela execução de 0x41C520. Formatação e registro de mensagens substituídos por retornos sem efeito. Pixels em escala de cinza renderizados a partir dos PDFs a 200, 300, 400 e 600 dpi. Foi fornecido o recorte da régua de 432 a 452 mm e a posição estimada de leitura, cerca de 5,08 mm antes da linha de 446,6 mm. Sem busca automática da região no documento completo. As metades A e B são simuladas, com divisão ao centro e sobreposição variável. As posições reais de cada câmera, os limiares de aquisição e as zonas excluídas pelo equipamento são desconhecidos. Sem conexão ao scanner, sem teste de validação inicial, código proprietário, cor IT8, firmware ou gravação.
+SM.exe SHA-256 aa18b952b3f8cb5307de1ee82ab98610ad8e21bcb1a8f80802984aa39e4385cc
+R15 SHA-256 8c0fb43a290afbd28ce8bf86b6aa0d8e2c52c651e1435cf702197ec129fd5e6b
+
+Leitura dos CSV
+Cada linha representa uma câmera simulada. Sem sobreposição, a marca central cai na borda e o contador de referência é de 52 marcas por lado. Com sobreposição de 2, 5 ou 8 mm por lado, 53 marcas, incluindo o centro. O PDF inteiro contém 105 marcas de centímetro entre 0 e 104. O critério de leitura direta aqui é detectar a quantidade prevista sem interpolação. Detectadas e corrigidas são as contagens antes e depois da regra. Passos e desvios são medidos antes da interpolação, relativos à escala de cada simulação. Os casos apagar1 a apagar3 removem intencionalmente de uma a três marcas consecutivas por câmera. Os casos branco e so_curtas devem ficar sem centros. O grupo escala testa a contagem de marcas, não uma tolerância autorizada de impressão. Imprimir sempre em 100%.

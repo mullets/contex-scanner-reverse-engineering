@@ -1,0 +1,31 @@
+CAMP    /    HP Designjet 815mfp e Scanner 4200    /    R17
+22 de dezembro de 2026
+
+Resultado para a folha de 1.066,8 × 600 mm, entrada pela seta superior
+R16   0 de 16 leituras nominais localizaram a régua.
+R17   16 de 16 leituras nominais localizaram 52 centros por câmera antes da interpolação e mantiveram 52 depois.
+R17   32 de 32 leituras com avanço variando em ±3 mm obtiveram as mesmas contagens.
+Controle em branco   0 de 16 gerou detecção. O controle substituiu a imagem de aquisição por branco.
+Stitch.dll   96 de 96 casos de referência com vetor [1,1,1,3,3]. Corresponde à detecção inicial, medida bilateral, diagonais e três marcas em cada lado. Não executa todas as etapas do Teste 11.
+
+Por que mudou
+A R16 posicionava a linha horizontal inferior em 446,60 mm. O teste anterior fornecia a região já localizada. Na nova simulação, a menor coordenada inicial selecionada pelo software foi 457,20 mm. Por isso a linha ficava fora da imagem. A R17 moveu a linha para 513,00 mm e o centro da régua para 507,90 mm. O passo de 10 mm, o traço de centímetro de 0,40 mm e as 1.041 marcas de milímetro foram preservados. As faixas de preto e cinza foram reorganizadas para terminar em 447 mm, antes das janelas de procura. O alvo de junção permanece em 139,76 mm. A cartela de cores é visual e o QR identifica a CAMP. Não há marcador proprietário nem valores IT8 de lote.
+
+Método e limites
+SM.exe 2.1 build 3185 SHA-256 aa18b952b3f8cb5307de1ee82ab98610ad8e21bcb1a8f80802984aa39e4385cc.
+Emulação x86 de blocos selecionados. A entrada foi o PDF inteiro rasterizado em cinza, sem indicar coordenada de linha, em 200, 300, 400 e 600 dpi. O bloco em 0x41C400 montou os argumentos da aquisição em 0x430180. Resolução, largura de 42 polegadas e duas respostas possíveis da consulta de dispositivo em 0x435FC0 foram simuladas. A execução da aquisição física foi substituída pela leitura dos pixels que correspondem aos argumentos produzidos pelo código. Supõe-se que o zero de avanço coincida com a borda de entrada, sem compensação mecânica ou correção de firmware. Essa referência ainda precisa ser medida no HP.
+Início e altura em polegadas, respectivamente
+200 dpi, ramo 0    19,0 e 2,5
+200 dpi, ramo 1    18,0 e 3,0
+Demais resoluções, ramo 0    19,5 e 2,0
+Demais resoluções, ramo 1    18,5 e 2,5
+O algoritmo busca dentro da imagem adquirida. A rotina 0x42D5D0 calculou o limiar. A imagem foi dividida em duas câmeras virtuais iguais, sem sobreposição, com bordas ideais e sem zonas de exclusão. Foram executados o bloco de 0x41B8DA a 0x41C327, a procura de segmentos horizontais em 0x42C630 e a extração de centros, seguidos por 0x41C520 quando houve linha. Em falha de localização, a simulação parou nessa etapa. A marca no meio fica na borda de ambas as metades. A contagem prevista por metade é 52, não 105. O ensaio não mede erro da lente no equipamento.
+Cada CSV registra uma linha por câmera, ramo, condição e resolução. yE_px e yD_px são as primeiras posições detectadas nos dois lados da imagem de cada câmera, em pixels a partir do início da janela. -1 indica ausência. Os casos com avanço alteram a posição simulada do papel e mantêm a janela do software. audit.txt compara regiões do Teste 11 entre R16 e R17. Nenhuma escrita em dispositivo, firmware ou flash.
+
+Limite para uso
+A identificação prévia de folha é outra rotina, localizada em 0x42B37A e chamada em 0x425330. Há estados de folha indefinida, branca e tipo 2001. A análise não estabelece que o 815mfp percorra cada um deles ou aprove a R17. As rotinas de leitura de código e de verificação de cores não foram validadas nesta prova. A folha não substitui a Q1278-60014 para manutenção integral. Usar inicialmente em digitalização comum para inspeção, sem gravar ajustes.
+
+Fontes
+Manual HP cc800ps, 815mfp e 4200, capítulos 1 e 5
+https://www.scribd.com/document/518970983/cc800-815-4200-series
+SM.exe e Stitch.dll analisados localmente. A versão instalada no equipamento não foi verificada.
