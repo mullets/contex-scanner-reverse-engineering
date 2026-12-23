@@ -1,0 +1,21 @@
+{
+  "name": "G6C1W25_OpticalAdjustpattern.CON",
+  "sha256": "59309135ebade418a01ece0be57d7eafd0919a1b019fe1fe7f3377d4219d73b1",
+  "DataPointer": 467,
+  "pixel_triples": 10680,
+  "RGB_1_percentile": [
+    10.0,
+    10.0,
+    12.0
+  ],
+  "RGB_99_percentile": [
+    170.20999999999913,
+    183.0,
+    167.0
+  ],
+  "hypotheses": [
+    7200,
+    7500,
+    10680
+  ]
+}

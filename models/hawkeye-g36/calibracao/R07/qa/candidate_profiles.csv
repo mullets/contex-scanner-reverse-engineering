@@ -1,0 +1,29 @@
+file,source,scan_y_top_mm,pixels,bytes,mode,sha256
+LAB_G02_N7200.con,G02 integrated,75,7200,22053,PDF; pitch 0.12700000 mm; OEM 25-inch channel quantiles,2499847955d7178c24259ec6c5eadce0bb68c0c8620caa77f00ee5bb6b9e6a06
+LAB_G02_N7500.con,G02 integrated,75,7500,22953,PDF; pitch 0.12700000 mm; OEM 25-inch channel quantiles,ee3a52223b7e27ed6c5714b68984a87e7e2ae150de70cbb60c5ccf44c8a6a8a0
+LAB_G02_N10680.con,G02 integrated,75,10680,32493,PDF; pitch 0.08918539 mm; OEM 25-inch channel quantiles,e767c0676caeed93e9c888194aed3175f622cb043e15d109e0b2fefde4db1a1c
+LAB_G02_N7500_NEG.con,G02 integrated,75,7500,22953,inverted luminance hypothesis,f39a2430bd5cf0e6f7d1e774e990df29bfa17482b2d36e5d310b2bb3209bdaf2
+LAB_G6C1W25_RESAMPLED_N7500.con,G6C1W25_OpticalAdjustpattern.CON,,7500,22953,normalized x; original signal from a different scanner; comparison only,4d5b110fae9a580f58cae9eed0314ca8526e84ed41062110757003b33bd70b3a
+QA_G01_Y1_N7500.con,HAWK-G01_Geometria_1000x150_R06.pdf,47.5,7500,22953,PDF raster diagnostic row; not OEM,af3f04978189d97ae45d05fc9fef980feae452fd18c17a90c7b90bea0faace24
+QA_G01_Y2_N7500.con,HAWK-G01_Geometria_1000x150_R06.pdf,59.5,7500,22953,PDF raster diagnostic row; not OEM,61d4af18689498be1382997c708ae4557e003b2396fd3fbacb3963543b7bd314
+QA_G01_Y3_N7500.con,HAWK-G01_Geometria_1000x150_R06.pdf,71.5,7500,22953,PDF raster diagnostic row; not OEM,4cee13e8bd2c2249594a0db35bee963609fc8b93599d9cd660b62ed818680ffc
+QA_G01_Y4_N7500.con,HAWK-G01_Geometria_1000x150_R06.pdf,104.375,7500,22953,PDF raster diagnostic row; not OEM,cf18370d9e104c6b851eb4182c99d293d0f4877b7a5aca589cbf018863d79a82
+QA_G01_Y5_N7500.con,HAWK-G01_Geometria_1000x150_R06.pdf,52.5,7500,22953,PDF raster diagnostic row; not OEM,5b224312602ad5ca377386d5f3b4bbb429a71c43cda3eda1beaee9c84ef6a732
+QA_G01_Y6_N7500.con,HAWK-G01_Geometria_1000x150_R06.pdf,66.5,7500,22953,PDF raster diagnostic row; not OEM,7dcc0ba20e7dea72b8acfd6afaf170969858ad022136898d140078ec10a739e1
+QA_G01_Y7_N7500.con,HAWK-G01_Geometria_1000x150_R06.pdf,80.5,7500,22953,PDF raster diagnostic row; not OEM,0a9b1046d3aaced03bbaa0418ad257455e651cfb7512aeca4e4d43407ddc5ea0
+QA_F01_Y1_N7500.con,HAWK-F01_Foco_1020x160_R01.pdf,54,7500,22953,PDF raster diagnostic row; not OEM,660574f1ff556ef337e7bbca22f81515228c2437b42a9bf4e7339337f10c2585
+QA_F01_Y2_N7500.con,HAWK-F01_Foco_1020x160_R01.pdf,76,7500,22953,PDF raster diagnostic row; not OEM,8114a063c7132e56969b6cab7fdc8256659d190a4abb67b999a9ca8aacc9d67a
+QA_F01_Y3_N7500.con,HAWK-F01_Foco_1020x160_R01.pdf,98,7500,22953,PDF raster diagnostic row; not OEM,a6b671cab520a68de7946def6c6a7cdb45c8ef6d0a0d7ee955987a382e78d6b7
+QA_F01_Y4_N7500.con,HAWK-F01_Foco_1020x160_R01.pdf,120,7500,22953,PDF raster diagnostic row; not OEM,fe35954f6c6cb1dbe67d7e567228892e8febf8720054a1bb9c029baeadccf2f0
+QA_P01_Y1_N7500.con,HAWK-P01_Prova_Grafica_A4_R01.pdf,49,7500,22953,padded A4; not full-field,6cf4bbf7c383faf720696c6748db63ed088e8178203aa361cce8d84ab77f53b4
+QA_P01_Y2_N7500.con,HAWK-P01_Prova_Grafica_A4_R01.pdf,69,7500,22953,padded A4; not full-field,7879003a139ac7a485c1b8a5b8ad9ad138ebe24eb57ea48ceaf3b306121a437f
+QA_P01_Y3_N7500.con,HAWK-P01_Prova_Grafica_A4_R01.pdf,89,7500,22953,padded A4; not full-field,78886e5ce393dac9aa9316d47ac00c3ae4e835171491ea1eca7c425289fe6e43
+QA_P01_Y4_N7500.con,HAWK-P01_Prova_Grafica_A4_R01.pdf,109,7500,22953,padded A4; not full-field,58f39051b97cc0c6ec4905540524e16029c9ffdba33ebf8106d269a76f6c802e
+QA_P01_Y5_N7500.con,HAWK-P01_Prova_Grafica_A4_R01.pdf,129,7500,22953,padded A4; not full-field,a0b1b334858d620da1e5a9383ccb2fb85e200af0fd45bfb1908a42ac3a0ada28
+QA_P01_Y6_N7500.con,HAWK-P01_Prova_Grafica_A4_R01.pdf,149,7500,22953,padded A4; not full-field,1fc3d1d793ffa692c95aa259d23730c8b222bf73b8862112270b4e42b5eb23ff
+QA_P01_Y7_N7500.con,HAWK-P01_Prova_Grafica_A4_R01.pdf,169,7500,22953,padded A4; not full-field,e2486af8b6eb4c15e2d900b94f96efa1a701178b4f47fbaa355fe280c576e771
+QA_C01_Y1_N7500.con,HAWK-C01_Pesquisa_Tonal_1066p8x220_R01.pdf,55.5,7500,22953,PDF raster diagnostic row; not OEM,b15fa2403a76d64799ddbcf059f912856163c59f29cfa58ae6adde43a672fcfd
+QA_C01_Y2_N7500.con,HAWK-C01_Pesquisa_Tonal_1066p8x220_R01.pdf,79.5,7500,22953,PDF raster diagnostic row; not OEM,aad4999473ed27e397f5e3c83e117d28808ad4efe5144890e0c44d23aad03bbe
+QA_C01_Y3_N7500.con,HAWK-C01_Pesquisa_Tonal_1066p8x220_R01.pdf,103.5,7500,22953,PDF raster diagnostic row; not OEM,631c111594b56194e0b242216f5c4762145752eadb6bfd0d8d9f96afbe71b94a
+QA_C01_Y4_N7500.con,HAWK-C01_Pesquisa_Tonal_1066p8x220_R01.pdf,127.5,7500,22953,PDF raster diagnostic row; not OEM,993707dc02d6e87d3ddda7277be61757e4e0b56926e579857a999eb92b0b551b
+QA_C01_Y5_N7500.con,HAWK-C01_Pesquisa_Tonal_1066p8x220_R01.pdf,151.5,7500,22953,PDF raster diagnostic row; not OEM,582a69c66694d6a9729fd579e54e0a66155625389f61ca57ece1ca184fe63af8
