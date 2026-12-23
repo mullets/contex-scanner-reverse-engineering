@@ -1,20 +1,52 @@
-# Scanners de grande formato Contex / HP: engenharia reversa e notas de reparo
+# Scanners de grande formato Contex / HP — engenharia reversa, recuperação e calibração
 
-> **Antes de trocar placas ou firmware:** o boot pode restaurar parâmetros automaticamente por incompatibilidade de formato do PMB ou mudança de ID do painel. Preservar calibração e usar o painel original; não basta evitar comandos de escrita.
+Projeto independente da **CAMP — Casa da Arquitetura Moderna Paulista**, associação sem fins lucrativos dedicada à preservação, pesquisa e difusão dos acervos de arquitetura, em São Paulo, Brasil.
 
-Notas abertas, medições e ferramentas do reparo e da engenharia reversa de scanners de grande formato fabricados pela Contex, começando pelo **scanner HP Designjet 815mfp** (família Contex Cougar/Chameleon, placas `SUCF00`/`SUCF01`; análise inicial do pacote `6G_1094`, Executable `1335` observado no console em 7/dez).
+[English version](README.en.md) · [Continuidade do projeto](CONTINUIDADE.md) · [Instruções de trabalho](AGENTS.md)
 
-English version: [README.en.md](README.en.md)
+## Objetivo
 
-## HD Ultra i3650s · Full Calibration R08
+Recuperar três scanners de grande formato fundamentais à digitalização de desenhos, plantas e outros documentos de arquitetura. A indisponibilidade de peças, documentação de serviço e recursos de calibração para equipamentos antigos dificulta a manutenção. Em vez de descartar máquinas ainda recuperáveis, a CAMP investiga seu funcionamento, documenta os reparos e compartilha os resultados para que outros proprietários possam continuar o trabalho.
 
-[**Imprimir a R08 com seta**](models/hd-ultra-i3650s/R08/CAMP_HD_Ultra_Full_Calibration_R08.pdf?raw=true) · [Conferência da R08](models/hd-ultra-i3650s/R08/) · [Papel e impressão](models/hd-ultra-i3650s/R07/IMPRESSAO.md) · [Ensaios e revisões anteriores](models/hd-ultra-i3650s/)
+A engenharia reversa combina identificação de placas e conectores, medições elétricas e ópticas, análise de firmware e interfaces, reconstrução de alvos de calibração e ensaios reproduzíveis. O objetivo não é apenas fazer o scanner ligar: é restabelecer a comunicação, a estabilidade mecânica e elétrica e a qualidade geométrica e colorimétrica necessária à preservação digital.
 
-Uma folha de 1.105 × 593 mm a 100%. A seta central indica a borda de entrada. A R08 conserva a arte técnica da R07. A validação física continua pendente.
+O contexto de descontinuação, a disponibilidade de suporte e as famílias de equipamento estão documentados em [modelos e suporte](docs/pt-BR/modelos-e-suporte.md). Os relatos de proprietários e fabricantes são distinguidos das verificações independentes.
 
-## HP 815mfp · Folhas para impressão e manual técnico
+## Equipamentos
 
-[Abrir o kit completo](HP-815mfp/) · [Português](HP-815mfp/pt-BR/) · [English](HP-815mfp/en/)
+| Scanner | Índice do modelo | Hardware / software | Calibração e ensaios |
+|---|---|---|---|
+| **HP Designjet 815mfp** | [Documentação](models/hp-designjet-815mfp/) | Comunicação FireWire em S100 no Windows XP registrada; fonte e alinhamento óptico em investigação | [Kit M03 / R03 / R01 / R24](HP-815mfp/); testes simulados, validação física das folhas pendente |
+| **Contex Hawk-Eye G36** | [Documentação](models/hawkeye-g36/README.md) | USB reconhecida; falhas de partida e câmera em diagnóstico | [Calibração](models/hawkeye-g36/03-calibracao.md); publicação da R08 do Hawk pendente de confirmação |
+| **Contex HD Ultra i3650s** | [Documentação](models/hd-ultra-i3650s/) | Pesquisa concentrada na geometria óptica e no ciclo de calibração | [Full Calibration R08](models/hd-ultra-i3650s/R08/); ensaios digitais disponíveis, validação física pendente |
+
+Cada equipamento tem características próprias; placas, fontes, firmware e cartas não devem ser considerados intercambiáveis sem evidência. Os caminhos históricos continuam disponíveis. Consulte os índices e os registros de bancada antes de intervir.
+
+> **Antes de trocar placas, firmware ou iniciar calibração:** preserve os parâmetros de fábrica e confirme uma forma de restauração. O boot pode redefinir parâmetros automaticamente por incompatibilidade de formato PMB ou mudança de ID do painel. Preserve o painel original; evitar comandos explícitos de escrita não é garantia de segurança.
+
+## 1. HP Designjet 815mfp
+
+[Índice do modelo](models/hp-designjet-815mfp/) · [Estado do reparo](docs/pt-BR/estado-atual.md) · [Registro de testes](docs/pt-BR/hp815mfp-registro-de-testes.md)
+
+Scanner da família Contex Cougar/Chameleon Tx, etiqueta GB67M, duas câmeras, controladora SUCF01 e interface FireWire IMDB01 (TSB43AA82). As notas históricas também incluem a SUCF00. Firmware estudado: `6G_1094`; Executable `1335` observado no console em 7/dez. O Cougar 36 (GB67D) não é equivalente a esta unidade.
+
+### Hardware
+
+- [Achados técnicos](docs/pt-BR/hp815mfp-achados.md), [inventário de placas](hardware/inventario-placas.md) e [mapas de hardware](hardware/maps/): fonte PPQ-1003D, placas, conectores, LEDs, câmeras e pontos de teste.
+- [Alimentação e FireWire — 7/dez](docs/pt-BR/hp815mfp-firewire-alimentacao-2026-12-07.md): documentação TI, reset, limites do DSO152 e testes A–B–A propostos, ainda não executados naquele registro.
+- [Fonte alternativa de 12 V](docs/pt-BR/fonte-nova-12v-250w.md), [proposta de baixo custo](docs/pt-BR/solucao-barata-fonte.md), [estudo de fonte V2](design/psu-v2/) e [pesquisa PPQ-1003D](research/psu/). A proposta de baixo custo não está validada: ATX no 12 V e módulos redutores para 5,3 V/3,3 V, com proteções em revisão. O estudo V2 está pausado no registro histórico.
+- [Atualizações de 5/dez](docs/pt-BR/hp815mfp-atualizacoes-2026-12-05.md): etiqueta, LEDs, chave de configuração e relação firmware/componentes.
+
+### Software e firmware
+
+- [FireWire Código 10 — diagnóstico e solução](docs/pt-BR/firewire-codigo-10-como-resolvemos.md) · [Correção S100 para XP](tools/xp-ohci1394-s100/): em 15/dez/2026, foi registrada comunicação no Windows XP após modificar quatro bytes de uma cópia de `ohci1394.sys` para operar em S100; o scanner não respondia em S400 e o `SidSpeed` da Microsoft não resolvia o caso 1394a. Isso não comprova calibração óptica ou estabilidade em todos os computadores.
+- [Estação Windows XP / iMac](docs/pt-BR/kit-xp-imac.md): Boot Camp, WIDEsystem 3.9.1 e driver Contex A/S – HP Scanner (1394).
+- [Alternativas ao FireWire](docs/pt-BR/sem-firewire.md) · [Console serial J12](research/j12-console/README.md): interface, adaptador, comandos e registro.
+- [Equivalentes e erros](docs/pt-BR/equivalentes-e-erros.md) · [Pesquisa em dez idiomas](research/equivalentes-erros/README.md).
+
+### Calibração
+
+[Kit completo](HP-815mfp/) · [Português](HP-815mfp/pt-BR/) · [English](HP-815mfp/en/)
 
 | Português / PDF | English / PDF | Impressão |
 |---|---|---|
@@ -23,77 +55,120 @@ Uma folha de 1.105 × 593 mm a 100%. A seta central indica a borda de entrada. A
 | [02 · R01 · Foco fino](HP-815mfp/pt-BR/815-02-R01.pdf?raw=true) | [02 · R01 · Fine focus](HP-815mfp/en/815-02-R01_EN.pdf?raw=true) | 1066,8 × 240 mm |
 | [03 · R24 · Alinhamento e cor](HP-815mfp/pt-BR/815-03-R24.pdf?raw=true) | [03 · R24 · Alignment and color](HP-815mfp/en/815-03-R24_EN.pdf?raw=true) | 1066,8 × 600 mm · 42″ |
 
-**Imprima as três folhas em escala de 100%.** A R24 de 42″ é a prova selecionada. A R25 serve apenas para comparação. Monte a R03 no suporte. Nunca a introduza solta. Os testes foram simulados e as cores impressas ainda precisam de medição.
+Imprimir as três folhas a 100% de escala. A R24 de 42″ é a prova selecionada; a R25 serve apenas para comparação. Montar a R03 no suporte, nunca introduzi-la solta.
 
-## Por que isto existe
+**Validação:** testes das folhas simulados; conformidade física, cores impressas e calibração completa na máquina não demonstradas pelo kit.
 
-Estes scanners têm 20 anos, o fabricante não tem caminho prático de suporte e quem os possui (aqui: uma instituição sem fins lucrativos de acervos de arquitetura, em São Paulo) não consegue comprar placa de reposição nem manual de serviço com esquemas. Quando um quebra, ou vai para o lixo, ou alguém aprende como ele funciona. Este repositório é a opção "aprender como funciona", escrita para o próximo dono não começar do zero.
+### Ensaios e próximos passos
 
-Situação de suporte, família de modelos e anos de fabricação estão em [docs/pt-BR/modelos-e-suporte.md](docs/pt-BR/modelos-e-suporte.md). Parte é documentada pelo fabricante, parte é relato do dono e não foi verificada de forma independente; cada afirmação tem um rótulo.
+[Hipóteses](docs/pt-BR/hipoteses.md) · [Roteiro de bancada](docs/pt-BR/hp815mfp-roteiro-de-bancada.md) · [Ensaios de 7/dez](experiments/2026-12-07/README.md)
 
-## Como ler
+Conciliar os relatos mais recentes de operação com o histórico de falhas da fonte PPQ-1003D e do stitching (pouca luz nas câmeras), verificar ajuste óptico e validar as cartas físicas. O sucesso da comunicação no XP não significa que o reparo de todos os subsistemas foi concluído.
+
+## 2. Contex Hawk-Eye G36 / Vidar Nova 36e (HC68A)
+
+[Índice do modelo](models/hawkeye-g36/README.md) · [Contatos e relatos](models/hawkeye-g36/04-contatos-e-relatos.md) · [Fontes](models/hawkeye-g36/fontes.md)
+
+Scanner da 6ª geração Contex com uma câmera CCD quadrilinear A, leitura de 36″, interfaces USB 2.0 e FireWire 400. O modelo foi vendido também como Vidar Nova 36e (HC68A). Não confundir com o Hawk-Eye Cx 36 (HA68A).
+
+### Hardware
+
+- [Placas, alimentação e chicote](models/hawkeye-g36/01-hardware.md): SUF, LMF, CBM, IMG, SKD, CRB e fonte SMPS tipo 2.
+- A documentação registra saídas da fonte de 5,3 V, 12,5 V e 24 V; o 3,3 V é gerado pela LMF. **Não é a PPQ-1003D do HP 815mfp.**
+- O reencaixe do conector Molex da SUF para conseguir iniciar o scanner é um relato de campo. A investigação do chicote 6833A106 (LMF ↔ SUF ↔ IMG), das alimentações e do caminho SUF ↔ CBM é prioritária; a causa raiz ainda não foi confirmada.
+
+### Software e firmware
+
+- [Drivers, interfaces e firmware](models/hawkeye-g36/02-software.md) · [Pacote de obtenção dos drivers](tools/pacote-hawkeye-g36/).
+- WIDEsystem reconheceu por USB o HAWK-EYE G36, mas registrou os erros `100-40076` (FPGA CB done error) e `100-40035` (Camera A not found). Esse reconhecimento não comprova funcionamento da câmera.
+- Firmware disponibilizado para o modelo: v79 build 1345. A versão efetivamente gravada nesta unidade ainda não foi confirmada no registro.
+
+### Calibração
+
+[Documentação de calibração](models/hawkeye-g36/03-calibracao.md) — folha de referência 6799D171 (SM Calibration Sheet 42″), arquivo IT8, procedimento e alvos mecânicos.
+
+**Validação e publicação:** a R08 do Hawk e os materiais recentes do Teste 9 ainda precisam ser reconciliados com o GitHub. A consulta à pasta do modelo em 23/12/2026 não identificou uma revisão R08 ali; não há confirmação de publicação do pacote. A R08 do HD Ultra é uma revisão distinta e não deve ser utilizada como carta do Hawk.
+
+### Ensaios e próximos passos
+
+[Registro de testes](models/hawkeye-g36/registro-de-testes.md) · [Plano de diagnóstico](models/hawkeye-g36/05-plano-de-diagnostico.md)
+
+O diário registra a detecção real por USB e os dois erros de câmera em 17/dez. A falha de configuração do FPGA, suas possíveis causas e a relação com a alimentação são hipóteses de diagnóstico, não reparos confirmados. Prioridades: avaliar chicote e alimentação, verificar a versão do firmware, realizar os testes previstos e consolidar a R08 e seus resultados, mantendo simulações separadas dos ensaios físicos.
+
+## 3. Contex HD Ultra i3650s
+
+[Índice do modelo](models/hd-ultra-i3650s/) · [Histórico de revisões R01–R08](models/hd-ultra-i3650s/README.md#histórico-e-reprodução)
+
+Modelo de 36″ da família RA67G. A documentação concentra-se na recuperação da carta de calibração, estudada a partir da referência 6779G014 e do código comercial de reposição 6798G016 (42″).
+
+### Hardware
+
+- O estudo publicado abrange a geometria óptica de cinco câmeras, quatro emendas e os alvos de alinhamento, esquadro e reprodução de linhas. Os parâmetros geométricos e suas limitações constam do [índice do modelo](models/hd-ultra-i3650s/) e da [R07](models/hd-ultra-i3650s/R07/).
+- A documentação consultada não comprova um reparo elétrico ou mecânico concluído neste equipamento. Os ensaios digitais da geometria não equivalem à medição das câmeras reais.
+
+### Software e firmware
+
+- [Reprodução e histórico técnico](models/hd-ultra-i3650s/) · [R07 — ensaios e ferramentas](models/hd-ultra-i3650s/R07/) · [R08 — geração e conferência](models/hd-ultra-i3650s/R08/).
+- Estudo do marcador de identificação, referências Lab do lote IT8 R220702, emulação da leitura pela DLL x86 e ferramentas Python para gerar, verificar e comparar os alvos.
+- O reconhecimento do marcador na emulação não comprova aceitação da folha pelo WIDEsystem na máquina real.
+
+### Calibração
+
+| Material | Acesso |
+|---|---|
+| **R08 — folha integral com seta central** | [PDF para impressão](models/hd-ultra-i3650s/R08/CAMP_HD_Ultra_Full_Calibration_R08.pdf?raw=true) · [Conferência e instruções](models/hd-ultra-i3650s/R08/) |
+| Papel, tinta, escala e controle de impressão | [Especificação](models/hd-ultra-i3650s/R07/IMPRESSAO.md) · [Análise da P8000](models/hd-ultra-i3650s/R07/p8000/) |
+| Provas anteriores, arquivos e medições | [Revisões anteriores](models/hd-ultra-i3650s/) · [Centros dos campos](models/hd-ultra-i3650s/R07/medicao/centros.csv) |
+
+Imprimir **uma folha de 1.105 × 593 mm**, em peça única, a 100% de escala. A mesma folha é relida durante o ciclo completo. A R08 acrescenta a seta central na borda de entrada e preserva os alvos técnicos da R07. Conferir orientação, dimensões e cor antes de usar o assistente; a prova A4 é apenas para teste de impressão.
+
+### Ensaios e próximos passos
+
+[Ensaios R08](models/hd-ultra-i3650s/R08/ensaios/) · [Relatório de testes R08](models/hd-ultra-i3650s/R08/ensaios/CAMP_HD_Ultra_Testes_R08.pdf)
+
+A conferência digital registrou reconhecimento dos 800 módulos do marcador e da referência IT8 em emulação. Foram repetidos dez cenários da calibração básica e 45 casos principais de cor; na série ampliada de cor, 93 de 125 casos completaram o ensaio. O alinhamento preservou quatro emendas nas 475 leituras simuladas com desalinhamento inicial.
+
+**Validação:** R08 documentada no GitHub, com resultados digitais parciais e controles. Ainda faltam impressão física, medição dos campos de cor e validação no equipamento. A folha é experimental, não homologada pelo fabricante. Sem uma forma de restaurar os parâmetros anteriores, limitar o ensaio a uma digitalização comum.
+
+## Recursos técnicos e documentação transversal
+
+| Área | Recursos |
+|---|---|
+| Organização por scanner | [models/](models/) |
+| Hardware e eletrônica | [Inventário](hardware/inventario-placas.md) · [Mapas e fotos anotadas](hardware/maps/) · [Projetos de fonte](design/psu-v2/) · [Pesquisa de fontes](research/psu/) |
+| Software e engenharia reversa | [Ferramentas](tools/) — scripts de firmware, leitor de FPGA, monitor de trilhos com ESP32 e gerador de mapas · [Análise detalhada de firmware e E/S (PT-BR)](analysis/pt-BR-raw/) |
+| Pesquisas e referências | [Fóruns](research/foruns/README.md) · [Hackaday](research/projetos-abertos/hackaday.md) · [Catálogo de 43 ferramentas e projetos](research/projetos-abertos/catalogo.md) |
+| Rastreabilidade | [SHA-256 de arquivos de referência](checksums/) · [Histórico de backups](backups/) |
+| Histórico operacional do HP | [Compras e adaptadores](docs/pt-BR/compras-domingo.md) · [Perguntas em aberto](docs/pt-BR/perguntas-em-aberto.md) |
+
+Os recursos compartilhados e históricos podem referir-se ao HP 815mfp ou a uma família específica; confirme a compatibilidade em cada índice.
+
+## Como interpretar os resultados
 
 | Rótulo | Significado |
 |---|---|
-| **FATO** | Lido em foto, no manual ou no código do firmware, com fonte ou endereço |
-| **MEDIDO** | Leitura de multímetro ou osciloscópio na máquina real, com data |
-| **RELATO** | Dito pelo dono ou por terceiro; não conferido |
-| **DEDUÇÃO** | Inferência. Marcada para ninguém construir em cima por engano |
-| **NÃO VERIFICADO** | Procuramos e não confirmamos |
+| **FATO** | Informação observada em foto, manual, código, registro ou documento identificado |
+| **MEDIDO** | Medição na máquina ou em material físico, com método e condições registrados |
+| **RELATO** | Informação comunicada pelo proprietário ou por terceiros, não verificada independentemente |
+| **DEDUÇÃO** | Inferência ou hipótese a testar, não uma conclusão comprovada |
+| **NÃO VERIFICADO** | Informação ainda sem confirmação |
 
-## Comece aqui
+Um teste de software, simulação ou emulação pode comprovar o comportamento do modelo digital sob determinadas condições, mas **não certifica uma impressão nem demonstra que a máquina foi calibrada**. Registre separadamente as condições, falhas, controles e resultados de testes físicos e digitais. Para cartas destinadas à impressão, registre revisão, dimensões, orientação, escala, material, medições e SHA-256 quando disponíveis.
 
-| Arquivo | Para quê |
-|---|---|
-| [docs/pt-BR/estado-atual.md](docs/pt-BR/estado-atual.md) | Onde o reparo parou: configuração montada, falhas, descobertas e próximos três testes |
-| [hardware/inventario-placas.md](hardware/inventario-placas.md) | Cada placa e computador, com versões, onde está e histórico de testes |
-| [docs/pt-BR/hipoteses.md](docs/pt-BR/hipoteses.md) | Hipóteses do FireWire e da câmera A, com evidência a favor, contra e teste que distingue |
-| [experiments/2026-12-07/README.md](experiments/2026-12-07/README.md) | Índice dos ensaios de 7/dez, um por linha, com link para o log |
+## Segurança e preservação de parâmetros
 
-## Conteúdo
+- Há fontes com tensões perigosas (primário da fonte do HP da ordem de 400 V). Desenergize o equipamento antes de intervenções e não reencaixe conectores sob tensão. Medições energizadas e intervenções no primário exigem procedimento apropriado e profissional qualificado.
+- Preserve backups, calibração, identificação de placas e configuração do painel antes de trocar componentes ou firmware. Não execute comandos de gravação, apagamento ou calibração enquanto a falha ou a possibilidade de restauração não estiver esclarecida.
+- Não publique credenciais, números de série privados ou dados pessoais desnecessários.
 
-| Caminho | O que tem |
-|---|---|
-| [docs/pt-BR/hp815mfp-firewire-alimentacao-2026-12-07.md](docs/pt-BR/hp815mfp-firewire-alimentacao-2026-12-07.md) | Revisão atual: documentação TI, fonte, reset, limites do DSO152 e testes A–B–A; ainda não executados |
-| [docs/pt-BR/modelos-e-suporte.md](docs/pt-BR/modelos-e-suporte.md) | Família, modelos parecidos, anos, suporte |
-| [docs/pt-BR/hp815mfp-achados.md](docs/pt-BR/hp815mfp-achados.md) | O que sabemos do 815mfp: hardware, fonte, LEDs, FireWire, console serial, firmware |
-| [docs/pt-BR/hp815mfp-registro-de-testes.md](docs/pt-BR/hp815mfp-registro-de-testes.md) | Tudo que foi testado, com resultados |
-| [docs/pt-BR/hp815mfp-roteiro-de-bancada.md](docs/pt-BR/hp815mfp-roteiro-de-bancada.md) | Passo a passo de bancada (osciloscópio, FireWire no macOS e Linux) |
-| [docs/pt-BR/hp815mfp-atualizacoes-2026-12-05.md](docs/pt-BR/hp815mfp-atualizacoes-2026-12-05.md) | Atualização de 5/dez: etiqueta, nomes dos LEDs, chave de configuração, ligação firmware ↔ componentes |
-| [docs/pt-BR/solucao-barata-fonte.md](docs/pt-BR/solucao-barata-fonte.md) | Proposta não validada, com proteção em revisão (~R$ 120 antes da revisão): ATX só no 12 V + módulos redutores ajustáveis para 5,3 V e 3,3 V, com fusível e TVS |
-| [docs/pt-BR/equivalentes-e-erros.md](docs/pt-BR/equivalentes-e-erros.md) | Parentes do scanner (família Tx com FireWire; o Cougar 36 não é equivalente) e tudo que se sabe sobre os dois erros: fonte e FireWire Código 10 |
-| [research/equivalentes-erros/](research/equivalentes-erros/README.md) | Busca em dez idiomas sobre os dois erros: síntese e plano de bancada |
-| [research/j12-console/](research/j12-console/README.md) | Console serial pelo J12: ligação, adaptador, comandos seguros e programa de log |
-| [research/projetos-abertos/hackaday.md](research/projetos-abertos/hackaday.md) | Projetos parecidos no hackaday.io: FireWire no Raspberry Pi, placas com fontes Mean Well |
-| [research/projetos-abertos/catalogo.md](research/projetos-abertos/catalogo.md) | Catálogo de 43 ferramentas, conectores (Flux MCP, KiCad, SPICE) e projetos de referência |
-| [research/foruns](research/foruns/README.md) | Pesquisa em fóruns (Copytechnet, Elforum, Elektroda): casos parecidos, fonte recondicionada LPS, Hawk = HC68A |
-| [docs/pt-BR/sem-firewire.md](docs/pt-BR/sem-firewire.md) | Como tirar a FireWire do caminho: posições SCSI vazias na IMDB01, estação dedicada, peças na LPS |
-| [docs/pt-BR/kit-xp-imac.md](docs/pt-BR/kit-xp-imac.md) | Windows XP no iMac (Boot Camp): WIDEsystem 3.9.1, driver "Contex A/S – HP Scanner (1394)", links e o que não fazer |
-| [docs/pt-BR/compras-domingo.md](docs/pt-BR/compras-domingo.md) | Compras: cabo FTDI para o J12, DB9 com borne |
-| [docs/pt-BR/perguntas-em-aberto.md](docs/pt-BR/perguntas-em-aberto.md) | O que ainda não sabemos |
-| [design/psu-v2/](design/psu-v2/) | Estudo de uma fonte nova (fonte certificada de 24 V + placa própria), pausado até os testes baratos |
-| [research/psu/](research/psu/) | Pesquisa sobre a fonte PPQ-1003D: folhas de dados, relatos de reparo, plano de teste, compra no Brasil |
-| [models/](models/) | Uma pasta por modelo que possuímos; o 815mfp é o primeiro |
-| [hardware/maps/](hardware/maps/) | Fotos anotadas: pontos de teste, conectores, pinos da CPU |
-| [tools/](tools/) | Scripts de análise de firmware, leitor de FPGA, monitor de trilhos com ESP32, gerador de mapas |
-| [analysis/pt-BR-raw/](analysis/pt-BR-raw/) | Notas detalhadas do firmware (tabela de erros, comandos, mapa de E/S, módulos, componentes). **Só em português por enquanto** |
-| [checksums/](checksums/) | SHA-256 dos arquivos de referência usados nos ensaios |
-| [backups/](backups/) | Histórico e referências dos backups de parâmetros |
+## Continuidade e contribuições
 
-## Segurança
+A fonte de continuidade do projeto é o GitHub, na branch `main`. Consulte [CONTINUIDADE.md](CONTINUIDADE.md), [AGENTS.md](AGENTS.md) e o índice do modelo. Novas investigações devem registrar evidências, arquivos, revisões, testes, respectivas limitações e próximos passos.
 
-A fonte tem primário de ~400 V. Meça só o secundário e, se precisar tocar no primário, só com transformador de isolamento. Não rode comandos de escrita, apagar ou calibrar enquanto a causa da falha for desconhecida: alguns apagam dados de fábrica que não se recriam.
+Se você possui um Cougar, Chameleon, Hawk-Eye ou HD Ultra, contribua com fotos de placas, versões de firmware, logs, medições e documentação de reparo. Abra uma issue identificando o modelo e a revisão de hardware, e separe observações confirmadas de hipóteses. Não confunda materiais de calibração de modelos diferentes.
 
-## Situação
+## Licença e independência
 
-Em andamento. **Código 10 resolvido no Windows XP (15/dez/2026):** o scanner não responde a S400 e o `SidSpeed` da Microsoft só valia para 1394b; com 4 bytes alterados numa cópia do `ohci1394.sys` o XP passa a S100 e comunica. Como chegamos lá: [docs/pt-BR/firewire-codigo-10-como-resolvemos.md](docs/pt-BR/firewire-codigo-10-como-resolvemos.md); correção: [tools/xp-ohci1394-s100](tools/xp-ohci1394-s100/). Seguem em aberto o erro de stitching (pouca luz nas câmeras) e a fonte PPQ-1003D, que vai ser substituída ([fonte nova](docs/pt-BR/fonte-nova-12v-250w.md)).
+Código: MIT ([LICENSE-CODE](LICENSE-CODE)). Textos, tabelas e imagens anotadas: CC BY 4.0 ([LICENSE-DOCS](LICENSE-DOCS)).
 
-## Contribuir
-
-Se você tem um Cougar, Chameleon, Hawk-Eye ou HD Ultra, fotos das placas, versões de firmware (`hello`, `show status` no console serial) e medições ajudam muito. Abra uma issue e diga o que mediu e o que foi palpite.
-
-## Licença
-
-Código: MIT ([LICENSE-CODE](LICENSE-CODE)). Textos, tabelas e imagens anotadas: CC BY 4.0 ([LICENSE-DOCS](LICENSE-DOCS)). O dono pode mudar isso antes de publicar.
-
-HP, Designjet, Contex e outros nomes são marcas de seus donos. Este projeto não é afiliado a eles nem endossado por eles.
+HP, Designjet, Contex e outras marcas pertencem a seus respectivos titulares. Este é um projeto independente da CAMP, sem afiliação, endosso ou homologação dos fabricantes. A disponibilização de uma revisão experimental não implica validação para uso em produção.
