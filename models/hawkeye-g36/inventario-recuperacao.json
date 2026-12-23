@@ -1,0 +1,961 @@
+{
+  "escopo": "Materiais identificados R01–R08 e mapas do Hawk G36. Os SHA-256 dos originais R08 constam também no README da revisão.",
+  "arquivos": [
+    {
+      "path": "models/hawkeye-g36/software/XP32/R04/originais/CAMP_Hawk_G36_XP32_R04.md",
+      "size": 6464,
+      "sha256": "72d9661653c31f93c88501ddef0a82ec07b33718b5bd14f43796b37c402b4659",
+      "git_blob_sha": "3337f61360c643673555ac9fbf76a620eb43d8bf",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/auditoria/R03/originais/CAMP_Hawk_G36_Coletar_XP_R03.bat",
+      "size": 1408,
+      "sha256": "4933a4927f19dc793b5331f6651cd0426eab5614635bb6c1bd99560baef7051d",
+      "git_blob_sha": "6e729e57e5e6a91428b59e7ee111fe998069bd3b",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/XP32/R04/originais/CAMP_Hawk_G36_Diagnostico_XP_R04.bat",
+      "size": 1860,
+      "sha256": "e85bfe7f6525317e258dfa325a6d35a930d62547c1a75d7df7f72f6cba64ae3a",
+      "git_blob_sha": "68ce7e9d2c67af2399d0717d25cc675a1aed04c7",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/auditoria/R03/originais/CAMP_Hawk_G36_Auditoria_R03.zip",
+      "size": 17395,
+      "sha256": "a6ce7b6b3678700f965b1b750a1d669219f37c5352fbfb6a33d6a200c87c14f0",
+      "git_blob_sha": "fa1230ebca401d00a7f97e73eb5420be3532d99b",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/XP32/R04/originais/CAMP_Hawk_G36_XP32_R04.zip",
+      "size": 47937933,
+      "sha256": "2e92fffc3688ba327a6a60784c4cce0fe6aa23b42988db507dd5321ef6a6fa96",
+      "git_blob_sha": "f47f05f5d40b72e846787246e250f8789a05af04",
+      "estado": "reconstruível via manifesto-partes.json"
+    },
+    {
+      "path": "models/hawkeye-g36/software/auditoria/R02/originais/CAMP_Hawk_G36_Relatorio_Compatibilidade_R02.md",
+      "size": 7303,
+      "sha256": "99e16a45b6d8c48855e106ff28095720d1cb29ea0fa8d6198a048e7fbe7b0ca0",
+      "git_blob_sha": "e4bb9b30c40be8491eff2dda4b27a33841cabfc2",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/auditoria/R02/originais/CAMP_Hawk_G36_Auditoria_R02.zip",
+      "size": 12941,
+      "sha256": "221b6012ddf25940d8fb0e6899f67ab07102255a5e314182ead7bde7b28cd94e",
+      "git_blob_sha": "0356007300c410e746bafa43accc9932e2e4f4f0",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/historico/R01/originais/CAMP_Hawk_G36_Kit_Completo_R01.zip",
+      "size": 51358341,
+      "sha256": "bbd6b0691277038d33182ef795f02d1906e121cc68f0622e358d817cf221aa43",
+      "git_blob_sha": "1ad97385916741e427dd78d4a4dbb5c79775504f",
+      "estado": "reconstruível via manifesto-partes.json"
+    },
+    {
+      "path": "models/hawkeye-g36/software/auditoria/R03/originais/CAMP_Hawk_G36_Engenharia_Reversa_R03.md",
+      "size": 7555,
+      "sha256": "182850e6274816006294babfdf1e7158c5da8c7a389742cd00dbdbc608f7c15b",
+      "git_blob_sha": "df37f85689a09944859a7c9939f8a4d517fc000a",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/hardware/mapas/CAMP_G36_P76_Original.png",
+      "size": 138933,
+      "sha256": "4ad7f7e38255560d98cf9895669154bd262045707fff3d134e8363ff6fb80c89",
+      "git_blob_sha": "f5f5175ad9e97505cf732af3f972065c4b4a1106",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/hardware/mapas/CAMP_G36_P76_Chicotes.png",
+      "size": 452270,
+      "sha256": "fd1ee8aa00012f420ff76635a857fb3e4f79023ccd48925d7e8f45a5d4549c3e",
+      "git_blob_sha": "add9914680eeb3ba0e67d203aa885073a1629bd9",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R07/originais/HAWK-G02_Perfil_AB_C_1000x150_R07.pdf",
+      "size": 74056,
+      "sha256": "ee72571e65180febf320269711ef97c01c44c900e3aa245096776c114a95c28c",
+      "git_blob_sha": "027414071b4530cea8f728181536a7cd606d565a",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R07/originais/CAMP_Hawk_G36_CON_Reconstrucao_R07.md",
+      "size": 8006,
+      "sha256": "a3451fd8d509f40662286366bd6ca603eec17ad8dcc51c4f32e733125cecccf4",
+      "git_blob_sha": "ea5617f9a27c5359ef70353bec3e30a141b173e7",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R07/originais/CAMP_Hawk_G36_CON_e_Folhas_R07.zip",
+      "size": 617690,
+      "sha256": "2876a2f518479d16cab5f60cd1675e6127874ca13a54aec10d5af423eec4bb58",
+      "git_blob_sha": "60da32c436bcaf788d8e16613eb9705805c46f1c",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R06/originais/CAMP_Hawk_G36_Validacao_R06.md",
+      "size": 7910,
+      "sha256": "d734344d399cd0b9b806f936f29ec19c5c7d20fcc4050e71ea274bacedc21d45",
+      "git_blob_sha": "ef1eb641a12e821246a3bd29159e80c8328bba2a",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R05/originais/CAMP_Hawk_G36_Validacao_Folhas_R05.md",
+      "size": 7112,
+      "sha256": "908bb5b6657fe9df6f0a20142c37c7f3e7dafeaf05d032e43e518ea9c7830b99",
+      "git_blob_sha": "5dd6b7534265839acc56f3e0503edb0adc4eadf3",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R06/originais/CAMP_Hawk_G36_Folhas_Validacao_R06.zip",
+      "size": 272869,
+      "sha256": "0b8e6a6d9b9b6d451348e1e13a55cafe954dbd65710715b6e066d434336e54d3",
+      "git_blob_sha": "c3cead3dfc2a1cdb99ba802542484043a1bfa78d",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R07/originais/CAMP_Hawk_G36_Folhas_R07_Preview.png",
+      "size": 218652,
+      "sha256": "a945eb3883f2fceea631af432fce22f33c223bd9fed034c7496d3d42aa629741",
+      "git_blob_sha": "40fdbd66211c4b783467e65a12daa42f0c6f118d",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R07/RELATORIO_R07.md",
+      "size": 8006,
+      "sha256": "a3451fd8d509f40662286366bd6ca603eec17ad8dcc51c4f32e733125cecccf4",
+      "git_blob_sha": "ea5617f9a27c5359ef70353bec3e30a141b173e7",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R07/CAMP_Hawk_G36_Folhas_R07_Preview.png",
+      "size": 218652,
+      "sha256": "a945eb3883f2fceea631af432fce22f33c223bd9fed034c7496d3d42aa629741",
+      "git_blob_sha": "40fdbd66211c4b783467e65a12daa42f0c6f118d",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R06/RELATORIO_R06.md",
+      "size": 7910,
+      "sha256": "d734344d399cd0b9b806f936f29ec19c5c7d20fcc4050e71ea274bacedc21d45",
+      "git_blob_sha": "ef1eb641a12e821246a3bd29159e80c8328bba2a",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/auditoria/R02/audit.py",
+      "size": 3524,
+      "sha256": "a45a1080c91f189a501ea1b98fd9e940b569a8fe352afaccd17d8b1673718bde",
+      "git_blob_sha": "dd1ed2c645993935339388085fd4d0bbff346017",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/auditoria/R02/RELATORIO.md",
+      "size": 7303,
+      "sha256": "99e16a45b6d8c48855e106ff28095720d1cb29ea0fa8d6198a048e7fbe7b0ca0",
+      "git_blob_sha": "e4bb9b30c40be8491eff2dda4b27a33841cabfc2",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/auditoria/R02/aliases.csv",
+      "size": 1143,
+      "sha256": "433cead1549f4990c3731f9dfb12e6290dbd25b2430da99a3df8a258a0956ebc",
+      "git_blob_sha": "a6c92958191f855e958aa3452b8ffac7ef6f6385",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/auditoria/R02/focus_geometry.csv",
+      "size": 376,
+      "sha256": "6ee0dc306ee10e79d6946c149f6022d504de08910853d9ed47d3ee456a6d050f",
+      "git_blob_sha": "33af0a6a4f76807c6c4e881e58adc99a9bedfcbd",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/auditoria/R02/focus_phase_sweep.csv",
+      "size": 361,
+      "sha256": "c080903c99725f92b7b2e1224434b3ec1adf1913de204b1efe0ce1fbaca88617",
+      "git_blob_sha": "3e841dcd32f9ed6000edf20bcb23187bc47e46ed",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/auditoria/R02/profiles.csv",
+      "size": 4818,
+      "sha256": "2a073fda9b40313be1da53ae45ea00d5164551b0e5089ff01ce65ca2aa85364a",
+      "git_blob_sha": "8e293aea6d224eeb8adf53f1baf3672e164e1c44",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/auditoria/R02/run.log",
+      "size": 5141,
+      "sha256": "154d9f61eb28123fb9b9c84855998d26d5f67d0ddf5673249d66723893adfcee",
+      "git_blob_sha": "8e3ea6c3875a8479a57097efb72c09386c5d971d",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/auditoria/R02/evidence.json",
+      "size": 20421,
+      "sha256": "e94889e8cf5044846944cd529f6741a43cbf534f1e529748bc226a421e822b27",
+      "git_blob_sha": "66657e3e93419a897012e8652457de1d281da057",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/auditoria/R02/target_checks.py",
+      "size": 2212,
+      "sha256": "c5c260c1494d398c10fbee943c0d39b17cfb15cc4871d720c60ebab95eb2461a",
+      "git_blob_sha": "643d4f181f6a2ce8af7238bcdc60c45576e38f8e",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/XP32/R04/DIAGNOSTICO_XP.bat",
+      "size": 1860,
+      "sha256": "e85bfe7f6525317e258dfa325a6d35a930d62547c1a75d7df7f72f6cba64ae3a",
+      "git_blob_sha": "68ce7e9d2c67af2399d0717d25cc675a1aed04c7",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/XP32/R04/LEIA-ME.md",
+      "size": 6464,
+      "sha256": "72d9661653c31f93c88501ddef0a82ec07b33718b5bd14f43796b37c402b4659",
+      "git_blob_sha": "3337f61360c643673555ac9fbf76a620eb43d8bf",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/XP32/R04/INSTALAR_XP32.bat",
+      "size": 1358,
+      "sha256": "ea40db20edc1308adeb6ff5deffb6504b800b167adc90a6dd10b2896bec417aa",
+      "git_blob_sha": "978bff6fb8aa53867a3d7737d36c7812172ec7cc",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/auditoria/R03/missing_ref.py",
+      "size": 2251,
+      "sha256": "109d879f2cd9d2308e623e61a92f1af465c23b8c1a4f46224c8d52ebe8e94632",
+      "git_blob_sha": "61fc9be0a3c72a7d5d21d6771956ffd752f46541",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/auditoria/R03/RELATORIO_R03.md",
+      "size": 7555,
+      "sha256": "182850e6274816006294babfdf1e7158c5da8c7a389742cd00dbdbc608f7c15b",
+      "git_blob_sha": "df37f85689a09944859a7c9939f8a4d517fc000a",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/auditoria/R03/it8_inventory.csv",
+      "size": 9387,
+      "sha256": "5e2eb271a94c357b0838b0a6b5b5e9da7e31f4f6b566282c5bd9601d16a4fef5",
+      "git_blob_sha": "8b911b6ffe667018af6d8c8a759445e5f852571a",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/auditoria/R03/missing_ref.json",
+      "size": 1656,
+      "sha256": "995c318e2eec6300d290c4d822028cb9cf95cdfa3fbc63c16f7c6952cb153252",
+      "git_blob_sha": "8d9d078b1402c3a5480eebc6530bf9df9c0f4b7c",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/auditoria/R03/runtime_audit.json",
+      "size": 9139,
+      "sha256": "df3b915672ecc0266c125436f8a1e45402d6b0d4af276ff2b006fcdef9a86228",
+      "git_blob_sha": "66fae2e1081f2920f3fdd71dc157506d24bdc618",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/auditoria/R03/it8_audit.py",
+      "size": 2694,
+      "sha256": "13d87bfe56c76ed5a1a5ccf95d7f29758662a43ecf6ff14eead3faac7a72ece3",
+      "git_blob_sha": "195fe3109b18b5e9d9fe71a673173bfa59f75d29",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/auditoria/R03/COLETAR_HAWK_XP.bat",
+      "size": 1408,
+      "sha256": "4933a4927f19dc793b5331f6651cd0426eab5614635bb6c1bd99560baef7051d",
+      "git_blob_sha": "6e729e57e5e6a91428b59e7ee111fe998069bd3b",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/auditoria/R03/emulate.py",
+      "size": 3508,
+      "sha256": "687635901329e40f439d6207c5c861189851a9062967380ce91dc954ae406531",
+      "git_blob_sha": "ee063ba71f772b41bfae34028ebbd3bf517018ee",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/auditoria/R03/emulation.json",
+      "size": 57950,
+      "sha256": "4c27bd3327d8abb9089786e015211213b82609708ad4d3698e0aac3d4d85db54",
+      "git_blob_sha": "af53e2a9ca4d3211a866cd130898adcda2a58243",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/auditoria/R03/runtime_audit.py",
+      "size": 1510,
+      "sha256": "c0bb187c4912e7e22f8fb84eb482f21841a8251547f0d7f960a08cd53ffc61a0",
+      "git_blob_sha": "129c44393c1555f48cb12b10e5f1d0624f3f4454",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R07/folhas/HAWK-P01_Prova_Grafica_A4_R01.pdf",
+      "size": 59717,
+      "sha256": "3ea6f8998d3bbbc5e82e0317a9fcaf0bea012ed0672db7fc1ee93b0e1da44b87",
+      "git_blob_sha": "087eb13e47e983eda31556ee35b60da5eb8ba9dc",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R07/folhas/HAWK-G02_Perfil_AB_C_1000x150_R07.pdf",
+      "size": 49073,
+      "sha256": "eff612249337f835e24ef5c792399e97baab4f64ceca20b72e18f769c6b290b9",
+      "git_blob_sha": "4fe15a6593f7c920e6608cc7be7dcc4eb9fe94ca",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R07/folhas/HAWK-C01_Pesquisa_Tonal_1066p8x220_R01.pdf",
+      "size": 47087,
+      "sha256": "820fae65ad0667c98506056a2a8b3359f12bbb32dfe26932d76fe62e84b96e3b",
+      "git_blob_sha": "5ddf6735cee110adcaf56b49e124c785f7d76c92",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R07/folhas/HAWK-G01_Geometria_1000x150_R06.pdf",
+      "size": 54697,
+      "sha256": "5bb11bc4658ccc3e5cf721cd8a2d84aeae4cd32e32810bd14a26aa54345a9317",
+      "git_blob_sha": "8572eef9c761144d88c564682557733ce5f2789b",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R07/folhas/HAWK-F01_Foco_1020x160_R01.pdf",
+      "size": 98612,
+      "sha256": "20c16d3a01e43e8392d68fc4c15b0865451e4e2c78c13340713a8ca4c2f5fcb8",
+      "git_blob_sha": "30e929e900f1b461538f8ac8eb848118dadbba4b",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R07/qa/SHA256.txt",
+      "size": 1071,
+      "sha256": "9e93d630d969a9650ab24ce987d16a3fc7d370c3362270ce276dcce209f158cd",
+      "git_blob_sha": "2617ab8cd2248a092a92344cad5ea4bc00ac4ae8",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R07/qa/G02_counts.csv",
+      "size": 2258,
+      "sha256": "2b7be3fb4af51da62d7cf1d5dc01e23d61351260607af733c0897684967cb10c",
+      "git_blob_sha": "130dd1b7e5f68bed226005b27b388b8580ccc11e",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R07/qa/loader_results.json",
+      "size": 153586,
+      "sha256": "341dfc4f6d8431e14f2a07a531567282254dd606b0bcf500c83689e2a077ef30",
+      "git_blob_sha": "ad9c04e9ca5d8c2ce60d35b301bb62c570652867",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R07/qa/candidate_profiles.csv",
+      "size": 4829,
+      "sha256": "8dbcfc2cee1aa1cb13dafccd6ad1735852aed9aa6575b88e078aac035ef63a94",
+      "git_blob_sha": "776011d2e703421d938ca4b45097212611cb8aa1",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R07/qa/source_model.json",
+      "size": 362,
+      "sha256": "f5d53b90c2682c4497c2c9d72743e8bf8bd851ecf196ab389c525e0535203f21",
+      "git_blob_sha": "40f698a2c2415badae5de2f8507c00b85b6b2e0f",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R07/qa/G02_native_centers.csv",
+      "size": 319275,
+      "sha256": "c8f5a737535aea9889c67b209394fc8f554821a68cec94e83a12a82427bc1066",
+      "git_blob_sha": "33d37554c20624ac866311eeea1ce9b6b461a13e",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R07/source/build_profiles.py",
+      "size": 4203,
+      "sha256": "2fe1fb1cbf528fcc423a51be576f12e08f3fac43315d0957f4b1093b990c905a",
+      "git_blob_sha": "f051fad152ca1f510fd76adc64e76439d375678a",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R07/source/native_helper.py",
+      "size": 2848,
+      "sha256": "19c82bc7df6d7c6c9e82f549dadb6ee7f7d71916f1fcb1e5be8eb3c800d90cd1",
+      "git_blob_sha": "f50f706c6cab574eafb6a208240776aed3dfc21d",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R07/source/test_g02_geometry.py",
+      "size": 2715,
+      "sha256": "1bd2c2d6f7d81177c9a086230a61c126fa352261d954d188b76ca3029238234c",
+      "git_blob_sha": "84ed25232e000261f950a57a2069dfd92b035b77",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R07/source/build_g02.py",
+      "size": 2393,
+      "sha256": "be0bd470c4f20a99e956806d4b96780ec29e0e09154042b6555beb30f15ae8a1",
+      "git_blob_sha": "26e57d1b7d814b394a3f73fa29700e4c92ac96b4",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R07/source/loader_lab.py",
+      "size": 6965,
+      "sha256": "ae095068062365ba93c6f55d80f9d8ae8f10790b5863ddc40f93fffda8616cf5",
+      "git_blob_sha": "3a84886673a9ff7f22410bec069ebe5a412f1a93",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R07/source/preview.py",
+      "size": 1957,
+      "sha256": "697e8d267657bf9977d17dcfea01688db0f3f3f268a0d696461963d5054670fb",
+      "git_blob_sha": "11b4fee874ffb975a9756e61e7112959971b417d",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R07/LAB_NAO_INSTALAR/LAB_G02_N7500.con",
+      "size": 22953,
+      "sha256": "ee3a52223b7e27ed6c5714b68984a87e7e2ae150de70cbb60c5ccf44c8a6a8a0",
+      "git_blob_sha": "49bac575a88f89bf7a81571feda02c4d088e66b6",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R07/LAB_NAO_INSTALAR/LAB_G6C1W25_RESAMPLED_N7500.con",
+      "size": 22953,
+      "sha256": "4d5b110fae9a580f58cae9eed0314ca8526e84ed41062110757003b33bd70b3a",
+      "git_blob_sha": "9d5e03c28ecc3136c3b5a5c764c19dfec42d008f",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R07/LAB_NAO_INSTALAR/LAB_G02_N7500_NEG.con",
+      "size": 22953,
+      "sha256": "f39a2430bd5cf0e6f7d1e774e990df29bfa17482b2d36e5d310b2bb3209bdaf2",
+      "git_blob_sha": "21f2086b8dec5c7a9ced9e51db2e396115e64a87",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R07/LAB_NAO_INSTALAR/LAB_G02_N7200.con",
+      "size": 22053,
+      "sha256": "2499847955d7178c24259ec6c5eadce0bb68c0c8620caa77f00ee5bb6b9e6a06",
+      "git_blob_sha": "4ec14d97d9a2edf6dfacc5e1ed113f3796db74f7",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R07/LAB_NAO_INSTALAR/LAB_G02_N10680.con",
+      "size": 32493,
+      "sha256": "e767c0676caeed93e9c888194aed3175f622cb043e15d109e0b2fefde4db1a1c",
+      "git_blob_sha": "4317461fd40f78b4244411e8f09e1a5596edcfdd",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R07/source/__pycache__/native_helper.cpython-312.pyc",
+      "size": 9071,
+      "sha256": "7560f1d0b3a252ba5082e99fd240672679016bdeffbe6d17a341716128d5e92c",
+      "git_blob_sha": "da1a92ce4b3f80454fb16506916734fe751af237",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R06/folhas/HAWK-P01_Prova_Grafica_A4_R01.pdf",
+      "size": 59717,
+      "sha256": "3ea6f8998d3bbbc5e82e0317a9fcaf0bea012ed0672db7fc1ee93b0e1da44b87",
+      "git_blob_sha": "087eb13e47e983eda31556ee35b60da5eb8ba9dc",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R06/folhas/HAWK-C01_Pesquisa_Tonal_1066p8x220_R01.pdf",
+      "size": 47087,
+      "sha256": "820fae65ad0667c98506056a2a8b3359f12bbb32dfe26932d76fe62e84b96e3b",
+      "git_blob_sha": "5ddf6735cee110adcaf56b49e124c785f7d76c92",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R06/folhas/HAWK-G01_Geometria_1000x150_R06.pdf",
+      "size": 54697,
+      "sha256": "5bb11bc4658ccc3e5cf721cd8a2d84aeae4cd32e32810bd14a26aa54345a9317",
+      "git_blob_sha": "8572eef9c761144d88c564682557733ce5f2789b",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R06/folhas/HAWK-F01_Foco_1020x160_R01.pdf",
+      "size": 98612,
+      "sha256": "20c16d3a01e43e8392d68fc4c15b0865451e4e2c78c13340713a8ca4c2f5fcb8",
+      "git_blob_sha": "30e929e900f1b461538f8ac8eb848118dadbba4b",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R06/qa/native_rgb.csv",
+      "size": 21090,
+      "sha256": "735c7b3872af25e720794bfc6dc236dcb4b08d7424836904d08b0698f751abb6",
+      "git_blob_sha": "5b3042a62722cb5d5fa4c48c1d3f09255180092b",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R06/qa/native_analog.csv",
+      "size": 131090,
+      "sha256": "1eb50b9082861b0d8597ce8a43a75b2f0a8ece5e807a80663f94d10a0aca9412",
+      "git_blob_sha": "b226c7b8857271db7cf9335e5d4f423a7ffb9b82",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R06/qa/missing_ref.json",
+      "size": 1656,
+      "sha256": "995c318e2eec6300d290c4d822028cb9cf95cdfa3fbc63c16f7c6952cb153252",
+      "git_blob_sha": "8d9d078b1402c3a5480eebc6530bf9df9c0f4b7c",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R06/qa/installer_evidence.json",
+      "size": 646,
+      "sha256": "2069bd7d9cb95c3fa0962482ce7bef93e712e5342577e988f4e293a3e748544b",
+      "git_blob_sha": "17f090fbeb7b92c234b9be09ddfcbe958af0e5e1",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R06/qa/pdf_geometry.csv",
+      "size": 689,
+      "sha256": "77305a2423773a9123dcad97fe71facf1185b584e6473371f63bbce11cdb09a7",
+      "git_blob_sha": "4dfe20663258c77db84392387b03bddc0e5d4ed8",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R06/qa/native_line_centers.csv",
+      "size": 110585,
+      "sha256": "4f68fd4886aa273312659dd3b56e02c6a22f9982ee94f46122153fbc2c044cdd",
+      "git_blob_sha": "7c6793c03cc3b01e01de3ab5fe3018c51cf24572",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R06/qa/native_header.csv",
+      "size": 2042,
+      "sha256": "00e8149aa9e04151e235e3d75f4c23304555ecd7eb9a347b7eec9abf368f5f34",
+      "git_blob_sha": "715f8495fc50e8cf2e276e215afd305661484d10",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R06/qa/staircase_counts.csv",
+      "size": 2482,
+      "sha256": "8ff697d132aedc03d3c5807da2b0d1e7836bf8351e50e81b25d4c72c4e0ca3b4",
+      "git_blob_sha": "e36093dd68b576a5a53615a7488ae112bd2338fb",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R06/qa/ini_resolver.json",
+      "size": 57950,
+      "sha256": "4c27bd3327d8abb9089786e015211213b82609708ad4d3698e0aac3d4d85db54",
+      "git_blob_sha": "af53e2a9ca4d3211a866cd130898adcda2a58243",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R06/source/missing_ref.py",
+      "size": 2251,
+      "sha256": "109d879f2cd9d2308e623e61a92f1af465c23b8c1a4f46224c8d52ebe8e94632",
+      "git_blob_sha": "61fc9be0a3c72a7d5d21d6771956ffd752f46541",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R06/source/emulate.py",
+      "size": 3508,
+      "sha256": "687635901329e40f439d6207c5c861189851a9062967380ce91dc954ae406531",
+      "git_blob_sha": "ee063ba71f772b41bfae34028ebbd3bf517018ee",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R06/source/native_and_geometry.py",
+      "size": 10737,
+      "sha256": "f00065504ddd59493fa9e07b6a234db6f2b741dd2751729b5b6a82ecfd9ebd9e",
+      "git_blob_sha": "0fa53431ea82f31906c1036ed96a97a64bae7cb5",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R06/source/build_g01.py",
+      "size": 2712,
+      "sha256": "c45767e4eb69232c0a17f5a109fc4bd4a1864676a1829185b46f5ff8316ce185",
+      "git_blob_sha": "74428b631b479bfceb5d46930554191a6226b66d",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/XP32/R04/instaladores/ScannerMaintenance21-3185.exe",
+      "size": 12332816,
+      "sha256": "8b5c915ddc61558afa5d9f1ab7c380c6482b362530774a27a18d2bf05ff34aaa",
+      "git_blob_sha": "6e83b346826e1d11be14f0584bf87ced361048da",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/XP32/R04/instaladores/SCANtest796-44461.exe",
+      "size": 11376608,
+      "sha256": "a1de1a4a04b32e0278443ba4ed1547f01ce5e74846098d972e948256fc039519",
+      "git_blob_sha": "9d4ee15c6317d13605d900bc3316f48aaa76d58d",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/XP32/R04/instaladores/WIDEsystem363-26795.exe",
+      "size": 16005800,
+      "sha256": "3fb0e037ed81eeff9d85b7bc35a9307b315c27f6e643d79c03c8c0b3b2d94b5f",
+      "git_blob_sha": "1d6d103b18398113d01ae64a411ead0885ce27af",
+      "estado": "reconstruível via manifesto-partes.json"
+    },
+    {
+      "path": "models/hawkeye-g36/software/XP32/R04/instaladores/SCANtest793-33937.exe",
+      "size": 8985904,
+      "sha256": "403a41cef14f84473c3194ceb4a88e95e9c6b1d68ca1d33a7d788509cc773e51",
+      "git_blob_sha": "19a19d740c7c03c6dbdb641dd58c27954d057db5",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/XP32/R04/auditoria/proxies.py",
+      "size": 2323,
+      "sha256": "de86b45bb3e31038d63796bb68ba0959b0433800dbc0af847f79cf5d2b208d90",
+      "git_blob_sha": "3e1a703e43de1171149cd501434e224b05699986",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/XP32/R04/auditoria/HAWK_Instaladores_SHA256.csv",
+      "size": 1050,
+      "sha256": "44cd70ba91a199ddf9555404b6b32135c8d82edf3403b127d55082554fef7a5c",
+      "git_blob_sha": "411b2d0e6bd5d79734bef3356907434af26cf4af",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/XP32/R04/auditoria/make_xp.py",
+      "size": 1762,
+      "sha256": "692d86e4cc8dff997374b537958823e4a1076d29f663976ddef0128a24285716",
+      "git_blob_sha": "d6b01e559ab20bf961a90273d6f46ce9b46b536d",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/XP32/R04/auditoria/sm_limits.py",
+      "size": 2148,
+      "sha256": "bfd4d892de777072c2c3b4390ab7fa486442cb7d1af33ce48fe845b3e8b3ae13",
+      "git_blob_sha": "21ee391b4d9c15b190b58a8be777c9a8e5c91336",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/XP32/R04/auditoria/sweep.py",
+      "size": 6652,
+      "sha256": "d58ce45516f097b4cfc68feb89e0b9bbbff5c7a706de235bdc715616e6d8e4a5",
+      "git_blob_sha": "cfdfe757e746270cdd5f21f7179d09426fe84799",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/XP32/R04/auditoria/con_fields.py",
+      "size": 5611,
+      "sha256": "706644d5da27222d06bbbe453e944e954fa5b78363100e148ab789176cbf1897",
+      "git_blob_sha": "9b46f4cdb9ee05d616f5736be43af7bbb060c810",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/XP32/R04/auditoria/resultados/native_con_fields.csv",
+      "size": 23963,
+      "sha256": "efd7e5faaf822561717dcf9b0e2a3859bd8879da8662c659deaa7b650f58dbfc",
+      "git_blob_sha": "bc470b9c7258594aeea700d008584140896068c3",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/XP32/R04/auditoria/resultados/xp_binaries.csv",
+      "size": 2728,
+      "sha256": "f414381df6f47022480664915385e911145a461c01a09c891f2b275be4e7e79e",
+      "git_blob_sha": "8667adfe8bf5b8263a0e118474dc65529a4f7b0b",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/XP32/R04/auditoria/resultados/native_con_mutations.csv",
+      "size": 38310,
+      "sha256": "3318dd88a8a82265c4f335b73fcbbe6cd328c499a932b0fccad7a762efaebf79",
+      "git_blob_sha": "55a55583a2f1dae108782d5ad60d4fb0e4faa460",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/XP32/R04/auditoria/resultados/resolver_sweep.csv",
+      "size": 432602,
+      "sha256": "fea39e1145704596ce56e7c8f6553c3ce97f88ee43c5916bb785af6b9c4c715e",
+      "git_blob_sha": "8fd43b08aa4ea7ed57ad539e8bcdbf65949d3d40",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/XP32/R04/auditoria/resultados/xp_proxy_branches.csv",
+      "size": 34876,
+      "sha256": "74bacbdf7003c6f4a1cd25b2dccc58e99da2d67907e8d5e64f17d9c19f99bdfa",
+      "git_blob_sha": "48200e3bc74404ae5b460329802f9f634f547fdb",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/XP32/R04/auditoria/resultados/sm_native_limits.csv",
+      "size": 82087,
+      "sha256": "3d6cfa7d1c1d3253d8648cc4006331a23bef027f0fdf8d92e4bb584ac053e1e0",
+      "git_blob_sha": "d3250f9cca416a546116d9776c4ad60cb13b0235",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/XP32/R04/auditoria/resultados/resolver_traces.json",
+      "size": 35314,
+      "sha256": "2e79cab06db8116a264f2e93d80f4146fadaa3be0e7ff580aa52e84254021fca",
+      "git_blob_sha": "72e2ff7ad84a0e7280ea60c82d94e78e46665327",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/XP32/R04/auditoria/resultados/fault_scenarios.json",
+      "size": 29956,
+      "sha256": "4e7d4eb05c304f521f91fc452955ea7e0619069b14372b79cf3c566b9a6f8783",
+      "git_blob_sha": "d567beb786e6f23c64c32c0e4a59e29a12c3dc24",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/software/XP32/R04/auditoria/resultados/xp_inf_evidence.json",
+      "size": 468,
+      "sha256": "87942b52d21ddc7b78797fcf5e23c31cc8594df6a29755513c0174e836a2a9da",
+      "git_blob_sha": "d179fef09602d0ce89f96119e51cdb8579e23731",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/historico/R01/CAMP_Hawk_G36_R01/HAWK-M01_Manual_e_Ensaios_R01.pdf",
+      "size": 59347,
+      "sha256": "1458a7ec06919522f5a7c0d85f90a5870eb74b9cff9d417044ce9a474650618c",
+      "git_blob_sha": "880e33bf6f52a934e710e20287384f3fb388bb92",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/historico/R01/CAMP_Hawk_G36_R01/LEIA-ME.md",
+      "size": 2267,
+      "sha256": "0254bd69571a34a6c242405cfaa0f31175a548235c02863eccfc9b32c6a34a22",
+      "git_blob_sha": "149142dfd325f31dd888fc9ec4ed4628b84cf0c0",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/historico/R01/CAMP_Hawk_G36_R01/software/INSTALAR_XP32.bat",
+      "size": 1358,
+      "sha256": "ea40db20edc1308adeb6ff5deffb6504b800b167adc90a6dd10b2896bec417aa",
+      "git_blob_sha": "978bff6fb8aa53867a3d7737d36c7812172ec7cc",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/historico/R01/CAMP_Hawk_G36_R01/qa/HAWK_Ensaio_Amostragem.csv",
+      "size": 6423,
+      "sha256": "ed1bf277359d40f9b07ae6c86305182224c9f0acc268d8be4cf47f5e2be47037",
+      "git_blob_sha": "7909f9e89f6b31d92cd06af11e74891be64e1f1e",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/historico/R01/CAMP_Hawk_G36_R01/qa/HAWK_Verificacao_PDF.json",
+      "size": 759,
+      "sha256": "863d6775c063e6849fa96f99aaaaa3c15afcab33832963d03b8c1f70bb8d1fe0",
+      "git_blob_sha": "253e905d3bb683b5b96d091b915db702b9cf7405",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/historico/R01/CAMP_Hawk_G36_R01/qa/HAWK_Instaladores_SHA256.csv",
+      "size": 1050,
+      "sha256": "44cd70ba91a199ddf9555404b6b32135c8d82edf3403b127d55082554fef7a5c",
+      "git_blob_sha": "411b2d0e6bd5d79734bef3356907434af26cf4af",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/historico/R01/CAMP_Hawk_G36_R01/targets/HAWK-P01_Prova_Grafica_A4_R01.pdf",
+      "size": 59717,
+      "sha256": "3ea6f8998d3bbbc5e82e0317a9fcaf0bea012ed0672db7fc1ee93b0e1da44b87",
+      "git_blob_sha": "087eb13e47e983eda31556ee35b60da5eb8ba9dc",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/historico/R01/CAMP_Hawk_G36_R01/targets/HAWK-C01_Pesquisa_Tonal_1066p8x220_R01.pdf",
+      "size": 47087,
+      "sha256": "820fae65ad0667c98506056a2a8b3359f12bbb32dfe26932d76fe62e84b96e3b",
+      "git_blob_sha": "5ddf6735cee110adcaf56b49e124c785f7d76c92",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/historico/R01/CAMP_Hawk_G36_R01/targets/HAWK-G01_Geometria_1000x150_R01.pdf",
+      "size": 57082,
+      "sha256": "ab25ee45123adab8178cfb703a03b5c3895703075bfa1e816f016b1dac280fdb",
+      "git_blob_sha": "ebb0dae581eb9e54de41eb38cf2562b62436632a",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/historico/R01/CAMP_Hawk_G36_R01/targets/HAWK-F01_Foco_1020x160_R01.pdf",
+      "size": 98612,
+      "sha256": "20c16d3a01e43e8392d68fc4c15b0865451e4e2c78c13340713a8ca4c2f5fcb8",
+      "git_blob_sha": "30e929e900f1b461538f8ac8eb848118dadbba4b",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/historico/R01/CAMP_Hawk_G36_R01/source/build.py",
+      "size": 18497,
+      "sha256": "55c82840e1c54c1345c46f877a1e5abcb18ac3468bdbcf97b9654a03740d3680",
+      "git_blob_sha": "aef413c1b64505cd1228a37d0ccc46de702ae1a8",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/historico/R01/CAMP_Hawk_G36_R01/software/FIRMWARE_NAO_EXECUTAR/fw60079-1345.exe",
+      "size": 3204608,
+      "sha256": "02fb8a90612e59766e5a212d51250572183b27d0b79488d99bf3f388a7213ada",
+      "git_blob_sha": "439102688570da0b03e6130e6104e332232bc54e",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/historico/R01/CAMP_Hawk_G36_R01/software/instaladores/ScannerMaintenance21-3185.exe",
+      "size": 12332816,
+      "sha256": "8b5c915ddc61558afa5d9f1ab7c380c6482b362530774a27a18d2bf05ff34aaa",
+      "git_blob_sha": "6e83b346826e1d11be14f0584bf87ced361048da",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/historico/R01/CAMP_Hawk_G36_R01/software/instaladores/SCANtest796-44461.exe",
+      "size": 11376608,
+      "sha256": "a1de1a4a04b32e0278443ba4ed1547f01ce5e74846098d972e948256fc039519",
+      "git_blob_sha": "9d4ee15c6317d13605d900bc3316f48aaa76d58d",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/historico/R01/CAMP_Hawk_G36_R01/software/instaladores/WIDEsystem363-26795.exe",
+      "size": 16005800,
+      "sha256": "3fb0e037ed81eeff9d85b7bc35a9307b315c27f6e643d79c03c8c0b3b2d94b5f",
+      "git_blob_sha": "1d6d103b18398113d01ae64a411ead0885ce27af",
+      "estado": "reconstruível via manifesto-partes.json"
+    },
+    {
+      "path": "models/hawkeye-g36/historico/R01/CAMP_Hawk_G36_R01/software/instaladores/SCANtest793-33937.exe",
+      "size": 8985904,
+      "sha256": "403a41cef14f84473c3194ceb4a88e95e9c6b1d68ca1d33a7d788509cc773e51",
+      "git_blob_sha": "19a19d740c7c03c6dbdb641dd58c27954d057db5",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/hardware/mapas/CAMP_G36_P21_SUF.png",
+      "size": 768605,
+      "sha256": "b47a6f8b631fb60d3a9444695201df42031c6c7fadb736e11d7f8b70d344fa3d",
+      "git_blob_sha": "559b3c0af453ee000e313516328ca95c23ab73d5",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/hardware/mapas/CAMP_G36_P17_CBM.png",
+      "size": 453677,
+      "sha256": "98cadffa0b471603ad2022a81bbc3313c81e192ab0b37f2567cd83c25d8029d1",
+      "git_blob_sha": "68d7defe8707195af57bfffb6c4957bd04d03a49",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/hardware/mapas/CAMP_G36_P13_LMF.png",
+      "size": 821502,
+      "sha256": "32393a6ce57ea2b0c6fe4aff3e673bc03921209d5927fab2a93411929711d5b1",
+      "git_blob_sha": "d17b3246d594a2062768da391d60306761323118",
+      "estado": "arquivo"
+    },
+    {
+      "path": "models/hawkeye-g36/hardware/mapas/CAMP_G36_P23_IMG.png",
+      "size": 441693,
+      "sha256": "86a9bca7280f1f9120c93eed24cf65163a9676bb7fd3e355fdbfb8a11b66afdb",
+      "git_blob_sha": "b9a0f32311dfca845f4320d22dffab8f2d5ed759",
+      "estado": "arquivo"
+    }
+  ],
+  "r08": [
+    {
+      "path": "models/hawkeye-g36/calibracao/R08/CAMP_Hawk_G36_Teste9_R08.md",
+      "git_blob_sha": "0e0510172e777027b4f5763e6715c12bd7b63d61",
+      "size": 7781
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R08/CAMP_Hawk_G36_Teste9_R08.zip",
+      "git_blob_sha": "dd025899d8ddb59dab0b0b37e90f7d3f67bd66c5",
+      "size": 108926
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R08/LAB_NAO_INSTALAR/LAB_G02_C2_3750x2.con",
+      "git_blob_sha": "b426c3a3d2e6ba442ba79fc8c350a5d44c85ae91",
+      "size": 22965
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R08/LAB_NAO_INSTALAR/LAB_G02_C2_7500x2.con",
+      "git_blob_sha": "5d7b8ccd91d7aa3df92662e5fcdb1e401c12d199",
+      "size": 45465
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R08/LAB_NAO_INSTALAR/LAB_G02_N7500.con",
+      "git_blob_sha": "49bac575a88f89bf7a81571feda02c4d088e66b6",
+      "size": 22953
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R08/LAB_NAO_INSTALAR/LAB_G6C1W25_RESAMPLED_N7500.con",
+      "git_blob_sha": "9d5e03c28ecc3136c3b5a5c764c19dfec42d008f",
+      "size": 22953
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R08/README.md",
+      "git_blob_sha": "b404c8490538183bfcd9fb538606d92d4d37c3fe",
+      "size": 1495
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R08/RELATORIO_R08.md",
+      "git_blob_sha": "0e0510172e777027b4f5763e6715c12bd7b63d61",
+      "size": 7781
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R08/folhas/HAWK-G02_Perfil_AB_C_1000x150_R07.pdf",
+      "git_blob_sha": "4fe15a6593f7c920e6608cc7be7dcc4eb9fe94ca",
+      "size": 49073
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R08/qa/alignment_native_centers.csv",
+      "git_blob_sha": "f35b0689a714dc707fb6adf7e77c03222c9c9b2a",
+      "size": 1446
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R08/qa/dual_loader.json",
+      "git_blob_sha": "bf27a7aca59a5e4d8f807556c9e159686086148b",
+      "size": 12606
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R08/qa/dual_native.json",
+      "git_blob_sha": "2053d098696c65403126c4385b82d46368de0a42",
+      "size": 6960
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R08/qa/mtf_maps.npz",
+      "git_blob_sha": "1aeca496f78888959b58f001704ea01006d526d1",
+      "size": 46570
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R08/qa/mtf_native.csv",
+      "git_blob_sha": "e50e8ca11f0cf7eb86716a1cca204a3b20399f6c",
+      "size": 8463
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R08/source/alignment_lab.py",
+      "git_blob_sha": "571938762a59e4d360b85bf140e7be2a295be15a",
+      "size": 2141
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R08/source/dual_con_loader.py",
+      "git_blob_sha": "949892e91d7b19b4b4157c8a12c5a618c9f10de7",
+      "size": 1440
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R08/source/dual_lab.py",
+      "git_blob_sha": "c4510d671834bcbe41ca11b994fc3532a5b8ad21",
+      "size": 879
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R08/source/loader_lab.py",
+      "git_blob_sha": "3a84886673a9ff7f22410bec069ebe5a412f1a93",
+      "size": 6965
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R08/source/mtf_lab.py",
+      "git_blob_sha": "0f1da3fee422addfd9992f30f862b15b7787ab08",
+      "size": 5389
+    },
+    {
+      "path": "models/hawkeye-g36/calibracao/R08/source/native_helper.py",
+      "git_blob_sha": "f50f706c6cab574eafb6a208240776aed3dfc21d",
+      "size": 2848
+    }
+  ]
+}

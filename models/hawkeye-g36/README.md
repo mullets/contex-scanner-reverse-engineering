@@ -12,7 +12,7 @@ Rótulos: **FATO** (documento, foto ou e-mail citado), **RELATO** (o que o Rafae
 | Série na etiqueta | não informado | — |
 | Fabricação / venda | à venda de ~ago/2006 a 2008; a Global Scanning confirma "vendido até 2008" | FATO (e-mail Mads Bergmann, 16/dez/2026) |
 | Família | 6ª geração Contex (mesmo firmware, ferramentas e códigos de erro do 815mfp e da série G600). Substituiu o Hawk-Eye Cx 36 (HA68A): mesmo corpo, outra placa de câmera, outra controladora e outra fonte | FATO (guia FSH/TSG/001; e-mail Graham 13/nov) |
-| Câmera | **1 câmera (A)**, CCD quadrilinear (RGB + P&B), 48 bits cor / 16 bits cinza, 30 000 pixels | FATO (folheto Contex) |
+| Câmera | Folheto: **1 câmera (A)**, CCD quadrilinear (RGB + P&B), 48 bits cor / 16 bits cinza, 30 000 pixels. SCANtest estudado na R08 indica duas câmeras; configuração da unidade a confirmar | FATO documental / NÃO VERIFICADO na unidade |
 | Largura | 36" (914 mm) de leitura; mídia até 44" (1118 mm); espessura até 12 mm | FATO (folheto) |
 | Placas | **SUF** (controladora, SUFBdd), **LMF** (lâmpada + motor + gera o 3,3 V, LMFAdd), **CBM** (câmera, CBMAdd), **IMG** (FireWire + USB 2.0, IMGAdd), **SKD** (painel), **CRB** (smart card + chave DIP), "**SMPS tipo 2**" (fonte) | FATO (guia FSH/TSG/001) |
 | Fonte | "SMPS tipo 2", fabricante desconhecido. Só 3 saídas no borne TB2: 5,3 V, 12,5 V, 24 V. **Não é PPQ-1003D. Não tem 3,3 V** (vem da LMF) | FATO (guia) |
@@ -35,6 +35,31 @@ Rótulos: **FATO** (documento, foto ou e-mail citado), **RELATO** (o que o Rafae
 | [registro-de-testes.md](registro-de-testes.md) | Diário de bancada do G36 (vazio até o primeiro teste) |
 | [fontes.md](fontes.md) | Todas as fontes, com link |
 
+## Revisões e pacotes recuperados
+
+| Revisão | Área | Arquivos |
+|---|---|---|
+| R01 | Histórico / kit completo | [R01](historico/R01/) |
+| R02 / R03 | Auditoria de software e coleta XP | [R02](software/auditoria/R02/) · [R03](software/auditoria/R03/) |
+| R04 | Estação XP32, diagnóstico e instaladores | [R04](software/XP32/R04/) |
+| Hardware | Mapas anotados LMF, CBM, SUF, IMG e chicotes | [Mapas](hardware/mapas/) |
+| R05 / R06 / R07 | Evolução dos alvos de calibração | [R05](calibracao/R05/) · [R06](calibracao/R06/) · [R07](calibracao/R07/) |
+| **R08** | Teste 9, padrões experimentais, scripts, resultados e relatório | [R08](calibracao/R08/) |
+
+A R08 contém ensaios digitais de MTF/geometria, não confirmação de calibração física. A carta G02 R07 não está aprovada para produção. A divergência de quantidade de câmeras entre folheto e configuração de SCANtest ainda precisa ser resolvida na máquina.
+
+### Arquivos grandes
+
+Os ZIPs R01 e R04 e o instalador WIDEsystem 3.6.3 foram preservados byte a byte em partes numeradas. A cópia do instalador presente no kit R01 é idêntica à de R04. Para recuperar os três originais, a partir da raiz de uma cópia completa do repositório, execute com Python 3.10 ou posterior:
+
+```sh
+python3 models/hawkeye-g36/reconstruir.py --todos --saida reconstruidos
+```
+
+O [script](reconstruir.py) confirma tamanho e SHA-256 de cada parte e do arquivo final, sem executar os binários ou sobrescrever arquivos existentes. O [manifesto](manifesto-partes.json) registra os hashes e a ordem. A reconstrução dos três originais e a integridade interna dos dois ZIPs foram testadas. O [inventário](inventario-recuperacao.json) documenta os caminhos e hashes dos arquivos recuperados; entradas marcadas como partes estão representadas pelos originais reconstruíveis.
+
+**Atenção:** instaladores e firmware são materiais históricos; não execute firmware nem grave parâmetros sem verificar compatibilidade e backup restaurável.
+
 ## Material relacionado em outras pastas
 
 - `research/noite-2026-12-06/16-hawk-g36.md`: pesquisa original (placas, erros, peças, calibração).
@@ -53,4 +78,4 @@ Rótulos: **FATO** (documento, foto ou e-mail citado), **RELATO** (o que o Rafae
 
 ---
 
-*English.* Single folder for CAMP's Contex Hawk-Eye G36 / Vidar Nova 36e (HC68A), the model in focus from 17 Dec 2026. One camera, SUF controller, LMF lamp/motor board (also makes the 3.3 V rail), CBM camera board, IMG FireWire + USB 2.0 interface, "SMPS type 2" supply with 5.3/12.5/24 V only. Faults: starts only after reseating a power connector; camera error. First lead: the 6833A106 harness between LMF, SUF and IMG (Reprotec). Files: hardware, software, calibration, contacts, diagnostic plan, bench log, sources.
+*English.* Single folder for CAMP's Contex Hawk-Eye G36 / Vidar Nova 36e (HC68A), the model in focus from 17 Dec 2026. One camera according to the brochure (two in the studied SCANtest configuration; verify the actual unit), SUF controller, LMF lamp/motor board (also makes the 3.3 V rail), CBM camera board, IMG FireWire + USB 2.0 interface, "SMPS type 2" supply with 5.3/12.5/24 V only. Faults: starts only after reseating a power connector; camera error. First lead: the 6833A106 harness between LMF, SUF and IMG (Reprotec). Files: hardware, software, calibration, contacts, diagnostic plan, bench log, sources.

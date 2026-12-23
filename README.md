@@ -17,7 +17,7 @@ O contexto de descontinuação, a disponibilidade de suporte e as famílias de e
 | Scanner | Índice do modelo | Hardware / software | Calibração e ensaios |
 |---|---|---|---|
 | **HP Designjet 815mfp** | [Documentação](models/hp-designjet-815mfp/) | Comunicação FireWire em S100 no Windows XP registrada; fonte e alinhamento óptico em investigação | [Kit M03 / R03 / R01 / R24](HP-815mfp/); testes simulados, validação física das folhas pendente |
-| **Contex Hawk-Eye G36** | [Documentação](models/hawkeye-g36/README.md) | USB reconhecida; falhas de partida e câmera em diagnóstico | [Calibração](models/hawkeye-g36/03-calibracao.md); publicação da R08 do Hawk pendente de confirmação |
+| **Contex Hawk-Eye G36** | [Documentação](models/hawkeye-g36/README.md) | USB reconhecida; falhas de partida e câmera em diagnóstico | [Calibração](models/hawkeye-g36/03-calibracao.md); [R08 — Teste 9](models/hawkeye-g36/calibracao/R08/), ensaios digitais; validação física pendente |
 | **Contex HD Ultra i3650s** | [Documentação](models/hd-ultra-i3650s/) | Pesquisa concentrada na geometria óptica e no ciclo de calibração | [Full Calibration R08](models/hd-ultra-i3650s/R08/); ensaios digitais disponíveis, validação física pendente |
 
 Cada equipamento tem características próprias; placas, fontes, firmware e cartas não devem ser considerados intercambiáveis sem evidência. Os caminhos históricos continuam disponíveis. Consulte os índices e os registros de bancada antes de intervir.
@@ -69,17 +69,17 @@ Conciliar os relatos mais recentes de operação com o histórico de falhas da f
 
 [Índice do modelo](models/hawkeye-g36/README.md) · [Contatos e relatos](models/hawkeye-g36/04-contatos-e-relatos.md) · [Fontes](models/hawkeye-g36/fontes.md)
 
-Scanner da 6ª geração Contex com uma câmera CCD quadrilinear A, leitura de 36″, interfaces USB 2.0 e FireWire 400. O modelo foi vendido também como Vidar Nova 36e (HC68A). Não confundir com o Hawk-Eye Cx 36 (HA68A).
+Scanner da 6ª geração Contex, descrito no folheto como equipado com uma câmera CCD quadrilinear A (a configuração SCANtest estudada menciona duas; confirmar a unidade antes de usar os alvos), leitura de 36″, interfaces USB 2.0 e FireWire 400. O modelo foi vendido também como Vidar Nova 36e (HC68A). Não confundir com o Hawk-Eye Cx 36 (HA68A).
 
 ### Hardware
 
-- [Placas, alimentação e chicote](models/hawkeye-g36/01-hardware.md): SUF, LMF, CBM, IMG, SKD, CRB e fonte SMPS tipo 2.
+- [Mapas anotados e chicotes](models/hawkeye-g36/hardware/mapas/) · [Placas, alimentação e chicote](models/hawkeye-g36/01-hardware.md): SUF, LMF, CBM, IMG, SKD, CRB e fonte SMPS tipo 2.
 - A documentação registra saídas da fonte de 5,3 V, 12,5 V e 24 V; o 3,3 V é gerado pela LMF. **Não é a PPQ-1003D do HP 815mfp.**
 - O reencaixe do conector Molex da SUF para conseguir iniciar o scanner é um relato de campo. A investigação do chicote 6833A106 (LMF ↔ SUF ↔ IMG), das alimentações e do caminho SUF ↔ CBM é prioritária; a causa raiz ainda não foi confirmada.
 
 ### Software e firmware
 
-- [Drivers, interfaces e firmware](models/hawkeye-g36/02-software.md) · [Pacote de obtenção dos drivers](tools/pacote-hawkeye-g36/).
+- [Drivers, interfaces e firmware](models/hawkeye-g36/02-software.md) · [Pacote de obtenção dos drivers](tools/pacote-hawkeye-g36/) · [Auditoria R02/R03](models/hawkeye-g36/software/auditoria/) · [XP32 R04](models/hawkeye-g36/software/XP32/R04/).
 - WIDEsystem reconheceu por USB o HAWK-EYE G36, mas registrou os erros `100-40076` (FPGA CB done error) e `100-40035` (Camera A not found). Esse reconhecimento não comprova funcionamento da câmera.
 - Firmware disponibilizado para o modelo: v79 build 1345. A versão efetivamente gravada nesta unidade ainda não foi confirmada no registro.
 
@@ -87,13 +87,13 @@ Scanner da 6ª geração Contex com uma câmera CCD quadrilinear A, leitura de 3
 
 [Documentação de calibração](models/hawkeye-g36/03-calibracao.md) — folha de referência 6799D171 (SM Calibration Sheet 42″), arquivo IT8, procedimento e alvos mecânicos.
 
-**Validação e publicação:** a R08 do Hawk e os materiais recentes do Teste 9 ainda precisam ser reconciliados com o GitHub. A consulta à pasta do modelo em 23/12/2026 não identificou uma revisão R08 ali; não há confirmação de publicação do pacote. A R08 do HD Ultra é uma revisão distinta e não deve ser utilizada como carta do Hawk.
+**Revisões recuperadas:** [R05](models/hawkeye-g36/calibracao/R05/) · [R06](models/hawkeye-g36/calibracao/R06/) · [R07](models/hawkeye-g36/calibracao/R07/) · [R08 — Teste 9](models/hawkeye-g36/calibracao/R08/). A R08 contém ZIP original, relatório, scripts, resultados e padrões experimentais de MTF/geometria. Não constitui validação física nem aprovação da G02 R07 para produção. A R08 do HD Ultra é uma revisão distinta. O [índice do Hawk](models/hawkeye-g36/README.md#revisões-e-pacotes-recuperados) explica a recuperação dos arquivos grandes e a verificação SHA-256.
 
 ### Ensaios e próximos passos
 
 [Registro de testes](models/hawkeye-g36/registro-de-testes.md) · [Plano de diagnóstico](models/hawkeye-g36/05-plano-de-diagnostico.md)
 
-O diário registra a detecção real por USB e os dois erros de câmera em 17/dez. A falha de configuração do FPGA, suas possíveis causas e a relação com a alimentação são hipóteses de diagnóstico, não reparos confirmados. Prioridades: avaliar chicote e alimentação, verificar a versão do firmware, realizar os testes previstos e consolidar a R08 e seus resultados, mantendo simulações separadas dos ensaios físicos.
+O diário registra a detecção real por USB e os dois erros de câmera em 17/dez. A falha de configuração do FPGA, suas possíveis causas e a relação com a alimentação são hipóteses de diagnóstico, não reparos confirmados. Prioridades: avaliar chicote e alimentação, verificar a versão do firmware, realizar os testes físicos previstos e confrontar os resultados digitais da R08 com o equipamento, mantendo simulações separadas dos ensaios físicos.
 
 ## 3. Contex HD Ultra i3650s
 

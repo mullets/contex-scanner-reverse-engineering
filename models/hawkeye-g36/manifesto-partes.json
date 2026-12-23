@@ -1,0 +1,126 @@
+[
+  {
+    "original_name": "CAMP_Hawk_G36_XP32_R04.zip",
+    "original_size": 47937933,
+    "original_sha256": "2e92fffc3688ba327a6a60784c4cce0fe6aa23b42988db507dd5321ef6a6fa96",
+    "parts_dir": "models/hawkeye-g36/software/XP32/R04/originais/CAMP_Hawk_G36_XP32_R04.zip.partes",
+    "parts": [
+      {
+        "name": "CAMP_Hawk_G36_XP32_R04.zip.part000",
+        "size": 6000000,
+        "sha256": "b39e127939a51914d5c066aa47cbc977f3c47d1d599f102db2802958901feca6"
+      },
+      {
+        "name": "CAMP_Hawk_G36_XP32_R04.zip.part001",
+        "size": 6000000,
+        "sha256": "c8946cd3ef7ecef176e5bfbeec81449e1260c2626e4a5fc85757f4ad100fe467"
+      },
+      {
+        "name": "CAMP_Hawk_G36_XP32_R04.zip.part002",
+        "size": 6000000,
+        "sha256": "48ab51529c113f80cd9848f1848cbb551b2c0ad556c8cdeb4a741e5867b70427"
+      },
+      {
+        "name": "CAMP_Hawk_G36_XP32_R04.zip.part003",
+        "size": 6000000,
+        "sha256": "1c31eed61321ef0653d9ad5a3e9a2e766edb1e982d47d81522b0ae715846133e"
+      },
+      {
+        "name": "CAMP_Hawk_G36_XP32_R04.zip.part004",
+        "size": 6000000,
+        "sha256": "293e974f1810ab511e6299d8738ef6c88ccfb15ec763c072699a9a1325770664"
+      },
+      {
+        "name": "CAMP_Hawk_G36_XP32_R04.zip.part005",
+        "size": 6000000,
+        "sha256": "644cd4a25ab52757e8c3e6225dfa96f664a00d55a0275a2db37f1f5e2af5415e"
+      },
+      {
+        "name": "CAMP_Hawk_G36_XP32_R04.zip.part006",
+        "size": 6000000,
+        "sha256": "b92594cbc73f168333d8059b838cefe44e3bf5706e41916de5add5c83da150ca"
+      },
+      {
+        "name": "CAMP_Hawk_G36_XP32_R04.zip.part007",
+        "size": 5937933,
+        "sha256": "20a2b3f00f53a31a3b7559d6fdc89eb432caffc0e8dde20cac1f3786f4e69031"
+      }
+    ]
+  },
+  {
+    "original_name": "CAMP_Hawk_G36_Kit_Completo_R01.zip",
+    "original_size": 51358341,
+    "original_sha256": "bbd6b0691277038d33182ef795f02d1906e121cc68f0622e358d817cf221aa43",
+    "parts_dir": "models/hawkeye-g36/historico/R01/originais/CAMP_Hawk_G36_Kit_Completo_R01.zip.partes",
+    "parts": [
+      {
+        "name": "CAMP_Hawk_G36_Kit_Completo_R01.zip.part000",
+        "size": 6000000,
+        "sha256": "9c9f20ff7e7765e137819cad8cef93a44cab4b238be8c7987fd1def08c898fbc"
+      },
+      {
+        "name": "CAMP_Hawk_G36_Kit_Completo_R01.zip.part001",
+        "size": 6000000,
+        "sha256": "97dad88410c5171bb216373f0c454221d1445a3806a249e3ae83a9df00010dee"
+      },
+      {
+        "name": "CAMP_Hawk_G36_Kit_Completo_R01.zip.part002",
+        "size": 6000000,
+        "sha256": "fb86f58d4c365ed443a193800dfaa268437a1f069305003a2435ae6829354782"
+      },
+      {
+        "name": "CAMP_Hawk_G36_Kit_Completo_R01.zip.part003",
+        "size": 6000000,
+        "sha256": "f20854b4b250882d0bcd25b4807e7ddfc45c9d9f977ba266adcfe0fed1b84f96"
+      },
+      {
+        "name": "CAMP_Hawk_G36_Kit_Completo_R01.zip.part004",
+        "size": 6000000,
+        "sha256": "41e3c4fdf6a050c1b761aa8b516fbb3ed3d91b97d598aba0c41fe028f7c85156"
+      },
+      {
+        "name": "CAMP_Hawk_G36_Kit_Completo_R01.zip.part005",
+        "size": 6000000,
+        "sha256": "548648ec2d2c16b7ebc9377116fd8c2b51d855192546475b3e9811a54d1cb289"
+      },
+      {
+        "name": "CAMP_Hawk_G36_Kit_Completo_R01.zip.part006",
+        "size": 6000000,
+        "sha256": "43ad094a4c47a6b1d35681b0feccd197c00a95dbf56346a566103cc7be77bf6f"
+      },
+      {
+        "name": "CAMP_Hawk_G36_Kit_Completo_R01.zip.part007",
+        "size": 6000000,
+        "sha256": "dd2d7e7c464bacfc206f8c384a3df162138519c3a064f33bd0abfb56fb00ca7b"
+      },
+      {
+        "name": "CAMP_Hawk_G36_Kit_Completo_R01.zip.part008",
+        "size": 3358341,
+        "sha256": "36eeeab4c2beafad93f07457c9a9d6a349f1a5a7944c69787dfd95697ca06cf5"
+      }
+    ]
+  },
+  {
+    "original_name": "WIDEsystem363-26795.exe",
+    "original_size": 16005800,
+    "original_sha256": "3fb0e037ed81eeff9d85b7bc35a9307b315c27f6e643d79c03c8c0b3b2d94b5f",
+    "parts_dir": "models/hawkeye-g36/software/XP32/R04/instaladores/WIDEsystem363-26795.exe.partes",
+    "parts": [
+      {
+        "name": "WIDEsystem363-26795.exe.part000",
+        "size": 6000000,
+        "sha256": "94a68be5b61c210c6086a529fad9589a88ae892740adb6a0bda6965dca5f01ad"
+      },
+      {
+        "name": "WIDEsystem363-26795.exe.part001",
+        "size": 6000000,
+        "sha256": "14b0c16b25bd6a29b89acd7911c8df0ca73f7494d94b2c74fb508b3e65b00ec0"
+      },
+      {
+        "name": "WIDEsystem363-26795.exe.part002",
+        "size": 4005800,
+        "sha256": "8e0546dbcbaf757ccd39e93edef8052cc76a64b62b7872f7ebf11dd38a9ae13b"
+      }
+    ]
+  }
+]
