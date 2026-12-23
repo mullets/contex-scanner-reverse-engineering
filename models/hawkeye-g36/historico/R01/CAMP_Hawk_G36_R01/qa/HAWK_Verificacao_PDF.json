@@ -1,0 +1,42 @@
+[
+  {
+    "file": "HAWK-C01_Pesquisa_Tonal_1066p8x220_R01.pdf",
+    "dimensions_mm": [
+      1066.8,
+      220.0
+    ],
+    "vector_paths": 108,
+    "page_count": 1,
+    "page_size_OK": true
+  },
+  {
+    "file": "HAWK-F01_Foco_1020x160_R01.pdf",
+    "dimensions_mm": [
+      1020.0002,
+      160.0
+    ],
+    "vector_paths": 10236,
+    "page_count": 1,
+    "page_size_OK": true
+  },
+  {
+    "file": "HAWK-G01_Geometria_1000x150_R01.pdf",
+    "dimensions_mm": [
+      1000.0001,
+      150.0
+    ],
+    "vector_paths": 2051,
+    "page_count": 1,
+    "page_size_OK": true
+  },
+  {
+    "file": "HAWK-P01_Prova_Grafica_A4_R01.pdf",
+    "dimensions_mm": [
+      210.0,
+      297.0
+    ],
+    "vector_paths": 2499,
+    "page_count": 1,
+    "page_size_OK": true
+  }
+]
