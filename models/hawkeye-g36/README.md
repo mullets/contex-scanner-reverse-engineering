@@ -46,6 +46,7 @@ Rótulos: **FATO** (documento, foto ou e-mail citado), **RELATO** (o que o Rafae
 | R05 / R06 / R07 | Evolução dos alvos de calibração | [R05](calibracao/R05/) · [R06](calibracao/R06/) · [R07](calibracao/R07/) |
 | **R08** | Teste 9, padrões experimentais, scripts, resultados e relatório | [R08](calibracao/R08/) |
 | **R09 LAB** | Full Calibration 6799D171 (protótipo geométrico, não certificado) | [R09](calibracao/Full-Calibration/R09/) |
+| **R10 LAB** | Full Calibration experimental: detector e amostragem IT8 nativos em emulação, etapas restantes simuladas ou pendentes | [R10](calibracao/Full-Calibration/R10/) |
 
 A R08 contém ensaios digitais de MTF/geometria, não confirmação de calibração física. A carta G02 R07 não está aprovada para produção. A divergência de quantidade de câmeras entre folheto e configuração de SCANtest ainda precisa ser resolvida na máquina.
 

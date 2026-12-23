@@ -1,0 +1,91 @@
+{
+  "status": "simulation, not OEM or physical calibration",
+  "pdf_sha256": "2c45ea1885dc2e428ad9cabed299170027183bd1ec1740ef34a494f5282b07c9",
+  "basic": {
+    "white_flat": true,
+    "black_flat": true,
+    "simulated_gain_min": 0.5390674644580081,
+    "simulated_gain_max": 0.8203516039952278,
+    "gray": [
+      {
+        "level": 0.34901960784313735,
+        "before_rmse": 0.08495958309427265,
+        "after_rmse": 0.003023063221368839,
+        "channel_mean": [
+          0.3490242541700417,
+          0.34901433247900143,
+          0.34901014619393383
+        ]
+      },
+      {
+        "level": 0.5490196078431373,
+        "before_rmse": 0.15107840894093974,
+        "after_rmse": 0.0030258940178342075,
+        "channel_mean": [
+          0.5490190456632474,
+          0.5490202060344754,
+          0.5490014348418787
+        ]
+      },
+      {
+        "level": 0.7490196078431373,
+        "before_rmse": 0.21766740225344763,
+        "after_rmse": 0.003023694105938357,
+        "channel_mean": [
+          0.7490188398833346,
+          0.749018103499573,
+          0.749024591124971
+        ]
+      }
+    ]
+  },
+  "it8_native": {
+    "success": true,
+    "count": 288,
+    "max_center_error_8bit": 0.0,
+    "mean_center_error_8bit": 0.0,
+    "within_1": 288,
+    "normal_gray_order": -0.9949047640548743,
+    "mirror_localized": true,
+    "mirror_gray_order": 0.9949047640548743,
+    "original_window_in": [
+      0.67,
+      1,
+      8,
+      7
+    ]
+  },
+  "color_matrix_simulated": {
+    "train_count": 230,
+    "holdout_count": 58,
+    "before_rmse_8bit": 5.808286263399954,
+    "after_rmse_8bit": 0.38051772449935656,
+    "matrix": [
+      [
+        1.1011379897707079,
+        -0.04914199823041792,
+        -0.023305559708618268
+      ],
+      [
+        -0.03634549544563696,
+        1.1396304824432597,
+        -0.06413042358178084
+      ],
+      [
+        -0.04867467271735029,
+        -0.02502455569811805,
+        1.164134031442117
+      ],
+      [
+        -0.01744027816539658,
+        -0.03497488774457569,
+        -0.023962767292979012
+      ]
+    ],
+    "reference_count": 288,
+    "reference_certified": false
+  },
+  "write_parameters": "blocked; no device",
+  "stitch": "not executed: hardware configuration/eligibility unconfirmed",
+  "ntsc_srgb_verification": "digital holdout only; OEM profile verification not executed"
+}

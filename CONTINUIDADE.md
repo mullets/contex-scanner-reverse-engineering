@@ -44,6 +44,13 @@ Diretório local é descartável: se estiver vazio, recupere do GitHub. O invent
 - Próximo: executar leitor original com a folha R09, medir/digitalizar folha original CAMP e confirmar lote; R10 depois dessas evidências. Não gravar parâmetros.
 - Segunda etapa: análise x86 estática confirmou constantes Lab e nome padrão, campos V3; decodificador independente R09 retornou V3, branco 95/0/0, preto 21/0/0 e IT8DATA.it8; três negativos rejeitados. Lotes C40209xx e C90701xx: ΔE76 médio 3,286 e máximo 12,054. IT8sheet.bmp é somente ilustração 145×100. Código, hashes, offsets e resultados registrados na R09. Validação nativa nova continua pendente.
 
+### 23/12/2026 — Hawk Full Calibration R10 LAB
+
+- [R10](models/hawkeye-g36/calibracao/Full-Calibration/R10/) corrige recorte lateral IT8 e remove registro da faixa branca. R09 preservada. PDF SHA-256 2c45ea1885dc2e428ad9cabed299170027183bd1ec1740ef34a494f5282b07c9.
+- SM 3185 original em emulação x86: identificação 24/25 positivos e 4/4 negativos em cada revisão; contraste comprimido falha. Janela IT8 nativa 36″ [0,67; 1; 8; 7]″. R10 corrige falha do R09 na janela com origem no início nominal; 11/11 positivos R10, branco rejeitado, espelhado localizado (controle GS independente identifica inversão). Na janela crua original R10 288/288 amostras coincidem com centros digitais.
+- Simulação independente de branco/preto, ganho, cinza e matriz: holdout 58 campos RMSE 5,81 → 0,38 níveis/255; não é calibração OEM, nem resultado físico. Todos os passos identificados foram classificados no relatório; basic firmware, alimentação, stitching (aplicabilidade pendente), cálculo/perfis/verificação OEM sRGB/NTSC e gravação faltam. Nenhuma gravação.
+- Próximo: fonte e câmera funcionais, confirmar topologia, obter alvo físico/lote medido, guardar backup restaurável, capturar logs e imagem em bancada somente leitura. Não operar com a folha LAB como referência certificada.
+
 ### Modelo para novas entradas
 
 - Data e responsável:
