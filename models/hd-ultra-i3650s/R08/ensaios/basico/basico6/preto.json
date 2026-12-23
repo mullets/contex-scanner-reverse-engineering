@@ -1,0 +1,374 @@
+{
+  "600": {
+    "centros_bytes": [
+      8052,
+      24156
+    ],
+    "pular_linhas": 300,
+    "branco_x86": [
+      240,
+      241,
+      237
+    ],
+    "preto_PDF": {
+      "limite_x86": 159,
+      "medias_x86": [
+        57.0,
+        57.0
+      ],
+      "LineIsBlack": true,
+      "estado": 2
+    },
+    "branco_PDF": {
+      "limite_x86": 159,
+      "medias_x86": [
+        239.33333,
+        239.33333
+      ],
+      "LineIsBlack": false,
+      "estado": 1
+    },
+    "fluxo_hipotetico": {
+      "x_estimado_mm": [
+        125.78,
+        339.14
+      ],
+      "mudancas": [
+        {
+          "y_mm": 270.40417,
+          "limite_x86": 159,
+          "medias_x86": [
+            239.33333,
+            239.33333
+          ],
+          "LineIsBlack": false,
+          "estado": 1
+        },
+        {
+          "y_mm": 290.2585,
+          "limite_x86": 159,
+          "medias_x86": [
+            250.66667,
+            250.66667
+          ],
+          "LineIsBlack": false,
+          "estado": 1
+        },
+        {
+          "y_mm": 290.30083,
+          "limite_x86": 159,
+          "medias_x86": [
+            255.0,
+            255.0
+          ],
+          "LineIsBlack": false,
+          "estado": 1
+        },
+        {
+          "y_mm": 303.76283,
+          "limite_x86": 159,
+          "medias_x86": [
+            83.0,
+            83.0
+          ],
+          "LineIsBlack": true,
+          "estado": 2
+        }
+      ]
+    },
+    "soma_preto": {
+      "linhas": 3,
+      "somas_conferidas": 80520,
+      "media_rgb": [
+        56.0,
+        57.0,
+        58.0
+      ]
+    },
+    "nivel_158": {
+      "limite_x86": 159,
+      "medias_x86": [
+        158.0,
+        158.0
+      ],
+      "LineIsBlack": true,
+      "estado": 2
+    },
+    "nivel_159": {
+      "limite_x86": 159,
+      "medias_x86": [
+        159.0,
+        159.0
+      ],
+      "LineIsBlack": false,
+      "estado": 1
+    },
+    "nivel_160": {
+      "limite_x86": 159,
+      "medias_x86": [
+        160.0,
+        160.0
+      ],
+      "LineIsBlack": false,
+      "estado": 1
+    },
+    "limite_apenas_1": {
+      "limite_x86": 159,
+      "medias_x86": [
+        159.0,
+        57.0
+      ],
+      "LineIsBlack": false,
+      "estado": 1
+    },
+    "limite_apenas_2": {
+      "limite_x86": 159,
+      "medias_x86": [
+        57.0,
+        159.0
+      ],
+      "LineIsBlack": false,
+      "estado": 1
+    },
+    "branco_75": {
+      "limite_x86": 50,
+      "medias_x86": [
+        57.0,
+        57.0
+      ],
+      "LineIsBlack": false,
+      "estado": 1
+    },
+    "branco_86": {
+      "limite_x86": 57,
+      "medias_x86": [
+        57.0,
+        57.0
+      ],
+      "LineIsBlack": false,
+      "estado": 1
+    },
+    "branco_87": {
+      "limite_x86": 58,
+      "medias_x86": [
+        57.0,
+        57.0
+      ],
+      "LineIsBlack": true,
+      "estado": 2
+    },
+    "branco_100": {
+      "limite_x86": 66,
+      "medias_x86": [
+        57.0,
+        57.0
+      ],
+      "LineIsBlack": true,
+      "estado": 2
+    },
+    "branco_150": {
+      "limite_x86": 100,
+      "medias_x86": [
+        57.0,
+        57.0
+      ],
+      "LineIsBlack": true,
+      "estado": 2
+    },
+    "branco_200": {
+      "limite_x86": 133,
+      "medias_x86": [
+        57.0,
+        57.0
+      ],
+      "LineIsBlack": true,
+      "estado": 2
+    }
+  },
+  "1200": {
+    "centros_bytes": [
+      16104,
+      48312
+    ],
+    "pular_linhas": 600,
+    "branco_x86": [
+      240,
+      241,
+      237
+    ],
+    "preto_PDF": {
+      "limite_x86": 159,
+      "medias_x86": [
+        57.0,
+        57.0
+      ],
+      "LineIsBlack": true,
+      "estado": 2
+    },
+    "branco_PDF": {
+      "limite_x86": 159,
+      "medias_x86": [
+        239.33333,
+        239.33333
+      ],
+      "LineIsBlack": false,
+      "estado": 1
+    },
+    "fluxo_hipotetico": {
+      "x_estimado_mm": [
+        125.78,
+        339.14
+      ],
+      "mudancas": [
+        {
+          "y_mm": 270.39358,
+          "limite_x86": 159,
+          "medias_x86": [
+            239.33333,
+            239.33333
+          ],
+          "LineIsBlack": false,
+          "estado": 1
+        },
+        {
+          "y_mm": 290.24792,
+          "limite_x86": 159,
+          "medias_x86": [
+            246.0,
+            246.0
+          ],
+          "LineIsBlack": false,
+          "estado": 1
+        },
+        {
+          "y_mm": 290.26908,
+          "limite_x86": 159,
+          "medias_x86": [
+            255.0,
+            255.0
+          ],
+          "LineIsBlack": false,
+          "estado": 1
+        },
+        {
+          "y_mm": 303.75225,
+          "limite_x86": 159,
+          "medias_x86": [
+            122.33333,
+            122.33333
+          ],
+          "LineIsBlack": true,
+          "estado": 2
+        }
+      ]
+    },
+    "soma_preto": {
+      "linhas": 3,
+      "somas_conferidas": 161040,
+      "media_rgb": [
+        56.0,
+        57.0,
+        58.0
+      ]
+    },
+    "nivel_158": {
+      "limite_x86": 159,
+      "medias_x86": [
+        158.0,
+        158.0
+      ],
+      "LineIsBlack": true,
+      "estado": 2
+    },
+    "nivel_159": {
+      "limite_x86": 159,
+      "medias_x86": [
+        159.0,
+        159.0
+      ],
+      "LineIsBlack": false,
+      "estado": 1
+    },
+    "nivel_160": {
+      "limite_x86": 159,
+      "medias_x86": [
+        160.0,
+        160.0
+      ],
+      "LineIsBlack": false,
+      "estado": 1
+    },
+    "limite_apenas_1": {
+      "limite_x86": 159,
+      "medias_x86": [
+        159.0,
+        57.0
+      ],
+      "LineIsBlack": false,
+      "estado": 1
+    },
+    "limite_apenas_2": {
+      "limite_x86": 159,
+      "medias_x86": [
+        57.0,
+        159.0
+      ],
+      "LineIsBlack": false,
+      "estado": 1
+    },
+    "branco_75": {
+      "limite_x86": 50,
+      "medias_x86": [
+        57.0,
+        57.0
+      ],
+      "LineIsBlack": false,
+      "estado": 1
+    },
+    "branco_86": {
+      "limite_x86": 57,
+      "medias_x86": [
+        57.0,
+        57.0
+      ],
+      "LineIsBlack": false,
+      "estado": 1
+    },
+    "branco_87": {
+      "limite_x86": 58,
+      "medias_x86": [
+        57.0,
+        57.0
+      ],
+      "LineIsBlack": true,
+      "estado": 2
+    },
+    "branco_100": {
+      "limite_x86": 66,
+      "medias_x86": [
+        57.0,
+        57.0
+      ],
+      "LineIsBlack": true,
+      "estado": 2
+    },
+    "branco_150": {
+      "limite_x86": 100,
+      "medias_x86": [
+        57.0,
+        57.0
+      ],
+      "LineIsBlack": true,
+      "estado": 2
+    },
+    "branco_200": {
+      "limite_x86": 133,
+      "medias_x86": [
+        57.0,
+        57.0
+      ],
+      "LineIsBlack": true,
+      "estado": 2
+    }
+  }
+}

@@ -1,0 +1,130 @@
+[
+  {
+    "ppi": 200,
+    "canto": true,
+    "orientacao": "normal",
+    "reconhecido": true,
+    "erros": 0,
+    "codigo": 0
+  },
+  {
+    "ppi": 200,
+    "canto": true,
+    "orientacao": "espelho",
+    "reconhecido": false,
+    "erros": 166,
+    "codigo": 856
+  },
+  {
+    "ppi": 200,
+    "canto": false,
+    "orientacao": "normal",
+    "reconhecido": true,
+    "erros": 0,
+    "codigo": 0
+  },
+  {
+    "ppi": 200,
+    "canto": false,
+    "orientacao": "espelho",
+    "reconhecido": false,
+    "erros": 166,
+    "codigo": 856
+  },
+  {
+    "ppi": 300,
+    "canto": true,
+    "orientacao": "normal",
+    "reconhecido": true,
+    "erros": 0,
+    "codigo": 0
+  },
+  {
+    "ppi": 300,
+    "canto": true,
+    "orientacao": "espelho",
+    "reconhecido": false,
+    "erros": 166,
+    "codigo": 856
+  },
+  {
+    "ppi": 300,
+    "canto": false,
+    "orientacao": "normal",
+    "reconhecido": true,
+    "erros": 0,
+    "codigo": 0
+  },
+  {
+    "ppi": 300,
+    "canto": false,
+    "orientacao": "espelho",
+    "reconhecido": false,
+    "erros": 166,
+    "codigo": 856
+  },
+  {
+    "ppi": 400,
+    "canto": true,
+    "orientacao": "normal",
+    "reconhecido": true,
+    "erros": 0,
+    "codigo": 0
+  },
+  {
+    "ppi": 400,
+    "canto": true,
+    "orientacao": "espelho",
+    "reconhecido": false,
+    "erros": 166,
+    "codigo": 856
+  },
+  {
+    "ppi": 400,
+    "canto": false,
+    "orientacao": "normal",
+    "reconhecido": true,
+    "erros": 0,
+    "codigo": 0
+  },
+  {
+    "ppi": 400,
+    "canto": false,
+    "orientacao": "espelho",
+    "reconhecido": false,
+    "erros": 166,
+    "codigo": 856
+  },
+  {
+    "ppi": 600,
+    "canto": true,
+    "orientacao": "normal",
+    "reconhecido": true,
+    "erros": 0,
+    "codigo": 0
+  },
+  {
+    "ppi": 600,
+    "canto": true,
+    "orientacao": "espelho",
+    "reconhecido": false,
+    "erros": 166,
+    "codigo": 856
+  },
+  {
+    "ppi": 600,
+    "canto": false,
+    "orientacao": "normal",
+    "reconhecido": true,
+    "erros": 0,
+    "codigo": 0
+  },
+  {
+    "ppi": 600,
+    "canto": false,
+    "orientacao": "espelho",
+    "reconhecido": false,
+    "erros": 166,
+    "codigo": 856
+  }
+]

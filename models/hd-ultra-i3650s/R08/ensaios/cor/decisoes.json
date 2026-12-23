@@ -1,0 +1,993 @@
+{
+  "dll": "c0591ffff90a1a5488fc0a6238662b181110c7b78e5670c69000bc9e2095e174",
+  "tabela": "a00812548b8dacc2c76e07f77f16383dcc4398e84ea9640c8de602c35fca9163",
+  "centros": "3e70a4875fe8f4593ec586288c7e1c1e10dacce5144639c800fba5972b46bdaf",
+  "fullcalib": "69f101a463cdb8ed57c86e9871b4b5ef97e0496438d9d88b91cc5425b67db08d",
+  "matrizes": "fe96b8ce051200a2738c30e2d9395960cdbacb280f2731d243d981209fae4299",
+  "limite": 20.0,
+  "ensaios_campos": [
+    {
+      "caso": "R04_linear_200_A",
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.4508986271641873,
+      "ok": 1,
+      "rc": "0x0",
+      "eventos": [
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc"
+      ],
+      "abertos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "pow": 3105,
+      "media_288_conferencia": 1.9806514810881817,
+      "max_288_conferencia": 22.28606070352205
+    },
+    {
+      "caso": "R04_RGB_200_B",
+      "campos": 288,
+      "usados": 108,
+      "ale": 23.855041733494513,
+      "ok": 0,
+      "rc": "0x80370212",
+      "eventos": [
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cd96"
+      ],
+      "abertos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "pow": 3139,
+      "media_288_conferencia": 22.642757887398165,
+      "max_288_conferencia": 35.95857278386822
+    },
+    {
+      "caso": "R04_linear_200_B",
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.4508986271641873,
+      "ok": 1,
+      "rc": "0x0",
+      "eventos": [
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc"
+      ],
+      "abertos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "pow": 3105,
+      "media_288_conferencia": 1.9806514810881817,
+      "max_288_conferencia": 22.28606070352205
+    },
+    {
+      "caso": "R04_linear_300_A",
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.4508986271641873,
+      "ok": 1,
+      "rc": "0x0",
+      "eventos": [
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc"
+      ],
+      "abertos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "pow": 3105,
+      "media_288_conferencia": 1.9806514810881817,
+      "max_288_conferencia": 22.28606070352205
+    },
+    {
+      "caso": "R04_RGB_300_B",
+      "campos": 288,
+      "usados": 108,
+      "ale": 23.855041733494513,
+      "ok": 0,
+      "rc": "0x80370212",
+      "eventos": [
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cd96"
+      ],
+      "abertos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "pow": 3139,
+      "media_288_conferencia": 22.642757887398165,
+      "max_288_conferencia": 35.95857278386822
+    },
+    {
+      "caso": "R04_linear_300_B",
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.4508986271641873,
+      "ok": 1,
+      "rc": "0x0",
+      "eventos": [
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc"
+      ],
+      "abertos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "pow": 3105,
+      "media_288_conferencia": 1.9806514810881817,
+      "max_288_conferencia": 22.28606070352205
+    },
+    {
+      "caso": "R04_linear_400_A",
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.4508986271641873,
+      "ok": 1,
+      "rc": "0x0",
+      "eventos": [
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc"
+      ],
+      "abertos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "pow": 3105,
+      "media_288_conferencia": 1.9806514810881817,
+      "max_288_conferencia": 22.28606070352205
+    },
+    {
+      "caso": "R04_RGB_400_B",
+      "campos": 288,
+      "usados": 108,
+      "ale": 23.855041733494513,
+      "ok": 0,
+      "rc": "0x80370212",
+      "eventos": [
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cd96"
+      ],
+      "abertos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "pow": 3139,
+      "media_288_conferencia": 22.642757887398165,
+      "max_288_conferencia": 35.95857278386822
+    },
+    {
+      "caso": "R04_linear_400_B",
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.4508986271641873,
+      "ok": 1,
+      "rc": "0x0",
+      "eventos": [
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc"
+      ],
+      "abertos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "pow": 3105,
+      "media_288_conferencia": 1.9806514810881817,
+      "max_288_conferencia": 22.28606070352205
+    },
+    {
+      "caso": "R04_linear_600_A",
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.4508986271641873,
+      "ok": 1,
+      "rc": "0x0",
+      "eventos": [
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc"
+      ],
+      "abertos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "pow": 3105,
+      "media_288_conferencia": 1.9806514810881817,
+      "max_288_conferencia": 22.28606070352205
+    },
+    {
+      "caso": "R04_RGB_600_B",
+      "campos": 288,
+      "usados": 108,
+      "ale": 23.855041733494513,
+      "ok": 0,
+      "rc": "0x80370212",
+      "eventos": [
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cd96"
+      ],
+      "abertos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "pow": 3139,
+      "media_288_conferencia": 22.642757887398165,
+      "max_288_conferencia": 35.95857278386822
+    },
+    {
+      "caso": "R04_linear_600_B",
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.4508986271641873,
+      "ok": 1,
+      "rc": "0x0",
+      "eventos": [
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc"
+      ],
+      "abertos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "pow": 3105,
+      "media_288_conferencia": 1.9806514810881817,
+      "max_288_conferencia": 22.28606070352205
+    },
+    {
+      "caso": "R04_linear_1200_A",
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.4508986271641873,
+      "ok": 1,
+      "rc": "0x0",
+      "eventos": [
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc"
+      ],
+      "abertos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "pow": 3105,
+      "media_288_conferencia": 1.9806514810881817,
+      "max_288_conferencia": 22.28606070352205
+    },
+    {
+      "caso": "R04_RGB_1200_B",
+      "campos": 288,
+      "usados": 108,
+      "ale": 23.855041733494513,
+      "ok": 0,
+      "rc": "0x80370212",
+      "eventos": [
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cd96"
+      ],
+      "abertos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "pow": 3139,
+      "media_288_conferencia": 22.642757887398165,
+      "max_288_conferencia": 35.95857278386822
+    },
+    {
+      "caso": "R04_linear_1200_B",
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.4508986271641873,
+      "ok": 1,
+      "rc": "0x0",
+      "eventos": [
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc"
+      ],
+      "abertos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "pow": 3105,
+      "media_288_conferencia": 1.9806514810881817,
+      "max_288_conferencia": 22.28606070352205
+    },
+    {
+      "caso": "referencia_linear_recortada",
+      "campos": 288,
+      "usados": 108,
+      "ale": 0.5748913663060025,
+      "ok": 1,
+      "rc": "0x0",
+      "eventos": [
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc"
+      ],
+      "abertos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "pow": 3110,
+      "media_288_conferencia": 1.2130065159971144,
+      "max_288_conferencia": 22.198003616190633
+    },
+    {
+      "caso": "referencia_8bits",
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.0347033996410944,
+      "ok": 1,
+      "rc": "0x0",
+      "eventos": [
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc"
+      ],
+      "abertos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "pow": 3106,
+      "media_288_conferencia": 1.5954508357392794,
+      "max_288_conferencia": 22.113499230370415
+    },
+    {
+      "caso": "matriz_1200_antes_de_arredondar",
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.5659806411023494,
+      "ok": 1,
+      "rc": "0x0",
+      "eventos": [
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc"
+      ],
+      "abertos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "pow": 3105,
+      "media_288_conferencia": 2.1141452623992714,
+      "max_288_conferencia": 22.357998184284146
+    },
+    {
+      "caso": "matriz_1200_8bits",
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.532260210701713,
+      "ok": 1,
+      "rc": "0x0",
+      "eventos": [
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc"
+      ],
+      "abertos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "pow": 3105,
+      "media_288_conferencia": 2.1072012714787456,
+      "max_288_conferencia": 22.385413282057364
+    },
+    {
+      "caso": "tudo_preto",
+      "campos": 288,
+      "usados": 108,
+      "ale": 53.83513583077325,
+      "ok": 0,
+      "rc": "0x80370212",
+      "eventos": [
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cd96"
+      ],
+      "abertos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "pow": 1699,
+      "media_288_conferencia": 63.5714234365004,
+      "max_288_conferencia": 124.33142405703613
+    },
+    {
+      "caso": "tudo_branco",
+      "campos": 288,
+      "usados": 108,
+      "ale": 60.117682209721316,
+      "ok": 0,
+      "rc": "0x80370212",
+      "eventos": [
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cd96"
+      ],
+      "abertos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "pow": 3139,
+      "media_288_conferencia": 61.11660411953692,
+      "max_288_conferencia": 120.81262126712312
+    },
+    {
+      "caso": "troca_R_B",
+      "campos": 288,
+      "usados": 108,
+      "ale": 30.707010776080466,
+      "ok": 0,
+      "rc": "0x80370212",
+      "eventos": [
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cd96"
+      ],
+      "abertos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "pow": 3100,
+      "media_288_conferencia": 38.83176051791655,
+      "max_288_conferencia": 147.80164460095384
+    },
+    {
+      "caso": "sem_croma",
+      "campos": 288,
+      "usados": 108,
+      "ale": 23.13907254183734,
+      "ok": 0,
+      "rc": "0x80370212",
+      "eventos": [
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cd96"
+      ],
+      "abertos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "pow": 3109,
+      "media_288_conferencia": 30.156159718465005,
+      "max_288_conferencia": 98.14181461018528
+    },
+    {
+      "caso": "incluidos_em_branco",
+      "campos": 288,
+      "usados": 108,
+      "ale": 60.117682209721316,
+      "ok": 0,
+      "rc": "0x80370212",
+      "eventos": [
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cd96"
+      ],
+      "abertos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "pow": 3107,
+      "media_288_conferencia": 24.07673451810109,
+      "max_288_conferencia": 95.36690268128956
+    },
+    {
+      "caso": "fora_da_media_em_branco",
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.532260210701713,
+      "ok": 1,
+      "rc": "0x0",
+      "eventos": [
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc"
+      ],
+      "abertos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "pow": 3137,
+      "media_288_conferencia": 39.14707087291458,
+      "max_288_conferencia": 120.81262126712312
+    },
+    {
+      "caso": "somente_cinzas_em_branco",
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.532260210701713,
+      "ok": 1,
+      "rc": "0x0",
+      "eventos": [
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc"
+      ],
+      "abertos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "pow": 3120,
+      "media_288_conferencia": 6.557693575649667,
+      "max_288_conferencia": 95.29569031539825
+    }
+  ],
+  "comparador": [
+    {
+      "ale_fornecido": 19.999,
+      "ok": 1,
+      "rc": "0x0"
+    },
+    {
+      "ale_fornecido": 20.0,
+      "ok": 1,
+      "rc": "0x0"
+    },
+    {
+      "ale_fornecido": 20.001,
+      "ok": 0,
+      "rc": "0x80370212"
+    }
+  ],
+  "ensaios_raster": [
+    {
+      "caso": "segunda_passagem_modelada",
+      "ppi": 200,
+      "carta": 1,
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.532260210701713,
+      "ok_ale": 1,
+      "rc": "0x0",
+      "estado": "0x1014b89b",
+      "eventos": [
+        "0x1014c55d",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc",
+        "0x1014d2c8",
+        "0x1014b827",
+        "0x1014b89b",
+        "0x1014b8d0"
+      ],
+      "retorno_eax": "0x0",
+      "arquivos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "tamanho_px": [
+        1601,
+        1400
+      ],
+      "hash_pixels": "b7dab461c63c708b3920702b9951a3bf2b4a7b8c49b4ca16982a72214588c20d",
+      "matriz_consultada": true,
+      "resultado_conjunto": true
+    },
+    {
+      "caso": "segunda_passagem_modelada",
+      "ppi": 300,
+      "carta": 1,
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.532260210701713,
+      "ok_ale": 1,
+      "rc": "0x0",
+      "estado": "0x1014b89b",
+      "eventos": [
+        "0x1014c55d",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc",
+        "0x1014d2c8",
+        "0x1014b827",
+        "0x1014b89b",
+        "0x1014b8d0"
+      ],
+      "retorno_eax": "0x0",
+      "arquivos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "tamanho_px": [
+        2401,
+        2100
+      ],
+      "hash_pixels": "0134c8306086f78fcddb945f74d1ba0ef3ec34d73274d1e35b1ca0bdc8152c02",
+      "matriz_consultada": true,
+      "resultado_conjunto": true
+    },
+    {
+      "caso": "segunda_passagem_modelada",
+      "ppi": 400,
+      "carta": 1,
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.532260210701713,
+      "ok_ale": 1,
+      "rc": "0x0",
+      "estado": "0x1014b89b",
+      "eventos": [
+        "0x1014c55d",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc",
+        "0x1014d2c8",
+        "0x1014b827",
+        "0x1014b89b",
+        "0x1014b8d0"
+      ],
+      "retorno_eax": "0x0",
+      "arquivos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "tamanho_px": [
+        3201,
+        2800
+      ],
+      "hash_pixels": "67b71faedea380c0ad3cddf90ba130fbb05f8e97759ef8385a2cc79b9ee19443",
+      "matriz_consultada": true,
+      "resultado_conjunto": true
+    },
+    {
+      "caso": "segunda_passagem_modelada",
+      "ppi": 600,
+      "carta": 1,
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.532260210701713,
+      "ok_ale": 1,
+      "rc": "0x0",
+      "estado": "0x1014b89b",
+      "eventos": [
+        "0x1014c55d",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc",
+        "0x1014d2c8",
+        "0x1014b827",
+        "0x1014b89b",
+        "0x1014b8d0"
+      ],
+      "retorno_eax": "0x0",
+      "arquivos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "tamanho_px": [
+        4801,
+        4200
+      ],
+      "hash_pixels": "995a637992c48024a8f901e9ad43c630ef1ce4660302e233ec1796daafb9799e",
+      "matriz_consultada": true,
+      "resultado_conjunto": true
+    },
+    {
+      "caso": "segunda_passagem_modelada",
+      "ppi": 1200,
+      "carta": 1,
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.532260210701713,
+      "ok_ale": 1,
+      "rc": "0x0",
+      "estado": "0x1014b89b",
+      "eventos": [
+        "0x1014c55d",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc",
+        "0x1014d2c8",
+        "0x1014b827",
+        "0x1014b89b",
+        "0x1014b8d0"
+      ],
+      "retorno_eax": "0x0",
+      "arquivos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "tamanho_px": [
+        9601,
+        8400
+      ],
+      "hash_pixels": "018787d0b28ea2509a76cd1973b7e0756ecc5c96fd1c6e7c50f19d3ca56a1ade",
+      "matriz_consultada": true,
+      "resultado_conjunto": true
+    },
+    {
+      "caso": "sem_correcao",
+      "ppi": 200,
+      "carta": 1,
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.4508986271641873,
+      "ok_ale": 1,
+      "rc": "0x0",
+      "estado": "0x1014b89b",
+      "eventos": [
+        "0x1014c55d",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc",
+        "0x1014d2c8",
+        "0x1014b827",
+        "0x1014b89b",
+        "0x1014b8d0"
+      ],
+      "retorno_eax": "0x0",
+      "arquivos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "tamanho_px": [
+        1601,
+        1400
+      ],
+      "hash_pixels": "acc707dc28f23bef2b160690c121723d9acec123b349ea5c4e21d81e0060f9bd",
+      "matriz_consultada": true,
+      "resultado_conjunto": true
+    },
+    {
+      "caso": "previa_RGB",
+      "ppi": 200,
+      "carta": 0,
+      "campos": 0,
+      "usados": 0,
+      "ale": null,
+      "ok_ale": 0,
+      "rc": "0x8037020b",
+      "estado": "0x1014b8d0",
+      "eventos": [
+        "0x1014c55d",
+        "0x1014d2c8",
+        "0x1014b8d0"
+      ],
+      "retorno_eax": "0x8037020b",
+      "arquivos": [],
+      "tamanho_px": [
+        1601,
+        1400
+      ],
+      "hash_pixels": "0f520eec20cd06585573cbfeecf14fc525cd89042fd20b99c9a2b75ff996cd3e",
+      "matriz_consultada": false,
+      "resultado_conjunto": false
+    },
+    {
+      "caso": "troca_R_B",
+      "ppi": 200,
+      "carta": 1,
+      "campos": 288,
+      "usados": 108,
+      "ale": 30.707010776080466,
+      "ok_ale": 0,
+      "rc": "0x80370212",
+      "estado": "0x1014b8d0",
+      "eventos": [
+        "0x1014c55d",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cd96",
+        "0x1014d2c8",
+        "0x1014b8d0"
+      ],
+      "retorno_eax": "0x80370212",
+      "arquivos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "tamanho_px": [
+        1601,
+        1400
+      ],
+      "hash_pixels": "3d6d77464874602a195ace4b710d513481afd3a2b75cc1c64ffa62fc8d029da8",
+      "matriz_consultada": false,
+      "resultado_conjunto": false
+    },
+    {
+      "caso": "tudo_branco",
+      "ppi": 200,
+      "carta": 0,
+      "campos": 0,
+      "usados": 0,
+      "ale": null,
+      "ok_ale": 0,
+      "rc": "0x8037020b",
+      "estado": "0x1014b8d0",
+      "eventos": [
+        "0x1014c55d",
+        "0x1014d2c8",
+        "0x1014b8d0"
+      ],
+      "retorno_eax": "0x8037020b",
+      "arquivos": [],
+      "tamanho_px": [
+        1601,
+        1400
+      ],
+      "hash_pixels": "15c058b97cc291571b1f15884111ee32db67e9ea2f3d7ca0ccc0e0ca1956cba5",
+      "matriz_consultada": false,
+      "resultado_conjunto": false
+    },
+    {
+      "caso": "sem_tabela",
+      "ppi": 200,
+      "carta": 1,
+      "campos": 0,
+      "usados": 0,
+      "ale": null,
+      "ok_ale": 0,
+      "rc": "0x8037020a",
+      "estado": "0x1014b8d0",
+      "eventos": [
+        "0x1014c55d",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd32",
+        "0x1014d2c8",
+        "0x1014b8d0"
+      ],
+      "retorno_eax": "0x8037020a",
+      "arquivos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8",
+        "C:\\ProgramData\\Contex\\TouchImage\\it8\\R220702.it8"
+      ],
+      "tamanho_px": [
+        1601,
+        1400
+      ],
+      "hash_pixels": "b7dab461c63c708b3920702b9951a3bf2b4a7b8c49b4ca16982a72214588c20d",
+      "matriz_consultada": false,
+      "resultado_conjunto": false
+    },
+    {
+      "caso": "teste_matriz_0",
+      "ppi": 200,
+      "carta": 1,
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.532260210701713,
+      "ok_ale": 1,
+      "rc": "0x84370408",
+      "estado": "0x1014b8e3",
+      "eventos": [
+        "0x1014c55d",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc",
+        "0x1014d2c8",
+        "0x1014b827",
+        "0x1014b8e3"
+      ],
+      "retorno_eax": "0x84370408",
+      "arquivos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "tamanho_px": [
+        1601,
+        1400
+      ],
+      "hash_pixels": "b7dab461c63c708b3920702b9951a3bf2b4a7b8c49b4ca16982a72214588c20d",
+      "matriz_consultada": true,
+      "resultado_conjunto": false
+    },
+    {
+      "caso": "teste_matriz_0.001",
+      "ppi": 200,
+      "carta": 1,
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.532260210701713,
+      "ok_ale": 1,
+      "rc": "0x84370408",
+      "estado": "0x1014b8e3",
+      "eventos": [
+        "0x1014c55d",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc",
+        "0x1014d2c8",
+        "0x1014b827",
+        "0x1014b8e3"
+      ],
+      "retorno_eax": "0x84370408",
+      "arquivos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "tamanho_px": [
+        1601,
+        1400
+      ],
+      "hash_pixels": "b7dab461c63c708b3920702b9951a3bf2b4a7b8c49b4ca16982a72214588c20d",
+      "matriz_consultada": true,
+      "resultado_conjunto": false
+    },
+    {
+      "caso": "teste_matriz_0.0011",
+      "ppi": 200,
+      "carta": 1,
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.532260210701713,
+      "ok_ale": 1,
+      "rc": "0x0",
+      "estado": "0x1014b89b",
+      "eventos": [
+        "0x1014c55d",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc",
+        "0x1014d2c8",
+        "0x1014b827",
+        "0x1014b89b",
+        "0x1014b8d0"
+      ],
+      "retorno_eax": "0x0",
+      "arquivos": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "tamanho_px": [
+        1601,
+        1400
+      ],
+      "hash_pixels": "b7dab461c63c708b3920702b9951a3bf2b4a7b8c49b4ca16982a72214588c20d",
+      "matriz_consultada": true,
+      "resultado_conjunto": true
+    }
+  ]
+}

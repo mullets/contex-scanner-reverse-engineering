@@ -1,0 +1,99 @@
+{
+  "lcms": 2160,
+  "cenarios": 50,
+  "campos_por_cenario": 290,
+  "perfis": [
+    {
+      "codigo": "P01",
+      "arquivo": "FOGRA39L_coated.icc",
+      "espaco": "CMYK",
+      "classe": "prtr",
+      "sha256": "b35713ef7eff09349d4c3249e5f377736d06d8a2671c54712971a3546bf17c57"
+    },
+    {
+      "codigo": "P02",
+      "arquivo": "default_cmyk.icc",
+      "espaco": "CMYK",
+      "classe": "prtr",
+      "sha256": "8472fa1493a024b800b67dee9424835ec0c41ab79490200ae8ec4a689fd1b9a9"
+    },
+    {
+      "codigo": "P03",
+      "arquivo": "sRGB.icc",
+      "espaco": "RGB",
+      "classe": "mntr",
+      "sha256": "2a92d4bae450b76d8b0aa42193df974d75f62738ecebf74f01c5e75b12a95796"
+    },
+    {
+      "codigo": "P04",
+      "arquivo": "compatibleWithAdobeRGB1998.icc",
+      "espaco": "RGB",
+      "classe": "mntr",
+      "sha256": "76f4ad83ad4726d33e2291a5b3e3bf4f30b2f723c65a583b74a9365e30e097c7"
+    },
+    {
+      "codigo": "P05",
+      "arquivo": "rommrgb.icc",
+      "espaco": "RGB",
+      "classe": "mntr",
+      "sha256": "52f5eade48da10b9ddfe132e6f30ac111b8764acb1228b7a8c5a4033cc6ff072"
+    }
+  ],
+  "controles": {
+    "max_abs_lab_identidade": 7.591e-06,
+    "pontos_controle_srgb": {
+      "uint8": {
+        "erro_max_lab": 0.0043599,
+        "erro_max_codigo": 0
+      },
+      "uint16": {
+        "erro_max_lab": 0.0043599,
+        "erro_max_codigo": 0
+      }
+    }
+  },
+  "branco_previsto_por_perfil": [
+    {
+      "perfil": "P01",
+      "branco_nominal_lab": [
+        95.0042,
+        -0.0146,
+        -2.0395
+      ]
+    },
+    {
+      "perfil": "P02",
+      "branco_nominal_lab": [
+        88.7306,
+        -0.2536,
+        3.6461
+      ]
+    },
+    {
+      "perfil": "P03",
+      "branco_nominal_lab": [
+        100.0006,
+        -0.002,
+        0.0018
+      ]
+    },
+    {
+      "perfil": "P04",
+      "branco_nominal_lab": [
+        100.0,
+        0.0005,
+        -0.0004
+      ]
+    },
+    {
+      "perfil": "P05",
+      "branco_nominal_lab": [
+        100.0,
+        -0.0021,
+        -0.0004
+      ]
+    }
+  ],
+  "retorno": "colorimétrico absoluto, sem compensação do ponto preto",
+  "escopo": "Predições de perfil sem medição de impresso ou tolerância do fabricante"
+}

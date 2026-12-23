@@ -1,0 +1,2 @@
+leitura,tempo_virtual_ms,estado_A,estado_B,estado_C,estado_D,estado_E,Y_A,Y_B,Y_C,Y_D,Y_E,X_AB,X_BC,X_CD,X_DE,flag_AB,flag_BC,flag_CD,flag_DE,alvo,contador,motor_A,motor_B,motor_C,motor_D,motor_E
+1,100,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0,3.0,16,0.0,0.0,0.0,0.0,0.0

@@ -1,0 +1,41 @@
+{
+  "pdf": "CAMP_HD_Ultra_Full_Calibration_R08.pdf",
+  "pdf_sha256": "2af4aca94c16b14668b2563de621c2ff0f09f37929595e337fe05879216cf966",
+  "observacao": "Simulação em RAM. As rejeições e interrupções dos controles foram preservadas.",
+  "transicao_preto_mm": {
+    "600": 303.76283,
+    "1200": 303.75225
+  },
+  "perfis_historicos_opcionais": 16,
+  "controles_sinal": 38,
+  "alinhamento": {
+    "desfoque": {
+      "retorno": "0x80370401",
+      "leituras": 1,
+      "emendas_validas_em_todas": 0
+    },
+    "assimetrico": {
+      "retorno": "0x0",
+      "leituras": 475,
+      "emendas_validas_em_todas": 475
+    },
+    "nominal": {
+      "retorno": "0x0",
+      "leituras": 465,
+      "emendas_validas_em_todas": 465
+    }
+  },
+  "controles_emenda": {
+    "deslocamentos": 5,
+    "posicoes_e_desfoques": 126,
+    "verificacao_final": 11
+  },
+  "amplitude_y_px": [
+    3.4806886736340346,
+    0.09423907166103618
+  ],
+  "ciclos": 10,
+  "capturas": 11,
+  "arquivos_npz_conferidos": 3,
+  "diferencas_funcionais": 0
+}

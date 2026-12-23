@@ -1,0 +1,187 @@
+{
+  "fim_600": {
+    "flags_1": [
+      1,
+      0,
+      1,
+      1,
+      1
+    ],
+    "flags_2": 1,
+    "flags_3": 1,
+    "modo_resX_resY_x_y_largura_altura": [
+      3,
+      600,
+      600,
+      0,
+      0,
+      50400,
+      1200
+    ],
+    "velocidade": 100,
+    "comando": 0,
+    "leituras": 61,
+    "linhas": 600,
+    "retorno": "0x0"
+  },
+  "contador_1200": {
+    "flags_1": [
+      1,
+      0,
+      1,
+      1,
+      1
+    ],
+    "flags_2": 1,
+    "flags_3": 1,
+    "modo_resX_resY_x_y_largura_altura": [
+      3,
+      600,
+      600,
+      0,
+      0,
+      50400,
+      1200
+    ],
+    "velocidade": 100,
+    "comando": 0,
+    "leituras": 120,
+    "linhas": 1200,
+    "retorno": "0x0"
+  },
+  "fim_imediato": {
+    "flags_1": [
+      1,
+      0,
+      1,
+      1,
+      1
+    ],
+    "flags_2": 1,
+    "flags_3": 1,
+    "modo_resX_resY_x_y_largura_altura": [
+      3,
+      600,
+      600,
+      0,
+      0,
+      50400,
+      1200
+    ],
+    "velocidade": 100,
+    "comando": 0,
+    "leituras": 1,
+    "linhas": 0,
+    "retorno": "0x0"
+  },
+  "falha_leitura": {
+    "flags_1": [
+      1,
+      0,
+      1,
+      1,
+      1
+    ],
+    "flags_2": 1,
+    "flags_3": 1,
+    "modo_resX_resY_x_y_largura_altura": [
+      3,
+      600,
+      600,
+      0,
+      0,
+      50400,
+      1200
+    ],
+    "velocidade": 100,
+    "comando": 0,
+    "leituras": 1,
+    "linhas": 0,
+    "retorno": "0x1234"
+  },
+  "buffer_zero": {
+    "flags_1": [
+      1,
+      0,
+      1,
+      1,
+      1
+    ],
+    "flags_2": 1,
+    "flags_3": 1,
+    "modo_resX_resY_x_y_largura_altura": [
+      3,
+      600,
+      600,
+      0,
+      0,
+      50400,
+      1200
+    ],
+    "velocidade": 100,
+    "leituras": 0,
+    "linhas": 0,
+    "retorno": "0x84370388"
+  },
+  "fracionado": {
+    "flags_1": [
+      1,
+      0,
+      1,
+      1,
+      1
+    ],
+    "flags_2": 1,
+    "flags_3": 1,
+    "modo_resX_resY_x_y_largura_altura": [
+      3,
+      600,
+      600,
+      0,
+      0,
+      50400,
+      1200
+    ],
+    "velocidade": 100,
+    "comando": 0,
+    "leituras": 1,
+    "linhas": 0,
+    "retorno": "0x84370389"
+  },
+  "falha_janela": {
+    "flags_1": [
+      1,
+      0,
+      1,
+      1,
+      1
+    ],
+    "flags_2": 1,
+    "flags_3": 1,
+    "modo_resX_resY_x_y_largura_altura": [
+      3,
+      600,
+      600,
+      0,
+      0,
+      50400,
+      1200
+    ],
+    "velocidade": 100,
+    "leituras": 0,
+    "linhas": 0,
+    "retorno": "0x1234"
+  },
+  "falha_inicial": {
+    "flags_1": [
+      1,
+      0,
+      1,
+      1,
+      1
+    ],
+    "leituras": 0,
+    "linhas": 0,
+    "retorno": "0x1234"
+  }
+}

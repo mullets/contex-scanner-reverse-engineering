@@ -1,0 +1,147 @@
+{
+  "caso": "sem_branco",
+  "ppi": 600,
+  "limite_transferencia": 3864960,
+  "retorno": null,
+  "parada": "Segunda repetição solicitada, emulação interrompida pelo ensaio",
+  "codigo": "0x0",
+  "falha_referencia": 0,
+  "janelas": [
+    {
+      "modo": 3,
+      "ppi": 600,
+      "xywh_mm": [
+        0.0,
+        219.6,
+        1066.8,
+        50.8
+      ],
+      "set_window": [
+        3,
+        600,
+        0,
+        10374,
+        50400,
+        2400
+      ],
+      "blocos": 25,
+      "bytes": 96624000,
+      "recebidas": 1200,
+      "retorno_parcial": "0x0"
+    },
+    {
+      "modo": 3,
+      "ppi": 600,
+      "xywh_mm": [
+        0.0,
+        337.3,
+        1066.8,
+        25.4
+      ],
+      "blocos": 13,
+      "bytes": 48312000,
+      "recebidas": 600,
+      "retorno_parcial": "0x0"
+    },
+    {
+      "modo": 3,
+      "ppi": 600,
+      "xywh_mm": [
+        0.0,
+        219.6,
+        1066.8,
+        50.8
+      ],
+      "set_window": [
+        3,
+        600,
+        0,
+        10374,
+        50400,
+        2400
+      ],
+      "blocos": 25,
+      "bytes": 96624000,
+      "recebidas": 1200,
+      "retorno_parcial": "0x0"
+    },
+    {
+      "modo": 3,
+      "ppi": 600,
+      "xywh_mm": [
+        0.0,
+        337.3,
+        1066.8,
+        25.4
+      ],
+      "blocos": 13,
+      "bytes": 48312000,
+      "recebidas": 600,
+      "retorno_parcial": "0x0"
+    }
+  ],
+  "execucoes": {
+    "0x101137e0": 2,
+    "0x10116300": 2,
+    "0x1010bc90": 2,
+    "0x1010c786": 50,
+    "0x1010c8f4": 50,
+    "0x1010cefc": 2,
+    "0x1010e7f7": 2,
+    "0x1010e833": 2,
+    "0x10114137": 2,
+    "0x100f7650": 2,
+    "0x100f7c20": 2,
+    "0x100f8af3": 26,
+    "0x100f7b3c": 2,
+    "0x101144c8": 2,
+    "0x10114639": 2,
+    "0x10114777": 2
+  },
+  "perfis": {
+    "branco_RGB": {
+      "linhas": 0
+    },
+    "preto_RGB": {
+      "linhas": 600,
+      "centro": [
+        [
+          56.0,
+          57.0,
+          58.0
+        ],
+        [
+          56.0,
+          57.0,
+          58.0
+        ],
+        [
+          56.0,
+          57.0,
+          58.0
+        ],
+        [
+          56.0,
+          57.0,
+          58.0
+        ],
+        [
+          56.0,
+          57.0,
+          58.0
+        ]
+      ],
+      "soma_por_canal": [
+        897936000,
+        913968000,
+        930000000
+      ]
+    },
+    "branco_cinza": {
+      "linhas": 0
+    },
+    "preto_cinza": {
+      "linhas": 0
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "cromio": "133.0.6943.0",
+  "inversoes_individuais": 800,
+  "perspectivas_sinteticas": 16,
+  "pdf_ppi_bits_coincidentes": [
+    100,
+    150,
+    254,
+    300,
+    600
+  ],
+  "ppi_com_inspecao_interna": [
+    254,
+    300,
+    600
+  ],
+  "controles": "giro, desfazer, quatro pontos, contraste, área nula, exportação",
+  "largura_estreita_px": 390,
+  "erros_javascript": [],
+  "requisicoes_http": 0
+}

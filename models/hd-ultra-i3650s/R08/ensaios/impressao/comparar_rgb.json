@@ -1,0 +1,162 @@
+[
+  {
+    "origem": "R08",
+    "ppi": 200,
+    "tratamento": "sem_conversao",
+    "sha256": "0f520eec20cd06585573cbfeecf14fc525cd89042fd20b99c9a2b75ff996cd3e",
+    "etapa": "deteccao_1",
+    "retorno": "0x8037020b",
+    "media76_108": null,
+    "media00_288": null
+  },
+  {
+    "origem": "R08",
+    "ppi": 200,
+    "tratamento": "hipotese_sRGB",
+    "sha256": "acc707dc28f23bef2b160690c121723d9acec123b349ea5c4e21d81e0060f9bd",
+    "etapa": "fim_cor",
+    "retorno": "0x0",
+    "media76_108": 1.532260210701713,
+    "media00_288": 1.1342558328627033
+  },
+  {
+    "origem": "TIFF_historico",
+    "ppi": 200,
+    "tratamento": "sem_conversao",
+    "sha256": "99d975062a28f3f54c2f2116d9f22aab2fa1d5cbfa9544d1f0bcb95d5ce2bdc4",
+    "etapa": "deteccao_1",
+    "retorno": "0x8037020b",
+    "media76_108": null,
+    "media00_288": null
+  },
+  {
+    "origem": "TIFF_historico",
+    "ppi": 200,
+    "tratamento": "hipotese_sRGB",
+    "sha256": "ced2160f93783c01d7de65ce0adcaf87986f98dedb44d49129d9f6cf7a0c225c",
+    "etapa": "fim_cor",
+    "retorno": "0x0",
+    "media76_108": 12.089575616297898,
+    "media00_288": 6.05725901771828
+  },
+  {
+    "origem": "R08",
+    "ppi": 300,
+    "tratamento": "sem_conversao",
+    "sha256": "89cab6b46732eb19624c02b215da46c0d00f17349d088af1e60b7419322e6a46",
+    "etapa": "deteccao_1",
+    "retorno": "0x8037020b",
+    "media76_108": null,
+    "media00_288": null
+  },
+  {
+    "origem": "R08",
+    "ppi": 300,
+    "tratamento": "hipotese_sRGB",
+    "sha256": "0d77f503e5453984e12d9049638c9f6c07502cddba50c82691d96f10ea225910",
+    "etapa": "fim_cor",
+    "retorno": "0x0",
+    "media76_108": 1.532260210701713,
+    "media00_288": 1.1342558328627033
+  },
+  {
+    "origem": "TIFF_historico",
+    "ppi": 300,
+    "tratamento": "sem_conversao",
+    "sha256": "c1d2a7c7de3b96e49a7b3a7183b5099add7e409577288c4288389cd402fb6637",
+    "etapa": "media_108",
+    "retorno": "0x80370212",
+    "media76_108": 28.257616352151942,
+    "media00_288": 14.540053574928399
+  },
+  {
+    "origem": "TIFF_historico",
+    "ppi": 300,
+    "tratamento": "hipotese_sRGB",
+    "sha256": "f199dd301e52d751c93fedd924c07bf018d6bf6d931352f5a73e756ca05446b0",
+    "etapa": "fim_cor",
+    "retorno": "0x0",
+    "media76_108": 12.02366962890934,
+    "media00_288": 6.0126063590099825
+  },
+  {
+    "origem": "R08",
+    "ppi": 400,
+    "tratamento": "sem_conversao",
+    "sha256": "efc44751c986eadc05697fa9bb9aa3339e1f26508a8ca7ebc263a9de459a3148",
+    "etapa": "deteccao_1",
+    "retorno": "0x8037020b",
+    "media76_108": null,
+    "media00_288": null
+  },
+  {
+    "origem": "R08",
+    "ppi": 400,
+    "tratamento": "hipotese_sRGB",
+    "sha256": "0f31b78d7cb2335ee7842d50db74d70bb3af91ecb1415c217e0c730efcc55f2f",
+    "etapa": "fim_cor",
+    "retorno": "0x0",
+    "media76_108": 1.532260210701713,
+    "media00_288": 1.1342558328627033
+  },
+  {
+    "origem": "TIFF_historico",
+    "ppi": 400,
+    "tratamento": "sem_conversao",
+    "sha256": "af3404804651ff8b5103baef7ce75d4565b49bdbdb72b8cf5409809542939d9c",
+    "etapa": "media_108",
+    "retorno": "0x80370212",
+    "media76_108": 28.523983160654705,
+    "media00_288": 14.585839481522546
+  },
+  {
+    "origem": "TIFF_historico",
+    "ppi": 400,
+    "tratamento": "hipotese_sRGB",
+    "sha256": "322b568ec26a30a5cd8f4200e2819cf643399805e5dbc3070fd262250075363a",
+    "etapa": "fim_cor",
+    "retorno": "0x0",
+    "media76_108": 12.02237183628259,
+    "media00_288": 6.0187421563156835
+  },
+  {
+    "origem": "R08",
+    "ppi": 600,
+    "tratamento": "sem_conversao",
+    "sha256": "94dc4a6a4c58ec2e05fbbed16f196004e986f4e5ec0fc4304bc9adad9ad986d5",
+    "etapa": "deteccao_1",
+    "retorno": "0x8037020b",
+    "media76_108": null,
+    "media00_288": null
+  },
+  {
+    "origem": "R08",
+    "ppi": 600,
+    "tratamento": "hipotese_sRGB",
+    "sha256": "4512aa2d095f4add6acf261de0f96df1a5c0f4cdb32fa6d72df99fd7e4dd77a9",
+    "etapa": "fim_cor",
+    "retorno": "0x0",
+    "media76_108": 1.532260210701713,
+    "media00_288": 1.1342558328627033
+  },
+  {
+    "origem": "TIFF_historico",
+    "ppi": 600,
+    "tratamento": "sem_conversao",
+    "sha256": "83ee3c28949b1650bd823662cad01b63a65951926189d3eca8977af5cec83501",
+    "etapa": "media_108",
+    "retorno": "0x80370212",
+    "media76_108": 28.770166370603775,
+    "media00_288": 14.6203758854921
+  },
+  {
+    "origem": "TIFF_historico",
+    "ppi": 600,
+    "tratamento": "hipotese_sRGB",
+    "sha256": "334400b088fca4d826d4f6df5bc3e3703da9a128526ed8fdc13aa4f80c6a6755",
+    "etapa": "fim_cor",
+    "retorno": "0x0",
+    "media76_108": 12.140705928758338,
+    "media00_288": 6.085134222929336
+  }
+]

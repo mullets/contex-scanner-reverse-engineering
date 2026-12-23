@@ -1,0 +1,27 @@
+{
+  "pagina_mm": [
+    609.6,
+    1145
+  ],
+  "corte_mm": [
+    593,
+    1105
+  ],
+  "rotacao_graus": 90,
+  "miolo_identico": true,
+  "ppi_centros": [
+    127,
+    254
+  ],
+  "cores_e_faixas": 290,
+  "modulos": 800,
+  "ppi_controle": 508,
+  "longitudinais_mm": [
+    1000.0,
+    1000.0
+  ],
+  "transversais_mm": [
+    500.0,
+    500.0
+  ]
+}

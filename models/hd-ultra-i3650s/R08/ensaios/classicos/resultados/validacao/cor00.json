@@ -1,0 +1,109 @@
+{
+  "it8": {
+    "lote": "R220702",
+    "media_de_lote": true,
+    "campos": [
+      "SAMPLE_ID",
+      "XYZ_X",
+      "XYZ_Y",
+      "XYZ_Z",
+      "LAB_L",
+      "LAB_A",
+      "LAB_B",
+      "LAB_C",
+      "LAB_H"
+    ],
+    "amostras": 288,
+    "espectros_e_incertezas": false,
+    "condicao_declarada": "D50, 2°, fundo branco",
+    "branco_xyz_pdf": [
+      96.42,
+      100.0,
+      82.49
+    ],
+    "lab_iguais_ao_pdf": 288,
+    "max_abs_dC": 0.004995,
+    "max_abs_dh_graus": 0.004979,
+    "xyz_para_lab_dE76": {
+      "media": 0.046216,
+      "mediana": 0.033471,
+      "p95": 0.12106,
+      "maximo": 0.309604,
+      "pior_id": "L21"
+    },
+    "xyz_para_lab_dE00": {
+      "media": 0.034594,
+      "mediana": 0.021226,
+      "p95": 0.109867,
+      "maximo": 0.373937,
+      "pior_id": "GS22"
+    }
+  },
+  "simulacoes_dE00": {
+    "identidade": {
+      "media": 0.0,
+      "mediana": 0.0,
+      "p95": 0.0,
+      "maximo": 0.0,
+      "pior_id": null,
+      "W": 0.0,
+      "B": 0.0
+    },
+    "L_mais_3": {
+      "media": 2.334763,
+      "mediana": 2.264559,
+      "p95": 2.919427,
+      "maximo": 2.998841,
+      "pior_id": "E20",
+      "W": 1.76437,
+      "B": 2.203409
+    },
+    "b_mais_2": {
+      "media": 1.223635,
+      "mediana": 1.201299,
+      "p95": 1.891459,
+      "maximo": 1.959147,
+      "pior_id": "GS23",
+      "W": 1.745749,
+      "B": 1.968823
+    },
+    "croma_menos_10_porcento": {
+      "media": 1.148069,
+      "mediana": 1.277895,
+      "p95": 1.788427,
+      "maximo": 1.888949,
+      "pior_id": "L15",
+      "W": 0.219244,
+      "B": 0.077354
+    },
+    "piso_L_24": {
+      "media": 0.8777,
+      "mediana": 0.0,
+      "p95": 6.188311,
+      "maximo": 12.603594,
+      "pior_id": "GS23",
+      "W": 0.0,
+      "B": 0.0
+    },
+    "teto_L_90": {
+      "media": 0.054363,
+      "mediana": 0.0,
+      "p95": 0.0,
+      "maximo": 1.859181,
+      "pior_id": "GS0",
+      "W": 3.298685,
+      "B": 0.0
+    },
+    "ida_volta_sRGB_8_bits": {
+      "media": 0.570737,
+      "mediana": 0.190405,
+      "p95": 3.294549,
+      "maximo": 9.374312,
+      "pior_id": "L13",
+      "W": 0.227241,
+      "B": 0.305609
+    }
+  },
+  "fora_do_sRGB_linear_entre_288": 37,
+  "nota": "Os cenários são hipotéticos. W e B são informados à parte. Sem limites de aceitação."
+}

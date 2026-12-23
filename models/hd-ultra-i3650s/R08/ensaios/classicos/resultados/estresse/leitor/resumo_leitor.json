@@ -1,0 +1,121 @@
+{
+  "R04": {
+    "total": 1440,
+    "fixo": {
+      "ok": 1200,
+      "incerto": 240
+    },
+    "automatico": {
+      "ok": 1200,
+      "incerto": 240
+    },
+    "localizados": 240,
+    "larguras": {
+      "1": {
+        "ok": 240
+      },
+      "2": {
+        "ok": 208,
+        "incerto": 32
+      },
+      "3": {
+        "ok": 208,
+        "incerto": 32
+      },
+      "4": {
+        "ok": 208,
+        "incerto": 32
+      },
+      "6": {
+        "ok": 208,
+        "incerto": 32
+      },
+      "9": {
+        "ok": 128,
+        "incerto": 112
+      }
+    },
+    "controles": 63,
+    "manchas_localizadas": {
+      "0.15": 0,
+      "0.3": 0,
+      "0.45": 1,
+      "0.6": 37
+    },
+    "digitalizacao": {
+      "nenhum": {
+        "ok": 60
+      },
+      "risco": {
+        "ok": 60
+      },
+      "mancha": {
+        "ok": 60
+      },
+      "inversao": {
+        "falha": 60
+      }
+    }
+  },
+  "R04B": {
+    "total": 1440,
+    "fixo": {
+      "irregular": 1200,
+      "incerto": 240
+    },
+    "automatico": {
+      "irregular": 1200,
+      "incerto": 240
+    },
+    "localizados": 1440,
+    "larguras": {
+      "1": {
+        "irregular": 240
+      },
+      "2": {
+        "irregular": 208,
+        "incerto": 32
+      },
+      "3": {
+        "irregular": 208,
+        "incerto": 32
+      },
+      "4": {
+        "irregular": 208,
+        "incerto": 32
+      },
+      "6": {
+        "irregular": 208,
+        "incerto": 32
+      },
+      "9": {
+        "irregular": 128,
+        "incerto": 112
+      }
+    },
+    "controles": 63,
+    "manchas_localizadas": {
+      "0.15": 0,
+      "0.3": 100,
+      "0.45": 120,
+      "0.6": 120
+    },
+    "digitalizacao": {
+      "nenhum": {
+        "ok": 30,
+        "incerto": 30
+      },
+      "risco": {
+        "incerto": 60
+      },
+      "mancha": {
+        "incerto": 60
+      },
+      "inversao": {
+        "falha": 60
+      }
+    }
+  },
+  "navegador": "133.0.6943.0",
+  "eventos_rede_ou_erro": []
+}

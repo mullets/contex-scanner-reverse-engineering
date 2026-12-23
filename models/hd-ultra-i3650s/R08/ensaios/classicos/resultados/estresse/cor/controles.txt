@@ -1,0 +1,9 @@
+Rejeitado Formato ou giro divergente
+Rejeitado Formato ou giro divergente
+Rejeitado CSV divergente dos retângulos Lab
+Rejeitado Arquivo IT8 diferente do R220702 de referência
+gs23.csv coincide
+vizinhos.csv coincide
+escala.csv coincide
+posicoes_uteis.csv coincide
+Maior erro entre as integrais 8.227774017655065e-11

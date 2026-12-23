@@ -1,0 +1,21 @@
+{
+  "regua_geral_px_mm": 1.1993660828221067,
+  "regua_geral_intercepto_px": 101.43753213177291,
+  "regua_geral_residuo_RMS_mm": 0.16527903167058425,
+  "regua_detalhe_px_mm": 4.460655457124167,
+  "regua_detalhe_intercepto_px": -2417.4867182327193,
+  "regua_detalhe_residuo_RMS_mm": 0.021723833035844138,
+  "largura_visivel_est_mm": 1111.0035702065456,
+  "altura_visivel_est_mm": 591.1456144663721,
+  "faixa_preta_altura_mm": 90.05951492058445,
+  "cinza_altura_mm": 25.33870274997774,
+  "diagonal_passo_horizontal_mm": 2.826950962052537,
+  "diagonal_passo_normal_mm": 1.998956195349183,
+  "inferior_passo_mm": 5.002733255091014,
+  "modulo_estimado_x_mm": 1.4967907011142894,
+  "modulo_estimado_y_mm": 1.490662463785195,
+  "celulas_pretas": 267,
+  "lote": "R220702",
+  "preto_mais_claro": 96.95759377333331,
+  "branco_mais_escuro": 163.83977666666553
+}

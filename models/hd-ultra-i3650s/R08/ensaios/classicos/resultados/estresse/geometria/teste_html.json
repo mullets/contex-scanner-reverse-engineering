@@ -1,0 +1,14 @@
+{
+  "cromio": "133.0.6943.0",
+  "casos": 1200,
+  "mesmo_diagnostico": {
+    "indistinguivel_do_nominal_nos_pontos": 300,
+    "incompativel_com_modelo_afim": 300,
+    "desvio_compativel_com_modelo_afim": 600
+  },
+  "maior_diferenca_limites_sem_arredondar_vs_python": 9.998596290916595e-07,
+  "entradas_rejeitadas": 10,
+  "exportacao_e_releitura": true,
+  "largura_tela_px": 390,
+  "erros_ou_rede": []
+}

@@ -10,7 +10,7 @@ O [manual do HD Ultra, páginas 44 e 45](https://contex.com/wp-content/uploads/2
 
 ## O que foi conferido
 
-A R08 acrescenta uma seta vetorial de 22 × 19 mm e muda a revisão no título. A seta é uma indicação de posicionamento da CAMP. O PDF tem uma página. Os desenhos técnicos da R07 foram preservados. A [conferência digital](conferencia.json) compara o fluxo vetorial e o conteúdo da página entre 25 e 593 mm, rasterizado em cinza a 600 ppi. A rotina de leitura do marcador da DLL x86 emulada voltou a identificar os 800 módulos sem erros e a referência R220702.it8. Os ensaios completos de sensibilidade referem-se à [R07](../R07/). A resposta da impressão e o funcionamento no aparelho permanecem pendentes.
+A R08 acrescenta uma seta vetorial de 22 × 19 mm e muda a revisão no título. A seta é uma indicação de posicionamento da CAMP. O PDF tem uma página. Os desenhos técnicos da R07 foram preservados. A [conferência digital](conferencia.json) compara o fluxo vetorial e o conteúdo da página entre 25 e 593 mm, rasterizado em cinza a 600 ppi. A rotina de leitura do marcador da DLL x86 emulada voltou a identificar os 800 módulos sem erros e a referência R220702.it8. Os [ensaios da R08](ensaios/) repetiram os dez cenários da calibração básica e os 45 casos principais de cor da R07. O alinhamento preservou quatro emendas nas 475 leituras com desalinhamento inicial. Na série ampliada de cor, 93 de 125 casos chegaram ao fim. [Relatório de testes](ensaios/CAMP_HD_Ultra_Testes_R08.pdf). A resposta da impressão e o funcionamento no aparelho permanecem pendentes.
 
 [Escolha de papel e impressão](../R07/IMPRESSAO.md) · [Análise da P8000](../R07/p8000/) · [Centros dos campos em mm](../R07/medicao/centros.csv)
 

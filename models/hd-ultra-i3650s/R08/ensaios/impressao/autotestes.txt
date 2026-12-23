@@ -1,0 +1,3 @@
+Autoteste numérico e de importação concluído em memória. Nenhuma impressão foi medida.
+Controles sintéticos concluídos.
+Os 290 centros e as 144 linhas da trama coincidiram com os da R07.

@@ -1,0 +1,19 @@
+{
+  "pdf": "CAMP_HD_Ultra_Full_Calibration_R08.pdf",
+  "sha256": "2af4aca94c16b14668b2563de621c2ff0f09f37929595e337fe05879216cf966",
+  "comparacao_externa": true,
+  "saidas": [
+    [
+      "fonte/medir",
+      0
+    ],
+    [
+      "fonte/prova_a4",
+      0
+    ],
+    [
+      "validacao/foto",
+      0
+    ]
+  ]
+}

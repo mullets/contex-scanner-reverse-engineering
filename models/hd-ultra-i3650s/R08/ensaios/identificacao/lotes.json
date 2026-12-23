@@ -1,0 +1,174 @@
+{
+  "fontes": {
+    "pdf": {
+      "url": "https://raw.githubusercontent.com/mullets/contex-scanner-reverse-engineering/a91fe40a93c07cdbfc4be6a1f2ffc622b50b7730/models/hd-ultra-i3650s/R08/CAMP_HD_Ultra_Full_Calibration_R08.pdf",
+      "sha256": "2af4aca94c16b14668b2563de621c2ff0f09f37929595e337fe05879216cf966"
+    },
+    "jpg": {
+      "url": "https://raw.githubusercontent.com/Axotopia/contex_scanner_open/9ecc5b402099dbbd6429aded382bf60083fe8d9f/docs/images/calibration_sheet.jpg",
+      "sha256": "8d940cf14823fd247229aff9974b5a96f6a8c53a5393e4861957a0436593506d"
+    }
+  },
+  "amostra_externa": {
+    "versao": 7,
+    "referencia_it8": "R170829",
+    "batch": "180119",
+    "palavras_esquerda_hex": [
+      "0007",
+      "5F80",
+      "80B3",
+      "02B3",
+      "1933",
+      "8099",
+      "8133",
+      "0029",
+      "3138",
+      "3031",
+      "3139",
+      "0000",
+      "0000",
+      "0000",
+      "0000",
+      "0000"
+    ],
+    "palavras_direita_hex": [
+      "0052",
+      "0031",
+      "0037",
+      "0030",
+      "0038",
+      "0032",
+      "0039",
+      "0020",
+      "0000",
+      "0000",
+      "0000",
+      "0000",
+      "0000",
+      "0000",
+      "0000",
+      "0000"
+    ],
+    "pretos": 271,
+    "controles_validos_em_32": 32,
+    "contagens_dos_sete_campos": [
+      3,
+      7,
+      6,
+      6,
+      7,
+      5,
+      6
+    ],
+    "soma": 40,
+    "oitavo_campo": 41,
+    "soma_igual_ao_oitavo_campo": false
+  },
+  "diferencas_entre_vistas": 0,
+  "diferencas_entre_lotes": 62,
+  "amostragem": {
+    "pdf": {
+      "caixa_px": [
+        5,
+        5,
+        605,
+        305
+      ],
+      "corte": 143.5,
+      "max_preto": 32.0,
+      "min_branco": 255.0
+    },
+    "jpg_antes": {
+      "caixa_px": [
+        1526.5,
+        149.6,
+        1622.9,
+        197.9
+      ],
+      "corte": 148.82,
+      "max_preto": 121.87,
+      "min_branco": 169.89
+    },
+    "jpg_depois": {
+      "caixa_px": [
+        3254.2,
+        149.6,
+        3350.6,
+        197.9
+      ],
+      "corte": 147.57,
+      "max_preto": 95.42,
+      "min_branco": 213.85
+    }
+  },
+  "geometria_exploratoria": {
+    "marcas": 106,
+    "px_por_mm": 1.605328,
+    "residuo_rms_px": 0.141,
+    "barra_superior_externa_x_mm": [
+      948.8,
+      1008.9
+    ],
+    "barra_superior_pdf_x_mm": [
+      955.5,
+      1015.5
+    ],
+    "diferenca_x_inicio_mm": -6.7
+  },
+  "conclusao": "A igualdade da soma com a oitava palavra falha em R170829. A função desse campo continua em aberto.",
+  "r08": {
+    "versao": 7,
+    "referencia_it8": "R220702",
+    "batch": "180119",
+    "palavras_esquerda_hex": [
+      "0007",
+      "5F70",
+      "8073",
+      "024C",
+      "17FD",
+      "800A",
+      "80D4",
+      "0029",
+      "3138",
+      "3031",
+      "3139",
+      "0000",
+      "0000",
+      "0000",
+      "0000",
+      "0000"
+    ],
+    "palavras_direita_hex": [
+      "0052",
+      "0032",
+      "0032",
+      "0030",
+      "0037",
+      "0030",
+      "0032",
+      "0020",
+      "0000",
+      "0000",
+      "0000",
+      "0000",
+      "0000",
+      "0000",
+      "0000",
+      "0000"
+    ],
+    "pretos": 267,
+    "controles_validos_em_32": 32,
+    "contagens_dos_sete_campos": [
+      3,
+      9,
+      6,
+      4,
+      11,
+      3,
+      5
+    ],
+    "soma": 41,
+    "oitavo_campo": 41,
+    "soma_igual_ao_oitavo_campo": true
+  }
+}

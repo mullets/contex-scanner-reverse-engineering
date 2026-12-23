@@ -1,0 +1,745 @@
+{
+  "nominal_R04": {
+    "aquisicao_pol": [
+      33.6,
+      0.984251968503937,
+      8.4,
+      4.724409448818898
+    ],
+    "ppi": 200,
+    "modo": 2,
+    "px": [
+      1680,
+      945
+    ],
+    "leitura": 0,
+    "parser": 1,
+    "checou_tipo": true,
+    "prosseguiu": true,
+    "retorno": 0,
+    "limiar": 143,
+    "cantos": [
+      653,
+      311,
+      1125,
+      311,
+      653,
+      546,
+      1125,
+      546
+    ],
+    "indicadores": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "versao": 7,
+    "WB": [
+      95.4375,
+      -0.44921875,
+      2.296875,
+      23.98828125,
+      -0.0390625,
+      -0.828125
+    ],
+    "flags": 40,
+    "IT8": "R220702.it8",
+    "batch": "180119",
+    "id_folha": 0
+  },
+  "leitor_isolado_200": {
+    "leitura": 0,
+    "limiar": 143,
+    "cantos": [
+      653,
+      311,
+      1125,
+      311,
+      653,
+      546,
+      1125,
+      546
+    ],
+    "parser": 1,
+    "indicadores": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "versao": 7,
+    "WB": [
+      95.4375,
+      -0.44921875,
+      2.296875,
+      23.98828125,
+      -0.0390625,
+      -0.828125
+    ],
+    "flags": 40,
+    "IT8": "R220702.it8",
+    "batch": "180119",
+    "id_folha": 0,
+    "dif_bits": 0
+  },
+  "leitor_isolado_300": {
+    "leitura": 0,
+    "limiar": 143,
+    "cantos": [
+      980,
+      466,
+      1687,
+      466,
+      980,
+      820,
+      1687,
+      820
+    ],
+    "parser": 1,
+    "indicadores": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "versao": 7,
+    "WB": [
+      95.4375,
+      -0.44921875,
+      2.296875,
+      23.98828125,
+      -0.0390625,
+      -0.828125
+    ],
+    "flags": 40,
+    "IT8": "R220702.it8",
+    "batch": "180119",
+    "id_folha": 0,
+    "dif_bits": 0
+  },
+  "plotter_R04": {
+    "aquisicao_pol": [
+      33.6,
+      0.984251968503937,
+      8.4,
+      4.724409448818898
+    ],
+    "ppi": 200,
+    "modo": 2,
+    "px": [
+      1680,
+      945
+    ],
+    "leitura": 0,
+    "parser": 1,
+    "checou_tipo": true,
+    "prosseguiu": true,
+    "retorno": 0,
+    "limiar": 143,
+    "cantos": [
+      653,
+      311,
+      1125,
+      311,
+      653,
+      546,
+      1125,
+      546
+    ],
+    "indicadores": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "versao": 7,
+    "WB": [
+      95.4375,
+      -0.44921875,
+      2.296875,
+      23.98828125,
+      -0.0390625,
+      -0.828125
+    ],
+    "flags": 40,
+    "IT8": "R220702.it8",
+    "batch": "180119",
+    "id_folha": 0
+  },
+  "referencia_600_digitalizacao": {
+    "aquisicao_pol": [
+      33.6,
+      0.984251968503937,
+      8.4,
+      4.724409448818898
+    ],
+    "ppi": 200,
+    "modo": 2,
+    "px": [
+      1680,
+      945
+    ],
+    "leitura": 0,
+    "parser": 1,
+    "checou_tipo": true,
+    "prosseguiu": true,
+    "retorno": 0,
+    "limiar": 130,
+    "cantos": [
+      633,
+      313,
+      1105,
+      312,
+      634,
+      548,
+      1106,
+      547
+    ],
+    "indicadores": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "versao": 7,
+    "WB": [
+      95.4375,
+      -0.44921875,
+      2.296875,
+      23.98828125,
+      -0.0390625,
+      -0.828125
+    ],
+    "flags": 40,
+    "IT8": "R220702.it8",
+    "batch": "180119",
+    "id_folha": 0
+  },
+  "largura_pol_36": {
+    "aquisicao_pol": [
+      28.8,
+      0.984251968503937,
+      7.2,
+      4.724409448818898
+    ],
+    "ppi": 200,
+    "modo": 2,
+    "px": [
+      1440,
+      945
+    ],
+    "leitura": 0,
+    "parser": 0,
+    "retorno": 2151088981,
+    "limiar": 143,
+    "cantos": [
+      1013,
+      311,
+      1439,
+      311,
+      1013,
+      546,
+      1439,
+      546
+    ],
+    "indicadores": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "versao": 0,
+    "WB": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "flags": 0,
+    "IT8": "",
+    "batch": "",
+    "id_folha": 0
+  },
+  "largura_pol_37": {
+    "aquisicao_pol": [
+      29.6,
+      0.984251968503937,
+      7.4,
+      4.724409448818898
+    ],
+    "ppi": 200,
+    "modo": 2,
+    "px": [
+      1480,
+      945
+    ],
+    "leitura": 0,
+    "parser": 1,
+    "checou_tipo": true,
+    "prosseguiu": true,
+    "retorno": 0,
+    "limiar": 143,
+    "cantos": [
+      953,
+      311,
+      1425,
+      311,
+      953,
+      546,
+      1425,
+      546
+    ],
+    "indicadores": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "versao": 7,
+    "WB": [
+      95.4375,
+      -0.44921875,
+      2.296875,
+      23.98828125,
+      -0.0390625,
+      -0.828125
+    ],
+    "flags": 40,
+    "IT8": "R220702.it8",
+    "batch": "180119",
+    "id_folha": 0
+  },
+  "largura_pol_38": {
+    "aquisicao_pol": [
+      30.4,
+      0.984251968503937,
+      7.6,
+      4.724409448818898
+    ],
+    "ppi": 200,
+    "modo": 2,
+    "px": [
+      1520,
+      945
+    ],
+    "leitura": 0,
+    "parser": 1,
+    "checou_tipo": true,
+    "prosseguiu": true,
+    "retorno": 0,
+    "limiar": 143,
+    "cantos": [
+      893,
+      311,
+      1365,
+      311,
+      893,
+      546,
+      1365,
+      546
+    ],
+    "indicadores": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "versao": 7,
+    "WB": [
+      95.4375,
+      -0.44921875,
+      2.296875,
+      23.98828125,
+      -0.0390625,
+      -0.828125
+    ],
+    "flags": 40,
+    "IT8": "R220702.it8",
+    "batch": "180119",
+    "id_folha": 0
+  },
+  "largura_pol_40": {
+    "aquisicao_pol": [
+      32.0,
+      0.984251968503937,
+      8.0,
+      4.724409448818898
+    ],
+    "ppi": 200,
+    "modo": 2,
+    "px": [
+      1600,
+      945
+    ],
+    "leitura": 0,
+    "parser": 1,
+    "checou_tipo": true,
+    "prosseguiu": true,
+    "retorno": 0,
+    "limiar": 143,
+    "cantos": [
+      773,
+      311,
+      1245,
+      311,
+      773,
+      546,
+      1245,
+      546
+    ],
+    "indicadores": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "versao": 7,
+    "WB": [
+      95.4375,
+      -0.44921875,
+      2.296875,
+      23.98828125,
+      -0.0390625,
+      -0.828125
+    ],
+    "flags": 40,
+    "IT8": "R220702.it8",
+    "batch": "180119",
+    "id_folha": 0
+  },
+  "largura_pol_41": {
+    "aquisicao_pol": [
+      32.8,
+      0.984251968503937,
+      8.2,
+      4.724409448818898
+    ],
+    "ppi": 200,
+    "modo": 2,
+    "px": [
+      1640,
+      945
+    ],
+    "leitura": 0,
+    "parser": 1,
+    "checou_tipo": true,
+    "prosseguiu": true,
+    "retorno": 0,
+    "limiar": 143,
+    "cantos": [
+      713,
+      311,
+      1185,
+      311,
+      713,
+      546,
+      1185,
+      546
+    ],
+    "indicadores": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "versao": 7,
+    "WB": [
+      95.4375,
+      -0.44921875,
+      2.296875,
+      23.98828125,
+      -0.0390625,
+      -0.828125
+    ],
+    "flags": 40,
+    "IT8": "R220702.it8",
+    "batch": "180119",
+    "id_folha": 0
+  },
+  "largura_pol_42": {
+    "aquisicao_pol": [
+      33.6,
+      0.984251968503937,
+      8.4,
+      4.724409448818898
+    ],
+    "ppi": 200,
+    "modo": 2,
+    "px": [
+      1680,
+      945
+    ],
+    "leitura": 0,
+    "parser": 1,
+    "checou_tipo": true,
+    "prosseguiu": true,
+    "retorno": 0,
+    "limiar": 143,
+    "cantos": [
+      653,
+      311,
+      1125,
+      311,
+      653,
+      546,
+      1125,
+      546
+    ],
+    "indicadores": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "versao": 7,
+    "WB": [
+      95.4375,
+      -0.44921875,
+      2.296875,
+      23.98828125,
+      -0.0390625,
+      -0.828125
+    ],
+    "flags": 40,
+    "IT8": "R220702.it8",
+    "batch": "180119",
+    "id_folha": 0
+  },
+  "largura_pol_43": {
+    "aquisicao_pol": [
+      34.4,
+      0.984251968503937,
+      8.6,
+      4.724409448818898
+    ],
+    "ppi": 200,
+    "modo": 2,
+    "px": [
+      1720,
+      945
+    ],
+    "leitura": 0,
+    "parser": 1,
+    "checou_tipo": true,
+    "prosseguiu": true,
+    "retorno": 0,
+    "limiar": 143,
+    "cantos": [
+      593,
+      311,
+      1065,
+      311,
+      593,
+      546,
+      1065,
+      546
+    ],
+    "indicadores": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "versao": 7,
+    "WB": [
+      95.4375,
+      -0.44921875,
+      2.296875,
+      23.98828125,
+      -0.0390625,
+      -0.828125
+    ],
+    "flags": 40,
+    "IT8": "R220702.it8",
+    "batch": "180119",
+    "id_folha": 0
+  },
+  "grupos": {
+    "nominal": {
+      "casos": 1,
+      "sucesso_tarefa": 1,
+      "exatos": 1,
+      "aceitos_com_bits_diferentes": 0,
+      "codigos": {
+        "0": 1
+      }
+    },
+    "plotter": {
+      "casos": 1,
+      "sucesso_tarefa": 1,
+      "exatos": 1,
+      "aceitos_com_bits_diferentes": 0,
+      "codigos": {
+        "0": 1
+      }
+    },
+    "referencia_600": {
+      "casos": 1,
+      "sucesso_tarefa": 1,
+      "exatos": 1,
+      "aceitos_com_bits_diferentes": 0,
+      "codigos": {
+        "0": 1
+      }
+    },
+    "largura_pol": {
+      "casos": 7,
+      "sucesso_tarefa": 6,
+      "exatos": 6,
+      "aceitos_com_bits_diferentes": 0,
+      "codigos": {
+        "853": 1,
+        "0": 6
+      }
+    },
+    "controle": {
+      "casos": 8,
+      "sucesso_tarefa": 0,
+      "exatos": 0,
+      "aceitos_com_bits_diferentes": 0,
+      "codigos": {
+        "859": 6,
+        "855": 1,
+        "856": 1
+      }
+    },
+    "giro_graus": {
+      "casos": 14,
+      "sucesso_tarefa": 10,
+      "exatos": 10,
+      "aceitos_com_bits_diferentes": 0,
+      "codigos": {
+        "859": 4,
+        "0": 10
+      }
+    },
+    "escala_pct": {
+      "casos": 14,
+      "sucesso_tarefa": 13,
+      "exatos": 13,
+      "aceitos_com_bits_diferentes": 0,
+      "codigos": {
+        "859": 1,
+        "0": 13
+      }
+    },
+    "desfoque_px": {
+      "casos": 10,
+      "sucesso_tarefa": 7,
+      "exatos": 7,
+      "aceitos_com_bits_diferentes": 0,
+      "codigos": {
+        "0": 7,
+        "856": 1,
+        "853": 2
+      }
+    },
+    "ruido_sigma": {
+      "casos": 9,
+      "sucesso_tarefa": 8,
+      "exatos": 8,
+      "aceitos_com_bits_diferentes": 0,
+      "codigos": {
+        "0": 8,
+        "859": 1
+      }
+    },
+    "ganho_px": {
+      "casos": 8,
+      "sucesso_tarefa": 3,
+      "exatos": 3,
+      "aceitos_com_bits_diferentes": 0,
+      "codigos": {
+        "859": 3,
+        "0": 3,
+        "853": 2
+      }
+    },
+    "tons": {
+      "casos": 9,
+      "sucesso_tarefa": 7,
+      "exatos": 7,
+      "aceitos_com_bits_diferentes": 0,
+      "codigos": {
+        "0": 7,
+        "859": 2
+      }
+    },
+    "deslocamento_mm": {
+      "casos": 21,
+      "sucesso_tarefa": 17,
+      "exatos": 17,
+      "aceitos_com_bits_diferentes": 0,
+      "codigos": {
+        "859": 2,
+        "0": 17,
+        "853": 2
+      }
+    }
+  },
+  "total": {
+    "casos": 103,
+    "sucesso_tarefa": 74,
+    "exatos": 74,
+    "aceitos_com_bits_diferentes": 0,
+    "codigos": {
+      "0": 74,
+      "853": 7,
+      "859": 19,
+      "855": 1,
+      "856": 2
+    }
+  },
+  "sha256_referencia_cinza": "75a83cc0fad9a0c10d52a71ae6c546cfc185f593a55ff58440bb01c4565951af"
+}

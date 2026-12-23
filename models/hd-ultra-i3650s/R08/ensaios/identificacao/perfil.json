@@ -1,0 +1,128 @@
+{
+  "versao": "WIDEsystem 5.7.4 x86",
+  "sha256": {
+    "SCANdump.exe": "96b4d17afc6666a13a6a1f4a1e2c2f531be8870552abc669d9166509efc8cc87",
+    "ctx_scan_2000.dll": "5fdb97db75e2eaf23f988b8335dc505ddf1c61f1a378cbdc594e3f65919b8719",
+    "ScanTrustWorker.dll": "c0591ffff90a1a5488fc0a6238662b181110c7b78e5670c69000bc9e2095e174",
+    "ToW42/FullCalib.ini": "69f101a463cdb8ed57c86e9871b4b5ef97e0496438d9d88b91cc5425b67db08d",
+    "ToW42/MechCalib.ini": "f801817b4afe5c529826450cdc7b671cb00414fe586ac09401bcc6978dad858a"
+  },
+  "evidencia_estatica": {
+    "classe_RTTI_RVA_58F24": ".?AVCConfMgr_TopWing42@@",
+    "log_RVA_5CC4C": "Just before scanScan (HD Ultra): request for an extra dummy exposure, return value",
+    "caminho": "Após o teste de classe em 58F36, o ramo não nulo chama 5CC20 em 58F46. A rotina usa a mensagem de HD Ultra.",
+    "driver": "4C3D4 seleciona a página C1. 4C493 e 4C4B4 despacham com o byte 80h.",
+    "worker": "694D–6965 seleciona a pasta. 69F8–6AA8 identifica os arquivos. 6B02–6B37 concatena a pasta e o nome."
+  },
+  "trechos_emulados_RVA": [
+    "driver 4C493 até o destino da tabela",
+    "worker 694D–6965",
+    "worker 69F8–6AA8"
+  ],
+  "substituicoes": [
+    "GetUInt8 lê página C1 sintética",
+    "memmove copia a cadeia dentro do emulador"
+  ],
+  "ligacao_com_SCANDump": {
+    "vtable_CScanner_RVA": "0x00095750",
+    "metodo_RVA": "0x00046120",
+    "formatacao_RVA": [
+      "0x136F3",
+      "0x13BE8"
+    ],
+    "campo": "ScannerFamily=%d",
+    "metodo_equivalente_Worker_RVA": "0x73930",
+    "conclusao": "A leitura do campo no SCANdump e a leitura usada pelo seletor do Worker têm código idêntico após normalização de dois endereços de importação.",
+    "valor_familia_por_perfil": [],
+    "origem": "entrada sintética"
+  },
+  "casos": [
+    {
+      "C1_80": "0x5",
+      "argumentos_GetUInt8": [
+        "0xc1",
+        "0x80",
+        "0xff"
+      ],
+      "ramo_driver_RVA": "0x0004C79C",
+      "log_driver": "Opened a TopWing 42 scanner",
+      "construtor": "??0CConfMgr_TopWing42@@QAE@XZ",
+      "ramo_Worker_RVA": "0x000045D5",
+      "diretorio": "ToW42",
+      "arquivos_por_modo": {
+        "0": "FullCalib.ini",
+        "1": "MechCalib.ini"
+      }
+    },
+    {
+      "C1_80": "0x1d",
+      "argumentos_GetUInt8": [
+        "0xc1",
+        "0x80",
+        "0xff"
+      ],
+      "ramo_driver_RVA": "0x0004D3B6",
+      "log_driver": "Opened a Tiger 42 scanner",
+      "construtor": "??0CConfMgr_Tiger42@@QAE@XZ",
+      "ramo_Worker_RVA": "0x00004874",
+      "diretorio": "Tgr42",
+      "arquivos_por_modo": {
+        "0": "FullCalib.ini",
+        "1": "MechCalib.ini"
+      }
+    },
+    {
+      "C1_80": "0x1e",
+      "argumentos_GetUInt8": [
+        "0xc1",
+        "0x80",
+        "0xff"
+      ],
+      "ramo_driver_RVA": "0x0004D447",
+      "log_driver": "Opened a Tiger 60 scanner",
+      "construtor": "??0CConfMgr_Tiger60@@QAE@XZ",
+      "ramo_Worker_RVA": "0x00004887",
+      "diretorio": "Tgr60",
+      "arquivos_por_modo": {
+        "0": "FullCalib.ini",
+        "1": "MechCalib.ini"
+      }
+    }
+  ],
+  "configuracoes": {
+    "ToW42/FullCalib.ini": {
+      "tarefas_ativas": [
+        "TaskReadBarCode",
+        "TaskCalibrateBasic",
+        "TaskOscilloscopeStitchAndAlignment",
+        "TaskEmptyScan",
+        "TaskCalibrationColor",
+        "TaskVerifyColor"
+      ],
+      "grava_flash": [
+        "CalibrateBasic",
+        "OscilloscopeStitchAndAlignment",
+        "CalibrationColor"
+      ],
+      "codigo": "mm -1 -1 25.0 120.0",
+      "exige_IT8": "1",
+      "ClearParameterBlock": "1",
+      "DoBackupRestore": "1"
+    },
+    "ToW42/MechCalib.ini": {
+      "tarefas_ativas": [
+        "TaskReadBarCode",
+        "TaskOscilloscopeStitchAndAlignment",
+        "TaskEmptyScan"
+      ],
+      "grava_flash": [
+        "OscilloscopeStitchAndAlignment"
+      ],
+      "codigo": "mm -1 -1 25.0 120.0",
+      "exige_IT8": null,
+      "ClearParameterBlock": "0",
+      "DoBackupRestore": "0"
+    }
+  },
+  "limites": "A família HD Ultra foi vinculada a TopWing42 pelo código. A página de consulta é simulada. Só o valor de família do primeiro caso usa os perfis de diagnóstico, quando fornecidos. Os dois últimos casos são controles sintéticos. Não houve reconhecimento da folha, sessão do assistente ou escrita no scanner neste teste."
+}

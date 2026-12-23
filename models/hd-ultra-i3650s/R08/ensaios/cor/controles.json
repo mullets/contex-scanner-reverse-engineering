@@ -1,0 +1,199 @@
+{
+  "200": {
+    "campos": 288,
+    "deslocamento": 0,
+    "passagens": [
+      "0x101a4eb0",
+      "0x101a4300",
+      "0x101a2240",
+      "0x101a282b",
+      "0x101a349d"
+    ],
+    "erro_maximo_matriz": 1.3322676295501878e-15,
+    "referencias_fora_da_faixa": 38,
+    "referencias_negativas_por_canal": [
+      24,
+      4,
+      10
+    ],
+    "rmse_entrada": 2.8406425098746664,
+    "rmse_pos_saturacao": 2.899393020766653,
+    "rmse_matriz_x86": 2.7131308161998624,
+    "erro_interno_x86_media": 1.1319095004841477,
+    "erro_interno_x86_max": 9.139896392822266,
+    "erro_interno_x86_p95": 3.7086683511734,
+    "rmse_validacao_cruzada": 2.770890761325651,
+    "rmse_por_canal_cv": [
+      4.543118742335021,
+      0.9446841300778199,
+      1.2252146020281167
+    ]
+  },
+  "300": {
+    "campos": 288,
+    "deslocamento": 0,
+    "passagens": [
+      "0x101a4eb0",
+      "0x101a4300",
+      "0x101a2240",
+      "0x101a282b",
+      "0x101a349d"
+    ],
+    "erro_maximo_matriz": 1.3322676295501878e-15,
+    "referencias_fora_da_faixa": 38,
+    "referencias_negativas_por_canal": [
+      24,
+      4,
+      10
+    ],
+    "rmse_entrada": 2.8406425098746664,
+    "rmse_pos_saturacao": 2.899393020766653,
+    "rmse_matriz_x86": 2.7131308161998624,
+    "erro_interno_x86_media": 1.1319095004841477,
+    "erro_interno_x86_max": 9.139896392822266,
+    "erro_interno_x86_p95": 3.7086683511734,
+    "rmse_validacao_cruzada": 2.770890761325651,
+    "rmse_por_canal_cv": [
+      4.543118742335021,
+      0.9446841300778199,
+      1.2252146020281167
+    ]
+  },
+  "400": {
+    "campos": 288,
+    "deslocamento": 0,
+    "passagens": [
+      "0x101a4eb0",
+      "0x101a4300",
+      "0x101a2240",
+      "0x101a282b",
+      "0x101a349d"
+    ],
+    "erro_maximo_matriz": 1.3322676295501878e-15,
+    "referencias_fora_da_faixa": 38,
+    "referencias_negativas_por_canal": [
+      24,
+      4,
+      10
+    ],
+    "rmse_entrada": 2.8406425098746664,
+    "rmse_pos_saturacao": 2.899393020766653,
+    "rmse_matriz_x86": 2.7131308161998624,
+    "erro_interno_x86_media": 1.1319095004841477,
+    "erro_interno_x86_max": 9.139896392822266,
+    "erro_interno_x86_p95": 3.7086683511734,
+    "rmse_validacao_cruzada": 2.770890761325651,
+    "rmse_por_canal_cv": [
+      4.543118742335021,
+      0.9446841300778199,
+      1.2252146020281167
+    ]
+  },
+  "600": {
+    "campos": 288,
+    "deslocamento": 0,
+    "passagens": [
+      "0x101a4eb0",
+      "0x101a4300",
+      "0x101a2240",
+      "0x101a282b",
+      "0x101a349d"
+    ],
+    "erro_maximo_matriz": 1.3322676295501878e-15,
+    "referencias_fora_da_faixa": 38,
+    "referencias_negativas_por_canal": [
+      24,
+      4,
+      10
+    ],
+    "rmse_entrada": 2.8406425098746664,
+    "rmse_pos_saturacao": 2.899393020766653,
+    "rmse_matriz_x86": 2.7131308161998624,
+    "erro_interno_x86_media": 1.1319095004841477,
+    "erro_interno_x86_max": 9.139896392822266,
+    "erro_interno_x86_p95": 3.7086683511734,
+    "rmse_validacao_cruzada": 2.770890761325651,
+    "rmse_por_canal_cv": [
+      4.543118742335021,
+      0.9446841300778199,
+      1.2252146020281167
+    ]
+  },
+  "1200": {
+    "campos": 288,
+    "deslocamento": 0,
+    "passagens": [
+      "0x101a4eb0",
+      "0x101a4300",
+      "0x101a2240",
+      "0x101a282b",
+      "0x101a349d"
+    ],
+    "erro_maximo_matriz": 1.3322676295501878e-15,
+    "referencias_fora_da_faixa": 38,
+    "referencias_negativas_por_canal": [
+      24,
+      4,
+      10
+    ],
+    "rmse_entrada": 2.8406425098746664,
+    "rmse_pos_saturacao": 2.899393020766653,
+    "rmse_matriz_x86": 2.7131308161998624,
+    "erro_interno_x86_media": 1.1319095004841477,
+    "erro_interno_x86_max": 9.139896392822266,
+    "erro_interno_x86_p95": 3.7086683511734,
+    "rmse_validacao_cruzada": 2.770890761325651,
+    "rmse_por_canal_cv": [
+      4.543118742335021,
+      0.9446841300778199,
+      1.2252146020281167
+    ]
+  },
+  "controle_deslocado_600": {
+    "campos": 288,
+    "deslocamento": 1,
+    "passagens": [
+      "0x101a4eb0",
+      "0x101a4300",
+      "0x101a2240",
+      "0x101a282b",
+      "0x101a349d"
+    ],
+    "erro_maximo_matriz": 1.609823385706477e-15,
+    "referencias_fora_da_faixa": 38,
+    "referencias_negativas_por_canal": [
+      24,
+      4,
+      10
+    ],
+    "rmse_entrada": 60.37283869370338,
+    "rmse_pos_saturacao": 50.247960534080704,
+    "rmse_matriz_x86": 50.300503388066154,
+    "erro_interno_x86_media": 22.849514642109472,
+    "erro_interno_x86_max": 83.22628021240234,
+    "erro_interno_x86_p95": 44.64156494140623,
+    "rmse_validacao_cruzada": 51.22921238452067,
+    "rmse_por_canal_cv": [
+      58.92417295343878,
+      45.11970907383083,
+      48.6358951748714
+    ],
+    "matriz": [
+      [
+        0.5470936122428331,
+        -0.2133429014956136,
+        0.6662492892527804
+      ],
+      [
+        0.45515657234850077,
+        0.0979079097066815,
+        0.44693551794481773
+      ],
+      [
+        -0.10255848317944093,
+        0.6502411136211654,
+        0.4523173695582755
+      ]
+    ]
+  }
+}

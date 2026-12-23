@@ -1,0 +1,106 @@
+{
+  "pymupdf": "1.26.6",
+  "raster": {
+    "ppi": 1016,
+    "centros": 288,
+    "bordas": 1152,
+    "maior_erro_bordas_mm": 0.025,
+    "discos": 240,
+    "dif_max_area_pp_pdf": 0.463787,
+    "dif_max_area_pp_bordas_raster": 0.018257
+  },
+  "geometria": {
+    "diametros_mm": [
+      2,
+      3,
+      4,
+      4.5,
+      5,
+      5.5,
+      6,
+      6.5,
+      8
+    ],
+    "desvios_por_eixo_mm": [
+      -2,
+      -1.5,
+      -1,
+      -0.75,
+      -0.5,
+      -0.25,
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1,
+      1.5,
+      2
+    ],
+    "escalas_xy": [
+      [
+        0.98,
+        0.98
+      ],
+      [
+        0.99,
+        0.99
+      ],
+      [
+        0.995,
+        0.995
+      ],
+      [
+        0.999,
+        0.999
+      ],
+      [
+        1.0,
+        1.0
+      ],
+      [
+        1.001,
+        1.001
+      ],
+      [
+        1.005,
+        1.005
+      ],
+      [
+        1.01,
+        1.01
+      ],
+      [
+        1.02,
+        1.02
+      ],
+      [
+        0.995,
+        1.0
+      ],
+      [
+        1.0,
+        0.995
+      ],
+      [
+        0.995,
+        1.005
+      ],
+      [
+        1.005,
+        0.995
+      ]
+    ],
+    "linhas_csv": 351,
+    "combinacoes_por_linha": 169,
+    "campos_por_combinacao": 288,
+    "avaliacoes": 17083872,
+    "invasao": 11856354,
+    "tangencia": 144036,
+    "folga_positiva": 5083482
+  },
+  "misturas": {
+    "pares_dirigidos": 988,
+    "amostras_pares": 55328,
+    "amostras_GS23": 63
+  }
+}

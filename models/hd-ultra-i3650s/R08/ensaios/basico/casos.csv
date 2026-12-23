@@ -1,0 +1,25 @@
+grupo,cenario,ppi,retorno_ou_parada,envios_de_perfil_tentados,comparacao
+alinhamento,desfoque,600,0x80370401,,igual
+alinhamento,assimetrico,600,0x0,,igual
+alinhamento,nominal,600,0x0,,igual
+ciclo,base-1200,1200,0x0,60,igual
+ciclo,base-600,600,0x0,60,igual
+ciclo,erro_leitura,600,0x1234,0,igual
+ciclo,erro_preto,600,0x1234,0,igual
+ciclo,falha_perfil,600,0x1234,7,igual
+ciclo,falha_rgb,600,0x843703de,0,igual
+ciclo,linear,600,0x0,60,igual
+ciclo,linear_sem_preto,600,0x0,60,igual
+ciclo,linear_zero,600,0x0,60,igual
+ciclo,sem_preto,600,0x0,60,igual
+captura,base-1200,1200,0x0,,igual
+captura,base-600,600,0x0,,igual
+captura,cinza_transitorio-600,600,0x0,,igual
+captura,erro_leitura-600,600,0x1234,,igual
+captura,erro_preto-600,600,0x1234,,igual
+captura,falha_cinza-600,600,"Segunda repetição solicitada, emulação interrompida pelo ensaio",,igual
+captura,falha_rgb-600,600,0x843703de,,igual
+captura,fim_com_dados-600,600,"Segunda repetição solicitada, emulação interrompida pelo ensaio",,igual
+captura,sem_branco-600,600,"Segunda repetição solicitada, emulação interrompida pelo ensaio",,igual
+captura,sem_preto-600,600,0x0,,igual
+captura,somente_rgb-600,600,0x0,,igual

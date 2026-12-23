@@ -1,0 +1,69 @@
+{
+  "sha256": {
+    "SCANdump.exe": "96b4d17afc6666a13a6a1f4a1e2c2f531be8870552abc669d9166509efc8cc87",
+    "GS.Calib.Scanner.dll": "4655bf7f754dafedc026ec6e432eefed76fb1a3460eff16f2b05f1d57eaf2fb9"
+  },
+  "metodo": "Emulação x86 até a chamada de formatação, página C1 sintética.",
+  "casos": [
+    {
+      "rva_inicio": "0x136b6",
+      "C1_1C_simulado": "00 00 c4 e0",
+      "para_formatacao": "ScannerWidth(1/1200)=50400"
+    },
+    {
+      "rva_inicio": "0x136b6",
+      "C1_1C_simulado": "00 00 a8 c0",
+      "para_formatacao": "ScannerWidth(1/1200)=43200"
+    },
+    {
+      "rva_inicio": "0x136b6",
+      "C1_1C_simulado": "00 00 be 49",
+      "para_formatacao": "ScannerWidth(1/1200)=48713"
+    },
+    {
+      "rva_inicio": "0x13bab",
+      "C1_1C_simulado": "00 00 c4 e0",
+      "para_formatacao": "ScannerWidth(1/1200)=50400"
+    },
+    {
+      "rva_inicio": "0x13bab",
+      "C1_1C_simulado": "00 00 a8 c0",
+      "para_formatacao": "ScannerWidth(1/1200)=43200"
+    },
+    {
+      "rva_inicio": "0x13bab",
+      "C1_1C_simulado": "00 00 be 49",
+      "para_formatacao": "ScannerWidth(1/1200)=48713"
+    },
+    {
+      "rva_inicio": "0x1edab",
+      "C1_1C_simulado": "00 00 c4 e0",
+      "para_formatacao": "ScannerWidth(1/1200)=50400"
+    },
+    {
+      "rva_inicio": "0x1edab",
+      "C1_1C_simulado": "00 00 a8 c0",
+      "para_formatacao": "ScannerWidth(1/1200)=43200"
+    },
+    {
+      "rva_inicio": "0x1edab",
+      "C1_1C_simulado": "00 00 be 49",
+      "para_formatacao": "ScannerWidth(1/1200)=48713"
+    },
+    {
+      "rva_inicio": "0x1f267",
+      "C1_1C_simulado": "00 00 c4 e0",
+      "para_formatacao": "ScannerWidth(1/1200)=50400"
+    },
+    {
+      "rva_inicio": "0x1f267",
+      "C1_1C_simulado": "00 00 a8 c0",
+      "para_formatacao": "ScannerWidth(1/1200)=43200"
+    },
+    {
+      "rva_inicio": "0x1f267",
+      "C1_1C_simulado": "00 00 be 49",
+      "para_formatacao": "ScannerWidth(1/1200)=48713"
+    }
+  ]
+}

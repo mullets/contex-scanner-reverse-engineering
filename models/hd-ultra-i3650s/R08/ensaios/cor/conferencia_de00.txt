@@ -1,0 +1,1 @@
+288 campos, média ΔE00 1.1319095106, média x86 1.1319095005, maior diferença absoluta 0.0000039689

@@ -1,0 +1,95 @@
+{
+  "cadeia": {
+    "total": 45,
+    "etapas": {
+      "fim_cor": 40,
+      "deteccao_1": 5
+    },
+    "por_ppi": {
+      "200": {
+        "fim_cor": 8,
+        "deteccao_1": 1
+      },
+      "300": {
+        "fim_cor": 8,
+        "deteccao_1": 1
+      },
+      "400": {
+        "fim_cor": 8,
+        "deteccao_1": 1
+      },
+      "600": {
+        "fim_cor": 8,
+        "deteccao_1": 1
+      },
+      "1200": {
+        "fim_cor": 8,
+        "deteccao_1": 1
+      }
+    },
+    "comparacao": "R07",
+    "ganhos": 0,
+    "perdas": 0
+  },
+  "ampliada": {
+    "total": 125,
+    "etapas": {
+      "fim_cor": 93,
+      "deteccao_1": 21,
+      "media_108": 9,
+      "deteccao_2": 2
+    },
+    "por_ppi": {
+      "200": {
+        "fim_cor": 70,
+        "deteccao_1": 18,
+        "media_108": 8,
+        "deteccao_2": 2
+      },
+      "600": {
+        "fim_cor": 23,
+        "deteccao_1": 3,
+        "media_108": 1
+      }
+    },
+    "comparacao": "R04",
+    "ganhos": 19,
+    "perdas": 0
+  },
+  "controles": {
+    "ajustes": 5,
+    "falhas_set": 2,
+    "campos": 26,
+    "raster": 13,
+    "comparador": 3
+  },
+  "repeticao_nominal": 5,
+  "espessura": {
+    "0.5": {
+      "acertos": 28,
+      "total": 45
+    },
+    "0.75": {
+      "acertos": 40,
+      "total": 45
+    },
+    "1.0": {
+      "acertos": 8,
+      "total": 9
+    }
+  },
+  "moldura": {
+    "200": {
+      "acertos": 14,
+      "total": 16
+    },
+    "600": {
+      "acertos": 15,
+      "total": 16
+    },
+    "1200": {
+      "acertos": 3,
+      "total": 4
+    }
+  }
+}
