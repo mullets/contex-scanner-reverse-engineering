@@ -1,0 +1,398 @@
+[
+  {
+    "version": "793",
+    "scenario": "split_3750_3750",
+    "signal": "exact",
+    "counts": [
+      3750,
+      3750
+    ],
+    "wrapper_AL": 1,
+    "start": 10,
+    "end": 3740,
+    "min_rgb": 60,
+    "max_dev": 4,
+    "accepted": 1,
+    "positive_rgb": 7480,
+    "active_maps": 7480,
+    "per_camera": [
+      {
+        "start": 10,
+        "end": 3740,
+        "min_rgb": 60,
+        "max_dev": 4,
+        "accepted": 1
+      },
+      {
+        "start": 3760,
+        "end": 7490,
+        "min_rgb": 60,
+        "max_dev": 4,
+        "accepted": 1
+      }
+    ]
+  },
+  {
+    "version": "793",
+    "scenario": "split_3750_3750",
+    "signal": "blur_0.5px",
+    "counts": [
+      3750,
+      3750
+    ],
+    "wrapper_AL": 1,
+    "start": 10,
+    "end": 3740,
+    "min_rgb": 54,
+    "max_dev": 4,
+    "accepted": 1,
+    "positive_rgb": 7460,
+    "active_maps": 7460,
+    "per_camera": [
+      {
+        "start": 10,
+        "end": 3740,
+        "min_rgb": 54,
+        "max_dev": 4,
+        "accepted": 1
+      },
+      {
+        "start": 3760,
+        "end": 7490,
+        "min_rgb": 58,
+        "max_dev": 4,
+        "accepted": 1
+      }
+    ]
+  },
+  {
+    "version": "793",
+    "scenario": "split_3750_3750",
+    "signal": "noise_1DN",
+    "counts": [
+      3750,
+      3750
+    ],
+    "wrapper_AL": 1,
+    "start": 10,
+    "end": 3740,
+    "min_rgb": 1,
+    "max_dev": 45,
+    "accepted": 0,
+    "positive_rgb": 5918,
+    "active_maps": 7460,
+    "per_camera": [
+      {
+        "start": 10,
+        "end": 3740,
+        "min_rgb": 1,
+        "max_dev": 45,
+        "accepted": 0
+      },
+      {
+        "start": 3760,
+        "end": 7490,
+        "min_rgb": 1,
+        "max_dev": 43,
+        "accepted": 0
+      }
+    ]
+  },
+  {
+    "version": "793",
+    "scenario": "linear_2x_7500",
+    "signal": "exact",
+    "counts": [
+      7500,
+      7500
+    ],
+    "wrapper_AL": 1,
+    "start": 10,
+    "end": 7490,
+    "min_rgb": 58,
+    "max_dev": 5,
+    "accepted": 1,
+    "positive_rgb": 14980,
+    "active_maps": 14980,
+    "per_camera": [
+      {
+        "start": 10,
+        "end": 7490,
+        "min_rgb": 58,
+        "max_dev": 5,
+        "accepted": 1
+      },
+      {
+        "start": 7510,
+        "end": 14990,
+        "min_rgb": 58,
+        "max_dev": 4,
+        "accepted": 1
+      }
+    ]
+  },
+  {
+    "version": "793",
+    "scenario": "linear_2x_7500",
+    "signal": "blur_0.5px",
+    "counts": [
+      7500,
+      7500
+    ],
+    "wrapper_AL": 1,
+    "start": 10,
+    "end": 7490,
+    "min_rgb": 58,
+    "max_dev": 5,
+    "accepted": 1,
+    "positive_rgb": 14960,
+    "active_maps": 14960,
+    "per_camera": [
+      {
+        "start": 10,
+        "end": 7490,
+        "min_rgb": 58,
+        "max_dev": 5,
+        "accepted": 1
+      },
+      {
+        "start": 7510,
+        "end": 14990,
+        "min_rgb": 60,
+        "max_dev": 5,
+        "accepted": 1
+      }
+    ]
+  },
+  {
+    "version": "793",
+    "scenario": "linear_2x_7500",
+    "signal": "noise_1DN",
+    "counts": [
+      7500,
+      7500
+    ],
+    "wrapper_AL": 1,
+    "start": 10,
+    "end": 7490,
+    "min_rgb": 1,
+    "max_dev": 42,
+    "accepted": 0,
+    "positive_rgb": 8499,
+    "active_maps": 14287,
+    "per_camera": [
+      {
+        "start": 10,
+        "end": 7490,
+        "min_rgb": 1,
+        "max_dev": 42,
+        "accepted": 0
+      },
+      {
+        "start": 7510,
+        "end": 14990,
+        "min_rgb": 1,
+        "max_dev": 42,
+        "accepted": 0
+      }
+    ]
+  },
+  {
+    "version": "796",
+    "scenario": "split_3750_3750",
+    "signal": "exact",
+    "counts": [
+      3750,
+      3750
+    ],
+    "wrapper_AL": 1,
+    "start": 10,
+    "end": 3740,
+    "min_rgb": 60,
+    "max_dev": 4,
+    "accepted": 1,
+    "positive_rgb": 7480,
+    "active_maps": 7480,
+    "per_camera": [
+      {
+        "start": 10,
+        "end": 3740,
+        "min_rgb": 60,
+        "max_dev": 4,
+        "accepted": 1
+      },
+      {
+        "start": 3760,
+        "end": 7490,
+        "min_rgb": 60,
+        "max_dev": 4,
+        "accepted": 1
+      }
+    ]
+  },
+  {
+    "version": "796",
+    "scenario": "split_3750_3750",
+    "signal": "blur_0.5px",
+    "counts": [
+      3750,
+      3750
+    ],
+    "wrapper_AL": 1,
+    "start": 10,
+    "end": 3740,
+    "min_rgb": 54,
+    "max_dev": 4,
+    "accepted": 1,
+    "positive_rgb": 7460,
+    "active_maps": 7460,
+    "per_camera": [
+      {
+        "start": 10,
+        "end": 3740,
+        "min_rgb": 54,
+        "max_dev": 4,
+        "accepted": 1
+      },
+      {
+        "start": 3760,
+        "end": 7490,
+        "min_rgb": 58,
+        "max_dev": 4,
+        "accepted": 1
+      }
+    ]
+  },
+  {
+    "version": "796",
+    "scenario": "split_3750_3750",
+    "signal": "noise_1DN",
+    "counts": [
+      3750,
+      3750
+    ],
+    "wrapper_AL": 1,
+    "start": 10,
+    "end": 3740,
+    "min_rgb": 1,
+    "max_dev": 42,
+    "accepted": 0,
+    "positive_rgb": 5521,
+    "active_maps": 7460,
+    "per_camera": [
+      {
+        "start": 10,
+        "end": 3740,
+        "min_rgb": 1,
+        "max_dev": 42,
+        "accepted": 0
+      },
+      {
+        "start": 3760,
+        "end": 7490,
+        "min_rgb": 1,
+        "max_dev": 42,
+        "accepted": 0
+      }
+    ]
+  },
+  {
+    "version": "796",
+    "scenario": "linear_2x_7500",
+    "signal": "exact",
+    "counts": [
+      7500,
+      7500
+    ],
+    "wrapper_AL": 1,
+    "start": 10,
+    "end": 7490,
+    "min_rgb": 58,
+    "max_dev": 5,
+    "accepted": 1,
+    "positive_rgb": 14980,
+    "active_maps": 14980,
+    "per_camera": [
+      {
+        "start": 10,
+        "end": 7490,
+        "min_rgb": 58,
+        "max_dev": 5,
+        "accepted": 1
+      },
+      {
+        "start": 7510,
+        "end": 14990,
+        "min_rgb": 58,
+        "max_dev": 4,
+        "accepted": 1
+      }
+    ]
+  },
+  {
+    "version": "796",
+    "scenario": "linear_2x_7500",
+    "signal": "blur_0.5px",
+    "counts": [
+      7500,
+      7500
+    ],
+    "wrapper_AL": 1,
+    "start": 10,
+    "end": 7490,
+    "min_rgb": 58,
+    "max_dev": 5,
+    "accepted": 1,
+    "positive_rgb": 14960,
+    "active_maps": 14960,
+    "per_camera": [
+      {
+        "start": 10,
+        "end": 7490,
+        "min_rgb": 58,
+        "max_dev": 5,
+        "accepted": 1
+      },
+      {
+        "start": 7510,
+        "end": 14990,
+        "min_rgb": 60,
+        "max_dev": 5,
+        "accepted": 1
+      }
+    ]
+  },
+  {
+    "version": "796",
+    "scenario": "linear_2x_7500",
+    "signal": "noise_1DN",
+    "counts": [
+      7500,
+      7500
+    ],
+    "wrapper_AL": 1,
+    "start": 10,
+    "end": 7490,
+    "min_rgb": 1,
+    "max_dev": 42,
+    "accepted": 0,
+    "positive_rgb": 9074,
+    "active_maps": 14629,
+    "per_camera": [
+      {
+        "start": 10,
+        "end": 7490,
+        "min_rgb": 1,
+        "max_dev": 42,
+        "accepted": 0
+      },
+      {
+        "start": 7510,
+        "end": 14990,
+        "min_rgb": 1,
+        "max_dev": 45,
+        "accepted": 0
+      }
+    ]
+  }
+]
