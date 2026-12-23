@@ -1,0 +1,1793 @@
+{
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "wine": null,
+    "qemu": null,
+    "usb_bus": false,
+    "kvm": false
+  },
+  "attempts": [
+    {
+      "state_in": 8,
+      "state_out": 8,
+      "paper_in": true,
+      "pc": "0x3010a0",
+      "fault": "RuntimeError('uninitialized scanner handle', 'scanInquiryPage', '0x0', '0x433134')",
+      "invalid": [],
+      "route": [
+        {
+          "pc": "0x44e9e0",
+          "state": 8
+        },
+        {
+          "pc": "0x44eadb",
+          "state": 8
+        },
+        {
+          "pc": "0x44f333",
+          "state": 8
+        }
+      ],
+      "ui": [
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44ea38",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x44ea3f",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44eac1",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x461268",
+          "caller": "0x44eac8",
+          "arg": null,
+          "value": 0
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x43c6f0",
+          "arg": 1006,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x43c6f7",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x43c710",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x43c717",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x43c730",
+          "arg": 1005,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x43c737",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "api": "PeekMessageA",
+          "caller": "0x450e29",
+          "value": 0
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x43c710",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x43c717",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x43c730",
+          "arg": 1005,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x43c737",
+          "arg": 0,
+          "value": 1
+        }
+      ],
+      "transport": [
+        {
+          "function": "scanRead",
+          "return_address": "0x43340f",
+          "args": [
+            3079556,
+            21,
+            128,
+            0,
+            3079552
+          ],
+          "return": 0
+        },
+        {
+          "function": "scanObjectPosition",
+          "return_address": "0x437254",
+          "args": [
+            1,
+            0
+          ],
+          "return": 0
+        },
+        {
+          "function": "scanTestUnitReady",
+          "return_address": "0x437292",
+          "return": 0
+        },
+        {
+          "function": "scanRead",
+          "return_address": "0x4373fd",
+          "simulated_status": 48,
+          "return_": 0
+        }
+      ],
+      "log": [
+        "--->Step::CTX_CALIBRATION_WIZARD_STEP_LOAD_PAPER"
+      ]
+    },
+    {
+      "state_in": 8,
+      "state_out": 8,
+      "paper_in": false,
+      "pc": "0x300000",
+      "fault": null,
+      "invalid": [],
+      "route": [
+        {
+          "pc": "0x44e9e0",
+          "state": 8
+        },
+        {
+          "pc": "0x44eadb",
+          "state": 8
+        },
+        {
+          "pc": "0x44f333",
+          "state": 8
+        }
+      ],
+      "ui": [
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44ea38",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x44ea3f",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44eac1",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x461268",
+          "caller": "0x44eac8",
+          "arg": null,
+          "value": 0
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x43c710",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x43c717",
+          "arg": 1,
+          "value": 1
+        },
+        {
+          "api": "Beep",
+          "caller": "0x44f3f3",
+          "value": 1
+        }
+      ],
+      "transport": [
+        {
+          "function": "scanRead",
+          "return_address": "0x43340f",
+          "args": [
+            3079556,
+            21,
+            128,
+            0,
+            3079552
+          ],
+          "return": 0
+        }
+      ],
+      "log": [
+        "--->Step::CTX_CALIBRATION_WIZARD_STEP_LOAD_PAPER",
+        "OnNext::CTX_CALIBRATION_WIZARD_STEP_LOAD_PAPER::Paper Not Present"
+      ]
+    },
+    {
+      "state_in": 9,
+      "state_out": 10,
+      "paper_in": true,
+      "pc": "0x301340",
+      "fault": "RuntimeError(('unhandled', '0x301340', '310', '0x440eb6'))",
+      "invalid": [],
+      "route": [
+        {
+          "pc": "0x44e9e0",
+          "state": 9
+        },
+        {
+          "pc": "0x44eadb",
+          "state": 9
+        },
+        {
+          "pc": "0x44f619",
+          "state": 9
+        },
+        {
+          "pc": "0x44f003",
+          "state": 10
+        }
+      ],
+      "ui": [
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44ea38",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x44ea3f",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44eac1",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x461268",
+          "caller": "0x44eac8",
+          "arg": null,
+          "value": 0
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x43d53a",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x461268",
+          "caller": "0x44f62a",
+          "arg": null,
+          "value": 0
+        }
+      ],
+      "transport": [],
+      "log": [
+        "--->Step::CTX_CALIBRATION_WIZARD_STEP_1"
+      ]
+    },
+    {
+      "state_in": 10,
+      "state_out": 11,
+      "paper_in": true,
+      "pc": "0x301a50",
+      "fault": "RuntimeError(('unhandled', '0x301a50', '1024', '0x44d2ff'))",
+      "invalid": [],
+      "route": [
+        {
+          "pc": "0x44e9e0",
+          "state": 10
+        },
+        {
+          "pc": "0x44eadb",
+          "state": 10
+        },
+        {
+          "pc": "0x44f62f",
+          "state": 10
+        }
+      ],
+      "ui": [
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44ea38",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x44ea3f",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44eac1",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x461268",
+          "caller": "0x44eac8",
+          "arg": null,
+          "value": 0
+        }
+      ],
+      "transport": [],
+      "log": [
+        "--->Step::CTX_CALIBRATION_WIZARD_STEP_REMOVE_PAPER",
+        "DoStep2"
+      ]
+    },
+    {
+      "state_in": 11,
+      "state_out": 15,
+      "paper_in": true,
+      "pc": "0x301340",
+      "fault": "RuntimeError(('unhandled', '0x301340', '310', '0x440eb6'))",
+      "invalid": [],
+      "route": [
+        {
+          "pc": "0x44e9e0",
+          "state": 11
+        },
+        {
+          "pc": "0x44eadb",
+          "state": 11
+        },
+        {
+          "pc": "0x44f656",
+          "state": 11
+        },
+        {
+          "pc": "0x44f003",
+          "state": 15
+        }
+      ],
+      "ui": [
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44ea38",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x44ea3f",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44eac1",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x461268",
+          "caller": "0x44eac8",
+          "arg": null,
+          "value": 0
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x43d53a",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x461268",
+          "caller": "0x44f6a0",
+          "arg": null,
+          "value": 0
+        }
+      ],
+      "transport": [],
+      "log": [
+        "--->Step::CTX_CALIBRATION_WIZARD_STEP_2"
+      ]
+    },
+    {
+      "state_in": 12,
+      "state_out": 13,
+      "paper_in": true,
+      "pc": "0x301340",
+      "fault": "RuntimeError(('unhandled', '0x301340', '310', '0x440eb6'))",
+      "invalid": [],
+      "route": [
+        {
+          "pc": "0x44e9e0",
+          "state": 12
+        },
+        {
+          "pc": "0x44eadb",
+          "state": 12
+        },
+        {
+          "pc": "0x44f6c1",
+          "state": 12
+        }
+      ],
+      "ui": [
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44ea38",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x44ea3f",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44eac1",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x461268",
+          "caller": "0x44eac8",
+          "arg": null,
+          "value": 0
+        }
+      ],
+      "transport": [],
+      "log": [
+        "--->Step::CTX_CALIBRATION_WIZARD_STEP_GRAY_INSERT_PAPER"
+      ]
+    },
+    {
+      "state_in": 13,
+      "state_out": 14,
+      "paper_in": true,
+      "pc": "0x301340",
+      "fault": "RuntimeError(('unhandled', '0x301340', '310', '0x440eb6'))",
+      "invalid": [],
+      "route": [
+        {
+          "pc": "0x44e9e0",
+          "state": 13
+        },
+        {
+          "pc": "0x44eadb",
+          "state": 13
+        },
+        {
+          "pc": "0x44f7aa",
+          "state": 13
+        },
+        {
+          "pc": "0x44effd",
+          "state": 13
+        },
+        {
+          "pc": "0x44f003",
+          "state": 14
+        }
+      ],
+      "ui": [
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44ea38",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x44ea3f",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44eac1",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x461268",
+          "caller": "0x44eac8",
+          "arg": null,
+          "value": 0
+        }
+      ],
+      "transport": [],
+      "log": [
+        "--->Step::CTX_CALIBRATION_WIZARD_STEP_GRAY_SCAN"
+      ]
+    },
+    {
+      "state_in": 14,
+      "state_out": 15,
+      "paper_in": true,
+      "pc": "0x301340",
+      "fault": "RuntimeError(('unhandled', '0x301340', '310', '0x440eb6'))",
+      "invalid": [],
+      "route": [
+        {
+          "pc": "0x44e9e0",
+          "state": 14
+        },
+        {
+          "pc": "0x44eadb",
+          "state": 14
+        },
+        {
+          "pc": "0x44f807",
+          "state": 14
+        },
+        {
+          "pc": "0x44f003",
+          "state": 15
+        }
+      ],
+      "ui": [
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44ea38",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x44ea3f",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44eac1",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x461268",
+          "caller": "0x44eac8",
+          "arg": null,
+          "value": 0
+        }
+      ],
+      "transport": [],
+      "log": [
+        "--->Step::CTX_CALIBRATION_WIZARD_STEP_GRAY_CALCULATE"
+      ]
+    },
+    {
+      "state_in": 15,
+      "state_out": 16,
+      "paper_in": true,
+      "pc": "0x301340",
+      "fault": "RuntimeError(('unhandled', '0x301340', '310', '0x440eb6'))",
+      "invalid": [],
+      "route": [
+        {
+          "pc": "0x44e9e0",
+          "state": 15
+        },
+        {
+          "pc": "0x44eadb",
+          "state": 15
+        },
+        {
+          "pc": "0x44f824",
+          "state": 15
+        }
+      ],
+      "ui": [
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44ea38",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x44ea3f",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44eac1",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x461268",
+          "caller": "0x44eac8",
+          "arg": null,
+          "value": 0
+        }
+      ],
+      "transport": [],
+      "log": [
+        "--->Step::CTX_CALIBRATION_WIZARD_STEP_RGB_INSERT_PAPER"
+      ]
+    },
+    {
+      "state_in": 16,
+      "state_out": 17,
+      "paper_in": true,
+      "pc": "0x301340",
+      "fault": "RuntimeError(('unhandled', '0x301340', '310', '0x440eb6'))",
+      "invalid": [],
+      "route": [
+        {
+          "pc": "0x44e9e0",
+          "state": 16
+        },
+        {
+          "pc": "0x44eadb",
+          "state": 16
+        },
+        {
+          "pc": "0x44fbfa",
+          "state": 16
+        },
+        {
+          "pc": "0x44f003",
+          "state": 17
+        }
+      ],
+      "ui": [
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44ea38",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x44ea3f",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44eac1",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x461268",
+          "caller": "0x44eac8",
+          "arg": null,
+          "value": 0
+        }
+      ],
+      "transport": [],
+      "log": [
+        "--->Step::CTX_CALIBRATION_WIZARD_STEP_RGB_SCAN"
+      ]
+    },
+    {
+      "state_in": 17,
+      "state_out": 18,
+      "paper_in": true,
+      "pc": "0x301340",
+      "fault": "RuntimeError(('unhandled', '0x301340', '310', '0x440eb6'))",
+      "invalid": [],
+      "route": [
+        {
+          "pc": "0x44e9e0",
+          "state": 17
+        },
+        {
+          "pc": "0x44eadb",
+          "state": 17
+        },
+        {
+          "pc": "0x44fe8a",
+          "state": 17
+        },
+        {
+          "pc": "0x44f003",
+          "state": 18
+        }
+      ],
+      "ui": [
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44ea38",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x44ea3f",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44eac1",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x461268",
+          "caller": "0x44eac8",
+          "arg": null,
+          "value": 0
+        }
+      ],
+      "transport": [],
+      "log": [
+        "--->Step::CTX_CALIBRATION_WIZARD_STEP_CALCULATE"
+      ]
+    },
+    {
+      "state_in": 18,
+      "state_out": 19,
+      "paper_in": true,
+      "pc": "0x301340",
+      "fault": "RuntimeError(('unhandled', '0x301340', '310', '0x440eb6'))",
+      "invalid": [],
+      "route": [
+        {
+          "pc": "0x44e9e0",
+          "state": 18
+        },
+        {
+          "pc": "0x44eadb",
+          "state": 18
+        },
+        {
+          "pc": "0x44fc55",
+          "state": 18
+        },
+        {
+          "pc": "0x44f003",
+          "state": 19
+        }
+      ],
+      "ui": [
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44ea38",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x44ea3f",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44eac1",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x461268",
+          "caller": "0x44eac8",
+          "arg": null,
+          "value": 0
+        }
+      ],
+      "transport": [],
+      "log": [
+        "--->Step::CTX_CALIBRATION_WIZARD_STEP_VERIFY_LOAD_PAPER_NTSC"
+      ]
+    },
+    {
+      "state_in": 19,
+      "state_out": 22,
+      "paper_in": true,
+      "pc": "0x301340",
+      "fault": "RuntimeError(('unhandled', '0x301340', '310', '0x440eb6'))",
+      "invalid": [],
+      "route": [
+        {
+          "pc": "0x44e9e0",
+          "state": 19
+        },
+        {
+          "pc": "0x44eadb",
+          "state": 19
+        },
+        {
+          "pc": "0x44fc64",
+          "state": 19
+        },
+        {
+          "pc": "0x44fca7",
+          "state": 19
+        },
+        {
+          "pc": "0x44f003",
+          "state": 22
+        }
+      ],
+      "ui": [
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44ea38",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x44ea3f",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44eac1",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x461268",
+          "caller": "0x44eac8",
+          "arg": null,
+          "value": 0
+        }
+      ],
+      "transport": [
+        {
+          "function": "scanObjectPosition",
+          "return_address": "0x432f7e",
+          "args": [
+            0,
+            16777214
+          ],
+          "return": 0
+        }
+      ],
+      "log": [
+        "--->Step::CTX_CALIBRATION_WIZARD_STEP_VERIFY_CAMERA_A_IT8_NTSC"
+      ]
+    },
+    {
+      "state_in": 20,
+      "state_out": 21,
+      "paper_in": true,
+      "pc": "0x301340",
+      "fault": "RuntimeError(('unhandled', '0x301340', '310', '0x440eb6'))",
+      "invalid": [],
+      "route": [
+        {
+          "pc": "0x44e9e0",
+          "state": 20
+        },
+        {
+          "pc": "0x44eadb",
+          "state": 20
+        },
+        {
+          "pc": "0x44fcb2",
+          "state": 20
+        },
+        {
+          "pc": "0x44f003",
+          "state": 21
+        }
+      ],
+      "ui": [
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44ea38",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x44ea3f",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44eac1",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x461268",
+          "caller": "0x44eac8",
+          "arg": null,
+          "value": 0
+        }
+      ],
+      "transport": [],
+      "log": [
+        "--->Step::CTX_CALIBRATION_WIZARD_STEP_VERIFY_LOAD_PAPER_SRGB"
+      ]
+    },
+    {
+      "state_in": 21,
+      "state_out": 22,
+      "paper_in": true,
+      "pc": "0x301340",
+      "fault": "RuntimeError(('unhandled', '0x301340', '310', '0x440eb6'))",
+      "invalid": [],
+      "route": [
+        {
+          "pc": "0x44e9e0",
+          "state": 21
+        },
+        {
+          "pc": "0x44eadb",
+          "state": 21
+        },
+        {
+          "pc": "0x44fca7",
+          "state": 21
+        },
+        {
+          "pc": "0x44f003",
+          "state": 22
+        }
+      ],
+      "ui": [
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44ea38",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x44ea3f",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44eac1",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x461268",
+          "caller": "0x44eac8",
+          "arg": null,
+          "value": 0
+        }
+      ],
+      "transport": [],
+      "log": [
+        "--->Step::CTX_CALIBRATION_WIZARD_STEP_VERIFY_CAMERA_A_IT8_SRGB"
+      ]
+    },
+    {
+      "state_in": 22,
+      "state_out": 22,
+      "paper_in": true,
+      "pc": "0x301050",
+      "fault": "RuntimeError('unmodeled transport', 'scanReadBuffer')",
+      "invalid": [],
+      "route": [
+        {
+          "pc": "0x44e9e0",
+          "state": 22
+        }
+      ],
+      "ui": [
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44ea38",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x44ea3f",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x43dcb3",
+          "arg": 1005,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x43dcba",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "api": "PeekMessageA",
+          "caller": "0x450e29",
+          "value": 0
+        },
+        {
+          "api": "Sleep",
+          "caller": "0x434c6c",
+          "elapsed_ms": 100
+        }
+      ],
+      "transport": [
+        {
+          "function": "scanRead",
+          "return_address": "0x4334c7",
+          "args": [
+            3079488,
+            21,
+            128,
+            0,
+            3079484
+          ],
+          "return": 0
+        },
+        {
+          "function": "scanSend",
+          "return_address": "0x434c5b",
+          "payload_length": 0,
+          "selector": 128,
+          "qualifier": 1,
+          "args": [
+            0,
+            0,
+            128,
+            1
+          ],
+          "payload6": "ecff2e000000",
+          "return": 0
+        }
+      ],
+      "log": [
+        "--->Step::CTX_CALIBRATION_WIZARD_STEP_DONE"
+      ]
+    },
+    {
+      "state_in": 25,
+      "state_out": 25,
+      "paper_in": true,
+      "pc": "0x1",
+      "fault": "UcError()",
+      "invalid": [],
+      "route": [
+        {
+          "pc": "0x44e9e0",
+          "state": 25
+        },
+        {
+          "pc": "0x44eadb",
+          "state": 25
+        },
+        {
+          "pc": "0x44fd3c",
+          "state": 25
+        }
+      ],
+      "ui": [
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44ea38",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x44ea3f",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44eac1",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x461268",
+          "caller": "0x44eac8",
+          "arg": null,
+          "value": 0
+        }
+      ],
+      "transport": [],
+      "log": [
+        "--->Step::CTX_CALIBRATION_WIZARD_PC_BASIC_CALIBRATION"
+      ]
+    },
+    {
+      "state_in": 26,
+      "state_out": 22,
+      "paper_in": true,
+      "pc": "0x301340",
+      "fault": "RuntimeError(('unhandled', '0x301340', '310', '0x440eb6'))",
+      "invalid": [],
+      "route": [
+        {
+          "pc": "0x44e9e0",
+          "state": 26
+        },
+        {
+          "pc": "0x44eadb",
+          "state": 26
+        },
+        {
+          "pc": "0x44fca7",
+          "state": 26
+        },
+        {
+          "pc": "0x44f003",
+          "state": 22
+        }
+      ],
+      "ui": [
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44ea38",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x44ea3f",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44eac1",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x461268",
+          "caller": "0x44eac8",
+          "arg": null,
+          "value": 0
+        }
+      ],
+      "transport": [],
+      "log": [
+        "--->Step::CTX_CALIBRATION_WIZARD_ACS"
+      ]
+    },
+    {
+      "state_in": 27,
+      "state_out": 28,
+      "paper_in": true,
+      "pc": "0x301340",
+      "fault": "RuntimeError(('unhandled', '0x301340', '310', '0x440eb6'))",
+      "invalid": [],
+      "route": [
+        {
+          "pc": "0x44e9e0",
+          "state": 27
+        },
+        {
+          "pc": "0x44eadb",
+          "state": 27
+        },
+        {
+          "pc": "0x44fe26",
+          "state": 27
+        },
+        {
+          "pc": "0x44f003",
+          "state": 28
+        }
+      ],
+      "ui": [
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44ea38",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x44ea3f",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44eac1",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x461268",
+          "caller": "0x44eac8",
+          "arg": null,
+          "value": 0
+        }
+      ],
+      "transport": [],
+      "log": [
+        "--->Step::CTX_CALIBRATION_WIZARD_STEP_LOAD_IT8"
+      ]
+    },
+    {
+      "state_in": 28,
+      "state_out": 29,
+      "paper_in": true,
+      "pc": "0x301340",
+      "fault": "RuntimeError(('unhandled', '0x301340', '310', '0x440eb6'))",
+      "invalid": [],
+      "route": [
+        {
+          "pc": "0x44e9e0",
+          "state": 28
+        },
+        {
+          "pc": "0x44eadb",
+          "state": 28
+        },
+        {
+          "pc": "0x44fe4d",
+          "state": 28
+        },
+        {
+          "pc": "0x44f003",
+          "state": 29
+        }
+      ],
+      "ui": [
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44ea38",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x44ea3f",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44eac1",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x461268",
+          "caller": "0x44eac8",
+          "arg": null,
+          "value": 0
+        }
+      ],
+      "transport": [],
+      "log": [
+        "--->Step::CTX_CALIBRATION_WIZARD_STEP_SCAN_CAMERA_A_IT8_NTSC"
+      ]
+    },
+    {
+      "state_in": 29,
+      "state_out": 30,
+      "paper_in": true,
+      "pc": "0x301340",
+      "fault": "RuntimeError(('unhandled', '0x301340', '310', '0x440eb6'))",
+      "invalid": [],
+      "route": [
+        {
+          "pc": "0x44e9e0",
+          "state": 29
+        },
+        {
+          "pc": "0x44eadb",
+          "state": 29
+        },
+        {
+          "pc": "0x44fe5c",
+          "state": 29
+        },
+        {
+          "pc": "0x44f003",
+          "state": 30
+        }
+      ],
+      "ui": [
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44ea38",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x44ea3f",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44eac1",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x461268",
+          "caller": "0x44eac8",
+          "arg": null,
+          "value": 0
+        }
+      ],
+      "transport": [],
+      "log": [
+        "--->Step::CTX_CALIBRATION_WIZARD_STEP_CALCULATE_SINGLE_CAMERA_NTSC"
+      ]
+    },
+    {
+      "state_in": 30,
+      "state_out": 31,
+      "paper_in": true,
+      "pc": "0x301340",
+      "fault": "RuntimeError(('unhandled', '0x301340', '310', '0x440eb6'))",
+      "invalid": [],
+      "route": [
+        {
+          "pc": "0x44e9e0",
+          "state": 30
+        },
+        {
+          "pc": "0x44eadb",
+          "state": 30
+        },
+        {
+          "pc": "0x44fe7b",
+          "state": 30
+        },
+        {
+          "pc": "0x44f003",
+          "state": 31
+        }
+      ],
+      "ui": [
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44ea38",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x44ea3f",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44eac1",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x461268",
+          "caller": "0x44eac8",
+          "arg": null,
+          "value": 0
+        }
+      ],
+      "transport": [],
+      "log": [
+        "--->Step::CTX_CALIBRATION_WIZARD_STEP_SCAN_CAMERA_A_IT8_SRGB"
+      ]
+    },
+    {
+      "state_in": 31,
+      "state_out": 18,
+      "paper_in": true,
+      "pc": "0x301340",
+      "fault": "RuntimeError(('unhandled', '0x301340', '310', '0x440eb6'))",
+      "invalid": [],
+      "route": [
+        {
+          "pc": "0x44e9e0",
+          "state": 31
+        },
+        {
+          "pc": "0x44eadb",
+          "state": 31
+        },
+        {
+          "pc": "0x44fe8a",
+          "state": 31
+        },
+        {
+          "pc": "0x44f003",
+          "state": 18
+        }
+      ],
+      "ui": [
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44ea38",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x44ea3f",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44eac1",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x461268",
+          "caller": "0x44eac8",
+          "arg": null,
+          "value": 0
+        }
+      ],
+      "transport": [],
+      "log": [
+        "--->Step::CTX_CALIBRATION_WIZARD_STEP_CALCULATE_SINGLE_CAMERA_SRGB"
+      ]
+    },
+    {
+      "state_in": 34,
+      "state_out": 35,
+      "paper_in": true,
+      "pc": "0x301340",
+      "fault": "RuntimeError(('unhandled', '0x301340', '310', '0x440eb6'))",
+      "invalid": [],
+      "route": [
+        {
+          "pc": "0x44e9e0",
+          "state": 34
+        },
+        {
+          "pc": "0x44eadb",
+          "state": 34
+        },
+        {
+          "pc": "0x44fee2",
+          "state": 34
+        },
+        {
+          "pc": "0x44f003",
+          "state": 35
+        }
+      ],
+      "ui": [
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44ea38",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x44ea3f",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44eac1",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x461268",
+          "caller": "0x44eac8",
+          "arg": null,
+          "value": 0
+        }
+      ],
+      "transport": [],
+      "log": [
+        "--->Step::CTX_GRAY_TEST_START_TEST"
+      ]
+    },
+    {
+      "state_in": 35,
+      "state_out": 36,
+      "paper_in": true,
+      "pc": "0x301340",
+      "fault": "RuntimeError(('unhandled', '0x301340', '310', '0x440eb6'))",
+      "invalid": [],
+      "route": [
+        {
+          "pc": "0x44e9e0",
+          "state": 35
+        },
+        {
+          "pc": "0x44eadb",
+          "state": 35
+        },
+        {
+          "pc": "0x44fef1",
+          "state": 35
+        },
+        {
+          "pc": "0x44f003",
+          "state": 36
+        }
+      ],
+      "ui": [
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44ea38",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x44ea3f",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44eac1",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x461268",
+          "caller": "0x44eac8",
+          "arg": null,
+          "value": 0
+        }
+      ],
+      "transport": [],
+      "log": [
+        "--->Step::CTX_GRAY_TEST_DO_TEST"
+      ]
+    },
+    {
+      "state_in": 36,
+      "state_out": 36,
+      "paper_in": true,
+      "pc": "0x1",
+      "fault": "UcError()",
+      "invalid": [],
+      "route": [
+        {
+          "pc": "0x44e9e0",
+          "state": 36
+        },
+        {
+          "pc": "0x44eadb",
+          "state": 36
+        },
+        {
+          "pc": "0x44ff00",
+          "state": 36
+        }
+      ],
+      "ui": [
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44ea38",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x44ea3f",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44eac1",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x461268",
+          "caller": "0x44eac8",
+          "arg": null,
+          "value": 0
+        }
+      ],
+      "transport": [],
+      "log": [
+        "--->Step::CTX_GRAY_TEST_SHOW_RESULT"
+      ]
+    },
+    {
+      "state_in": 37,
+      "state_out": 37,
+      "paper_in": true,
+      "pc": "0x301340",
+      "fault": "RuntimeError(('unhandled', '0x301340', '310', '0x440eb6'))",
+      "invalid": [],
+      "route": [
+        {
+          "pc": "0x44e9e0",
+          "state": 37
+        },
+        {
+          "pc": "0x44eadb",
+          "state": 37
+        },
+        {
+          "pc": "0x44f003",
+          "state": 37
+        }
+      ],
+      "ui": [
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44ea38",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x44ea3f",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44eac1",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x461268",
+          "caller": "0x44eac8",
+          "arg": null,
+          "value": 0
+        }
+      ],
+      "transport": [],
+      "log": [
+        "--->Step::CTX_CHECK_CALIB_START_TEST"
+      ]
+    },
+    {
+      "state_in": 38,
+      "state_out": 38,
+      "paper_in": true,
+      "pc": "0x301340",
+      "fault": "RuntimeError(('unhandled', '0x301340', '310', '0x440eb6'))",
+      "invalid": [],
+      "route": [
+        {
+          "pc": "0x44e9e0",
+          "state": 38
+        },
+        {
+          "pc": "0x44eadb",
+          "state": 38
+        },
+        {
+          "pc": "0x44f003",
+          "state": 38
+        }
+      ],
+      "ui": [
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44ea38",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x44ea3f",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44eac1",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x461268",
+          "caller": "0x44eac8",
+          "arg": null,
+          "value": 0
+        }
+      ],
+      "transport": [],
+      "log": [
+        "--->Step::CTX_CHECK_CALIB_DO_TEST"
+      ]
+    },
+    {
+      "state_in": 39,
+      "state_out": 39,
+      "paper_in": true,
+      "pc": "0x301340",
+      "fault": "RuntimeError(('unhandled', '0x301340', '310', '0x440eb6'))",
+      "invalid": [],
+      "route": [
+        {
+          "pc": "0x44e9e0",
+          "state": 39
+        },
+        {
+          "pc": "0x44eadb",
+          "state": 39
+        },
+        {
+          "pc": "0x44f003",
+          "state": 39
+        }
+      ],
+      "ui": [
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44ea38",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x46126e",
+          "caller": "0x44ea3f",
+          "arg": 0,
+          "value": 1
+        },
+        {
+          "thunk": "0x4611cc",
+          "caller": "0x44eac1",
+          "arg": 1009,
+          "value": 8605696
+        },
+        {
+          "thunk": "0x461268",
+          "caller": "0x44eac8",
+          "arg": null,
+          "value": 0
+        }
+      ],
+      "transport": [],
+      "log": [
+        "--->Step::CTX_CHECK_CALIB_SHOW_RESULT"
+      ]
+    }
+  ]
+}

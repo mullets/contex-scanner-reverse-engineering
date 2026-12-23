@@ -65,6 +65,12 @@ Diretório local é descartável: se estiver vazio, recupere do GitHub. O invent
 - 21 cenários: marcador e IT8 19/19 positivos, 2/2 negativos rejeitados. 800 módulos preservados em 7 resoluções; 288/288 amostras RGB idênticas R11/R12; 8 linhas ópticas têm raster idêntico. PDF SHA-256 d73fc424e2027d3e493b96d89ca40fc6363c6fe05f30e6a2df354464a551e996. Nenhum código OEM alterado. Ensaios digitais, não certificação.
 - Próximo: continuar tentativa do handler OnNext original e validar assistente na bancada com backup, fonte/câmera reparadas e alvo medido.
 
+### 23/12/2026 — Hawk R12: tentativa OnNext / replay LAB
+
+- [WIZARD.md](models/hawkeye-g36/calibracao/Full-Calibration/R12/WIZARD.md): handler original SM3185 0x44e9e0, 29 entradas independentes (28 falhas explícitas, 1 negativo folha ausente concluído com log OEM). Caminho nominal de carga chegou a scanInquiryPage com handle nulo; demais dependem de MFC, objetos OEM ou scanReadBuffer não modelados. Nenhum assistente completo executado, nenhuma escrita real.
+- Replay CAMP sobre R12 executado em sequência (transporte simulado, marcador/IT8 originais, 288 RGB, modelo de sinal/registro, matriz/Delta E nativos NTSC e sRGB). NTSC 21,3759193 → 20,0988864; sRGB 20,1626206 → 19,7510071, entrada/releitura digitais. Final bloqueado, sem aprovação de referência colorimétrica e sem gravação.
+- Próximo: obter a estação Windows/SM3185 com Hawk funcional ou captura real de scanner equivalente inicializado, backup restaurável, lote medido e instrumentação inquiry/ReadBuffer; validar todas as etapas na bancada.
+
 ### Modelo para novas entradas
 
 - Data e responsável:

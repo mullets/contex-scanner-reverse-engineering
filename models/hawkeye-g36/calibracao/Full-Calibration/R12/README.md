@@ -43,3 +43,7 @@ python ../R11/optics_equivalence.py "$R11" "$R12" optics_equivalence.json
 PDF SHA-256: d73fc424e2027d3e493b96d89ca40fc6363c6fe05f30e6a2df354464a551e996.
 
 Em impressão de prova, não usar modo econômico, redimensionamento ou transformação de cor que clareie o marcador. Verificar dimensões e níveis reais antes de usar. Os patches de cor exigem medição de lote.
+
+## Assistente original: nova tentativa
+
+Veja [WIZARD.md](WIZARD.md). O handler original OnNext 0x44e9e0 foi chamado em 29 sondagens independentes. O caso folha ausente retornou normalmente com mensagem OEM; o nominal atingiu transporte e scanInquiryPage com handle não inicializado. As restantes foram interrompidas em dependências não emuladas. O replay CAMP em sequência executou identificação, aquisição de 288 RGB, transporte simulado, modelo de sinal e cálculo/reverificação digital das matrizes, mas encerrou bloqueado para gravação. Não houve execução integral do Windows/MFC nem aprovação física.
