@@ -1,0 +1,2114 @@
+[
+  {
+    "section": "0x47",
+    "key": "OpticalAdjust_Ref",
+    "value": "G6C1W36_OpticalAdjustpattern.CON",
+    "result": 1,
+    "trace": [
+      {
+        "section": "0x47",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "OpticalAdjust_Ref",
+        "value": "G6C1W36_OpticalAdjustpattern.CON",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "0x47",
+    "key": "MTF_Limit",
+    "value": "20",
+    "result": 1,
+    "trace": [
+      {
+        "section": "0x47",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "MTF_Limit",
+        "value": "20",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "0x47",
+    "key": "MTF_MaxDiff_Limit",
+    "value": "17",
+    "result": 1,
+    "trace": [
+      {
+        "section": "0x47",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "MTF_MaxDiff_Limit",
+        "value": "17",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "0x47",
+    "key": "USES DLL",
+    "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+    "result": 1,
+    "trace": [
+      {
+        "section": "0x47",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "USES DLL",
+        "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "0x36",
+    "key": "OpticalAdjust_Ref",
+    "value": "G6C1W36_OpticalAdjustpattern.CON",
+    "result": 1,
+    "trace": [
+      {
+        "section": "0x36",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "OpticalAdjust_Ref",
+        "value": "G6C1W36_OpticalAdjustpattern.CON",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "0x36",
+    "key": "MTF_Limit",
+    "value": "20",
+    "result": 1,
+    "trace": [
+      {
+        "section": "0x36",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "MTF_Limit",
+        "value": "20",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "0x36",
+    "key": "MTF_MaxDiff_Limit",
+    "value": "17",
+    "result": 1,
+    "trace": [
+      {
+        "section": "0x36",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "MTF_MaxDiff_Limit",
+        "value": "17",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "0x36",
+    "key": "USES DLL",
+    "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+    "result": 1,
+    "trace": [
+      {
+        "section": "0x36",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "USES DLL",
+        "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "0x2E",
+    "key": "OpticalAdjust_Ref",
+    "value": "G6C1W36_OpticalAdjustpattern.CON",
+    "result": 1,
+    "trace": [
+      {
+        "section": "0x2E",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "OpticalAdjust_Ref",
+        "value": "G6C1W36_OpticalAdjustpattern.CON",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "0x2E",
+    "key": "MTF_Limit",
+    "value": "20",
+    "result": 1,
+    "trace": [
+      {
+        "section": "0x2E",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "MTF_Limit",
+        "value": "20",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "0x2E",
+    "key": "MTF_MaxDiff_Limit",
+    "value": "17",
+    "result": 1,
+    "trace": [
+      {
+        "section": "0x2E",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "MTF_MaxDiff_Limit",
+        "value": "17",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "0x2E",
+    "key": "USES DLL",
+    "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+    "result": 1,
+    "trace": [
+      {
+        "section": "0x2E",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "USES DLL",
+        "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "HC68A",
+    "key": "OpticalAdjust_Ref",
+    "value": "G6_H_C2W42_OpticalAdjustpattern.CON",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HC68A",
+        "key": "ALIAS",
+        "value": "HAWKEYE C2",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "OpticalAdjust_Ref",
+        "value": "G6_H_C2W42_OpticalAdjustpattern.CON",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "HC68A",
+    "key": "MTF_Limit",
+    "value": "25",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HC68A",
+        "key": "ALIAS",
+        "value": "HAWKEYE C2",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "MTF_Limit",
+        "value": "25",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "HC68A",
+    "key": "MTF_MaxDiff_Limit",
+    "value": "17",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HC68A",
+        "key": "ALIAS",
+        "value": "HAWKEYE C2",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "MTF_MaxDiff_Limit",
+        "value": "17",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "HC68A",
+    "key": "USES DLL",
+    "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Stitch.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HC68A",
+        "key": "ALIAS",
+        "value": "HAWKEYE C2",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "USES DLL",
+        "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Stitch.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "HC68A+",
+    "key": "OpticalAdjust_Ref",
+    "value": "G6_H_C2W42_OpticalAdjustpattern.CON",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HC68A+",
+        "key": "ALIAS",
+        "value": "HAWKEYE C2",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "OpticalAdjust_Ref",
+        "value": "G6_H_C2W42_OpticalAdjustpattern.CON",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "HC68A+",
+    "key": "MTF_Limit",
+    "value": "25",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HC68A+",
+        "key": "ALIAS",
+        "value": "HAWKEYE C2",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "MTF_Limit",
+        "value": "25",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "HC68A+",
+    "key": "MTF_MaxDiff_Limit",
+    "value": "17",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HC68A+",
+        "key": "ALIAS",
+        "value": "HAWKEYE C2",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "MTF_MaxDiff_Limit",
+        "value": "17",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "HC68A+",
+    "key": "USES DLL",
+    "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Stitch.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HC68A+",
+        "key": "ALIAS",
+        "value": "HAWKEYE C2",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "USES DLL",
+        "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Stitch.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "HAWK-EYE G36",
+    "key": "OpticalAdjust_Ref",
+    "value": "G6C1W36_OpticalAdjustpattern.CON",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HAWK-EYE G36",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "OpticalAdjust_Ref",
+        "value": "G6C1W36_OpticalAdjustpattern.CON",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "HAWK-EYE G36",
+    "key": "MTF_Limit",
+    "value": "20",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HAWK-EYE G36",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "MTF_Limit",
+        "value": "20",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "HAWK-EYE G36",
+    "key": "MTF_MaxDiff_Limit",
+    "value": "17",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HAWK-EYE G36",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "MTF_MaxDiff_Limit",
+        "value": "17",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "HAWK-EYE G36",
+    "key": "USES DLL",
+    "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HAWK-EYE G36",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "USES DLL",
+        "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "HAWK-EYE G36+",
+    "key": "OpticalAdjust_Ref",
+    "value": "G6C1W36_OpticalAdjustpattern.CON",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HAWK-EYE G36+",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "OpticalAdjust_Ref",
+        "value": "G6C1W36_OpticalAdjustpattern.CON",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "HAWK-EYE G36+",
+    "key": "MTF_Limit",
+    "value": "20",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HAWK-EYE G36+",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "MTF_Limit",
+        "value": "20",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "HAWK-EYE G36+",
+    "key": "MTF_MaxDiff_Limit",
+    "value": "17",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HAWK-EYE G36+",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "MTF_MaxDiff_Limit",
+        "value": "17",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "HAWK-EYE G36+",
+    "key": "USES DLL",
+    "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HAWK-EYE G36+",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "USES DLL",
+        "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "Nova 36e",
+    "key": "OpticalAdjust_Ref",
+    "value": "G6C1W36_OpticalAdjustpattern.CON",
+    "result": 1,
+    "trace": [
+      {
+        "section": "Nova 36e",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "OpticalAdjust_Ref",
+        "value": "G6C1W36_OpticalAdjustpattern.CON",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "Nova 36e",
+    "key": "MTF_Limit",
+    "value": "20",
+    "result": 1,
+    "trace": [
+      {
+        "section": "Nova 36e",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "MTF_Limit",
+        "value": "20",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "Nova 36e",
+    "key": "MTF_MaxDiff_Limit",
+    "value": "17",
+    "result": 1,
+    "trace": [
+      {
+        "section": "Nova 36e",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "MTF_MaxDiff_Limit",
+        "value": "17",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "Nova 36e",
+    "key": "USES DLL",
+    "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+    "result": 1,
+    "trace": [
+      {
+        "section": "Nova 36e",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "USES DLL",
+        "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "Nova 36e+",
+    "key": "OpticalAdjust_Ref",
+    "value": "G6C1W36_OpticalAdjustpattern.CON",
+    "result": 1,
+    "trace": [
+      {
+        "section": "Nova 36e+",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "OpticalAdjust_Ref",
+        "value": "G6C1W36_OpticalAdjustpattern.CON",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "Nova 36e+",
+    "key": "MTF_Limit",
+    "value": "20",
+    "result": 1,
+    "trace": [
+      {
+        "section": "Nova 36e+",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "MTF_Limit",
+        "value": "20",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "Nova 36e+",
+    "key": "MTF_MaxDiff_Limit",
+    "value": "17",
+    "result": 1,
+    "trace": [
+      {
+        "section": "Nova 36e+",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "MTF_MaxDiff_Limit",
+        "value": "17",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "Nova 36e+",
+    "key": "USES DLL",
+    "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+    "result": 1,
+    "trace": [
+      {
+        "section": "Nova 36e+",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "USES DLL",
+        "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "UNKNOWN_MODEL",
+    "key": "OpticalAdjust_Ref",
+    "value": "Not Found",
+    "result": 0,
+    "trace": [
+      {
+        "section": "UNKNOWN_MODEL",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "UNKNOWN_MODEL",
+        "key": "OpticalAdjust_Ref",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "UNKNOWN_MODEL",
+    "key": "MTF_Limit",
+    "value": "Not Found",
+    "result": 0,
+    "trace": [
+      {
+        "section": "UNKNOWN_MODEL",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "UNKNOWN_MODEL",
+        "key": "MTF_Limit",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "UNKNOWN_MODEL",
+    "key": "MTF_MaxDiff_Limit",
+    "value": "Not Found",
+    "result": 0,
+    "trace": [
+      {
+        "section": "UNKNOWN_MODEL",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "UNKNOWN_MODEL",
+        "key": "MTF_MaxDiff_Limit",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "UNKNOWN_MODEL",
+    "key": "USES DLL",
+    "value": "Not Found",
+    "result": 0,
+    "trace": [
+      {
+        "section": "UNKNOWN_MODEL",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "UNKNOWN_MODEL",
+        "key": "USES DLL",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "793-33937"
+  },
+  {
+    "section": "0x47",
+    "key": "OpticalAdjust_Ref",
+    "value": "G6C1W36_OpticalAdjustpattern.CON",
+    "result": 1,
+    "trace": [
+      {
+        "section": "0x47",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "OpticalAdjust_Ref",
+        "value": "G6C1W36_OpticalAdjustpattern.CON",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "0x47",
+    "key": "MTF_Limit",
+    "value": "20",
+    "result": 1,
+    "trace": [
+      {
+        "section": "0x47",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "MTF_Limit",
+        "value": "20",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "0x47",
+    "key": "MTF_MaxDiff_Limit",
+    "value": "17",
+    "result": 1,
+    "trace": [
+      {
+        "section": "0x47",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "MTF_MaxDiff_Limit",
+        "value": "17",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "0x47",
+    "key": "USES DLL",
+    "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+    "result": 1,
+    "trace": [
+      {
+        "section": "0x47",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "USES DLL",
+        "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "0x36",
+    "key": "OpticalAdjust_Ref",
+    "value": "G6C1W36_OpticalAdjustpattern.CON",
+    "result": 1,
+    "trace": [
+      {
+        "section": "0x36",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "OpticalAdjust_Ref",
+        "value": "G6C1W36_OpticalAdjustpattern.CON",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "0x36",
+    "key": "MTF_Limit",
+    "value": "20",
+    "result": 1,
+    "trace": [
+      {
+        "section": "0x36",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "MTF_Limit",
+        "value": "20",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "0x36",
+    "key": "MTF_MaxDiff_Limit",
+    "value": "17",
+    "result": 1,
+    "trace": [
+      {
+        "section": "0x36",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "MTF_MaxDiff_Limit",
+        "value": "17",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "0x36",
+    "key": "USES DLL",
+    "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+    "result": 1,
+    "trace": [
+      {
+        "section": "0x36",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "USES DLL",
+        "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "0x2E",
+    "key": "OpticalAdjust_Ref",
+    "value": "G6C1W36_OpticalAdjustpattern.CON",
+    "result": 1,
+    "trace": [
+      {
+        "section": "0x2E",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "OpticalAdjust_Ref",
+        "value": "G6C1W36_OpticalAdjustpattern.CON",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "0x2E",
+    "key": "MTF_Limit",
+    "value": "20",
+    "result": 1,
+    "trace": [
+      {
+        "section": "0x2E",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "MTF_Limit",
+        "value": "20",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "0x2E",
+    "key": "MTF_MaxDiff_Limit",
+    "value": "17",
+    "result": 1,
+    "trace": [
+      {
+        "section": "0x2E",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "MTF_MaxDiff_Limit",
+        "value": "17",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "0x2E",
+    "key": "USES DLL",
+    "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+    "result": 1,
+    "trace": [
+      {
+        "section": "0x2E",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "USES DLL",
+        "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "HC68A",
+    "key": "OpticalAdjust_Ref",
+    "value": "G6_H_C2W42_OpticalAdjustpattern.CON",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HC68A",
+        "key": "ALIAS",
+        "value": "HAWKEYE C2",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "OpticalAdjust_Ref",
+        "value": "G6_H_C2W42_OpticalAdjustpattern.CON",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "HC68A",
+    "key": "MTF_Limit",
+    "value": "25",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HC68A",
+        "key": "ALIAS",
+        "value": "HAWKEYE C2",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "MTF_Limit",
+        "value": "25",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "HC68A",
+    "key": "MTF_MaxDiff_Limit",
+    "value": "17",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HC68A",
+        "key": "ALIAS",
+        "value": "HAWKEYE C2",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "MTF_MaxDiff_Limit",
+        "value": "17",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "HC68A",
+    "key": "USES DLL",
+    "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Stitch.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HC68A",
+        "key": "ALIAS",
+        "value": "HAWKEYE C2",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "USES DLL",
+        "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Stitch.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "HC68A+",
+    "key": "OpticalAdjust_Ref",
+    "value": "G6_H_C2W42_OpticalAdjustpattern.CON",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HC68A+",
+        "key": "ALIAS",
+        "value": "HAWKEYE C2",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "OpticalAdjust_Ref",
+        "value": "G6_H_C2W42_OpticalAdjustpattern.CON",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "HC68A+",
+    "key": "MTF_Limit",
+    "value": "25",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HC68A+",
+        "key": "ALIAS",
+        "value": "HAWKEYE C2",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "MTF_Limit",
+        "value": "25",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "HC68A+",
+    "key": "MTF_MaxDiff_Limit",
+    "value": "17",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HC68A+",
+        "key": "ALIAS",
+        "value": "HAWKEYE C2",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "MTF_MaxDiff_Limit",
+        "value": "17",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "HC68A+",
+    "key": "USES DLL",
+    "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Stitch.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HC68A+",
+        "key": "ALIAS",
+        "value": "HAWKEYE C2",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE C2",
+        "key": "USES DLL",
+        "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Stitch.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "HAWK-EYE G36",
+    "key": "OpticalAdjust_Ref",
+    "value": "G6C1W36_OpticalAdjustpattern.CON",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HAWK-EYE G36",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "OpticalAdjust_Ref",
+        "value": "G6C1W36_OpticalAdjustpattern.CON",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "HAWK-EYE G36",
+    "key": "MTF_Limit",
+    "value": "20",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HAWK-EYE G36",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "MTF_Limit",
+        "value": "20",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "HAWK-EYE G36",
+    "key": "MTF_MaxDiff_Limit",
+    "value": "17",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HAWK-EYE G36",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "MTF_MaxDiff_Limit",
+        "value": "17",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "HAWK-EYE G36",
+    "key": "USES DLL",
+    "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HAWK-EYE G36",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "USES DLL",
+        "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "HAWK-EYE G36+",
+    "key": "OpticalAdjust_Ref",
+    "value": "G6C1W36_OpticalAdjustpattern.CON",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HAWK-EYE G36+",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "OpticalAdjust_Ref",
+        "value": "G6C1W36_OpticalAdjustpattern.CON",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "HAWK-EYE G36+",
+    "key": "MTF_Limit",
+    "value": "20",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HAWK-EYE G36+",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "MTF_Limit",
+        "value": "20",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "HAWK-EYE G36+",
+    "key": "MTF_MaxDiff_Limit",
+    "value": "17",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HAWK-EYE G36+",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "MTF_MaxDiff_Limit",
+        "value": "17",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "HAWK-EYE G36+",
+    "key": "USES DLL",
+    "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+    "result": 1,
+    "trace": [
+      {
+        "section": "HAWK-EYE G36+",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "USES DLL",
+        "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "Nova 36e",
+    "key": "OpticalAdjust_Ref",
+    "value": "G6C1W36_OpticalAdjustpattern.CON",
+    "result": 1,
+    "trace": [
+      {
+        "section": "Nova 36e",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "OpticalAdjust_Ref",
+        "value": "G6C1W36_OpticalAdjustpattern.CON",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "Nova 36e",
+    "key": "MTF_Limit",
+    "value": "20",
+    "result": 1,
+    "trace": [
+      {
+        "section": "Nova 36e",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "MTF_Limit",
+        "value": "20",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "Nova 36e",
+    "key": "MTF_MaxDiff_Limit",
+    "value": "17",
+    "result": 1,
+    "trace": [
+      {
+        "section": "Nova 36e",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "MTF_MaxDiff_Limit",
+        "value": "17",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "Nova 36e",
+    "key": "USES DLL",
+    "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+    "result": 1,
+    "trace": [
+      {
+        "section": "Nova 36e",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "USES DLL",
+        "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "Nova 36e+",
+    "key": "OpticalAdjust_Ref",
+    "value": "G6C1W36_OpticalAdjustpattern.CON",
+    "result": 1,
+    "trace": [
+      {
+        "section": "Nova 36e+",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "OpticalAdjust_Ref",
+        "value": "G6C1W36_OpticalAdjustpattern.CON",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "Nova 36e+",
+    "key": "MTF_Limit",
+    "value": "20",
+    "result": 1,
+    "trace": [
+      {
+        "section": "Nova 36e+",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "MTF_Limit",
+        "value": "20",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "Nova 36e+",
+    "key": "MTF_MaxDiff_Limit",
+    "value": "17",
+    "result": 1,
+    "trace": [
+      {
+        "section": "Nova 36e+",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "MTF_MaxDiff_Limit",
+        "value": "17",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "Nova 36e+",
+    "key": "USES DLL",
+    "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+    "result": 1,
+    "trace": [
+      {
+        "section": "Nova 36e+",
+        "key": "ALIAS",
+        "value": "HAWKEYE Cx 36+",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "HAWKEYE Cx 36+",
+        "key": "USES DLL",
+        "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "UNKNOWN_MODEL",
+    "key": "OpticalAdjust_Ref",
+    "value": "Not Found",
+    "result": 0,
+    "trace": [
+      {
+        "section": "UNKNOWN_MODEL",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "UNKNOWN_MODEL",
+        "key": "OpticalAdjust_Ref",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "UNKNOWN_MODEL",
+    "key": "MTF_Limit",
+    "value": "Not Found",
+    "result": 0,
+    "trace": [
+      {
+        "section": "UNKNOWN_MODEL",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "UNKNOWN_MODEL",
+        "key": "MTF_Limit",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "UNKNOWN_MODEL",
+    "key": "MTF_MaxDiff_Limit",
+    "value": "Not Found",
+    "result": 0,
+    "trace": [
+      {
+        "section": "UNKNOWN_MODEL",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "UNKNOWN_MODEL",
+        "key": "MTF_MaxDiff_Limit",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  },
+  {
+    "section": "UNKNOWN_MODEL",
+    "key": "USES DLL",
+    "value": "Not Found",
+    "result": 0,
+    "trace": [
+      {
+        "section": "UNKNOWN_MODEL",
+        "key": "ALIAS",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      },
+      {
+        "section": "UNKNOWN_MODEL",
+        "key": "USES DLL",
+        "value": "Not Found",
+        "path": "C:\\Program Files\\Contex\\SCANtest\\SCANtst6.ini"
+      }
+    ],
+    "version": "796-44461"
+  }
+]

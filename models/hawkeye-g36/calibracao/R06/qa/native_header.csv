@@ -1,0 +1,45 @@
+version,file,expected,actual,match
+793,C3W36DPI600_OpticalAdjustpattern.con,1,1,True
+793,G5C4W50_OpticalAdjustpattern.CON,1,1,True
+793,G5C3W50_OpticalAdjustpattern.CON,1,1,True
+793,G6C3W40_OpticalAdjustpattern.CON,1,1,True
+793,G6C3W42_OpticalAdjustpattern.CON,1,1,True
+793,G7C1W18_OpticalAdjustpattern.CON,1,1,True
+793,G9C4W42DPI600_OpticalAdjustpattern.con,1,1,True
+793,G5C3W40_OpticalAdjustpattern.CON,1,1,True
+793,G7C3W36_OpticalAdjustpattern.con,1,1,True
+793,G6C2W40_OpticalAdjustpattern.CON,1,1,True
+793,G6C2W42_OpticalAdjustpattern.CON,1,1,True
+793,C4W42DPI600_OpticalAdjustpattern.con,1,1,True
+793,G6C2W36_OpticalAdjustmentPattern.con,1,1,True
+793,G6C4W54_OpticalAdjustpattern.CON,1,1,True
+793,G6C1W25_OpticalAdjustpattern.CON,1,1,True
+793,HAWK-P01_Prova_Grafica_A4_R01.pdf,0,0,True
+793,HAWK-C01_Pesquisa_Tonal_1066p8x220_R01.pdf,0,0,True
+793,HAWK-G01_Geometria_1000x150_R06.pdf,0,0,True
+793,HAWK-F01_Foco_1020x160_R01.pdf,0,0,True
+793,marker only,1,1,True
+793,PDF magic,0,0,True
+793,marker anywhere,1,1,True
+796,C3W36DPI600_OpticalAdjustpattern.con,1,1,True
+796,G5C4W50_OpticalAdjustpattern.CON,1,1,True
+796,G5C3W50_OpticalAdjustpattern.CON,1,1,True
+796,G6C3W40_OpticalAdjustpattern.CON,1,1,True
+796,G6C3W42_OpticalAdjustpattern.CON,1,1,True
+796,G7C1W18_OpticalAdjustpattern.CON,1,1,True
+796,G9C4W42DPI600_OpticalAdjustpattern.con,1,1,True
+796,G5C3W40_OpticalAdjustpattern.CON,1,1,True
+796,G7C3W36_OpticalAdjustpattern.con,1,1,True
+796,G6C2W40_OpticalAdjustpattern.CON,1,1,True
+796,G6C2W42_OpticalAdjustpattern.CON,1,1,True
+796,C4W42DPI600_OpticalAdjustpattern.con,1,1,True
+796,G6C2W36_OpticalAdjustmentPattern.con,1,1,True
+796,G6C4W54_OpticalAdjustpattern.CON,1,1,True
+796,G6C1W25_OpticalAdjustpattern.CON,1,1,True
+796,HAWK-P01_Prova_Grafica_A4_R01.pdf,0,0,True
+796,HAWK-C01_Pesquisa_Tonal_1066p8x220_R01.pdf,0,0,True
+796,HAWK-G01_Geometria_1000x150_R06.pdf,0,0,True
+796,HAWK-F01_Foco_1020x160_R01.pdf,0,0,True
+796,marker only,1,1,True
+796,PDF magic,0,0,True
+796,marker anywhere,1,1,True

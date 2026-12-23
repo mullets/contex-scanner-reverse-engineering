@@ -1,0 +1,18 @@
+[
+  {
+    "version": "SCANtest793-33937",
+    "dll_sha256": "e54ac7e2a7a2ea210ed997ef9e95662716408eb4d70dc6c19f93928751ef4744",
+    "ini_sha256": "b869ba29829cbb40fa62486843c19232149a00af85d5cb89e533a1c47cd0f367",
+    "id_0x47": "Scanner=HAWKEYE G36\nALIAS=HAWKEYE Cx 36+\n",
+    "CONs": 15,
+    "G36_ref_found": false
+  },
+  {
+    "version": "SCANtest796-44461",
+    "dll_sha256": "ffbe14f1630db46c679f8ce9c29a3cb25a7a65c28571a3a2cc04f7e76b265641",
+    "ini_sha256": "90fa7f6e368029693b93455b50f39080f733778a4102ba4eab9ff835d8de6fd5",
+    "id_0x47": "Scanner=HAWKEYE G36\nALIAS=HAWKEYE Cx 36+\n",
+    "CONs": 15,
+    "G36_ref_found": false
+  }
+]
