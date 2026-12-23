@@ -59,6 +59,12 @@ Diretório local é descartável: se estiver vazio, recupere do GitHub. O invent
 - Não houve acesso físico ao Hawk, gravação, restauração, parâmetros certificados ou execução completa do wizard. Pendentes ACS/Basic/Gray/Check Calibration completos, transporte real, limites OEM, lote físico calibrado e validação óptica da máquina. R08 dedicada continua separada.
 - Próximo: reparar fonte/câmera, confirmar topologia, preservar backup restaurável, capturar logs e parâmetros no scanner somente em leitura. Não utilizar LAB como referência de produção.
 
+### 23/12/2026 — Hawk Full Calibration R12 LAB
+
+- [R12](models/hawkeye-g36/calibracao/Full-Calibration/R12/) corrige 3/3 falhas de contraste R11 (50–205, 60–192, 70–180 DN). O marcador R11 era DN32 e tinha junção DN84. Variante intermediária preto 0 mas barras separadas: junção DN60, terceira falha. Unir cada barra 60 × 3 mm elimina junção (DN0); no caso 70–180, espessura nativa 10,9467 → 22,5038 px (limite 20), identificação bem-sucedida.
+- 21 cenários: marcador e IT8 19/19 positivos, 2/2 negativos rejeitados. 800 módulos preservados em 7 resoluções; 288/288 amostras RGB idênticas R11/R12; 8 linhas ópticas têm raster idêntico. PDF SHA-256 d73fc424e2027d3e493b96d89ca40fc6363c6fe05f30e6a2df354464a551e996. Nenhum código OEM alterado. Ensaios digitais, não certificação.
+- Próximo: continuar tentativa do handler OnNext original e validar assistente na bancada com backup, fonte/câmera reparadas e alvo medido.
+
 ### Modelo para novas entradas
 
 - Data e responsável:

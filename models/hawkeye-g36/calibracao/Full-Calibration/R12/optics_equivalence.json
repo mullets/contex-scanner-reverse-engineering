@@ -1,0 +1,42 @@
+[
+  {
+    "y_mm": 250,
+    "equal": true,
+    "sha256": "45da623bac476c88038d458badf54f15d1f8440f6bfb9728c93d39172599242c"
+  },
+  {
+    "y_mm": 340,
+    "equal": true,
+    "sha256": "3f5fd57e3e4831f811bcf4a73907112c66847778d7a49fd4b76040abf195370d"
+  },
+  {
+    "y_mm": 420,
+    "equal": true,
+    "sha256": "6b1e150302b76dd93837456146c57531ac0b70c39d63b00d1e2f2ab551b41d36"
+  },
+  {
+    "y_mm": 525,
+    "equal": true,
+    "sha256": "a1251fcaf928687da3b6579ff86a5aeb4879dbafe4b6127e1c0aa959b366c519"
+  },
+  {
+    "y_mm": 544,
+    "equal": true,
+    "sha256": "135d94735ac2fc883e2ad9af44f4ab7019e5783fc52e0dc3e34a1a3dfe661464"
+  },
+  {
+    "y_mm": 557,
+    "equal": true,
+    "sha256": "829dccf8706ff94cff81df59188446d673398a342d8606b5a8204c93564b0dcd"
+  },
+  {
+    "y_mm": 567,
+    "equal": true,
+    "sha256": "a2c0351d988aebbc7fe6ef8fd33492c1d0928b8aa62d22197e5fa3aec1ef5deb"
+  },
+  {
+    "y_mm": 585.5,
+    "equal": true,
+    "sha256": "fec7c8fad4e007f51dc97de46fd27f78983a755da689b79352d98126d646527e"
+  }
+]

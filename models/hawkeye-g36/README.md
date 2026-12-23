@@ -48,6 +48,7 @@ Rótulos: **FATO** (documento, foto ou e-mail citado), **RELATO** (o que o Rafae
 | **R09 LAB** | Full Calibration 6799D171 (protótipo geométrico, não certificado) | [R09](calibracao/Full-Calibration/R09/) |
 | **R10 LAB** | Full Calibration experimental: detector e amostragem IT8 nativos em emulação | [R10](calibracao/Full-Calibration/R10/) |
 | **R11 LAB** | Full Calibration: correção lateral; cálculo NTSC/sRGB, Delta E, transporte parcial nativo em emulação; Teste 9 separado; testes físicos pendentes | [R11](calibracao/Full-Calibration/R11/) |
+| **R12 LAB** | Full Calibration: três falhas de contraste corrigidas; 19/19 positivos e 2/2 negativos em emulação nativa; validação física pendente | [R12](calibracao/Full-Calibration/R12/) |
 
 A R08 contém ensaios digitais de MTF/geometria, não confirmação de calibração física. A carta G02 R07 não está aprovada para produção. A divergência de quantidade de câmeras entre folheto e configuração de SCANtest ainda precisa ser resolvida na máquina.
 

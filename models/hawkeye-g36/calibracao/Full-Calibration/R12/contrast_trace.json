@@ -1,0 +1,1781 @@
+[
+  {
+    "rev": "R11",
+    "lo": 0,
+    "hi": 255,
+    "raster_min": 32,
+    "seam_dn": 84,
+    "profile": [
+      255,
+      210,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      84,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      166,
+      255
+    ],
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x422d56",
+      "0x4258e2",
+      "0x42591a",
+      "0x425939",
+      "0x42599a",
+      "0x4259cd",
+      "0x4259f0",
+      "0x40dfa0",
+      "0x425a0e"
+    ],
+    "diagnostics": [
+      {
+        "stage": "global_threshold",
+        "threshold": 125
+      },
+      {
+        "stage": "finder_pair",
+        "x": 900,
+        "y_first": 512,
+        "y_second": 512
+      },
+      {
+        "stage": "thickness_return",
+        "al": 1,
+        "thickness": 23.216501760858627
+      },
+      {
+        "stage": "thickness_comparison",
+        "limit": 20
+      },
+      {
+        "stage": "finder_found"
+      },
+      {
+        "stage": "corner_result",
+        "al": 1
+      },
+      {
+        "stage": "decode_return",
+        "al": 1
+      }
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true
+  },
+  {
+    "rev": "R11",
+    "lo": 40,
+    "hi": 220,
+    "raster_min": 32,
+    "seam_dn": 84,
+    "profile": [
+      255,
+      210,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      84,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      166,
+      255
+    ],
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x422d56",
+      "0x4258e2",
+      "0x42591a",
+      "0x425939",
+      "0x42599a",
+      "0x4259cd",
+      "0x4259f0",
+      "0x40dfa0",
+      "0x425a0e"
+    ],
+    "diagnostics": [
+      {
+        "stage": "global_threshold",
+        "threshold": 108
+      },
+      {
+        "stage": "finder_pair",
+        "x": 900,
+        "y_first": 512,
+        "y_second": 512
+      },
+      {
+        "stage": "thickness_return",
+        "al": 1,
+        "thickness": 22.83872340425532
+      },
+      {
+        "stage": "thickness_comparison",
+        "limit": 20
+      },
+      {
+        "stage": "finder_found"
+      },
+      {
+        "stage": "corner_result",
+        "al": 1
+      },
+      {
+        "stage": "decode_return",
+        "al": 1
+      }
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true
+  },
+  {
+    "rev": "R11",
+    "lo": 50,
+    "hi": 205,
+    "raster_min": 32,
+    "seam_dn": 84,
+    "profile": [
+      255,
+      210,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      84,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      166,
+      255
+    ],
+    "pc": "0x425981",
+    "class": 0,
+    "version": 0,
+    "flags": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ref": "",
+    "lab": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x422d56",
+      "0x425981"
+    ],
+    "diagnostics": [
+      {
+        "stage": "global_threshold",
+        "threshold": 101
+      }
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": false
+  },
+  {
+    "rev": "R11",
+    "lo": 60,
+    "hi": 192,
+    "raster_min": 32,
+    "seam_dn": 84,
+    "profile": [
+      255,
+      210,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      84,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      166,
+      255
+    ],
+    "pc": "0x425981",
+    "class": 0,
+    "version": 0,
+    "flags": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ref": "",
+    "lab": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x422d56",
+      "0x425981"
+    ],
+    "diagnostics": [
+      {
+        "stage": "global_threshold",
+        "threshold": 95
+      }
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": false
+  },
+  {
+    "rev": "R11",
+    "lo": 70,
+    "hi": 180,
+    "raster_min": 32,
+    "seam_dn": 84,
+    "profile": [
+      255,
+      210,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      84,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      166,
+      255
+    ],
+    "pc": "0x425981",
+    "class": 0,
+    "version": 0,
+    "flags": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ref": "",
+    "lab": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x422d56",
+      "0x425981"
+    ],
+    "diagnostics": [
+      {
+        "stage": "global_threshold",
+        "threshold": 89
+      }
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": false
+  },
+  {
+    "rev": "black_only",
+    "lo": 0,
+    "hi": 255,
+    "raster_min": 0,
+    "seam_dn": 60,
+    "profile": [
+      255,
+      204,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      60,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      153,
+      255
+    ],
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x422d56",
+      "0x4258e2",
+      "0x42591a",
+      "0x425939",
+      "0x42599a",
+      "0x4259cd",
+      "0x4259f0",
+      "0x40dfa0",
+      "0x425a0e"
+    ],
+    "diagnostics": [
+      {
+        "stage": "global_threshold",
+        "threshold": 125
+      },
+      {
+        "stage": "finder_pair",
+        "x": 900,
+        "y_first": 512,
+        "y_second": 512
+      },
+      {
+        "stage": "thickness_return",
+        "al": 1,
+        "thickness": 23.429738562091504
+      },
+      {
+        "stage": "thickness_comparison",
+        "limit": 20
+      },
+      {
+        "stage": "finder_found"
+      },
+      {
+        "stage": "corner_result",
+        "al": 1
+      },
+      {
+        "stage": "decode_return",
+        "al": 1
+      }
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true
+  },
+  {
+    "rev": "black_only",
+    "lo": 40,
+    "hi": 220,
+    "raster_min": 0,
+    "seam_dn": 60,
+    "profile": [
+      255,
+      204,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      60,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      153,
+      255
+    ],
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x422d56",
+      "0x4258e2",
+      "0x42591a",
+      "0x425939",
+      "0x42599a",
+      "0x4259cd",
+      "0x4259f0",
+      "0x40dfa0",
+      "0x425a0e"
+    ],
+    "diagnostics": [
+      {
+        "stage": "global_threshold",
+        "threshold": 108
+      },
+      {
+        "stage": "finder_pair",
+        "x": 900,
+        "y_first": 512,
+        "y_second": 512
+      },
+      {
+        "stage": "thickness_return",
+        "al": 1,
+        "thickness": 23.10185185185185
+      },
+      {
+        "stage": "thickness_comparison",
+        "limit": 20
+      },
+      {
+        "stage": "finder_found"
+      },
+      {
+        "stage": "corner_result",
+        "al": 1
+      },
+      {
+        "stage": "decode_return",
+        "al": 1
+      }
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true
+  },
+  {
+    "rev": "black_only",
+    "lo": 50,
+    "hi": 205,
+    "raster_min": 0,
+    "seam_dn": 60,
+    "profile": [
+      255,
+      204,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      60,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      153,
+      255
+    ],
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x422d56",
+      "0x4258e2",
+      "0x42591a",
+      "0x425939",
+      "0x42599a",
+      "0x4259cd",
+      "0x4259f0",
+      "0x40dfa0",
+      "0x425a0e"
+    ],
+    "diagnostics": [
+      {
+        "stage": "global_threshold",
+        "threshold": 101
+      },
+      {
+        "stage": "finder_pair",
+        "x": 900,
+        "y_first": 512,
+        "y_second": 512
+      },
+      {
+        "stage": "thickness_return",
+        "al": 1,
+        "thickness": 22.95967741935484
+      },
+      {
+        "stage": "thickness_comparison",
+        "limit": 20
+      },
+      {
+        "stage": "finder_found"
+      },
+      {
+        "stage": "corner_result",
+        "al": 1
+      },
+      {
+        "stage": "decode_return",
+        "al": 1
+      }
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true
+  },
+  {
+    "rev": "black_only",
+    "lo": 60,
+    "hi": 192,
+    "raster_min": 0,
+    "seam_dn": 60,
+    "profile": [
+      255,
+      204,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      60,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      153,
+      255
+    ],
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x422d56",
+      "0x4258e2",
+      "0x42591a",
+      "0x425939",
+      "0x42599a",
+      "0x4259cd",
+      "0x4259f0",
+      "0x40dfa0",
+      "0x425a0e"
+    ],
+    "diagnostics": [
+      {
+        "stage": "global_threshold",
+        "threshold": 95
+      },
+      {
+        "stage": "finder_pair",
+        "x": 900,
+        "y_first": 512,
+        "y_second": 512
+      },
+      {
+        "stage": "thickness_return",
+        "al": 1,
+        "thickness": 22.773226653928827
+      },
+      {
+        "stage": "thickness_comparison",
+        "limit": 20
+      },
+      {
+        "stage": "finder_found"
+      },
+      {
+        "stage": "corner_result",
+        "al": 1
+      },
+      {
+        "stage": "decode_return",
+        "al": 1
+      }
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true
+  },
+  {
+    "rev": "black_only",
+    "lo": 70,
+    "hi": 180,
+    "raster_min": 0,
+    "seam_dn": 60,
+    "profile": [
+      255,
+      204,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      60,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      153,
+      255
+    ],
+    "pc": "0x425981",
+    "class": 0,
+    "version": 0,
+    "flags": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ref": "",
+    "lab": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x422d56",
+      "0x4258e2",
+      "0x42591a",
+      "0x425939",
+      "0x4258e2",
+      "0x42591a",
+      "0x425939",
+      "0x4258e2",
+      "0x42591a",
+      "0x425939",
+      "0x4258e2",
+      "0x42591a",
+      "0x425939",
+      "0x4258e2",
+      "0x42591a",
+      "0x425939",
+      "0x4258e2",
+      "0x42591a",
+      "0x425939",
+      "0x4258e2",
+      "0x42591a",
+      "0x425939",
+      "0x4258e2",
+      "0x42591a",
+      "0x425939",
+      "0x4258e2",
+      "0x42591a",
+      "0x425939",
+      "0x4258e2",
+      "0x42591a",
+      "0x425939",
+      "0x4258e2",
+      "0x42591a",
+      "0x425939",
+      "0x4258e2",
+      "0x42591a",
+      "0x425939",
+      "0x4258e2",
+      "0x42591a",
+      "0x425939",
+      "0x4258e2",
+      "0x42591a",
+      "0x425939",
+      "0x4258e2",
+      "0x42591a",
+      "0x425939",
+      "0x4258e2",
+      "0x42591a",
+      "0x425939",
+      "0x4258e2",
+      "0x42591a",
+      "0x425939",
+      "0x425981"
+    ],
+    "diagnostics": [
+      {
+        "stage": "global_threshold",
+        "threshold": 89
+      },
+      {
+        "stage": "finder_pair",
+        "x": 900,
+        "y_first": 512,
+        "y_second": 512
+      },
+      {
+        "stage": "thickness_return",
+        "al": 1,
+        "thickness": 10.946678321678322
+      },
+      {
+        "stage": "thickness_comparison",
+        "limit": 20
+      },
+      {
+        "stage": "finder_pair",
+        "x": 920,
+        "y_first": 512,
+        "y_second": 512
+      },
+      {
+        "stage": "thickness_return",
+        "al": 1,
+        "thickness": 10.946678321678322
+      },
+      {
+        "stage": "thickness_comparison",
+        "limit": 20
+      },
+      {
+        "stage": "finder_pair",
+        "x": 940,
+        "y_first": 512,
+        "y_second": 512
+      },
+      {
+        "stage": "thickness_return",
+        "al": 1,
+        "thickness": 10.946678321678322
+      },
+      {
+        "stage": "thickness_comparison",
+        "limit": 20
+      },
+      {
+        "stage": "finder_pair",
+        "x": 960,
+        "y_first": 512,
+        "y_second": 512
+      },
+      {
+        "stage": "thickness_return",
+        "al": 1,
+        "thickness": 10.946678321678322
+      },
+      {
+        "stage": "thickness_comparison",
+        "limit": 20
+      },
+      {
+        "stage": "finder_pair",
+        "x": 980,
+        "y_first": 512,
+        "y_second": 512
+      },
+      {
+        "stage": "thickness_return",
+        "al": 1,
+        "thickness": 10.946678321678322
+      },
+      {
+        "stage": "thickness_comparison",
+        "limit": 20
+      },
+      {
+        "stage": "finder_pair",
+        "x": 1000,
+        "y_first": 512,
+        "y_second": 512
+      },
+      {
+        "stage": "thickness_return",
+        "al": 1,
+        "thickness": 10.946678321678322
+      },
+      {
+        "stage": "thickness_comparison",
+        "limit": 20
+      },
+      {
+        "stage": "finder_pair",
+        "x": 1020,
+        "y_first": 512,
+        "y_second": 512
+      },
+      {
+        "stage": "thickness_return",
+        "al": 1,
+        "thickness": 10.946678321678322
+      },
+      {
+        "stage": "thickness_comparison",
+        "limit": 20
+      },
+      {
+        "stage": "finder_pair",
+        "x": 1040,
+        "y_first": 512,
+        "y_second": 512
+      },
+      {
+        "stage": "thickness_return",
+        "al": 1,
+        "thickness": 10.946678321678322
+      },
+      {
+        "stage": "thickness_comparison",
+        "limit": 20
+      },
+      {
+        "stage": "finder_pair",
+        "x": 1060,
+        "y_first": 512,
+        "y_second": 512
+      },
+      {
+        "stage": "thickness_return",
+        "al": 1,
+        "thickness": 10.946678321678322
+      },
+      {
+        "stage": "thickness_comparison",
+        "limit": 20
+      },
+      {
+        "stage": "finder_pair",
+        "x": 1080,
+        "y_first": 512,
+        "y_second": 512
+      },
+      {
+        "stage": "thickness_return",
+        "al": 1,
+        "thickness": 10.946678321678322
+      },
+      {
+        "stage": "thickness_comparison",
+        "limit": 20
+      },
+      {
+        "stage": "finder_pair",
+        "x": 1100,
+        "y_first": 512,
+        "y_second": 512
+      },
+      {
+        "stage": "thickness_return",
+        "al": 1,
+        "thickness": 10.946678321678322
+      },
+      {
+        "stage": "thickness_comparison",
+        "limit": 20
+      },
+      {
+        "stage": "finder_pair",
+        "x": 1120,
+        "y_first": 512,
+        "y_second": 512
+      },
+      {
+        "stage": "thickness_return",
+        "al": 1,
+        "thickness": 10.946678321678322
+      },
+      {
+        "stage": "thickness_comparison",
+        "limit": 20
+      },
+      {
+        "stage": "finder_pair",
+        "x": 1140,
+        "y_first": 512,
+        "y_second": 512
+      },
+      {
+        "stage": "thickness_return",
+        "al": 1,
+        "thickness": 10.946678321678322
+      },
+      {
+        "stage": "thickness_comparison",
+        "limit": 20
+      },
+      {
+        "stage": "finder_pair",
+        "x": 1160,
+        "y_first": 512,
+        "y_second": 512
+      },
+      {
+        "stage": "thickness_return",
+        "al": 1,
+        "thickness": 10.946678321678322
+      },
+      {
+        "stage": "thickness_comparison",
+        "limit": 20
+      },
+      {
+        "stage": "finder_pair",
+        "x": 1180,
+        "y_first": 512,
+        "y_second": 512
+      },
+      {
+        "stage": "thickness_return",
+        "al": 1,
+        "thickness": 10.946678321678322
+      },
+      {
+        "stage": "thickness_comparison",
+        "limit": 20
+      },
+      {
+        "stage": "finder_pair",
+        "x": 1200,
+        "y_first": 512,
+        "y_second": 512
+      },
+      {
+        "stage": "thickness_return",
+        "al": 1,
+        "thickness": 10.946678321678322
+      },
+      {
+        "stage": "thickness_comparison",
+        "limit": 20
+      },
+      {
+        "stage": "finder_pair",
+        "x": 1220,
+        "y_first": 512,
+        "y_second": 512
+      },
+      {
+        "stage": "thickness_return",
+        "al": 1,
+        "thickness": 10.946678321678322
+      },
+      {
+        "stage": "thickness_comparison",
+        "limit": 20
+      }
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": false
+  },
+  {
+    "rev": "R12",
+    "lo": 0,
+    "hi": 255,
+    "raster_min": 0,
+    "seam_dn": 0,
+    "profile": [
+      255,
+      204,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      153,
+      255
+    ],
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x422d56",
+      "0x4258e2",
+      "0x42591a",
+      "0x425939",
+      "0x42599a",
+      "0x4259cd",
+      "0x4259f0",
+      "0x40dfa0",
+      "0x425a0e"
+    ],
+    "diagnostics": [
+      {
+        "stage": "global_threshold",
+        "threshold": 125
+      },
+      {
+        "stage": "finder_pair",
+        "x": 900,
+        "y_first": 512,
+        "y_second": 512
+      },
+      {
+        "stage": "thickness_return",
+        "al": 1,
+        "thickness": 23.429738562091504
+      },
+      {
+        "stage": "thickness_comparison",
+        "limit": 20
+      },
+      {
+        "stage": "finder_found"
+      },
+      {
+        "stage": "corner_result",
+        "al": 1
+      },
+      {
+        "stage": "decode_return",
+        "al": 1
+      }
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true
+  },
+  {
+    "rev": "R12",
+    "lo": 40,
+    "hi": 220,
+    "raster_min": 0,
+    "seam_dn": 0,
+    "profile": [
+      255,
+      204,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      153,
+      255
+    ],
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x422d56",
+      "0x4258e2",
+      "0x42591a",
+      "0x425939",
+      "0x42599a",
+      "0x4259cd",
+      "0x4259f0",
+      "0x40dfa0",
+      "0x425a0e"
+    ],
+    "diagnostics": [
+      {
+        "stage": "global_threshold",
+        "threshold": 108
+      },
+      {
+        "stage": "finder_pair",
+        "x": 900,
+        "y_first": 512,
+        "y_second": 512
+      },
+      {
+        "stage": "thickness_return",
+        "al": 1,
+        "thickness": 23.10185185185185
+      },
+      {
+        "stage": "thickness_comparison",
+        "limit": 20
+      },
+      {
+        "stage": "finder_found"
+      },
+      {
+        "stage": "corner_result",
+        "al": 1
+      },
+      {
+        "stage": "decode_return",
+        "al": 1
+      }
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true
+  },
+  {
+    "rev": "R12",
+    "lo": 50,
+    "hi": 205,
+    "raster_min": 0,
+    "seam_dn": 0,
+    "profile": [
+      255,
+      204,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      153,
+      255
+    ],
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x422d56",
+      "0x4258e2",
+      "0x42591a",
+      "0x425939",
+      "0x42599a",
+      "0x4259cd",
+      "0x4259f0",
+      "0x40dfa0",
+      "0x425a0e"
+    ],
+    "diagnostics": [
+      {
+        "stage": "global_threshold",
+        "threshold": 101
+      },
+      {
+        "stage": "finder_pair",
+        "x": 900,
+        "y_first": 512,
+        "y_second": 512
+      },
+      {
+        "stage": "thickness_return",
+        "al": 1,
+        "thickness": 22.95967741935484
+      },
+      {
+        "stage": "thickness_comparison",
+        "limit": 20
+      },
+      {
+        "stage": "finder_found"
+      },
+      {
+        "stage": "corner_result",
+        "al": 1
+      },
+      {
+        "stage": "decode_return",
+        "al": 1
+      }
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true
+  },
+  {
+    "rev": "R12",
+    "lo": 60,
+    "hi": 192,
+    "raster_min": 0,
+    "seam_dn": 0,
+    "profile": [
+      255,
+      204,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      153,
+      255
+    ],
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x422d56",
+      "0x4258e2",
+      "0x42591a",
+      "0x425939",
+      "0x42599a",
+      "0x4259cd",
+      "0x4259f0",
+      "0x40dfa0",
+      "0x425a0e"
+    ],
+    "diagnostics": [
+      {
+        "stage": "global_threshold",
+        "threshold": 95
+      },
+      {
+        "stage": "finder_pair",
+        "x": 900,
+        "y_first": 512,
+        "y_second": 512
+      },
+      {
+        "stage": "thickness_return",
+        "al": 1,
+        "thickness": 22.773226653928827
+      },
+      {
+        "stage": "thickness_comparison",
+        "limit": 20
+      },
+      {
+        "stage": "finder_found"
+      },
+      {
+        "stage": "corner_result",
+        "al": 1
+      },
+      {
+        "stage": "decode_return",
+        "al": 1
+      }
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true
+  },
+  {
+    "rev": "R12",
+    "lo": 70,
+    "hi": 180,
+    "raster_min": 0,
+    "seam_dn": 0,
+    "profile": [
+      255,
+      204,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      153,
+      255
+    ],
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x422d56",
+      "0x4258e2",
+      "0x42591a",
+      "0x425939",
+      "0x42599a",
+      "0x4259cd",
+      "0x4259f0",
+      "0x40dfa0",
+      "0x425a0e"
+    ],
+    "diagnostics": [
+      {
+        "stage": "global_threshold",
+        "threshold": 89
+      },
+      {
+        "stage": "finder_pair",
+        "x": 900,
+        "y_first": 512,
+        "y_second": 512
+      },
+      {
+        "stage": "thickness_return",
+        "al": 1,
+        "thickness": 22.50378787878788
+      },
+      {
+        "stage": "thickness_comparison",
+        "limit": 20
+      },
+      {
+        "stage": "finder_found"
+      },
+      {
+        "stage": "corner_result",
+        "al": 1
+      },
+      {
+        "stage": "decode_return",
+        "al": 1
+      }
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true
+  }
+]
