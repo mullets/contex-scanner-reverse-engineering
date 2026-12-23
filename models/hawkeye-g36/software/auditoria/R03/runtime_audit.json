@@ -1,0 +1,297 @@
+{
+  "binaries": [
+    {
+      "package": "SCANtest793-33937",
+      "path": "inner/_Support_Language_Independent_OS_Independent_Files/vcredist_x86.exe",
+      "machine": "0x14c",
+      "sha256": "a78a49beac7c78bda45ac197b8f53c7eefa970126759fe3d2d94569b1d5fc6aa",
+      "imports": [
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "ADVAPI32.dll",
+        "USER32.dll",
+        "ntdll.dll",
+        "COMCTL32.dll",
+        "SHELL32.dll"
+      ],
+      "manifests": []
+    },
+    {
+      "package": "SCANtest793-33937",
+      "path": "inner/TargetDir/SCANtst6.exe",
+      "machine": "0x14c",
+      "sha256": "028df0330c260538a5f7fb53bccb28618baa59e75fdc9b6e59695efe8f519d59",
+      "imports": [
+        "VERSION.dll",
+        "mfc90.dll",
+        "MSVCR90.dll",
+        "KERNEL32.dll",
+        "USER32.dll",
+        "GDI32.dll",
+        "ADVAPI32.dll",
+        "OLEAUT32.dll",
+        "MSVCP90.dll"
+      ],
+      "manifests": [
+        "Microsoft.VC90.CRT\" version=\"9.0.21022.8\"",
+        "Microsoft.VC90.MFC\" version=\"9.0.21022.8\""
+      ]
+    },
+    {
+      "package": "SCANtest793-33937",
+      "path": "inner/TargetDir/Cam_Ajst.dll",
+      "machine": "0x14c",
+      "sha256": "e54ac7e2a7a2ea210ed997ef9e95662716408eb4d70dc6c19f93928751ef4744",
+      "imports": [
+        "VERSION.dll",
+        "mfc90.dll",
+        "MSVCR90.dll",
+        "KERNEL32.dll",
+        "USER32.dll",
+        "GDI32.dll",
+        "ADVAPI32.dll",
+        "OLEAUT32.dll",
+        "MSVCP90.dll"
+      ],
+      "manifests": [
+        "Microsoft.VC90.CRT\" version=\"9.0.21022.8\"",
+        "Microsoft.VC90.MFC\" version=\"9.0.21022.8\""
+      ]
+    },
+    {
+      "package": "SCANtest796-44461",
+      "path": "inner/_Support_Language_Independent_OS_Independent_Files/vcredist_x86.exe",
+      "machine": "0x14c",
+      "sha256": "1d1086f9867856594eb2f55ef6f0ad61818f5d7304cde7ddbb9f998d5c24a194",
+      "imports": [
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "ADVAPI32.dll",
+        "USER32.dll",
+        "ntdll.dll",
+        "COMCTL32.dll",
+        "SHELL32.dll"
+      ],
+      "manifests": []
+    },
+    {
+      "package": "SCANtest796-44461",
+      "path": "inner/TargetDir/SCANtst6.exe",
+      "machine": "0x14c",
+      "sha256": "d34176420d027d9c564f912234ca8fde9a24c15b619c51ccbc5e3b3396698697",
+      "imports": [
+        "VERSION.dll",
+        "mfc90.dll",
+        "MSVCR90.dll",
+        "KERNEL32.dll",
+        "USER32.dll",
+        "GDI32.dll",
+        "ADVAPI32.dll",
+        "OLEAUT32.dll",
+        "MSVCP90.dll"
+      ],
+      "manifests": [
+        "Microsoft.VC90.CRT\" version=\"9.0.21022.8\"",
+        "Microsoft.VC90.MFC\" version=\"9.0.21022.8\""
+      ]
+    },
+    {
+      "package": "SCANtest796-44461",
+      "path": "inner/TargetDir/Cam_Ajst.dll",
+      "machine": "0x14c",
+      "sha256": "ffbe14f1630db46c679f8ce9c29a3cb25a7a65c28571a3a2cc04f7e76b265641",
+      "imports": [
+        "VERSION.dll",
+        "mfc90.dll",
+        "MSVCR90.dll",
+        "KERNEL32.dll",
+        "USER32.dll",
+        "GDI32.dll",
+        "ADVAPI32.dll",
+        "OLEAUT32.dll",
+        "MSVCP90.dll"
+      ],
+      "manifests": [
+        "Microsoft.VC90.CRT\" version=\"9.0.21022.8\"",
+        "Microsoft.VC90.MFC\" version=\"9.0.21022.8\""
+      ]
+    },
+    {
+      "package": "ScannerMaintenance21-3185",
+      "path": "inner/Main/SM.exe",
+      "machine": "0x14c",
+      "sha256": "aa18b952b3f8cb5307de1ee82ab98610ad8e21bcb1a8f80802984aa39e4385cc",
+      "imports": [
+        "VERSION.dll",
+        "ctx_ldr.dll",
+        "MFC71.DLL",
+        "MSVCR71.dll",
+        "KERNEL32.dll",
+        "USER32.dll",
+        "GDI32.dll",
+        "ADVAPI32.dll",
+        "OLEAUT32.dll",
+        "MSVCP71.dll",
+        "PSAPI.DLL"
+      ],
+      "manifests": []
+    },
+    {
+      "package": "WIDEsystem363-26795",
+      "path": "inner/_Support_Language_Independent_OS_Independent_Files/vcredist_x86.exe",
+      "machine": "0x14c",
+      "sha256": "c6a7e484f4d84883bc1205bccea3114c0521025712922298ede9b2a1cd632357",
+      "imports": [
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "ADVAPI32.dll",
+        "USER32.dll",
+        "ntdll.dll",
+        "COMCTL32.dll",
+        "SHELL32.dll"
+      ],
+      "manifests": []
+    },
+    {
+      "package": "WIDEsystem363-26795",
+      "path": "inner/TargetDir_(Locked)/WS.exe",
+      "machine": "0x14c",
+      "sha256": "e06a77156e2133ac675b49833d5e6cae5de99c56a27559b168cbd42e366b097d",
+      "imports": [
+        "CFGMGR32.dll",
+        "VERSION.dll",
+        "wsnmp32.dll",
+        "WS2_32.dll",
+        "SETUPAPI.dll",
+        "ctx_ldr.dll",
+        "mfc90.dll",
+        "MSVCR90.dll",
+        "KERNEL32.dll",
+        "USER32.dll",
+        "GDI32.dll",
+        "WINSPOOL.DRV",
+        "ADVAPI32.dll",
+        "SHELL32.dll",
+        "COMCTL32.dll",
+        "ole32.dll",
+        "OLEAUT32.dll",
+        "MSVCP90.dll"
+      ],
+      "manifests": [
+        "Microsoft.VC90.CRT\" version=\"9.0.21022.8\"",
+        "Microsoft.VC90.MFC\" version=\"9.0.21022.8\""
+      ]
+    }
+  ],
+  "SM_nested_cab": {
+    "position": 173568,
+    "size": 1523095,
+    "entries": [
+      {
+        "name": "FL_atl71_dll_4_____X86.3643236F_FC70_11D3_A536_0090278A1BB8",
+        "size": 89088,
+        "machine": "0x14c",
+        "version": "7.10.3077.0",
+        "sha256": "3f25e7b097b65eaf82a6d5b58646dff38ca19347664f40c2b8a409b9d6939457"
+      },
+      {
+        "name": "FL_atl71_dll_5_____X86.3643236F_FC70_11D3_A536_0090278A1BB8",
+        "size": 106496,
+        "machine": "0x14c",
+        "version": "7.10.3077.0",
+        "sha256": "a5150ec1d1127ebfa2a18d97493da58da14d9ed920572969390dcb5e676ee10d"
+      },
+      {
+        "name": "FL_msvcr71_dll_3_____X86.3643236F_FC70_11D3_A536_0090278A1BB8",
+        "size": 348160,
+        "machine": "0x14c",
+        "version": "7.10.3052.4",
+        "sha256": "8094af5ee310714caebccaeee7769ffb08048503ba478b879edfef5f1a24fefe"
+      },
+      {
+        "name": "FL_mfc71_dll_1_____X86.3643236F_FC70_11D3_A536_0090278A1BB8",
+        "size": 1060864,
+        "machine": "0x14c",
+        "version": "7.10.3077.0",
+        "sha256": "4da5efdc46d126b45daeee8bc69c0ba2aa243589046b7dfd12a7e21b9bee6a32"
+      },
+      {
+        "name": "FL_mfc71u_dll_1_____X86.3643236F_FC70_11D3_A536_0090278A1BB8",
+        "size": 1047552,
+        "machine": "0x14c",
+        "version": "7.10.3077.0",
+        "sha256": "0c58f682e1b3af064963dd616e80609006e9317f2fcb0f3a51ed32fef13b1081"
+      },
+      {
+        "name": "FL_MFC71CHS_DLL_1_____X86.3643236F_FC70_11D3_A536_0090278A1BB8",
+        "size": 40960,
+        "machine": "0x14c",
+        "version": "7.10.3077.0",
+        "sha256": "b600a9bd1a5871c3307b59299cfcdb2865231c8c465f7d1d0b7dffc1957cfb85"
+      },
+      {
+        "name": "FL_MFC71CHT_DLL_1_____X86.3643236F_FC70_11D3_A536_0090278A1BB8",
+        "size": 45056,
+        "machine": "0x14c",
+        "version": "7.10.3077.0",
+        "sha256": "94a04c952ae6ca2f48b2708c858e1e7d056b369f1675fc84b22675488c7f0ed0"
+      },
+      {
+        "name": "FL_MFC71DEU_DLL_1_____X86.3643236F_FC70_11D3_A536_0090278A1BB8",
+        "size": 65536,
+        "machine": "0x14c",
+        "version": "7.10.3077.0",
+        "sha256": "59e03e55eaf6ec6ec809416609a3dae6d9cd4830814594bcce901bdf51a0bd80"
+      },
+      {
+        "name": "FL_MFC71ENU_DLL_1_____X86.3643236F_FC70_11D3_A536_0090278A1BB8",
+        "size": 57344,
+        "machine": "0x14c",
+        "version": "7.10.3077.0",
+        "sha256": "177b0bac987e7882449bd7c5900406f61a997f97ea1797614c8d86f40f03648b"
+      },
+      {
+        "name": "FL_MFC71ESP_DLL_1_____X86.3643236F_FC70_11D3_A536_0090278A1BB8",
+        "size": 61440,
+        "machine": "0x14c",
+        "version": "7.10.3077.0",
+        "sha256": "38bef48996234c63f158a12582c4972efffe8b7fa535bd6ae67efb9045792e68"
+      },
+      {
+        "name": "FL_MFC71FRA_DLL_1_____X86.3643236F_FC70_11D3_A536_0090278A1BB8",
+        "size": 61440,
+        "machine": "0x14c",
+        "version": "7.10.3077.0",
+        "sha256": "2944f04075b9470aefb2cf77911d0e6c78b3433fc74e843557702c7ba7873ea1"
+      },
+      {
+        "name": "FL_MFC71ITA_DLL_1_____X86.3643236F_FC70_11D3_A536_0090278A1BB8",
+        "size": 61440,
+        "machine": "0x14c",
+        "version": "7.10.3077.0",
+        "sha256": "d54c4b3c2c820821d3e25be683f6a7e6679978c4e4858b7508018495f0f02d83"
+      },
+      {
+        "name": "FL_MFC71JPN_DLL_1_____X86.3643236F_FC70_11D3_A536_0090278A1BB8",
+        "size": 49152,
+        "machine": "0x14c",
+        "version": "7.10.3077.0",
+        "sha256": "e2441cfcc5b11a5877ea89be8657c437259d58029cd7546f34646424b935a8b2"
+      },
+      {
+        "name": "FL_MFC71KOR_DLL_1_____X86.3643236F_FC70_11D3_A536_0090278A1BB8",
+        "size": 49152,
+        "machine": "0x14c",
+        "version": "7.10.3077.0",
+        "sha256": "44c329d0764b5baa6e1fd3d2692ad8cbb954bddfb172369896af984e4324c5ba"
+      },
+      {
+        "name": "FL_msvcp71_dll_2_____X86.3643236F_FC70_11D3_A536_0090278A1BB8",
+        "size": 499712,
+        "machine": "0x14c",
+        "version": "7.10.3077.0",
+        "sha256": "df96156f6a548fd6fe5672918de5ae4509d3c810a57bffd2a91de45a3ed5b23b"
+      }
+    ]
+  }
+}

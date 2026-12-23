@@ -1,0 +1,62 @@
+[
+  {
+    "version": "793-33937",
+    "ref": "G6C1W36_OpticalAdjustpattern.CON",
+    "trace": [
+      {
+        "fopen": "C:\\Program Files\\Contex\\SCANtest\\G6C1W36_OpticalAdjustpattern.CON",
+        "mode": "rb",
+        "mock_result": 0
+      },
+      {
+        "report": "Could not find :: C:\\Program Files\\Contex\\SCANtest\\G6C1W36_OpticalAdjustpattern.CON"
+      }
+    ],
+    "low_byte_return": 0
+  },
+  {
+    "version": "793-33937",
+    "ref": "G6_H_C2W42_OpticalAdjustpattern.CON",
+    "trace": [
+      {
+        "fopen": "C:\\Program Files\\Contex\\SCANtest\\G6_H_C2W42_OpticalAdjustpattern.CON",
+        "mode": "rb",
+        "mock_result": 0
+      },
+      {
+        "report": "Could not find :: C:\\Program Files\\Contex\\SCANtest\\G6_H_C2W42_OpticalAdjustpattern.CON"
+      }
+    ],
+    "low_byte_return": 0
+  },
+  {
+    "version": "796-44461",
+    "ref": "G6C1W36_OpticalAdjustpattern.CON",
+    "trace": [
+      {
+        "fopen": "C:\\Program Files\\Contex\\SCANtest\\G6C1W36_OpticalAdjustpattern.CON",
+        "mode": "rb",
+        "mock_result": 0
+      },
+      {
+        "report": "Could not find :: C:\\Program Files\\Contex\\SCANtest\\G6C1W36_OpticalAdjustpattern.CON"
+      }
+    ],
+    "low_byte_return": 0
+  },
+  {
+    "version": "796-44461",
+    "ref": "G6_H_C2W42_OpticalAdjustpattern.CON",
+    "trace": [
+      {
+        "fopen": "C:\\Program Files\\Contex\\SCANtest\\G6_H_C2W42_OpticalAdjustpattern.CON",
+        "mode": "rb",
+        "mock_result": 0
+      },
+      {
+        "report": "Could not find :: C:\\Program Files\\Contex\\SCANtest\\G6_H_C2W42_OpticalAdjustpattern.CON"
+      }
+    ],
+    "low_byte_return": 0
+  }
+]

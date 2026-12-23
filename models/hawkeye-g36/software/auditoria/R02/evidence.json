@@ -1,0 +1,716 @@
+{
+  "packages": [
+    {
+      "package": "SCANtest793-33937",
+      "files": 130,
+      "PE_count": 36,
+      "machines": {
+        "0x14c": 28
+      },
+      "sha256": "403a41cef14f84473c3194ceb4a88e95e9c6b1d68ca1d33a7d788509cc773e51"
+    },
+    {
+      "package": "SCANtest796-44461",
+      "files": 130,
+      "PE_count": 36,
+      "machines": {
+        "0x14c": 28
+      },
+      "sha256": "a1de1a4a04b32e0278443ba4ed1547f01ce5e74846098d972e948256fc039519"
+    },
+    {
+      "package": "ScannerMaintenance21-3185",
+      "files": 148,
+      "PE_count": 47,
+      "machines": {
+        "0x14c": 39
+      },
+      "sha256": "8b5c915ddc61558afa5d9f1ab7c380c6482b362530774a27a18d2bf05ff34aaa"
+    },
+    {
+      "package": "WIDEsystem363-26795",
+      "files": 131,
+      "PE_count": 88,
+      "machines": {
+        "0x14c": 86,
+        "0x8664": 1,
+        "0x200": 1
+      },
+      "sha256": "3fb0e037ed81eeff9d85b7bc35a9307b315c27f6e643d79c03c8c0b3b2d94b5f"
+    },
+    {
+      "package": "fw60079-1345",
+      "files": 11,
+      "PE_count": 1,
+      "machines": {
+        "0x14c": 1
+      },
+      "sha256": "02fb8a90612e59766e5a212d51250572183b27d0b79488d99bf3f388a7213ada"
+    }
+  ],
+  "aliases": [
+    {
+      "package": "SCANtest793-33937",
+      "label": "HC68A",
+      "alias": "HAWKEYE C2",
+      "reference": "G6_H_C2W42_OpticalAdjustpattern.CON",
+      "exists": false,
+      "mtf": "25",
+      "stitch": true
+    },
+    {
+      "package": "SCANtest793-33937",
+      "label": "HC68A+",
+      "alias": "HAWKEYE C2",
+      "reference": "G6_H_C2W42_OpticalAdjustpattern.CON",
+      "exists": false,
+      "mtf": "25",
+      "stitch": true
+    },
+    {
+      "package": "SCANtest793-33937",
+      "label": "HAWK-EYE G36",
+      "alias": "HAWKEYE Cx 36+",
+      "reference": "G6C1W36_OpticalAdjustpattern.CON",
+      "exists": false,
+      "mtf": "20",
+      "stitch": false
+    },
+    {
+      "package": "SCANtest793-33937",
+      "label": "HAWK-EYE G36+",
+      "alias": "HAWKEYE Cx 36+",
+      "reference": "G6C1W36_OpticalAdjustpattern.CON",
+      "exists": false,
+      "mtf": "20",
+      "stitch": false
+    },
+    {
+      "package": "SCANtest793-33937",
+      "label": "Nova 36e",
+      "alias": "HAWKEYE Cx 36+",
+      "reference": "G6C1W36_OpticalAdjustpattern.CON",
+      "exists": false,
+      "mtf": "20",
+      "stitch": false
+    },
+    {
+      "package": "SCANtest793-33937",
+      "label": "Nova 36e+",
+      "alias": "HAWKEYE Cx 36+",
+      "reference": "G6C1W36_OpticalAdjustpattern.CON",
+      "exists": false,
+      "mtf": "20",
+      "stitch": false
+    },
+    {
+      "package": "SCANtest796-44461",
+      "label": "HC68A",
+      "alias": "HAWKEYE C2",
+      "reference": "G6_H_C2W42_OpticalAdjustpattern.CON",
+      "exists": false,
+      "mtf": "25",
+      "stitch": true
+    },
+    {
+      "package": "SCANtest796-44461",
+      "label": "HC68A+",
+      "alias": "HAWKEYE C2",
+      "reference": "G6_H_C2W42_OpticalAdjustpattern.CON",
+      "exists": false,
+      "mtf": "25",
+      "stitch": true
+    },
+    {
+      "package": "SCANtest796-44461",
+      "label": "HAWK-EYE G36",
+      "alias": "HAWKEYE Cx 36+",
+      "reference": "G6C1W36_OpticalAdjustpattern.CON",
+      "exists": false,
+      "mtf": "20",
+      "stitch": false
+    },
+    {
+      "package": "SCANtest796-44461",
+      "label": "HAWK-EYE G36+",
+      "alias": "HAWKEYE Cx 36+",
+      "reference": "G6C1W36_OpticalAdjustpattern.CON",
+      "exists": false,
+      "mtf": "20",
+      "stitch": false
+    },
+    {
+      "package": "SCANtest796-44461",
+      "label": "Nova 36e",
+      "alias": "HAWKEYE Cx 36+",
+      "reference": "G6C1W36_OpticalAdjustpattern.CON",
+      "exists": false,
+      "mtf": "20",
+      "stitch": false
+    },
+    {
+      "package": "SCANtest796-44461",
+      "label": "Nova 36e+",
+      "alias": "HAWKEYE Cx 36+",
+      "reference": "G6C1W36_OpticalAdjustpattern.CON",
+      "exists": false,
+      "mtf": "20",
+      "stitch": false
+    }
+  ],
+  "profiles": [
+    {
+      "package": "SCANtest793-33937",
+      "file": "G9C4W42DPI600_OpticalAdjustpattern.con",
+      "model": "HP DJ T1200 MFP",
+      "cameras": "4",
+      "width_inches": 42.0,
+      "generation": "9",
+      "payload_bytes": 90000,
+      "width_field": 90000,
+      "consistent": true,
+      "sha256": "c6954a2fd57628e73fdf915c795401470642b053b3536bf8f6d5430ce6a4af3d"
+    },
+    {
+      "package": "SCANtest793-33937",
+      "file": "G7C3W36_OpticalAdjustpattern.con",
+      "model": "PUMA HS 36",
+      "cameras": "3",
+      "width_inches": 36.0,
+      "generation": "7",
+      "payload_bytes": 67500,
+      "width_field": 67500,
+      "consistent": true,
+      "sha256": "8053a0299ae85ee726c2668e4177f569873f18abc0e2617c8cf30640a4c85c73"
+    },
+    {
+      "package": "SCANtest793-33937",
+      "file": "G7C1W18_OpticalAdjustpattern.CON",
+      "model": "COPYmate 18",
+      "cameras": "1",
+      "width_inches": 18.0,
+      "generation": "7",
+      "payload_bytes": 22500,
+      "width_field": 22500,
+      "consistent": true,
+      "sha256": "0aff5c429bd44f7b6503049dcc5a9d275f7a24cd8dacc59a116f5199687afa69"
+    },
+    {
+      "package": "SCANtest793-33937",
+      "file": "G6C4W54_OpticalAdjustpattern.CON",
+      "model": "MAGNUM XL 54+",
+      "cameras": "4",
+      "width_inches": 54.0,
+      "generation": "6",
+      "payload_bytes": 90000,
+      "width_field": 90000,
+      "consistent": true,
+      "sha256": "caf2f4c92dbea2aa8290c718d492dfbfeba6bf77f69ef0a1dbcef91a05f5f670"
+    },
+    {
+      "package": "SCANtest793-33937",
+      "file": "G6C3W42_OpticalAdjustpattern.CON",
+      "model": "CHROMA XL 42",
+      "cameras": "3",
+      "width_inches": 42.0,
+      "generation": "6",
+      "payload_bytes": 67500,
+      "width_field": 67500,
+      "consistent": true,
+      "sha256": "33a49e48738f64c85ff3d8a05ed4a6735ea05e285069efb27b0ade23c2335b7f"
+    },
+    {
+      "package": "SCANtest793-33937",
+      "file": "G6C3W40_OpticalAdjustpattern.CON",
+      "model": "CHROMA Tx 40+",
+      "cameras": "3",
+      "width_inches": 40.0,
+      "generation": "6",
+      "payload_bytes": 67500,
+      "width_field": 67500,
+      "consistent": true,
+      "sha256": "5def27333944cba1ea4d39dd44dce302229417564af08523b869586c248a2865"
+    },
+    {
+      "package": "SCANtest793-33937",
+      "file": "G6C2W42_OpticalAdjustpattern.CON",
+      "model": "hp 800mfp",
+      "cameras": "2",
+      "width_inches": 42.0,
+      "generation": "6",
+      "payload_bytes": 64080,
+      "width_field": 64080,
+      "consistent": true,
+      "sha256": "aecb550bb1a0b2732168bbd38e8b3ff25b414bb19e14eb234a81df97e8646cf4"
+    },
+    {
+      "package": "SCANtest793-33937",
+      "file": "G6C2W40_OpticalAdjustpattern.CON",
+      "model": "hp cc500",
+      "cameras": "2",
+      "width_inches": 40.0,
+      "generation": "6",
+      "payload_bytes": 64080,
+      "width_field": 64080,
+      "consistent": true,
+      "sha256": "f5df845674a33014f1fb67c447ead181d9a4e5f5ceb240e8dca76587f532c9f3"
+    },
+    {
+      "package": "SCANtest793-33937",
+      "file": "G6C2W36_OpticalAdjustmentPattern.con",
+      "model": "COUGAR Tx 36+",
+      "cameras": "2",
+      "width_inches": 36.0,
+      "generation": "6",
+      "payload_bytes": 45000,
+      "width_field": 45000,
+      "consistent": true,
+      "sha256": "f5bceb96c85e149dabc21bbb47cfa751e39f230bc3a08f5ef7349661eea0e392"
+    },
+    {
+      "package": "SCANtest793-33937",
+      "file": "G6C1W25_OpticalAdjustpattern.CON",
+      "model": "COUGAR 25+",
+      "cameras": "1",
+      "width_inches": 25.0,
+      "generation": "6",
+      "payload_bytes": 32040,
+      "width_field": 32040,
+      "consistent": true,
+      "sha256": "59309135ebade418a01ece0be57d7eafd0919a1b019fe1fe7f3377d4219d73b1"
+    },
+    {
+      "package": "SCANtest793-33937",
+      "file": "G5C4W50_OpticalAdjustpattern.CON",
+      "model": "FSC8050 MAGNUM",
+      "cameras": "4",
+      "width_inches": 50.0,
+      "generation": "5",
+      "payload_bytes": 64356,
+      "width_field": 64356,
+      "consistent": true,
+      "sha256": "a22084964c7bcdb26931706d3e6d841ab1299ce25580e005222e9dc2b95f236c"
+    },
+    {
+      "package": "SCANtest793-33937",
+      "file": "G5C3W50_OpticalAdjustpattern.CON",
+      "model": "FSS2251 PANORAMA",
+      "cameras": "3",
+      "width_inches": 50.0,
+      "generation": "5",
+      "payload_bytes": 23778,
+      "width_field": 23778,
+      "consistent": true,
+      "sha256": "1e86943677228adb339a0612ee74d69d23a457dd3ecee782e4ac36fddaec78af"
+    },
+    {
+      "package": "SCANtest793-33937",
+      "file": "G5C3W40_OpticalAdjustpattern.CON",
+      "model": "FSC8040 CHROMA",
+      "cameras": "3",
+      "width_inches": 40.0,
+      "generation": "5",
+      "payload_bytes": 48267,
+      "width_field": 48267,
+      "consistent": true,
+      "sha256": "b73f70b7eeeba68b3ec567c697fbcb5f3ed0bd83a6c9b32d3439bb4154040288"
+    },
+    {
+      "package": "SCANtest793-33937",
+      "file": "C4W42DPI600_OpticalAdjustpattern.con",
+      "model": "PUMA G600+ iJET",
+      "cameras": "4",
+      "width_inches": 42.0,
+      "generation": "7",
+      "payload_bytes": 90000,
+      "width_field": 90000,
+      "consistent": true,
+      "sha256": "e3cc1f7e2245ff5e10400d0eb0678ed94409fbfc24effd14057271a834c17d81"
+    },
+    {
+      "package": "SCANtest793-33937",
+      "file": "C3W36DPI600_OpticalAdjustpattern.con",
+      "model": "PUMA HS 36",
+      "cameras": "3",
+      "width_inches": 36.0,
+      "generation": "7",
+      "payload_bytes": 67500,
+      "width_field": 67500,
+      "consistent": true,
+      "sha256": "8053a0299ae85ee726c2668e4177f569873f18abc0e2617c8cf30640a4c85c73"
+    },
+    {
+      "package": "SCANtest796-44461",
+      "file": "G9C4W42DPI600_OpticalAdjustpattern.con",
+      "model": "HP DJ T1200 MFP",
+      "cameras": "4",
+      "width_inches": 42.0,
+      "generation": "9",
+      "payload_bytes": 90000,
+      "width_field": 90000,
+      "consistent": true,
+      "sha256": "c6954a2fd57628e73fdf915c795401470642b053b3536bf8f6d5430ce6a4af3d"
+    },
+    {
+      "package": "SCANtest796-44461",
+      "file": "G7C3W36_OpticalAdjustpattern.con",
+      "model": "PUMA HS 36",
+      "cameras": "3",
+      "width_inches": 36.0,
+      "generation": "7",
+      "payload_bytes": 67500,
+      "width_field": 67500,
+      "consistent": true,
+      "sha256": "8053a0299ae85ee726c2668e4177f569873f18abc0e2617c8cf30640a4c85c73"
+    },
+    {
+      "package": "SCANtest796-44461",
+      "file": "G7C1W18_OpticalAdjustpattern.CON",
+      "model": "COPYmate 18",
+      "cameras": "1",
+      "width_inches": 18.0,
+      "generation": "7",
+      "payload_bytes": 22500,
+      "width_field": 22500,
+      "consistent": true,
+      "sha256": "0aff5c429bd44f7b6503049dcc5a9d275f7a24cd8dacc59a116f5199687afa69"
+    },
+    {
+      "package": "SCANtest796-44461",
+      "file": "G6C4W54_OpticalAdjustpattern.CON",
+      "model": "MAGNUM XL 54+",
+      "cameras": "4",
+      "width_inches": 54.0,
+      "generation": "6",
+      "payload_bytes": 90000,
+      "width_field": 90000,
+      "consistent": true,
+      "sha256": "caf2f4c92dbea2aa8290c718d492dfbfeba6bf77f69ef0a1dbcef91a05f5f670"
+    },
+    {
+      "package": "SCANtest796-44461",
+      "file": "G6C3W42_OpticalAdjustpattern.CON",
+      "model": "CHROMA XL 42",
+      "cameras": "3",
+      "width_inches": 42.0,
+      "generation": "6",
+      "payload_bytes": 67500,
+      "width_field": 67500,
+      "consistent": true,
+      "sha256": "33a49e48738f64c85ff3d8a05ed4a6735ea05e285069efb27b0ade23c2335b7f"
+    },
+    {
+      "package": "SCANtest796-44461",
+      "file": "G6C3W40_OpticalAdjustpattern.CON",
+      "model": "CHROMA Tx 40+",
+      "cameras": "3",
+      "width_inches": 40.0,
+      "generation": "6",
+      "payload_bytes": 67500,
+      "width_field": 67500,
+      "consistent": true,
+      "sha256": "5def27333944cba1ea4d39dd44dce302229417564af08523b869586c248a2865"
+    },
+    {
+      "package": "SCANtest796-44461",
+      "file": "G6C2W42_OpticalAdjustpattern.CON",
+      "model": "hp 800mfp",
+      "cameras": "2",
+      "width_inches": 42.0,
+      "generation": "6",
+      "payload_bytes": 64080,
+      "width_field": 64080,
+      "consistent": true,
+      "sha256": "aecb550bb1a0b2732168bbd38e8b3ff25b414bb19e14eb234a81df97e8646cf4"
+    },
+    {
+      "package": "SCANtest796-44461",
+      "file": "G6C2W40_OpticalAdjustpattern.CON",
+      "model": "hp cc500",
+      "cameras": "2",
+      "width_inches": 40.0,
+      "generation": "6",
+      "payload_bytes": 64080,
+      "width_field": 64080,
+      "consistent": true,
+      "sha256": "f5df845674a33014f1fb67c447ead181d9a4e5f5ceb240e8dca76587f532c9f3"
+    },
+    {
+      "package": "SCANtest796-44461",
+      "file": "G6C2W36_OpticalAdjustmentPattern.con",
+      "model": "COUGAR Tx 36+",
+      "cameras": "2",
+      "width_inches": 36.0,
+      "generation": "6",
+      "payload_bytes": 45000,
+      "width_field": 45000,
+      "consistent": true,
+      "sha256": "f5bceb96c85e149dabc21bbb47cfa751e39f230bc3a08f5ef7349661eea0e392"
+    },
+    {
+      "package": "SCANtest796-44461",
+      "file": "G6C1W25_OpticalAdjustpattern.CON",
+      "model": "COUGAR 25+",
+      "cameras": "1",
+      "width_inches": 25.0,
+      "generation": "6",
+      "payload_bytes": 32040,
+      "width_field": 32040,
+      "consistent": true,
+      "sha256": "59309135ebade418a01ece0be57d7eafd0919a1b019fe1fe7f3377d4219d73b1"
+    },
+    {
+      "package": "SCANtest796-44461",
+      "file": "G5C4W50_OpticalAdjustpattern.CON",
+      "model": "FSC8050 MAGNUM",
+      "cameras": "4",
+      "width_inches": 50.0,
+      "generation": "5",
+      "payload_bytes": 64356,
+      "width_field": 64356,
+      "consistent": true,
+      "sha256": "a22084964c7bcdb26931706d3e6d841ab1299ce25580e005222e9dc2b95f236c"
+    },
+    {
+      "package": "SCANtest796-44461",
+      "file": "G5C3W50_OpticalAdjustpattern.CON",
+      "model": "FSS2251 PANORAMA",
+      "cameras": "3",
+      "width_inches": 50.0,
+      "generation": "5",
+      "payload_bytes": 23778,
+      "width_field": 23778,
+      "consistent": true,
+      "sha256": "1e86943677228adb339a0612ee74d69d23a457dd3ecee782e4ac36fddaec78af"
+    },
+    {
+      "package": "SCANtest796-44461",
+      "file": "G5C3W40_OpticalAdjustpattern.CON",
+      "model": "FSC8040 CHROMA",
+      "cameras": "3",
+      "width_inches": 40.0,
+      "generation": "5",
+      "payload_bytes": 48267,
+      "width_field": 48267,
+      "consistent": true,
+      "sha256": "b73f70b7eeeba68b3ec567c697fbcb5f3ed0bd83a6c9b32d3439bb4154040288"
+    },
+    {
+      "package": "SCANtest796-44461",
+      "file": "C4W42DPI600_OpticalAdjustpattern.con",
+      "model": "PUMA G600+ iJET",
+      "cameras": "4",
+      "width_inches": 42.0,
+      "generation": "7",
+      "payload_bytes": 90000,
+      "width_field": 90000,
+      "consistent": true,
+      "sha256": "e3cc1f7e2245ff5e10400d0eb0678ed94409fbfc24effd14057271a834c17d81"
+    },
+    {
+      "package": "SCANtest796-44461",
+      "file": "C3W36DPI600_OpticalAdjustpattern.con",
+      "model": "PUMA HS 36",
+      "cameras": "3",
+      "width_inches": 36.0,
+      "generation": "7",
+      "payload_bytes": 67500,
+      "width_field": 67500,
+      "consistent": true,
+      "sha256": "8053a0299ae85ee726c2668e4177f569873f18abc0e2617c8cf30640a4c85c73"
+    }
+  ],
+  "driver_infs": [
+    {
+      "path": "Ctx_Inf_(Win_XP)/ctxWIA.inf",
+      "matches": [
+        "%sHC68A.USB%=Ctx.Usb,        \t\tUSB\\Vid_0CEF&Pid_0027",
+        "%sHC68AP.USB%=Ctx.Usb,       \t\tUSB\\Vid_0CEF&Pid_0028",
+        "%sHC68A.1394%=Ctx.SBP2,       \t\tSBP2\\Contex__&HC68A___________&CmdSetId104d8",
+        "%sHC68AP.1394%=Ctx.SBP2,       \t\tSBP2\\Contex__&HC68A+__________&CmdSetId104d8",
+        "sHC68A.USB\t\t\t= \"Contex sHC68A (USB)\"",
+        "sHC68AP.USB\t\t\t= \"Contex sHC68A+ (USB)\"",
+        "sHC68A.1394\t\t\t= \"Contex sHC68A (1394)\"",
+        "sHC68AP.1394\t\t\t= \"Contex sHC68A+ (1394)\""
+      ]
+    },
+    {
+      "path": "Ctx_Inf_(Win_ME)/ctxWIA.inf",
+      "matches": [
+        "%sHC68A.USB%=Ctx.Usb,        \t\tUSB\\Vid_0CEF&Pid_0027",
+        "%sHC68AP.USB%=Ctx.Usb,       \t\tUSB\\Vid_0CEF&Pid_0028",
+        "%sHC68A.1394%=Ctx.SBP2,       \t\tSBP2\\Contex__&HC68A___________&CmdSetId104d8",
+        "%sHC68AP.1394%=Ctx.SBP2,       \t\tSBP2\\Contex__&HC68A+__________&CmdSetId104d8",
+        "sHC68A.USB\t\t\t= \"Contex sHC68A (USB)\"",
+        "sHC68AP.USB\t\t\t= \"Contex sHC68A+ (USB)\"",
+        "sHC68A.1394\t\t\t= \"Contex sHC68A (1394)\"",
+        "sHC68AP.1394\t\t\t= \"Contex sHC68A+ (1394)\""
+      ]
+    }
+  ],
+  "pe_parse_failures": [
+    [
+      "SCANtest793-33937",
+      "_Engine_Kernel_Placeholder/IGDI.dll",
+      "'The file is empty'"
+    ],
+    [
+      "SCANtest793-33937",
+      "_Engine_Kernel_Placeholder/iuser.dll",
+      "'The file is empty'"
+    ],
+    [
+      "SCANtest793-33937",
+      "_Engine_Kernel_Placeholder/ctor.dll",
+      "'The file is empty'"
+    ],
+    [
+      "SCANtest793-33937",
+      "_Engine_Kernel_Placeholder/iscript.dll",
+      "'The file is empty'"
+    ],
+    [
+      "SCANtest793-33937",
+      "_Engine_Kernel_Placeholder/DotNetInstaller.exe",
+      "'The file is empty'"
+    ],
+    [
+      "SCANtest793-33937",
+      "_Engine_Kernel_Placeholder/Setup.dll",
+      "'The file is empty'"
+    ],
+    [
+      "SCANtest793-33937",
+      "_Engine_Kernel_Placeholder/iKernel.dll",
+      "'The file is empty'"
+    ],
+    [
+      "SCANtest793-33937",
+      "_Engine_EngineCommonPlaceHolder/objectps.dll",
+      "'The file is empty'"
+    ],
+    [
+      "SCANtest796-44461",
+      "_Engine_Kernel_Placeholder/IGDI.dll",
+      "'The file is empty'"
+    ],
+    [
+      "SCANtest796-44461",
+      "_Engine_Kernel_Placeholder/iuser.dll",
+      "'The file is empty'"
+    ],
+    [
+      "SCANtest796-44461",
+      "_Engine_Kernel_Placeholder/ctor.dll",
+      "'The file is empty'"
+    ],
+    [
+      "SCANtest796-44461",
+      "_Engine_Kernel_Placeholder/iscript.dll",
+      "'The file is empty'"
+    ],
+    [
+      "SCANtest796-44461",
+      "_Engine_Kernel_Placeholder/DotNetInstaller.exe",
+      "'The file is empty'"
+    ],
+    [
+      "SCANtest796-44461",
+      "_Engine_Kernel_Placeholder/Setup.dll",
+      "'The file is empty'"
+    ],
+    [
+      "SCANtest796-44461",
+      "_Engine_Kernel_Placeholder/iKernel.dll",
+      "'The file is empty'"
+    ],
+    [
+      "SCANtest796-44461",
+      "_Engine_EngineCommonPlaceHolder/objectps.dll",
+      "'The file is empty'"
+    ],
+    [
+      "ScannerMaintenance21-3185",
+      "_Engine_Kernel_Placeholder/IGDI.dll",
+      "'The file is empty'"
+    ],
+    [
+      "ScannerMaintenance21-3185",
+      "_Engine_Kernel_Placeholder/iuser.dll",
+      "'The file is empty'"
+    ],
+    [
+      "ScannerMaintenance21-3185",
+      "_Engine_Kernel_Placeholder/ctor.dll",
+      "'The file is empty'"
+    ],
+    [
+      "ScannerMaintenance21-3185",
+      "_Engine_Kernel_Placeholder/iscript.dll",
+      "'The file is empty'"
+    ],
+    [
+      "ScannerMaintenance21-3185",
+      "_Engine_Kernel_Placeholder/DotNetInstaller.exe",
+      "'The file is empty'"
+    ],
+    [
+      "ScannerMaintenance21-3185",
+      "_Engine_Kernel_Placeholder/Setup.dll",
+      "'The file is empty'"
+    ],
+    [
+      "ScannerMaintenance21-3185",
+      "_Engine_Kernel_Placeholder/iKernel.dll",
+      "'The file is empty'"
+    ],
+    [
+      "ScannerMaintenance21-3185",
+      "_Engine_EngineCommonPlaceHolder/objectps.dll",
+      "'The file is empty'"
+    ]
+  ],
+  "firmware_missing": [],
+  "targets": [
+    {
+      "file": "HAWK-C01_Pesquisa_Tonal_1066p8x220_R01.pdf",
+      "mm": [
+        1066.8,
+        220.0
+      ],
+      "paths": 108,
+      "sha256": "820fae65ad0667c98506056a2a8b3359f12bbb32dfe26932d76fe62e84b96e3b",
+      "pages": 1
+    },
+    {
+      "file": "HAWK-F01_Foco_1020x160_R01.pdf",
+      "mm": [
+        1020.0002,
+        160.0
+      ],
+      "paths": 10236,
+      "sha256": "20c16d3a01e43e8392d68fc4c15b0865451e4e2c78c13340713a8ca4c2f5fcb8",
+      "pages": 1
+    },
+    {
+      "file": "HAWK-G01_Geometria_1000x150_R01.pdf",
+      "mm": [
+        1000.0001,
+        150.0
+      ],
+      "paths": 2051,
+      "sha256": "ab25ee45123adab8178cfb703a03b5c3895703075bfa1e816f016b1dac280fdb",
+      "pages": 1
+    },
+    {
+      "file": "HAWK-P01_Prova_Grafica_A4_R01.pdf",
+      "mm": [
+        210.0,
+        297.0
+      ],
+      "paths": 2499,
+      "sha256": "3ea6f8998d3bbbc5e82e0317a9fcaf0bea012ed0672db7fc1ee93b0e1da44b87",
+      "pages": 1
+    }
+  ]
+}

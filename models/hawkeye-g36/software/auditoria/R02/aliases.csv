@@ -1,0 +1,13 @@
+package,label,alias,reference,exists,mtf,stitch
+SCANtest793-33937,HC68A,HAWKEYE C2,G6_H_C2W42_OpticalAdjustpattern.CON,False,25,True
+SCANtest793-33937,HC68A+,HAWKEYE C2,G6_H_C2W42_OpticalAdjustpattern.CON,False,25,True
+SCANtest793-33937,HAWK-EYE G36,HAWKEYE Cx 36+,G6C1W36_OpticalAdjustpattern.CON,False,20,False
+SCANtest793-33937,HAWK-EYE G36+,HAWKEYE Cx 36+,G6C1W36_OpticalAdjustpattern.CON,False,20,False
+SCANtest793-33937,Nova 36e,HAWKEYE Cx 36+,G6C1W36_OpticalAdjustpattern.CON,False,20,False
+SCANtest793-33937,Nova 36e+,HAWKEYE Cx 36+,G6C1W36_OpticalAdjustpattern.CON,False,20,False
+SCANtest796-44461,HC68A,HAWKEYE C2,G6_H_C2W42_OpticalAdjustpattern.CON,False,25,True
+SCANtest796-44461,HC68A+,HAWKEYE C2,G6_H_C2W42_OpticalAdjustpattern.CON,False,25,True
+SCANtest796-44461,HAWK-EYE G36,HAWKEYE Cx 36+,G6C1W36_OpticalAdjustpattern.CON,False,20,False
+SCANtest796-44461,HAWK-EYE G36+,HAWKEYE Cx 36+,G6C1W36_OpticalAdjustpattern.CON,False,20,False
+SCANtest796-44461,Nova 36e,HAWKEYE Cx 36+,G6C1W36_OpticalAdjustpattern.CON,False,20,False
+SCANtest796-44461,Nova 36e+,HAWKEYE Cx 36+,G6C1W36_OpticalAdjustpattern.CON,False,20,False
