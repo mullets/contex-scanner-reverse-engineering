@@ -75,6 +75,12 @@ Diretório local é descartável: se estiver vazio, recupere do GitHub. O invent
 
 - Repetida a bateria original R10 de 29 cenários marker_suite.py sobre R12: 25/25 positivos reconhecidos, 4/4 negativos rejeitados, zero regressões. Inclui desfoque, ruído, inclinação, contraste e três alturas de aquisição. [Resultados](models/hawkeye-g36/calibracao/Full-Calibration/R12/marker_suite_r12.json). Não altera a ressalva de assistente completo e validação física pendentes.
 
+### 23/12/2026 — HP 815mfp R01: inspeção fotográfica da prova impressa
+
+- Fotografia enviada pelo operador: faixas A (4,00 pl/mm), B (3,33 pl/mm, foco fino, azul corrigido) e C (2,50 pl/mm), compatíveis com a carta R01 do [kit HP](HP-815mfp/). Identificação da revisão por rótulos; arquivo de origem da impressão não confirmado.
+- Inspeção visual apenas: linhas visíveis, mas contraste, largura e uniformidade não quantificados; moiré/aliasing aparente, sobretudo em B; imagem não permite distinguir defeito de impressão de amostragem da câmera. Não é teste físico de foco no scanner nem aprovação metrológica.
+- Próximo: confirmar mídia, escala de 100% e referência impressa de 100 mm após secagem; inspecionar B com lupa ou macro (período nominal ~0,30 mm; 10 pares em ~3 mm). Confirmar que não há linhas fundidas ou falhas de tinta. Preservar parâmetros antes do ajuste; usar B somente após conferência física. R03 e R24 não avaliadas nesta fotografia.
+
 ### Modelo para novas entradas
 
 - Data e responsável:
