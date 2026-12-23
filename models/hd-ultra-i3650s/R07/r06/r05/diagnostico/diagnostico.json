@@ -1,0 +1,254 @@
+{
+  "scandump": [
+    {
+      "modelo": "HD Ultra i3650s",
+      "blocos": 8,
+      "campos_comuns": {
+        "ws": "5.7.4",
+        "build_ws": 97539,
+        "firmware": 57947,
+        "geracao": 9,
+        "familia": 5,
+        "n": 5,
+        "largura_1200": 50400
+      },
+      "largura_pol": 42.0,
+      "largura_mm": 1066.8,
+      "largura_pol_dividida_por_cameras": 8.4,
+      "janela_centrada_hipotetica_mm": [
+        19.1,
+        1085.9
+      ],
+      "bytes_sm_log": 0,
+      "codigos_55_no_errorlog": [],
+      "perfis": [
+        {
+          "bloco": "Oscil_adjust_1200.con",
+          "offset_campo_no_con": 64816,
+          "amostras_por_camera": [
+            32208,
+            32208,
+            32208,
+            32208,
+            32208
+          ]
+        },
+        {
+          "bloco": "Oscil_adjust_600.con",
+          "offset_campo_no_con": 226412,
+          "amostras_por_camera": [
+            16104,
+            16104,
+            16104,
+            16104,
+            16104
+          ]
+        },
+        {
+          "bloco": "Oscil_adjust_Gray_1200.con",
+          "offset_campo_no_con": 307478,
+          "amostras_por_camera": [
+            10736,
+            10736,
+            10736,
+            10736,
+            10736
+          ]
+        },
+        {
+          "bloco": "Oscil_adjust_Gray_600.con",
+          "offset_campo_no_con": 361704,
+          "amostras_por_camera": [
+            5368,
+            5368,
+            5368,
+            5368,
+            5368
+          ]
+        },
+        {
+          "bloco": "Oscil_unadjust_1200.con",
+          "offset_campo_no_con": 389097,
+          "amostras_por_camera": [
+            32208,
+            32208,
+            32208,
+            32208,
+            32208
+          ]
+        },
+        {
+          "bloco": "Oscil_unadjust_600.con",
+          "offset_campo_no_con": 550694,
+          "amostras_por_camera": [
+            16104,
+            16104,
+            16104,
+            16104,
+            16104
+          ]
+        },
+        {
+          "bloco": "Oscil_unadjust_Gray_1200.con",
+          "offset_campo_no_con": 631761,
+          "amostras_por_camera": [
+            10736,
+            10736,
+            10736,
+            10736,
+            10736
+          ]
+        },
+        {
+          "bloco": "Oscil_unadjust_Gray_600.con",
+          "offset_campo_no_con": 685988,
+          "amostras_por_camera": [
+            5368,
+            5368,
+            5368,
+            5368,
+            5368
+          ]
+        }
+      ]
+    },
+    {
+      "modelo": "HD Ultra i3650s",
+      "blocos": 8,
+      "campos_comuns": {
+        "ws": "5.7.4",
+        "build_ws": 97539,
+        "firmware": 57947,
+        "geracao": 9,
+        "familia": 5,
+        "n": 5,
+        "largura_1200": 50400
+      },
+      "largura_pol": 42.0,
+      "largura_mm": 1066.8,
+      "largura_pol_dividida_por_cameras": 8.4,
+      "janela_centrada_hipotetica_mm": [
+        19.1,
+        1085.9
+      ],
+      "bytes_sm_log": 0,
+      "codigos_55_no_errorlog": [],
+      "perfis": [
+        {
+          "bloco": "Oscil_adjust_1200.con",
+          "offset_campo_no_con": 64816,
+          "amostras_por_camera": [
+            32208,
+            32208,
+            32208,
+            32208,
+            32208
+          ]
+        },
+        {
+          "bloco": "Oscil_adjust_600.con",
+          "offset_campo_no_con": 226412,
+          "amostras_por_camera": [
+            16104,
+            16104,
+            16104,
+            16104,
+            16104
+          ]
+        },
+        {
+          "bloco": "Oscil_adjust_Gray_1200.con",
+          "offset_campo_no_con": 307478,
+          "amostras_por_camera": [
+            10736,
+            10736,
+            10736,
+            10736,
+            10736
+          ]
+        },
+        {
+          "bloco": "Oscil_adjust_Gray_600.con",
+          "offset_campo_no_con": 361704,
+          "amostras_por_camera": [
+            5368,
+            5368,
+            5368,
+            5368,
+            5368
+          ]
+        },
+        {
+          "bloco": "Oscil_unadjust_1200.con",
+          "offset_campo_no_con": 389097,
+          "amostras_por_camera": [
+            32208,
+            32208,
+            32208,
+            32208,
+            32208
+          ]
+        },
+        {
+          "bloco": "Oscil_unadjust_600.con",
+          "offset_campo_no_con": 550694,
+          "amostras_por_camera": [
+            16104,
+            16104,
+            16104,
+            16104,
+            16104
+          ]
+        },
+        {
+          "bloco": "Oscil_unadjust_Gray_1200.con",
+          "offset_campo_no_con": 631761,
+          "amostras_por_camera": [
+            10736,
+            10736,
+            10736,
+            10736,
+            10736
+          ]
+        },
+        {
+          "bloco": "Oscil_unadjust_Gray_600.con",
+          "offset_campo_no_con": 685988,
+          "amostras_por_camera": [
+            5368,
+            5368,
+            5368,
+            5368,
+            5368
+          ]
+        }
+      ]
+    }
+  ],
+  "firmware": {
+    "fonte": "https://s3.eu-central-1.amazonaws.com/contexwebsite/supportfiles/Scanner/HD%20Ultra/FW_ctx_3-5-1-015_b057947.zip",
+    "exe_sha256": "8c2c445f50130eebc048b6239b665c8365f6f9d930c53ae27e5c06c8bc594c93",
+    "imagem": "niosfw-003-3-5-1-1113.ctx",
+    "imagem_sha256": "6201a854e095cfc29aa669c043b5ad03bb17f263725660e8f058c4120fc1b36e",
+    "erros_na_tabela": [
+      {
+        "codigo": 40139,
+        "registro": "0x19e3af",
+        "texto": "0x19753f",
+        "descricao": "An IT8 white patch was 0"
+      },
+      {
+        "codigo": 40262,
+        "registro": "0x19e5bf",
+        "texto": "0x1978f3",
+        "descricao": "Basic calib. failed (barcode b/w point)"
+      },
+      {
+        "codigo": 40263,
+        "registro": "0x19e5d7",
+        "texto": "0x19791b",
+        "descricao": "Basic calib. failed (absolute position)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "caso": "falha_rgb",
+  "ppi": 600,
+  "limite_transferencia": 3864960,
+  "retorno": "0x843703de",
+  "parada": null,
+  "codigo": "0x843703de",
+  "falha_referencia": 1,
+  "janelas": [
+    {
+      "modo": 3,
+      "ppi": 600,
+      "xywh_mm": [
+        0.0,
+        219.6,
+        1066.8,
+        50.8
+      ],
+      "set_window": [
+        3,
+        600,
+        0,
+        10374,
+        50400,
+        2400
+      ],
+      "blocos": 1,
+      "bytes": 3864960,
+      "recebidas": 48,
+      "retorno_parcial": "0x843703de"
+    }
+  ],
+  "execucoes": {
+    "0x101137e0": 1,
+    "0x10116300": 1,
+    "0x1010bc90": 1,
+    "0x1010c786": 1,
+    "0x1010dd06": 1,
+    "0x1010e833": 1,
+    "0x10114137": 1,
+    "0x10114df9": 1
+  },
+  "perfis": {
+    "branco_RGB": {
+      "linhas": 0
+    },
+    "preto_RGB": {
+      "linhas": 0
+    },
+    "branco_cinza": {
+      "linhas": 0
+    },
+    "preto_cinza": {
+      "linhas": 0
+    }
+  }
+}

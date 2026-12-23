@@ -1,6 +1,29 @@
-# Contex HD Ultra i3650s · Full Calibration R01
+# Contex HD Ultra i3650s · Full Calibration R07
 
-> **Revisão anterior.** Use a [R04](R04/) e o [relatório de ensaios](R04/testes/CAMP_HD_Ultra_Ensaios_R04.pdf). A R04 corrige a escala de cinzas e inclui uma versão para plotter. [R03](R03/) e [R02](R02/) preservadas. A validação física continua pendente.
+**CAMP · 23 de dezembro de 2026 · Prova experimental para o perfil ToW42**
+
+[Prova gráfica A4](R07/folhas/CAMP_HD_Ultra_Prova_Grafica_A4_R07.pdf?raw=true) · [Folha 1.105 × 593 mm](R07/folhas/CAMP_HD_Ultra_Full_Calibration_R07.pdf?raw=true) · [Bobina de 24″](R07/folhas/CAMP_HD_Ultra_Plotter_24_R07.pdf?raw=true) · [Especificação para o laboratório](R07/IMPRESSAO.md) · [ZIP R07](pacotes/CAMP_HD_Ultra_Validacao_R07.zip?raw=true)
+
+![Prévia da folha R07](R07/previas/CAMP_HD_Ultra_Folha_R07.png)
+
+A R07 preserva a referência R220702, o marcador, a geometria das cinco câmeras e a abertura interna da carta. A moldura externa passou de 0,50 a 0,75 mm. Na emulação, a detecção avançou de 28 para 40 acertos em 45 pares. Os 40 cenários reconhecidos completaram a verificação de cor. O ensaio de calibração básica retornou sucesso inclusive num controle com o branco no lugar do preto. A aprovação física depende de medição da impressão e ensaio no equipamento.
+
+Usar o A4 apenas para testar a impressão. O [mapa de medição](R07/medicao/centros.csv) indica os centros de 288 campos e duas faixas no A4 e na folha horizontal. A [ficha de impressão](R07/IMPRESSAO.md), o [mapa](R07/medicao/centros.csv) e o [gerador](R07/medicao/centros.py) são complementos do repositório. A [soma de verificação dos complementos](R07/ADICIONAIS.sha256) é separada para preservar a distribuição da R07.
+
+## Histórico e reprodução
+
+| Revisão | Conteúdo |
+|---|---|
+| [R07](R07/) | [Relatório](R07/CAMP_HD_Ultra_Validacao_R07.pdf), [ciclo básico](R07/basico/CICLO.md), [alinhamento](R07/checagens/alinhar.json), [comparador de medições](R07/medicao/) e ensaios com a arte final |
+| [R06](R07/r06/) | Perfis simulados, controle de emendas, cor, relatório e replay |
+| [R05](R07/r06/r05/) | WIDEsystem, marcador e referência IT8 |
+| [R04B](R04/estresse/) | Inspeção e esquadro |
+| [R04](R04/) | Escala de cinzas, bobina, simulação de perfis ICC e processamento gráfico |
+| [R03](R03/) · [R02](R02/) · [R01](#arquivo-da-r01) | Evolução da geometria e primeiras provas |
+
+Os [oito pacotes originais](pacotes/) preservam as entregas de R01 a R07, incluindo R04B. A árvore da R07 incorpora a R06 e a R05 nas posições usadas pelos scripts. As ferramentas operam em memória. Os binários da Contex, os arquivos brutos do scanner e o TIFF particular ficam fora da publicação.
+
+## Arquivo da R01
 
 **CAMP · 22 de dezembro de 2026 · Prova experimental em escala real**
 

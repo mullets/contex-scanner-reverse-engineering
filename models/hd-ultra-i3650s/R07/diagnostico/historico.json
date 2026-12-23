@@ -1,0 +1,1602 @@
+{
+  "escopo": "Leitura de registros históricos. Não determina uso nem aprovação da R04.",
+  "resumo": {
+    "arquivos": 9,
+    "perfis": 72,
+    "perfis_RGB": 36,
+    "escuro_compativel": 36,
+    "branco_A_compativel": 33,
+    "primeiro_pixel_acima_de_10": {
+      "600": {
+        "24": 49,
+        "25": 41
+      },
+      "1200": {
+        "49": 90
+      }
+    },
+    "assinaturas_RGB": [
+      101,
+      13,
+      0
+    ],
+    "comparacao_entre_extremos": {
+      "delta": {
+        "leituras": 274,
+        "documento_cm": 4254,
+        "transporte_cm": 6480,
+        "erros_internos": 0,
+        "gravacoes_flash": 68,
+        "calibracoes": 0
+      },
+      "mudou_data_calibracao": false,
+      "aumentos": {
+        "100-1006": 19,
+        "57-18": 1,
+        "CtxErrors.log/erro_cabecalho_eLPF": 2,
+        "CtxErrors.log/erro_SubmitSFWrites_9216": 2,
+        "CtxErrors.log/parametro_invalido_36": 17
+      },
+      "reducoes": {}
+    },
+    "perfis_conferidos_x86": 36
+  },
+  "registros": [
+    {
+      "inicio_perfis": "2026-11-05T13:40:24",
+      "fim_perfis": "2026-11-05T13:40:36",
+      "modelo": "HD Ultra i3650s",
+      "versao": {
+        "ws": "5.7.4",
+        "build_ws": 97539,
+        "build_fw": 57947,
+        "geracao": 9,
+        "familia": 5,
+        "cameras": 5,
+        "largura_1200": 50400
+      },
+      "estatisticas": {
+        "leituras": 1746,
+        "documento_cm": 36703,
+        "transporte_cm": 62903,
+        "erros_internos": 5,
+        "gravacoes_flash": 617,
+        "calibracoes": 0,
+        "ultima_calibracao": "2021-06-17T16:19:32"
+      },
+      "logs": {
+        "atolamentos_nextimage": 64,
+        "bytes_logs": {
+          "SM.log": 0,
+          "LastError.txt": 0,
+          "ErrorLog.txt": 46504,
+          "CtxErrors.log": 2742
+        },
+        "marcadores": {},
+        "erros": {
+          "0-31": 1,
+          "100-1002": 1,
+          "100-1006": 64,
+          "100-5008": 1,
+          "51-1": 5,
+          "57-23": 44,
+          "59-56": 1,
+          "59-63": 3,
+          "64-8": 4,
+          "7-31": 2
+        },
+        "mencoes_55": {}
+      },
+      "blocos": 14,
+      "busca_fora_perfis": {
+        "assinaturas": 0,
+        "pares_nos_limites": 0
+      },
+      "assinaturas_cinza": 0,
+      "rgb": [
+        {
+          "ppi": 600,
+          "corrigido": false,
+          "pico_inicio": 0,
+          "primeiro_pixel_acima_de_10": [
+            25,
+            25,
+            25,
+            25,
+            25
+          ],
+          "media_max_inicio": 0.0,
+          "centro_A": [
+            52,
+            53,
+            68
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "ppi": 600,
+          "corrigido": true,
+          "pico_inicio": 0,
+          "primeiro_pixel_acima_de_10": [
+            25,
+            25,
+            25,
+            25,
+            25
+          ],
+          "media_max_inicio": 0.0,
+          "centro_A": [
+            52,
+            53,
+            68
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "ppi": 1200,
+          "corrigido": false,
+          "pico_inicio": 1,
+          "primeiro_pixel_acima_de_10": [
+            49,
+            49,
+            49,
+            49,
+            49
+          ],
+          "media_max_inicio": 0.08333,
+          "centro_A": [
+            77,
+            79,
+            98
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "ppi": 1200,
+          "corrigido": true,
+          "pico_inicio": 1,
+          "primeiro_pixel_acima_de_10": [
+            49,
+            49,
+            49,
+            49,
+            49
+          ],
+          "media_max_inicio": 0.125,
+          "centro_A": [
+            77,
+            79,
+            98
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "inicio_perfis": "2026-11-05T16:31:58",
+      "fim_perfis": "2026-11-05T16:32:11",
+      "modelo": "HD Ultra i3650s",
+      "versao": {
+        "ws": "5.7.4",
+        "build_ws": 97539,
+        "build_fw": 57947,
+        "geracao": 9,
+        "familia": 5,
+        "cameras": 5,
+        "largura_1200": 50400
+      },
+      "estatisticas": {
+        "leituras": 1833,
+        "documento_cm": 39585,
+        "transporte_cm": 66692,
+        "erros_internos": 5,
+        "gravacoes_flash": 621,
+        "calibracoes": 0,
+        "ultima_calibracao": "2021-06-17T16:19:32"
+      },
+      "logs": {
+        "atolamentos_nextimage": 76,
+        "bytes_logs": {
+          "SM.log": 0,
+          "LastError.txt": 0,
+          "ErrorLog.txt": 51052,
+          "CtxErrors.log": 3484
+        },
+        "marcadores": {
+          "CtxErrors.log": {
+            "parametro_invalido_36": 2
+          }
+        },
+        "erros": {
+          "0-31": 1,
+          "100-1002": 1,
+          "100-1006": 76,
+          "100-5008": 1,
+          "51-1": 5,
+          "57-23": 44,
+          "59-56": 1,
+          "59-63": 3,
+          "64-8": 4,
+          "7-31": 2
+        },
+        "mencoes_55": {}
+      },
+      "blocos": 14,
+      "busca_fora_perfis": {
+        "assinaturas": 0,
+        "pares_nos_limites": 0
+      },
+      "assinaturas_cinza": 0,
+      "rgb": [
+        {
+          "ppi": 600,
+          "corrigido": false,
+          "pico_inicio": 0,
+          "primeiro_pixel_acima_de_10": [
+            25,
+            25,
+            25,
+            25,
+            25
+          ],
+          "media_max_inicio": 0.0,
+          "centro_A": [
+            50,
+            52,
+            65
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "ppi": 600,
+          "corrigido": true,
+          "pico_inicio": 0,
+          "primeiro_pixel_acima_de_10": [
+            25,
+            25,
+            25,
+            25,
+            25
+          ],
+          "media_max_inicio": 0.0,
+          "centro_A": [
+            50,
+            52,
+            65
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "ppi": 1200,
+          "corrigido": false,
+          "pico_inicio": 1,
+          "primeiro_pixel_acima_de_10": [
+            49,
+            49,
+            49,
+            49,
+            49
+          ],
+          "media_max_inicio": 0.08333,
+          "centro_A": [
+            73,
+            77,
+            94
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "ppi": 1200,
+          "corrigido": true,
+          "pico_inicio": 1,
+          "primeiro_pixel_acima_de_10": [
+            49,
+            49,
+            49,
+            49,
+            49
+          ],
+          "media_max_inicio": 0.125,
+          "centro_A": [
+            74,
+            77,
+            94
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "comparacao_com_anterior": {
+        "delta": {
+          "leituras": 87,
+          "documento_cm": 2882,
+          "transporte_cm": 3789,
+          "erros_internos": 0,
+          "gravacoes_flash": 4,
+          "calibracoes": 0
+        },
+        "mudou_data_calibracao": false,
+        "aumentos": {
+          "100-1006": 12,
+          "CtxErrors.log/parametro_invalido_36": 2
+        },
+        "reducoes": {}
+      }
+    },
+    {
+      "inicio_perfis": "2026-11-05T16:52:59",
+      "fim_perfis": "2026-11-05T16:53:12",
+      "modelo": "HD Ultra i3650s",
+      "versao": {
+        "ws": "5.7.4",
+        "build_ws": 97539,
+        "build_fw": 57947,
+        "geracao": 9,
+        "familia": 5,
+        "cameras": 5,
+        "largura_1200": 50400
+      },
+      "estatisticas": {
+        "leituras": 1834,
+        "documento_cm": 39623,
+        "transporte_cm": 66824,
+        "erros_internos": 5,
+        "gravacoes_flash": 625,
+        "calibracoes": 0,
+        "ultima_calibracao": "2021-06-17T16:19:32"
+      },
+      "logs": {
+        "atolamentos_nextimage": 76,
+        "bytes_logs": {
+          "SM.log": 0,
+          "LastError.txt": 0,
+          "ErrorLog.txt": 51052,
+          "CtxErrors.log": 4013
+        },
+        "marcadores": {
+          "CtxErrors.log": {
+            "parametro_invalido_36": 3
+          }
+        },
+        "erros": {
+          "0-31": 1,
+          "100-1002": 1,
+          "100-1006": 76,
+          "100-5008": 1,
+          "51-1": 5,
+          "57-23": 44,
+          "59-56": 1,
+          "59-63": 3,
+          "64-8": 4,
+          "7-31": 2
+        },
+        "mencoes_55": {}
+      },
+      "blocos": 14,
+      "busca_fora_perfis": {
+        "assinaturas": 0,
+        "pares_nos_limites": 0
+      },
+      "assinaturas_cinza": 0,
+      "rgb": [
+        {
+          "ppi": 600,
+          "corrigido": false,
+          "pico_inicio": 0,
+          "primeiro_pixel_acima_de_10": [
+            25,
+            25,
+            25,
+            25,
+            25
+          ],
+          "media_max_inicio": 0.0,
+          "centro_A": [
+            49,
+            51,
+            64
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": false,
+          "assinaturas_0006": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "ppi": 600,
+          "corrigido": true,
+          "pico_inicio": 0,
+          "primeiro_pixel_acima_de_10": [
+            25,
+            25,
+            25,
+            25,
+            25
+          ],
+          "media_max_inicio": 0.0,
+          "centro_A": [
+            49,
+            51,
+            64
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": false,
+          "assinaturas_0006": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "ppi": 1200,
+          "corrigido": false,
+          "pico_inicio": 1,
+          "primeiro_pixel_acima_de_10": [
+            49,
+            49,
+            49,
+            49,
+            49
+          ],
+          "media_max_inicio": 0.16667,
+          "centro_A": [
+            73,
+            76,
+            95
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "ppi": 1200,
+          "corrigido": true,
+          "pico_inicio": 1,
+          "primeiro_pixel_acima_de_10": [
+            49,
+            49,
+            49,
+            49,
+            49
+          ],
+          "media_max_inicio": 0.08333,
+          "centro_A": [
+            73,
+            76,
+            95
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "comparacao_com_anterior": {
+        "delta": {
+          "leituras": 1,
+          "documento_cm": 38,
+          "transporte_cm": 132,
+          "erros_internos": 0,
+          "gravacoes_flash": 4,
+          "calibracoes": 0
+        },
+        "mudou_data_calibracao": false,
+        "aumentos": {
+          "CtxErrors.log/parametro_invalido_36": 1
+        },
+        "reducoes": {}
+      }
+    },
+    {
+      "inicio_perfis": "2026-11-05T17:01:05",
+      "fim_perfis": "2026-11-05T17:01:17",
+      "modelo": "HD Ultra i3650s",
+      "versao": {
+        "ws": "5.7.4",
+        "build_ws": 97539,
+        "build_fw": 57947,
+        "geracao": 9,
+        "familia": 5,
+        "cameras": 5,
+        "largura_1200": 50400
+      },
+      "estatisticas": {
+        "leituras": 1835,
+        "documento_cm": 39660,
+        "transporte_cm": 66863,
+        "erros_internos": 5,
+        "gravacoes_flash": 629,
+        "calibracoes": 0,
+        "ultima_calibracao": "2021-06-17T16:19:32"
+      },
+      "logs": {
+        "atolamentos_nextimage": 76,
+        "bytes_logs": {
+          "SM.log": 0,
+          "LastError.txt": 0,
+          "ErrorLog.txt": 51052,
+          "CtxErrors.log": 4226
+        },
+        "marcadores": {
+          "CtxErrors.log": {
+            "parametro_invalido_36": 4
+          }
+        },
+        "erros": {
+          "0-31": 1,
+          "100-1002": 1,
+          "100-1006": 76,
+          "100-5008": 1,
+          "51-1": 5,
+          "57-23": 44,
+          "59-56": 1,
+          "59-63": 3,
+          "64-8": 4,
+          "7-31": 2
+        },
+        "mencoes_55": {}
+      },
+      "blocos": 14,
+      "busca_fora_perfis": {
+        "assinaturas": 0,
+        "pares_nos_limites": 0
+      },
+      "assinaturas_cinza": 0,
+      "rgb": [
+        {
+          "ppi": 600,
+          "corrigido": false,
+          "pico_inicio": 0,
+          "primeiro_pixel_acima_de_10": [
+            25,
+            25,
+            25,
+            25,
+            25
+          ],
+          "media_max_inicio": 0.0,
+          "centro_A": [
+            50,
+            51,
+            65
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "ppi": 600,
+          "corrigido": true,
+          "pico_inicio": 0,
+          "primeiro_pixel_acima_de_10": [
+            25,
+            25,
+            25,
+            25,
+            25
+          ],
+          "media_max_inicio": 0.0,
+          "centro_A": [
+            49,
+            51,
+            65
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": false,
+          "assinaturas_0006": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "ppi": 1200,
+          "corrigido": false,
+          "pico_inicio": 1,
+          "primeiro_pixel_acima_de_10": [
+            49,
+            49,
+            49,
+            49,
+            49
+          ],
+          "media_max_inicio": 0.125,
+          "centro_A": [
+            74,
+            77,
+            94
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "ppi": 1200,
+          "corrigido": true,
+          "pico_inicio": 1,
+          "primeiro_pixel_acima_de_10": [
+            49,
+            49,
+            49,
+            49,
+            49
+          ],
+          "media_max_inicio": 0.08333,
+          "centro_A": [
+            73,
+            77,
+            94
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "comparacao_com_anterior": {
+        "delta": {
+          "leituras": 1,
+          "documento_cm": 37,
+          "transporte_cm": 39,
+          "erros_internos": 0,
+          "gravacoes_flash": 4,
+          "calibracoes": 0
+        },
+        "mudou_data_calibracao": false,
+        "aumentos": {
+          "CtxErrors.log/parametro_invalido_36": 1
+        },
+        "reducoes": {}
+      }
+    },
+    {
+      "inicio_perfis": "2026-11-09T11:08:04",
+      "fim_perfis": "2026-11-09T11:08:16",
+      "modelo": "HD Ultra i3650s",
+      "versao": {
+        "ws": "5.7.4",
+        "build_ws": 97539,
+        "build_fw": 57947,
+        "geracao": 9,
+        "familia": 5,
+        "cameras": 5,
+        "largura_1200": 50400
+      },
+      "estatisticas": {
+        "leituras": 2015,
+        "documento_cm": 40831,
+        "transporte_cm": 69122,
+        "erros_internos": 5,
+        "gravacoes_flash": 671,
+        "calibracoes": 0,
+        "ultima_calibracao": "2021-06-17T16:19:32"
+      },
+      "logs": {
+        "atolamentos_nextimage": 83,
+        "bytes_logs": {
+          "SM.log": 0,
+          "LastError.txt": 0,
+          "ErrorLog.txt": 54012,
+          "CtxErrors.log": 8874
+        },
+        "marcadores": {
+          "CtxErrors.log": {
+            "erro_cabecalho_eLPF": 2,
+            "erro_SubmitSFWrites_9216": 2,
+            "parametro_invalido_36": 14
+          }
+        },
+        "erros": {
+          "0-31": 1,
+          "100-1002": 1,
+          "100-1006": 83,
+          "100-5008": 1,
+          "51-1": 5,
+          "57-18": 1,
+          "57-23": 44,
+          "59-56": 1,
+          "59-63": 3,
+          "64-8": 4,
+          "7-31": 2
+        },
+        "mencoes_55": {}
+      },
+      "blocos": 14,
+      "busca_fora_perfis": {
+        "assinaturas": 0,
+        "pares_nos_limites": 0
+      },
+      "assinaturas_cinza": 0,
+      "rgb": [
+        {
+          "ppi": 600,
+          "corrigido": false,
+          "pico_inicio": 0,
+          "primeiro_pixel_acima_de_10": [
+            25,
+            24,
+            24,
+            24,
+            24
+          ],
+          "media_max_inicio": 0.0,
+          "centro_A": [
+            142,
+            142,
+            133
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "ppi": 600,
+          "corrigido": true,
+          "pico_inicio": 0,
+          "primeiro_pixel_acima_de_10": [
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "media_max_inicio": 0.0,
+          "centro_A": [
+            220,
+            218,
+            205
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            67,
+            10,
+            0
+          ]
+        },
+        {
+          "ppi": 1200,
+          "corrigido": false,
+          "pico_inicio": 2,
+          "primeiro_pixel_acima_de_10": [
+            49,
+            49,
+            49,
+            49,
+            49
+          ],
+          "media_max_inicio": 0.52083,
+          "centro_A": [
+            212,
+            210,
+            195
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "ppi": 1200,
+          "corrigido": true,
+          "pico_inicio": 7,
+          "primeiro_pixel_acima_de_10": [
+            49,
+            49,
+            49,
+            49,
+            49
+          ],
+          "media_max_inicio": 0.72917,
+          "centro_A": [
+            234,
+            234,
+            217
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            2,
+            1,
+            0
+          ]
+        }
+      ],
+      "comparacao_com_anterior": {
+        "delta": {
+          "leituras": 180,
+          "documento_cm": 1171,
+          "transporte_cm": 2259,
+          "erros_internos": 0,
+          "gravacoes_flash": 42,
+          "calibracoes": 0
+        },
+        "mudou_data_calibracao": false,
+        "aumentos": {
+          "100-1006": 7,
+          "57-18": 1,
+          "CtxErrors.log/erro_cabecalho_eLPF": 2,
+          "CtxErrors.log/erro_SubmitSFWrites_9216": 2,
+          "CtxErrors.log/parametro_invalido_36": 10
+        },
+        "reducoes": {}
+      }
+    },
+    {
+      "inicio_perfis": "2026-11-09T11:31:53",
+      "fim_perfis": "2026-11-09T11:32:06",
+      "modelo": "HD Ultra i3650s",
+      "versao": {
+        "ws": "5.7.4",
+        "build_ws": 97539,
+        "build_fw": 57947,
+        "geracao": 9,
+        "familia": 5,
+        "cameras": 5,
+        "largura_1200": 50400
+      },
+      "estatisticas": {
+        "leituras": 2016,
+        "documento_cm": 40856,
+        "transporte_cm": 69174,
+        "erros_internos": 5,
+        "gravacoes_flash": 675,
+        "calibracoes": 0,
+        "ultima_calibracao": "2021-06-17T16:19:32"
+      },
+      "logs": {
+        "atolamentos_nextimage": 83,
+        "bytes_logs": {
+          "SM.log": 0,
+          "LastError.txt": 0,
+          "ErrorLog.txt": 54012,
+          "CtxErrors.log": 9245
+        },
+        "marcadores": {
+          "CtxErrors.log": {
+            "erro_cabecalho_eLPF": 2,
+            "erro_SubmitSFWrites_9216": 2,
+            "parametro_invalido_36": 15
+          }
+        },
+        "erros": {
+          "0-31": 1,
+          "100-1002": 1,
+          "100-1006": 83,
+          "100-5008": 1,
+          "51-1": 5,
+          "57-18": 1,
+          "57-23": 44,
+          "59-56": 1,
+          "59-63": 3,
+          "64-8": 4,
+          "7-31": 2
+        },
+        "mencoes_55": {}
+      },
+      "blocos": 14,
+      "busca_fora_perfis": {
+        "assinaturas": 0,
+        "pares_nos_limites": 0
+      },
+      "assinaturas_cinza": 0,
+      "rgb": [
+        {
+          "ppi": 600,
+          "corrigido": false,
+          "pico_inicio": 0,
+          "primeiro_pixel_acima_de_10": [
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "media_max_inicio": 0.0,
+          "centro_A": [
+            143,
+            144,
+            135
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "ppi": 600,
+          "corrigido": true,
+          "pico_inicio": 0,
+          "primeiro_pixel_acima_de_10": [
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "media_max_inicio": 0.0,
+          "centro_A": [
+            143,
+            144,
+            135
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "ppi": 1200,
+          "corrigido": false,
+          "pico_inicio": 2,
+          "primeiro_pixel_acima_de_10": [
+            49,
+            49,
+            49,
+            49,
+            49
+          ],
+          "media_max_inicio": 0.375,
+          "centro_A": [
+            213,
+            212,
+            196
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "ppi": 1200,
+          "corrigido": true,
+          "pico_inicio": 3,
+          "primeiro_pixel_acima_de_10": [
+            49,
+            49,
+            49,
+            49,
+            49
+          ],
+          "media_max_inicio": 0.45833,
+          "centro_A": [
+            213,
+            212,
+            196
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "comparacao_com_anterior": {
+        "delta": {
+          "leituras": 1,
+          "documento_cm": 25,
+          "transporte_cm": 52,
+          "erros_internos": 0,
+          "gravacoes_flash": 4,
+          "calibracoes": 0
+        },
+        "mudou_data_calibracao": false,
+        "aumentos": {
+          "CtxErrors.log/parametro_invalido_36": 1
+        },
+        "reducoes": {}
+      }
+    },
+    {
+      "inicio_perfis": "2026-11-09T11:57:26",
+      "fim_perfis": "2026-11-09T11:57:39",
+      "modelo": "HD Ultra i3650s",
+      "versao": {
+        "ws": "5.7.4",
+        "build_ws": 97539,
+        "build_fw": 57947,
+        "geracao": 9,
+        "familia": 5,
+        "cameras": 5,
+        "largura_1200": 50400
+      },
+      "estatisticas": {
+        "leituras": 2017,
+        "documento_cm": 40881,
+        "transporte_cm": 69226,
+        "erros_internos": 5,
+        "gravacoes_flash": 681,
+        "calibracoes": 0,
+        "ultima_calibracao": "2021-06-17T16:19:32"
+      },
+      "logs": {
+        "atolamentos_nextimage": 83,
+        "bytes_logs": {
+          "SM.log": 0,
+          "LastError.txt": 0,
+          "ErrorLog.txt": 54012,
+          "CtxErrors.log": 9616
+        },
+        "marcadores": {
+          "CtxErrors.log": {
+            "erro_cabecalho_eLPF": 2,
+            "erro_SubmitSFWrites_9216": 2,
+            "parametro_invalido_36": 16
+          }
+        },
+        "erros": {
+          "0-31": 1,
+          "100-1002": 1,
+          "100-1006": 83,
+          "100-5008": 1,
+          "51-1": 5,
+          "57-18": 1,
+          "57-23": 44,
+          "59-56": 1,
+          "59-63": 3,
+          "64-8": 4,
+          "7-31": 2
+        },
+        "mencoes_55": {}
+      },
+      "blocos": 14,
+      "busca_fora_perfis": {
+        "assinaturas": 0,
+        "pares_nos_limites": 0
+      },
+      "assinaturas_cinza": 0,
+      "rgb": [
+        {
+          "ppi": 600,
+          "corrigido": false,
+          "pico_inicio": 0,
+          "primeiro_pixel_acima_de_10": [
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "media_max_inicio": 0.0,
+          "centro_A": [
+            143,
+            144,
+            135
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "ppi": 600,
+          "corrigido": true,
+          "pico_inicio": 0,
+          "primeiro_pixel_acima_de_10": [
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "media_max_inicio": 0.0,
+          "centro_A": [
+            144,
+            144,
+            135
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "ppi": 1200,
+          "corrigido": false,
+          "pico_inicio": 2,
+          "primeiro_pixel_acima_de_10": [
+            49,
+            49,
+            49,
+            49,
+            49
+          ],
+          "media_max_inicio": 0.41667,
+          "centro_A": [
+            213,
+            212,
+            195
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "ppi": 1200,
+          "corrigido": true,
+          "pico_inicio": 3,
+          "primeiro_pixel_acima_de_10": [
+            49,
+            49,
+            49,
+            49,
+            49
+          ],
+          "media_max_inicio": 0.58333,
+          "centro_A": [
+            213,
+            213,
+            196
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            2,
+            0,
+            0
+          ]
+        }
+      ],
+      "comparacao_com_anterior": {
+        "delta": {
+          "leituras": 1,
+          "documento_cm": 25,
+          "transporte_cm": 52,
+          "erros_internos": 0,
+          "gravacoes_flash": 6,
+          "calibracoes": 0
+        },
+        "mudou_data_calibracao": false,
+        "aumentos": {
+          "CtxErrors.log/parametro_invalido_36": 1
+        },
+        "reducoes": {}
+      }
+    },
+    {
+      "inicio_perfis": "2026-11-09T12:16:07",
+      "fim_perfis": "2026-11-09T12:16:20",
+      "modelo": "HD Ultra i3650s",
+      "versao": {
+        "ws": "5.7.4",
+        "build_ws": 97539,
+        "build_fw": 57947,
+        "geracao": 9,
+        "familia": 5,
+        "cameras": 5,
+        "largura_1200": 50400
+      },
+      "estatisticas": {
+        "leituras": 2019,
+        "documento_cm": 40932,
+        "transporte_cm": 69330,
+        "erros_internos": 5,
+        "gravacoes_flash": 685,
+        "calibracoes": 0,
+        "ultima_calibracao": "2021-06-17T16:19:32"
+      },
+      "logs": {
+        "atolamentos_nextimage": 83,
+        "bytes_logs": {
+          "SM.log": 0,
+          "LastError.txt": 0,
+          "ErrorLog.txt": 54012,
+          "CtxErrors.log": 9987
+        },
+        "marcadores": {
+          "CtxErrors.log": {
+            "erro_cabecalho_eLPF": 2,
+            "erro_SubmitSFWrites_9216": 2,
+            "parametro_invalido_36": 17
+          }
+        },
+        "erros": {
+          "0-31": 1,
+          "100-1002": 1,
+          "100-1006": 83,
+          "100-5008": 1,
+          "51-1": 5,
+          "57-18": 1,
+          "57-23": 44,
+          "59-56": 1,
+          "59-63": 3,
+          "64-8": 4,
+          "7-31": 2
+        },
+        "mencoes_55": {}
+      },
+      "blocos": 14,
+      "busca_fora_perfis": {
+        "assinaturas": 0,
+        "pares_nos_limites": 0
+      },
+      "assinaturas_cinza": 0,
+      "rgb": [
+        {
+          "ppi": 600,
+          "corrigido": false,
+          "pico_inicio": 0,
+          "primeiro_pixel_acima_de_10": [
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "media_max_inicio": 0.0,
+          "centro_A": [
+            145,
+            145,
+            135
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "ppi": 600,
+          "corrigido": true,
+          "pico_inicio": 0,
+          "primeiro_pixel_acima_de_10": [
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "media_max_inicio": 0.0,
+          "centro_A": [
+            144,
+            144,
+            135
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "ppi": 1200,
+          "corrigido": false,
+          "pico_inicio": 2,
+          "primeiro_pixel_acima_de_10": [
+            49,
+            49,
+            49,
+            49,
+            49
+          ],
+          "media_max_inicio": 0.60417,
+          "centro_A": [
+            213,
+            213,
+            196
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "ppi": 1200,
+          "corrigido": true,
+          "pico_inicio": 3,
+          "primeiro_pixel_acima_de_10": [
+            49,
+            49,
+            49,
+            49,
+            49
+          ],
+          "media_max_inicio": 0.35417,
+          "centro_A": [
+            213,
+            214,
+            195
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "comparacao_com_anterior": {
+        "delta": {
+          "leituras": 2,
+          "documento_cm": 51,
+          "transporte_cm": 104,
+          "erros_internos": 0,
+          "gravacoes_flash": 4,
+          "calibracoes": 0
+        },
+        "mudou_data_calibracao": false,
+        "aumentos": {
+          "CtxErrors.log/parametro_invalido_36": 1
+        },
+        "reducoes": {}
+      }
+    },
+    {
+      "inicio_perfis": "2026-11-09T12:26:55",
+      "fim_perfis": "2026-11-09T12:27:08",
+      "modelo": "HD Ultra i3650s",
+      "versao": {
+        "ws": "5.7.4",
+        "build_ws": 97539,
+        "build_fw": 57947,
+        "geracao": 9,
+        "familia": 5,
+        "cameras": 5,
+        "largura_1200": 50400
+      },
+      "estatisticas": {
+        "leituras": 2020,
+        "documento_cm": 40957,
+        "transporte_cm": 69383,
+        "erros_internos": 5,
+        "gravacoes_flash": 685,
+        "calibracoes": 0,
+        "ultima_calibracao": "2021-06-17T16:19:32"
+      },
+      "logs": {
+        "atolamentos_nextimage": 83,
+        "bytes_logs": {
+          "SM.log": 0,
+          "LastError.txt": 0,
+          "ErrorLog.txt": 54012,
+          "CtxErrors.log": 9987
+        },
+        "marcadores": {
+          "CtxErrors.log": {
+            "erro_cabecalho_eLPF": 2,
+            "erro_SubmitSFWrites_9216": 2,
+            "parametro_invalido_36": 17
+          }
+        },
+        "erros": {
+          "0-31": 1,
+          "100-1002": 1,
+          "100-1006": 83,
+          "100-5008": 1,
+          "51-1": 5,
+          "57-18": 1,
+          "57-23": 44,
+          "59-56": 1,
+          "59-63": 3,
+          "64-8": 4,
+          "7-31": 2
+        },
+        "mencoes_55": {}
+      },
+      "blocos": 14,
+      "busca_fora_perfis": {
+        "assinaturas": 0,
+        "pares_nos_limites": 0
+      },
+      "assinaturas_cinza": 0,
+      "rgb": [
+        {
+          "ppi": 600,
+          "corrigido": false,
+          "pico_inicio": 0,
+          "primeiro_pixel_acima_de_10": [
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "media_max_inicio": 0.0,
+          "centro_A": [
+            144,
+            144,
+            135
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            2,
+            1,
+            0
+          ]
+        },
+        {
+          "ppi": 600,
+          "corrigido": true,
+          "pico_inicio": 0,
+          "primeiro_pixel_acima_de_10": [
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "media_max_inicio": 0.0,
+          "centro_A": [
+            144,
+            143,
+            134
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "ppi": 1200,
+          "corrigido": false,
+          "pico_inicio": 2,
+          "primeiro_pixel_acima_de_10": [
+            49,
+            49,
+            49,
+            49,
+            49
+          ],
+          "media_max_inicio": 0.33333,
+          "centro_A": [
+            213,
+            213,
+            196
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "ppi": 1200,
+          "corrigido": true,
+          "pico_inicio": 3,
+          "primeiro_pixel_acima_de_10": [
+            49,
+            49,
+            49,
+            49,
+            49
+          ],
+          "media_max_inicio": 0.4375,
+          "centro_A": [
+            214,
+            213,
+            196
+          ],
+          "escuro_hipotese": true,
+          "branco_A_hipotese": true,
+          "assinaturas_0006": [
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "comparacao_com_anterior": {
+        "delta": {
+          "leituras": 1,
+          "documento_cm": 25,
+          "transporte_cm": 53,
+          "erros_internos": 0,
+          "gravacoes_flash": 0,
+          "calibracoes": 0
+        },
+        "mudou_data_calibracao": false,
+        "aumentos": {},
+        "reducoes": {}
+      }
+    }
+  ]
+}

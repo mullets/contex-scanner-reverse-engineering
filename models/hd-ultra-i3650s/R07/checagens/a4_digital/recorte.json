@@ -1,0 +1,16 @@
+{
+  "origem_sha256": "f2eca12bf8ee516ff77a65f56f8b60c64883ac05d23892022f5526e52e5c9206",
+  "saida_sha256": "78eecbb80f7283ecdf34e47822862ce543252fc8f793969ab3505ecf8f4ae378",
+  "dimensoes": [
+    4961,
+    7016
+  ],
+  "recorte_xywh_px": [
+    80,
+    430,
+    4800,
+    4200
+  ],
+  "icc": false,
+  "observacao": "Usa a borda física da página A4 como origem. Não estima rotação, escala ou perfil de cor."
+}

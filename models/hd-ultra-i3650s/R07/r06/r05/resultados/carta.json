@@ -1,0 +1,1810 @@
+[
+  {
+    "fonte": "R04_RGB",
+    "ppi": 200,
+    "metodo": "0x101296b0",
+    "altura_pol": 7,
+    "sucesso": false,
+    "retorno": 0,
+    "log": [
+      "Can't find left edge"
+    ],
+    "moldura": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "fiduciais": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "fonte": "R04_linear",
+    "ppi": 200,
+    "metodo": "0x101296b0",
+    "altura_pol": 7,
+    "sucesso": true,
+    "retorno": 1,
+    "log": [],
+    "moldura": [
+      206,
+      98,
+      206,
+      921,
+      1435,
+      921,
+      1435,
+      98
+    ],
+    "fiduciais": [
+      231,
+      123,
+      231,
+      796,
+      1410,
+      796,
+      1410,
+      123
+    ],
+    "centros_preenchidos": 288,
+    "centros_dentro_do_campo": 288,
+    "desvio_max_mm": 3.2087,
+    "max_x_mm": 0.1995,
+    "max_y_mm": 3.2025
+  },
+  {
+    "fonte": "R04_RGB",
+    "ppi": 200,
+    "metodo": "0x1012d3e0",
+    "altura_pol": 7,
+    "sucesso": true,
+    "retorno": 0,
+    "log": [
+      "NewRecognize",
+      "WhiteLevel= 255  GrayBorderLimit= 170",
+      "Found Left Up 198 94",
+      "Found Right Top 1437 95",
+      "Found Left Button 203 922",
+      "Found Left Button -1 -1",
+      "Found Left Button 202 919",
+      "Found Right Button 1435 921",
+      "Found FiducialCorners 0 233 124",
+      "Found FiducialCorners 3 1407 124",
+      "Found FiducialCorners 1 234 788",
+      "Found FiducialCorners 2 1406 788"
+    ],
+    "moldura": [
+      198,
+      94,
+      202,
+      919,
+      1435,
+      921,
+      1437,
+      95
+    ],
+    "fiduciais": [
+      233,
+      124,
+      234,
+      788,
+      1406,
+      788,
+      1407,
+      124
+    ],
+    "centros_preenchidos": 288,
+    "centros_dentro_do_campo": 288,
+    "desvio_max_mm": 3.7161,
+    "max_x_mm": 0.3015,
+    "max_y_mm": 3.7105
+  },
+  {
+    "fonte": "R04_linear",
+    "ppi": 200,
+    "metodo": "0x1012d3e0",
+    "altura_pol": 7,
+    "sucesso": true,
+    "retorno": 0,
+    "log": [
+      "NewRecognize",
+      "WhiteLevel= 255  GrayBorderLimit= 170",
+      "Found Left Up 198 94",
+      "Found Right Top 1437 95",
+      "Found Left Button 195 921",
+      "Found Right Button 1432 922",
+      "Found FiducialCorners 0 233 123",
+      "Found FiducialCorners 3 1407 123",
+      "Found FiducialCorners 1 231 783",
+      "Found FiducialCorners 2 1406 788"
+    ],
+    "moldura": [
+      198,
+      94,
+      195,
+      921,
+      1432,
+      922,
+      1437,
+      95
+    ],
+    "fiduciais": [
+      233,
+      123,
+      231,
+      783,
+      1406,
+      788,
+      1407,
+      123
+    ],
+    "centros_preenchidos": 288,
+    "centros_dentro_do_campo": 288,
+    "desvio_max_mm": 4.3838,
+    "max_x_mm": 0.5785,
+    "max_y_mm": 4.3455
+  },
+  {
+    "fonte": "R04_RGB",
+    "ppi": 300,
+    "metodo": "0x101296b0",
+    "altura_pol": 7,
+    "sucesso": false,
+    "retorno": 0,
+    "log": [
+      "Can't find left edge"
+    ],
+    "moldura": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "fiduciais": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "fonte": "R04_linear",
+    "ppi": 300,
+    "metodo": "0x101296b0",
+    "altura_pol": 7,
+    "sucesso": true,
+    "retorno": 1,
+    "log": [],
+    "moldura": [
+      308,
+      146,
+      309,
+      1382,
+      2153,
+      1382,
+      2153,
+      146
+    ],
+    "fiduciais": [
+      345,
+      183,
+      346,
+      1195,
+      2116,
+      1195,
+      2116,
+      183
+    ],
+    "centros_preenchidos": 288,
+    "centros_dentro_do_campo": 288,
+    "desvio_max_mm": 3.1457,
+    "max_x_mm": 0.2703,
+    "max_y_mm": 3.139
+  },
+  {
+    "fonte": "R04_RGB",
+    "ppi": 300,
+    "metodo": "0x1012d3e0",
+    "altura_pol": 7,
+    "sucesso": true,
+    "retorno": 0,
+    "log": [
+      "NewRecognize",
+      "WhiteLevel= 255  GrayBorderLimit= 170",
+      "Found Left Up 301 143",
+      "Found Right Top 2154 142",
+      "Found Left Button 303 1384",
+      "Found Left Button -1 -1",
+      "Found Left Button 305 1382",
+      "Found Right Button 2154 1384",
+      "Found FiducialCorners 0 350 186",
+      "Found FiducialCorners 3 2111 186",
+      "Found FiducialCorners 1 351 1182",
+      "Found FiducialCorners 2 2109 1182"
+    ],
+    "moldura": [
+      301,
+      143,
+      305,
+      1382,
+      2154,
+      1384,
+      2154,
+      142
+    ],
+    "fiduciais": [
+      350,
+      186,
+      351,
+      1182,
+      2109,
+      1182,
+      2111,
+      186
+    ],
+    "centros_preenchidos": 288,
+    "centros_dentro_do_campo": 288,
+    "desvio_max_mm": 3.6552,
+    "max_x_mm": 0.245,
+    "max_y_mm": 3.647
+  },
+  {
+    "fonte": "R04_linear",
+    "ppi": 300,
+    "metodo": "0x1012d3e0",
+    "altura_pol": 7,
+    "sucesso": true,
+    "retorno": 0,
+    "log": [
+      "NewRecognize",
+      "WhiteLevel= 255  GrayBorderLimit= 170",
+      "Found Left Up 300 142",
+      "Found Right Top 2155 143",
+      "Found Left Button 300 1382",
+      "Found Right Button 2150 1383",
+      "Found FiducialCorners 0 350 186",
+      "Found FiducialCorners 3 2111 186",
+      "Found FiducialCorners 1 351 1182",
+      "Found FiducialCorners 2 2109 1183"
+    ],
+    "moldura": [
+      300,
+      142,
+      300,
+      1382,
+      2150,
+      1383,
+      2155,
+      143
+    ],
+    "fiduciais": [
+      350,
+      186,
+      351,
+      1182,
+      2109,
+      1183,
+      2111,
+      186
+    ],
+    "centros_preenchidos": 288,
+    "centros_dentro_do_campo": 288,
+    "desvio_max_mm": 3.6552,
+    "max_x_mm": 0.245,
+    "max_y_mm": 3.647
+  },
+  {
+    "fonte": "R04_RGB",
+    "ppi": 400,
+    "metodo": "0x101296b0",
+    "altura_pol": 7,
+    "sucesso": false,
+    "retorno": 0,
+    "log": [
+      "Can't find left edge"
+    ],
+    "moldura": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "fiduciais": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "fonte": "R04_linear",
+    "ppi": 400,
+    "metodo": "0x101296b0",
+    "altura_pol": 7,
+    "sucesso": true,
+    "retorno": 1,
+    "log": [],
+    "moldura": [
+      411,
+      194,
+      411,
+      1844,
+      2871,
+      1844,
+      2871,
+      194
+    ],
+    "fiduciais": [
+      461,
+      244,
+      461,
+      1594,
+      2821,
+      1594,
+      2821,
+      244
+    ],
+    "centros_preenchidos": 288,
+    "centros_dentro_do_campo": 288,
+    "desvio_max_mm": 3.0509,
+    "max_x_mm": 0.2082,
+    "max_y_mm": 3.0437
+  },
+  {
+    "fonte": "R04_RGB",
+    "ppi": 400,
+    "metodo": "0x1012d3e0",
+    "altura_pol": 7,
+    "sucesso": true,
+    "retorno": 0,
+    "log": [
+      "NewRecognize",
+      "WhiteLevel= 255  GrayBorderLimit= 170",
+      "Found Left Up 403 191",
+      "Found Right Top 2874 191",
+      "Found Left Button 405 1846",
+      "Found Left Button -1 -1",
+      "Found Left Button 407 1844",
+      "Found Right Button 2872 1846",
+      "Found FiducialCorners 0 467 248",
+      "Found FiducialCorners 3 2814 248",
+      "Found FiducialCorners 1 469 1576",
+      "Found FiducialCorners 2 2812 1576"
+    ],
+    "moldura": [
+      403,
+      191,
+      407,
+      1844,
+      2872,
+      1846,
+      2874,
+      191
+    ],
+    "fiduciais": [
+      467,
+      248,
+      469,
+      1576,
+      2812,
+      1576,
+      2814,
+      248
+    ],
+    "centros_preenchidos": 288,
+    "centros_dentro_do_campo": 288,
+    "desvio_max_mm": 3.6335,
+    "max_x_mm": 0.3633,
+    "max_y_mm": 3.6153
+  },
+  {
+    "fonte": "R04_linear",
+    "ppi": 400,
+    "metodo": "0x1012d3e0",
+    "altura_pol": 7,
+    "sucesso": true,
+    "retorno": 0,
+    "log": [
+      "NewRecognize",
+      "WhiteLevel= 255  GrayBorderLimit= 170",
+      "Found Left Up 402 191",
+      "Found Right Top 2873 192",
+      "Found Left Button 400 1844",
+      "Found Right Button 2868 1845",
+      "Found FiducialCorners 0 467 248",
+      "Found FiducialCorners 3 2814 248",
+      "Found FiducialCorners 1 469 1577",
+      "Found FiducialCorners 2 2812 1577"
+    ],
+    "moldura": [
+      402,
+      191,
+      400,
+      1844,
+      2868,
+      1845,
+      2873,
+      192
+    ],
+    "fiduciais": [
+      467,
+      248,
+      469,
+      1577,
+      2812,
+      1577,
+      2814,
+      248
+    ],
+    "centros_preenchidos": 288,
+    "centros_dentro_do_campo": 288,
+    "desvio_max_mm": 3.5703,
+    "max_x_mm": 0.3633,
+    "max_y_mm": 3.5517
+  },
+  {
+    "fonte": "R04_RGB",
+    "ppi": 600,
+    "metodo": "0x101296b0",
+    "altura_pol": 7,
+    "sucesso": false,
+    "retorno": 0,
+    "log": [
+      "Can't find left edge"
+    ],
+    "moldura": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "fiduciais": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "fonte": "R04_linear",
+    "ppi": 600,
+    "metodo": "0x101296b0",
+    "altura_pol": 7,
+    "sucesso": true,
+    "retorno": 1,
+    "log": [],
+    "moldura": [
+      614,
+      290,
+      614,
+      2767,
+      4307,
+      2767,
+      4307,
+      290
+    ],
+    "fiduciais": [
+      689,
+      365,
+      689,
+      2392,
+      4232,
+      2392,
+      4232,
+      365
+    ],
+    "centros_preenchidos": 288,
+    "centros_dentro_do_campo": 288,
+    "desvio_max_mm": 3.0444,
+    "max_x_mm": 0.2612,
+    "max_y_mm": 3.0332
+  },
+  {
+    "fonte": "R04_RGB",
+    "ppi": 600,
+    "metodo": "0x1012d3e0",
+    "altura_pol": 7,
+    "sucesso": true,
+    "retorno": 0,
+    "log": [
+      "NewRecognize",
+      "WhiteLevel= 255  GrayBorderLimit= 170",
+      "Found Left Up 606 287",
+      "Found Right Top 4308 286",
+      "Found Left Button 608 2768",
+      "Found Left Button -1 -1",
+      "Found Left Button 610 2766",
+      "Found Right Button 4308 2768",
+      "Found FiducialCorners 0 700 373",
+      "Found FiducialCorners 3 4220 373",
+      "Found FiducialCorners 1 703 2364",
+      "Found FiducialCorners 2 4217 2364"
+    ],
+    "moldura": [
+      606,
+      287,
+      610,
+      2766,
+      4308,
+      2768,
+      4308,
+      286
+    ],
+    "fiduciais": [
+      700,
+      373,
+      703,
+      2364,
+      4217,
+      2364,
+      4220,
+      373
+    ],
+    "centros_preenchidos": 288,
+    "centros_dentro_do_campo": 288,
+    "desvio_max_mm": 3.6831,
+    "max_x_mm": 0.3315,
+    "max_y_mm": 3.6682
+  },
+  {
+    "fonte": "R04_linear",
+    "ppi": 600,
+    "metodo": "0x1012d3e0",
+    "altura_pol": 7,
+    "sucesso": true,
+    "retorno": 0,
+    "log": [
+      "NewRecognize",
+      "WhiteLevel= 255  GrayBorderLimit= 170",
+      "Found Left Up 607 287",
+      "Found Right Top 4309 287",
+      "Found Left Button 603 2767",
+      "Found Right Button 4304 2768",
+      "Found FiducialCorners 0 700 373",
+      "Found FiducialCorners 3 4220 373",
+      "Found FiducialCorners 1 703 2365",
+      "Found FiducialCorners 2 4217 2365"
+    ],
+    "moldura": [
+      607,
+      287,
+      603,
+      2767,
+      4304,
+      2768,
+      4309,
+      287
+    ],
+    "fiduciais": [
+      700,
+      373,
+      703,
+      2365,
+      4217,
+      2365,
+      4220,
+      373
+    ],
+    "centros_preenchidos": 288,
+    "centros_dentro_do_campo": 288,
+    "desvio_max_mm": 3.641,
+    "max_x_mm": 0.3315,
+    "max_y_mm": 3.6258
+  },
+  {
+    "fonte": "R04_RGB",
+    "ppi": 1200,
+    "metodo": "0x101296b0",
+    "altura_pol": 7,
+    "sucesso": false,
+    "retorno": 0,
+    "log": [
+      "Can't find left edge"
+    ],
+    "moldura": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "fiduciais": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "fonte": "R04_linear",
+    "ppi": 1200,
+    "metodo": "0x101296b0",
+    "altura_pol": 7,
+    "sucesso": true,
+    "retorno": 1,
+    "log": [],
+    "moldura": [
+      1226,
+      578,
+      1226,
+      5535,
+      8616,
+      5535,
+      8616,
+      578
+    ],
+    "fiduciais": [
+      1376,
+      728,
+      1376,
+      4785,
+      8466,
+      4785,
+      8466,
+      728
+    ],
+    "centros_preenchidos": 288,
+    "centros_dentro_do_campo": 288,
+    "desvio_max_mm": 2.9946,
+    "max_x_mm": 0.2929,
+    "max_y_mm": 2.9803
+  },
+  {
+    "fonte": "R04_RGB",
+    "ppi": 1200,
+    "metodo": "0x1012d3e0",
+    "altura_pol": 7,
+    "sucesso": true,
+    "retorno": 0,
+    "log": [
+      "NewRecognize",
+      "WhiteLevel= 255  GrayBorderLimit= 170",
+      "Found Left Up 1218 575",
+      "Found Right Top 8618 575",
+      "Found Left Button 1220 5537",
+      "Found Left Button -1 -1",
+      "Found Left Button 1222 5535",
+      "Found Right Button 8617 5537",
+      "Found FiducialCorners 0 1400 747",
+      "Found FiducialCorners 3 8440 747",
+      "Found FiducialCorners 1 1406 4729",
+      "Found FiducialCorners 2 8434 4729"
+    ],
+    "moldura": [
+      1218,
+      575,
+      1222,
+      5535,
+      8617,
+      5537,
+      8618,
+      575
+    ],
+    "fiduciais": [
+      1400,
+      747,
+      1406,
+      4729,
+      8434,
+      4729,
+      8440,
+      747
+    ],
+    "centros_preenchidos": 288,
+    "centros_dentro_do_campo": 288,
+    "desvio_max_mm": 3.6335,
+    "max_x_mm": 0.3632,
+    "max_y_mm": 3.6153
+  },
+  {
+    "fonte": "R04_linear",
+    "ppi": 1200,
+    "metodo": "0x1012d3e0",
+    "altura_pol": 7,
+    "sucesso": true,
+    "retorno": 0,
+    "log": [
+      "NewRecognize",
+      "WhiteLevel= 255  GrayBorderLimit= 170",
+      "Found Left Up 1219 575",
+      "Found Right Top 8618 575",
+      "Found Left Button 1215 5535",
+      "Found Right Button 8613 5536",
+      "Found FiducialCorners 0 1400 747",
+      "Found FiducialCorners 3 8440 747",
+      "Found FiducialCorners 1 1406 4729",
+      "Found FiducialCorners 2 8435 4729"
+    ],
+    "moldura": [
+      1219,
+      575,
+      1215,
+      5535,
+      8613,
+      5536,
+      8618,
+      575
+    ],
+    "fiduciais": [
+      1400,
+      747,
+      1406,
+      4729,
+      8435,
+      4729,
+      8440,
+      747
+    ],
+    "centros_preenchidos": 288,
+    "centros_dentro_do_campo": 288,
+    "desvio_max_mm": 3.6335,
+    "max_x_mm": 0.3632,
+    "max_y_mm": 3.6153
+  },
+  {
+    "fonte": "original_cinza",
+    "ppi": 200,
+    "metodo": "0x101296b0",
+    "altura_pol": 7,
+    "sucesso": false,
+    "retorno": 0,
+    "log": [
+      "left edge too short"
+    ],
+    "moldura": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "fiduciais": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "fonte": "original_cinza_linear",
+    "ppi": 200,
+    "metodo": "0x101296b0",
+    "altura_pol": 7,
+    "sucesso": true,
+    "retorno": 1,
+    "log": [],
+    "moldura": [
+      171,
+      96,
+      170,
+      922,
+      1404,
+      926,
+      1406,
+      99
+    ],
+    "fiduciais": [
+      196,
+      121,
+      195,
+      797,
+      1379,
+      801,
+      1381,
+      124
+    ],
+    "centros_preenchidos": 288
+  },
+  {
+    "fonte": "original_cinza",
+    "ppi": 200,
+    "metodo": "0x1012d3e0",
+    "altura_pol": 7,
+    "sucesso": true,
+    "retorno": 0,
+    "log": [
+      "NewRecognize",
+      "WhiteLevel= 243  GrayBorderLimit= 162",
+      "Found Left Up 170 94",
+      "Found Right Top 1412 99",
+      "Found Left Button 525 926",
+      "Found Left Button -1 -1",
+      "Found Left Button 169 922",
+      "Found Right Button 1404 923",
+      "Found FiducialCorners 0 199 123",
+      "Found FiducialCorners 3 1376 125",
+      "Found FiducialCorners 1 198 787",
+      "Found FiducialCorners 2 1374 790"
+    ],
+    "moldura": [
+      170,
+      94,
+      169,
+      922,
+      1404,
+      923,
+      1412,
+      99
+    ],
+    "fiduciais": [
+      199,
+      123,
+      198,
+      787,
+      1374,
+      790,
+      1376,
+      125
+    ],
+    "centros_preenchidos": 288
+  },
+  {
+    "fonte": "original_cinza_linear",
+    "ppi": 200,
+    "metodo": "0x1012d3e0",
+    "altura_pol": 7,
+    "sucesso": true,
+    "retorno": 0,
+    "log": [
+      "NewRecognize",
+      "WhiteLevel= 230  GrayBorderLimit= 153",
+      "Found Left Up 167 95",
+      "Found Right Top 1410 99",
+      "Found Left Button 164 922",
+      "Found Right Button 1410 925",
+      "Found FiducialCorners 0 199 122",
+      "Found FiducialCorners 3 1377 125",
+      "Found FiducialCorners 1 198 787",
+      "Found FiducialCorners 2 1374 791"
+    ],
+    "moldura": [
+      167,
+      95,
+      164,
+      922,
+      1410,
+      925,
+      1410,
+      99
+    ],
+    "fiduciais": [
+      199,
+      122,
+      198,
+      787,
+      1374,
+      791,
+      1377,
+      125
+    ],
+    "centros_preenchidos": 288
+  },
+  {
+    "fonte": "original_cinza",
+    "ppi": 600,
+    "metodo": "0x101296b0",
+    "altura_pol": 7,
+    "sucesso": false,
+    "retorno": 0,
+    "log": [
+      "left edge too short"
+    ],
+    "moldura": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "fiduciais": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "fonte": "original_cinza_linear",
+    "ppi": 600,
+    "metodo": "0x101296b0",
+    "altura_pol": 7,
+    "sucesso": true,
+    "retorno": 1,
+    "log": [],
+    "moldura": [
+      511,
+      287,
+      507,
+      2769,
+      4214,
+      2779,
+      4221,
+      296
+    ],
+    "fiduciais": [
+      586,
+      362,
+      582,
+      2394,
+      4139,
+      2404,
+      4146,
+      371
+    ],
+    "centros_preenchidos": 288
+  },
+  {
+    "fonte": "original_cinza",
+    "ppi": 600,
+    "metodo": "0x1012d3e0",
+    "altura_pol": 7,
+    "sucesso": true,
+    "retorno": 0,
+    "log": [
+      "NewRecognize",
+      "WhiteLevel= 243  GrayBorderLimit= 162",
+      "Found Left Up 509 284",
+      "Found Right Top 4225 295",
+      "Found Left Button 505 2770",
+      "Found Right Button 4205 2780",
+      "Found FiducialCorners 0 599 369",
+      "Found FiducialCorners 3 4130 378",
+      "Found FiducialCorners 1 597 2361",
+      "Found FiducialCorners 2 4123 2369"
+    ],
+    "moldura": [
+      509,
+      284,
+      505,
+      2770,
+      4205,
+      2780,
+      4225,
+      295
+    ],
+    "fiduciais": [
+      599,
+      369,
+      597,
+      2361,
+      4123,
+      2369,
+      4130,
+      378
+    ],
+    "centros_preenchidos": 288
+  },
+  {
+    "fonte": "original_cinza_linear",
+    "ppi": 600,
+    "metodo": "0x1012d3e0",
+    "altura_pol": 7,
+    "sucesso": true,
+    "retorno": 0,
+    "log": [
+      "NewRecognize",
+      "WhiteLevel= 229  GrayBorderLimit= 152",
+      "Found Left Up 506 285",
+      "Found Right Top 4225 296",
+      "Found Left Button 501 2771",
+      "Found Right Button 4220 2780",
+      "Found FiducialCorners 0 599 368",
+      "Found FiducialCorners 3 4130 376",
+      "Found FiducialCorners 1 595 2360",
+      "Found FiducialCorners 2 4124 2370"
+    ],
+    "moldura": [
+      506,
+      285,
+      501,
+      2771,
+      4220,
+      2780,
+      4225,
+      296
+    ],
+    "fiduciais": [
+      599,
+      368,
+      595,
+      2360,
+      4124,
+      2370,
+      4130,
+      376
+    ],
+    "centros_preenchidos": 288
+  },
+  {
+    "fonte": "branco",
+    "ppi": 200,
+    "metodo": "0x101296b0",
+    "altura_pol": 7,
+    "sucesso": false,
+    "retorno": 0,
+    "log": [
+      "Can't find left edge"
+    ],
+    "moldura": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "fiduciais": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "fonte": "recorte_36",
+    "ppi": 200,
+    "metodo": "0x101296b0",
+    "altura_pol": 7,
+    "sucesso": false,
+    "retorno": 0,
+    "log": [
+      "left edge too short"
+    ],
+    "moldura": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "fiduciais": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "fonte": "branco",
+    "ppi": 200,
+    "metodo": "0x1012d3e0",
+    "altura_pol": 7,
+    "sucesso": false,
+    "retorno": 2,
+    "log": [
+      "NewRecognize",
+      "WhiteLevel= 255  GrayBorderLimit= 170"
+    ],
+    "moldura": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "fiduciais": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "fonte": "recorte_36",
+    "ppi": 200,
+    "metodo": "0x1012d3e0",
+    "altura_pol": 7,
+    "sucesso": false,
+    "retorno": 5,
+    "log": [
+      "NewRecognize",
+      "WhiteLevel= 255  GrayBorderLimit= 170"
+    ],
+    "moldura": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "fiduciais": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "fonte": "janela_exploratoria",
+    "ppi": 200,
+    "metodo": "0x1012d3e0",
+    "altura_pol": 5.5,
+    "sucesso": false,
+    "retorno": 9,
+    "log": [
+      "NewRecognize",
+      "WhiteLevel= 255  GrayBorderLimit= 170",
+      "Found Left Up 198 94",
+      "Found Right Top 1437 95"
+    ],
+    "moldura": [
+      198,
+      94,
+      -1,
+      -1,
+      -1,
+      -1,
+      1437,
+      95
+    ],
+    "fiduciais": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "fonte": "janela_exploratoria",
+    "ppi": 200,
+    "metodo": "0x1012d3e0",
+    "altura_pol": 5.75,
+    "sucesso": true,
+    "retorno": 0,
+    "log": [
+      "NewRecognize",
+      "WhiteLevel= 255  GrayBorderLimit= 170",
+      "Found Left Up 198 94",
+      "Found Right Top 1437 95",
+      "Found Left Button 203 922",
+      "Found Left Button -1 -1",
+      "Found Left Button 202 919",
+      "Found Right Button 1435 921",
+      "Found FiducialCorners 0 233 124",
+      "Found FiducialCorners 3 1407 124",
+      "Found FiducialCorners 1 234 788",
+      "Found FiducialCorners 2 1406 788"
+    ],
+    "moldura": [
+      198,
+      94,
+      202,
+      919,
+      1435,
+      921,
+      1437,
+      95
+    ],
+    "fiduciais": [
+      233,
+      124,
+      234,
+      788,
+      1406,
+      788,
+      1407,
+      124
+    ],
+    "centros_preenchidos": 288
+  },
+  {
+    "fonte": "janela_exploratoria",
+    "ppi": 200,
+    "metodo": "0x1012d3e0",
+    "altura_pol": 6,
+    "sucesso": true,
+    "retorno": 0,
+    "log": [
+      "NewRecognize",
+      "WhiteLevel= 255  GrayBorderLimit= 170",
+      "Found Left Up 198 94",
+      "Found Right Top 1437 95",
+      "Found Left Button 203 922",
+      "Found Left Button -1 -1",
+      "Found Left Button 202 919",
+      "Found Right Button 1435 921",
+      "Found FiducialCorners 0 233 124",
+      "Found FiducialCorners 3 1407 124",
+      "Found FiducialCorners 1 234 788",
+      "Found FiducialCorners 2 1406 788"
+    ],
+    "moldura": [
+      198,
+      94,
+      202,
+      919,
+      1435,
+      921,
+      1437,
+      95
+    ],
+    "fiduciais": [
+      233,
+      124,
+      234,
+      788,
+      1406,
+      788,
+      1407,
+      124
+    ],
+    "centros_preenchidos": 288
+  },
+  {
+    "fonte": "janela_exploratoria",
+    "ppi": 200,
+    "metodo": "0x1012d3e0",
+    "altura_pol": 6.5,
+    "sucesso": true,
+    "retorno": 0,
+    "log": [
+      "NewRecognize",
+      "WhiteLevel= 255  GrayBorderLimit= 170",
+      "Found Left Up 198 94",
+      "Found Right Top 1437 95",
+      "Found Left Button 203 922",
+      "Found Left Button -1 -1",
+      "Found Left Button 202 919",
+      "Found Right Button 1435 921",
+      "Found FiducialCorners 0 233 124",
+      "Found FiducialCorners 3 1407 124",
+      "Found FiducialCorners 1 234 788",
+      "Found FiducialCorners 2 1406 788"
+    ],
+    "moldura": [
+      198,
+      94,
+      202,
+      919,
+      1435,
+      921,
+      1437,
+      95
+    ],
+    "fiduciais": [
+      233,
+      124,
+      234,
+      788,
+      1406,
+      788,
+      1407,
+      124
+    ],
+    "centros_preenchidos": 288
+  },
+  {
+    "fonte": "janela_exploratoria",
+    "ppi": 200,
+    "metodo": "0x1012d3e0",
+    "altura_pol": 7.5,
+    "sucesso": true,
+    "retorno": 0,
+    "log": [
+      "NewRecognize",
+      "WhiteLevel= 255  GrayBorderLimit= 170",
+      "Found Left Up 198 94",
+      "Found Right Top 1437 95",
+      "Found Left Button 203 922",
+      "Found Left Button -1 -1",
+      "Found Left Button 202 919",
+      "Found Right Button 1435 921",
+      "Found FiducialCorners 0 233 124",
+      "Found FiducialCorners 3 1407 124",
+      "Found FiducialCorners 1 234 788",
+      "Found FiducialCorners 2 1406 788"
+    ],
+    "moldura": [
+      198,
+      94,
+      202,
+      919,
+      1435,
+      921,
+      1437,
+      95
+    ],
+    "fiduciais": [
+      233,
+      124,
+      234,
+      788,
+      1406,
+      788,
+      1407,
+      124
+    ],
+    "centros_preenchidos": 288
+  },
+  {
+    "fonte": "janela_exploratoria",
+    "ppi": 200,
+    "metodo": "0x1012d3e0",
+    "altura_pol": 8,
+    "sucesso": false,
+    "retorno": 10,
+    "log": [
+      "NewRecognize",
+      "WhiteLevel= 255  GrayBorderLimit= 170",
+      "Found Left Up 198 94",
+      "Found Right Top 1437 95"
+    ],
+    "moldura": [
+      198,
+      94,
+      -1,
+      -1,
+      -1,
+      -1,
+      1437,
+      95
+    ],
+    "fiduciais": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "fonte": "janela_exploratoria",
+    "ppi": 200,
+    "metodo": "0x1012d3e0",
+    "altura_pol": 9,
+    "sucesso": false,
+    "retorno": 10,
+    "log": [
+      "NewRecognize",
+      "WhiteLevel= 255  GrayBorderLimit= 170",
+      "Found Left Up 198 94",
+      "Found Right Top 1437 95"
+    ],
+    "moldura": [
+      198,
+      94,
+      -1,
+      -1,
+      -1,
+      -1,
+      1437,
+      95
+    ],
+    "fiduciais": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "fonte": "preto_minimo_0",
+    "ppi": 400,
+    "metodo": "0x101296b0",
+    "altura_pol": 7,
+    "sucesso": true,
+    "retorno": 1,
+    "log": [],
+    "moldura": [
+      411,
+      194,
+      411,
+      1844,
+      2871,
+      1844,
+      2871,
+      194
+    ],
+    "fiduciais": [
+      461,
+      244,
+      461,
+      1594,
+      2821,
+      1594,
+      2821,
+      244
+    ],
+    "centros_preenchidos": 288
+  },
+  {
+    "fonte": "preto_minimo_3",
+    "ppi": 400,
+    "metodo": "0x101296b0",
+    "altura_pol": 7,
+    "sucesso": true,
+    "retorno": 1,
+    "log": [],
+    "moldura": [
+      411,
+      194,
+      411,
+      1844,
+      2871,
+      1844,
+      2871,
+      194
+    ],
+    "fiduciais": [
+      461,
+      244,
+      461,
+      1594,
+      2821,
+      1594,
+      2821,
+      244
+    ],
+    "centros_preenchidos": 288
+  },
+  {
+    "fonte": "preto_minimo_5",
+    "ppi": 400,
+    "metodo": "0x101296b0",
+    "altura_pol": 7,
+    "sucesso": true,
+    "retorno": 1,
+    "log": [],
+    "moldura": [
+      411,
+      194,
+      411,
+      1844,
+      2871,
+      1844,
+      2871,
+      194
+    ],
+    "fiduciais": [
+      461,
+      244,
+      461,
+      1594,
+      2821,
+      1594,
+      2821,
+      244
+    ],
+    "centros_preenchidos": 288
+  },
+  {
+    "fonte": "preto_minimo_7",
+    "ppi": 400,
+    "metodo": "0x101296b0",
+    "altura_pol": 7,
+    "sucesso": true,
+    "retorno": 1,
+    "log": [],
+    "moldura": [
+      411,
+      194,
+      411,
+      1844,
+      2871,
+      1844,
+      2871,
+      194
+    ],
+    "fiduciais": [
+      461,
+      244,
+      461,
+      1594,
+      2821,
+      1594,
+      2821,
+      244
+    ],
+    "centros_preenchidos": 288
+  },
+  {
+    "fonte": "preto_minimo_8",
+    "ppi": 400,
+    "metodo": "0x101296b0",
+    "altura_pol": 7,
+    "sucesso": true,
+    "retorno": 1,
+    "log": [],
+    "moldura": [
+      411,
+      194,
+      411,
+      1843,
+      2871,
+      1843,
+      2871,
+      194
+    ],
+    "fiduciais": [
+      461,
+      244,
+      461,
+      1593,
+      2821,
+      1593,
+      2821,
+      244
+    ],
+    "centros_preenchidos": 288
+  },
+  {
+    "fonte": "preto_minimo_9",
+    "ppi": 400,
+    "metodo": "0x101296b0",
+    "altura_pol": 7,
+    "sucesso": true,
+    "retorno": 1,
+    "log": [],
+    "moldura": [
+      411,
+      194,
+      411,
+      1843,
+      2871,
+      1843,
+      2871,
+      194
+    ],
+    "fiduciais": [
+      461,
+      244,
+      461,
+      1593,
+      2821,
+      1593,
+      2821,
+      244
+    ],
+    "centros_preenchidos": 288
+  },
+  {
+    "fonte": "preto_minimo_10",
+    "ppi": 400,
+    "metodo": "0x101296b0",
+    "altura_pol": 7,
+    "sucesso": false,
+    "retorno": 0,
+    "log": [
+      "Can't find left edge"
+    ],
+    "moldura": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "fiduciais": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "fonte": "preto_minimo_11",
+    "ppi": 400,
+    "metodo": "0x101296b0",
+    "altura_pol": 7,
+    "sucesso": false,
+    "retorno": 0,
+    "log": [
+      "Can't find left edge"
+    ],
+    "moldura": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "fiduciais": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "fonte": "preto_minimo_12",
+    "ppi": 400,
+    "metodo": "0x101296b0",
+    "altura_pol": 7,
+    "sucesso": false,
+    "retorno": 0,
+    "log": [
+      "Can't find left edge"
+    ],
+    "moldura": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "fiduciais": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "fonte": "preto_minimo_15",
+    "ppi": 400,
+    "metodo": "0x101296b0",
+    "altura_pol": 7,
+    "sucesso": false,
+    "retorno": 0,
+    "log": [
+      "Can't find left edge"
+    ],
+    "moldura": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "fiduciais": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "fonte": "preto_minimo_20",
+    "ppi": 400,
+    "metodo": "0x101296b0",
+    "altura_pol": 7,
+    "sucesso": false,
+    "retorno": 0,
+    "log": [
+      "Can't find left edge"
+    ],
+    "moldura": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "fiduciais": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+]

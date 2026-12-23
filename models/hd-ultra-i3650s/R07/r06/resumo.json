@@ -1,0 +1,68 @@
+{
+  "arquivo": "CAMP_HD_Ultra_Full_Calibration_R04B.zip",
+  "sha256_kit": "b3c16bcfc4e39114b309b9df170595ed554480c47a2c91630238afac7c74e9f5",
+  "perfil": "ToW42/FullCalib.ini",
+  "metodo": "Baterias independentes ordenadas. Sem conexão física. A etapa 2 é parcial.",
+  "tarefas": [
+    {
+      "tarefa": "TaskReadBarCode",
+      "retorno": 0,
+      "modulos": 800,
+      "erros": 0,
+      "tabela": "R220702.it8"
+    },
+    {
+      "tarefa": "TaskCalibrateBasic",
+      "preto_600": {
+        "limite_x86": 159,
+        "medias_x86": [
+          57.0,
+          57.0
+        ],
+        "LineIsBlack": true,
+        "estado": 2
+      },
+      "estado": "Parcial, sem retorno global. Geometria e controles de sinal.",
+      "controles": 38
+    },
+    {
+      "tarefa": "TaskOscilloscopeStitchAndAlignment",
+      "retorno": "0x0",
+      "leituras": 475,
+      "amplitude_inicial_px": 3.4806886736340346,
+      "amplitude_final_px": 0.09423907166103618,
+      "x": [
+        -0.03486724200266167,
+        0.03679194616586301,
+        0.03687991892451237,
+        -0.06626705024888224
+      ]
+    },
+    {
+      "tarefa": "TaskEmptyScan",
+      "retorno": "0x0",
+      "linhas_simuladas": 600
+    },
+    {
+      "tarefa": "TaskCalibrationColor",
+      "retorno": "0x0",
+      "ppi": 600,
+      "campos": 288,
+      "erro_interno": 1.1319095004841477
+    },
+    {
+      "tarefa": "TaskVerifyColor",
+      "retorno": "0x0",
+      "ppi": [
+        200,
+        300,
+        400,
+        600,
+        1200
+      ],
+      "media_de76": 1.532260210701713,
+      "campos_na_media": 108,
+      "limite": 20.0
+    }
+  ]
+}

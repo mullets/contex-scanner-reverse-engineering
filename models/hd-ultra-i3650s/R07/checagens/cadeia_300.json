@@ -1,0 +1,767 @@
+[
+  {
+    "caso": "base",
+    "ppi": 300,
+    "origem": "CAMP_HD_Ultra_Full_Calibration_R07.pdf",
+    "parametros": {},
+    "calibracao": {
+      "moldura": null,
+      "eax": "0x0",
+      "carta": 1,
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.4508986271641873,
+      "sha256_pixels": "0d77f503e5453984e12d9049638c9f6c07502cddba50c82691d96f10ea225910",
+      "eventos": [
+        "0x1014c55d",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x101a0ec0",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a2240",
+        "0x101a282b",
+        "0x101a349d",
+        "0x101a1e3e",
+        "0x1014cf32",
+        "0x1014cf82",
+        "0x1014cfad",
+        "0x1014d2c8",
+        "0x1014b89b",
+        "0x1014b8d0"
+      ],
+      "matriz": [
+        [
+          1.0183729736853013,
+          7.201052304189545e-05,
+          -0.01844498420834327
+        ],
+        [
+          0.0016332593853082532,
+          0.997430718763356,
+          0.0009360218513357045
+        ],
+        [
+          -0.004343314132239462,
+          0.0006457949637714701,
+          1.0036975191684678
+        ]
+      ],
+      "media00_ajuste": 1.1319095004841477,
+      "max00_ajuste": 9.139896392822266,
+      "condicao": 1.0283592744012178
+    },
+    "verificacao": {
+      "moldura": null,
+      "eax": "0x0",
+      "carta": 1,
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.532260210701713,
+      "sha256_pixels": "0134c8306086f78fcddb945f74d1ba0ef3ec34d73274d1e35b1ca0bdc8152c02",
+      "eventos": [
+        "0x1014c55d",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc",
+        "0x1014d2c8",
+        "0x1014b827",
+        "0x1014b89b",
+        "0x1014b8d0"
+      ],
+      "media76_288": 2.1072012714787456,
+      "media00_288": 1.1342558328627033,
+      "p95_00": 3.666377824626034,
+      "max00": 9.17458816686194,
+      "pior": "L13",
+      "media00_108": 1.006335354519039,
+      "media00_180": 1.2110081198689018,
+      "media00_gs": 0.8186082921977161,
+      "campos_acima_5": 9,
+      "campos_acima_10": 0
+    },
+    "etapa": "fim_cor",
+    "resultado": "passou",
+    "codigo": "0x0",
+    "segunda": "mesma_imagem_com_matriz",
+    "hash_entrada": "0d77f503e5453984e12d9049638c9f6c07502cddba50c82691d96f10ea225910"
+  },
+  {
+    "caso": "vertical_0.5px",
+    "ppi": 300,
+    "origem": "CAMP_HD_Ultra_Full_Calibration_R07.pdf",
+    "parametros": {
+      "fase_px": [
+        0,
+        0.5
+      ]
+    },
+    "calibracao": {
+      "moldura": null,
+      "eax": "0x0",
+      "carta": 1,
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.4508986271641873,
+      "sha256_pixels": "0381111191d3d4d38891200658312ff29abdadf96be9a63913e3f854d3f38e1f",
+      "eventos": [
+        "0x1014c55d",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x101a0ec0",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a2240",
+        "0x101a282b",
+        "0x101a349d",
+        "0x101a1e3e",
+        "0x1014cf32",
+        "0x1014cf82",
+        "0x1014cfad",
+        "0x1014d2c8",
+        "0x1014b89b",
+        "0x1014b8d0"
+      ],
+      "matriz": [
+        [
+          1.0183729736853013,
+          7.201052304189545e-05,
+          -0.01844498420834327
+        ],
+        [
+          0.0016332593853082532,
+          0.997430718763356,
+          0.0009360218513357045
+        ],
+        [
+          -0.004343314132239462,
+          0.0006457949637714701,
+          1.0036975191684678
+        ]
+      ],
+      "media00_ajuste": 1.1319095004841477,
+      "max00_ajuste": 9.139896392822266,
+      "condicao": 1.0283592744012178
+    },
+    "verificacao": {
+      "moldura": null,
+      "eax": "0x0",
+      "carta": 1,
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.532260210701713,
+      "sha256_pixels": "21b9bd272cf96e7c06ac4c953e1f4908812840f729c08cb52f099223a97b8f6d",
+      "eventos": [
+        "0x1014c55d",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc",
+        "0x1014d2c8",
+        "0x1014b827",
+        "0x1014b89b",
+        "0x1014b8d0"
+      ],
+      "media76_288": 2.1072012714787456,
+      "media00_288": 1.1342558328627033,
+      "p95_00": 3.666377824626034,
+      "max00": 9.17458816686194,
+      "pior": "L13",
+      "media00_108": 1.006335354519039,
+      "media00_180": 1.2110081198689018,
+      "media00_gs": 0.8186082921977161,
+      "campos_acima_5": 9,
+      "campos_acima_10": 0
+    },
+    "etapa": "fim_cor",
+    "resultado": "passou",
+    "codigo": "0x0",
+    "segunda": "mesma_imagem_com_matriz",
+    "hash_entrada": "0381111191d3d4d38891200658312ff29abdadf96be9a63913e3f854d3f38e1f"
+  },
+  {
+    "caso": "angulo_0.25",
+    "ppi": 300,
+    "origem": "CAMP_HD_Ultra_Full_Calibration_R07.pdf",
+    "parametros": {
+      "angulo": 0.25
+    },
+    "calibracao": {
+      "moldura": null,
+      "eax": "0x0",
+      "carta": 1,
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.4508986271641873,
+      "sha256_pixels": "5a77b137a80a7205f20339f49bde690efd0f4aecdc7c9585fd31465cccfd521b",
+      "eventos": [
+        "0x1014c55d",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x101a0ec0",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a2240",
+        "0x101a282b",
+        "0x101a349d",
+        "0x101a1e3e",
+        "0x1014cf32",
+        "0x1014cf82",
+        "0x1014cfad",
+        "0x1014d2c8",
+        "0x1014b89b",
+        "0x1014b8d0"
+      ],
+      "matriz": [
+        [
+          1.0183729736853013,
+          7.201052304189545e-05,
+          -0.01844498420834327
+        ],
+        [
+          0.0016332593853082532,
+          0.997430718763356,
+          0.0009360218513357045
+        ],
+        [
+          -0.004343314132239462,
+          0.0006457949637714701,
+          1.0036975191684678
+        ]
+      ],
+      "media00_ajuste": 1.1319095004841477,
+      "max00_ajuste": 9.139896392822266,
+      "condicao": 1.0283592744012178
+    },
+    "verificacao": {
+      "moldura": null,
+      "eax": "0x0",
+      "carta": 1,
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.532260210701713,
+      "sha256_pixels": "6b76b6e25b5cf5ab41ac32ea5fb828a6235d918257cc511028a02a3a071858f1",
+      "eventos": [
+        "0x1014c55d",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc",
+        "0x1014d2c8",
+        "0x1014b827",
+        "0x1014b89b",
+        "0x1014b8d0"
+      ],
+      "media76_288": 2.1072012714787456,
+      "media00_288": 1.1342558328627033,
+      "p95_00": 3.666377824626034,
+      "max00": 9.17458816686194,
+      "pior": "L13",
+      "media00_108": 1.006335354519039,
+      "media00_180": 1.2110081198689018,
+      "media00_gs": 0.8186082921977161,
+      "campos_acima_5": 9,
+      "campos_acima_10": 0
+    },
+    "etapa": "fim_cor",
+    "resultado": "passou",
+    "codigo": "0x0",
+    "segunda": "mesma_imagem_com_matriz",
+    "hash_entrada": "5a77b137a80a7205f20339f49bde690efd0f4aecdc7c9585fd31465cccfd521b"
+  },
+  {
+    "caso": "preto_5",
+    "ppi": 300,
+    "origem": "CAMP_HD_Ultra_Full_Calibration_R07.pdf",
+    "parametros": {
+      "preto": 5
+    },
+    "calibracao": {
+      "moldura": null,
+      "eax": "0x0",
+      "carta": 1,
+      "campos": 288,
+      "usados": 108,
+      "ale": 4.938119634158081,
+      "sha256_pixels": "f44aeb9955215f2af16ff38f6e5bbc76c09835c634a5ad7685ce85d1b5388efe",
+      "eventos": [
+        "0x1014c55d",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x101a0ec0",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a2240",
+        "0x101a282b",
+        "0x101a349d",
+        "0x101a1e3e",
+        "0x1014cf32",
+        "0x1014cf82",
+        "0x1014cfad",
+        "0x1014d2c8",
+        "0x1014b89b",
+        "0x1014b8d0"
+      ],
+      "matriz": [
+        [
+          1.0452220906055674,
+          -0.011864863659222225,
+          -0.033357226946345325
+        ],
+        [
+          -0.018091661613021122,
+          1.0317816684035996,
+          -0.013690006790578572
+        ],
+        [
+          -0.024459727685436836,
+          -0.010133929119022235,
+          1.0345936568044591
+        ]
+      ],
+      "media00_ajuste": 2.7408782596079013,
+      "max00_ajuste": 9.716803550720215,
+      "condicao": 1.0702527045433834
+    },
+    "verificacao": {
+      "moldura": null,
+      "eax": "0x0",
+      "carta": 1,
+      "campos": 288,
+      "usados": 108,
+      "ale": 4.3445471823215485,
+      "sha256_pixels": "17c2b3bac71634138d3c48f6decebe8f5c328543624849aa1f4a1ffd9788727f",
+      "eventos": [
+        "0x1014c55d",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc",
+        "0x1014d2c8",
+        "0x1014b827",
+        "0x1014b89b",
+        "0x1014b8d0"
+      ],
+      "media76_288": 4.72593047067703,
+      "media00_288": 2.779543934873336,
+      "p95_00": 7.915588224358633,
+      "max00": 10.13661142916358,
+      "pior": "G4",
+      "media00_108": 2.8919273928109703,
+      "media00_180": 2.712113860110755,
+      "media00_gs": 2.8227558811151297,
+      "campos_acima_5": 60,
+      "campos_acima_10": 1
+    },
+    "etapa": "fim_cor",
+    "resultado": "passou",
+    "codigo": "0x0",
+    "segunda": "mesma_imagem_com_matriz",
+    "hash_entrada": "f44aeb9955215f2af16ff38f6e5bbc76c09835c634a5ad7685ce85d1b5388efe"
+  },
+  {
+    "caso": "preto_10",
+    "ppi": 300,
+    "origem": "CAMP_HD_Ultra_Full_Calibration_R07.pdf",
+    "parametros": {
+      "preto": 10
+    },
+    "calibracao": {
+      "moldura": "esquerda_ausente",
+      "eax": "0x8037020b",
+      "carta": 0,
+      "campos": 0,
+      "usados": 0,
+      "ale": null,
+      "sha256_pixels": "6bebb623073db4cf4bd161f9c06d198be9f129ef81632850ec930242aa30522f",
+      "eventos": [
+        "0x10129c47",
+        "0x1014c55d",
+        "0x1014d2c8",
+        "0x1014b8d0"
+      ]
+    },
+    "verificacao": null,
+    "etapa": "deteccao_1",
+    "resultado": "erro",
+    "codigo": "0x8037020b",
+    "hash_entrada": "6bebb623073db4cf4bd161f9c06d198be9f129ef81632850ec930242aa30522f"
+  },
+  {
+    "caso": "sigma_mm_0.10",
+    "ppi": 300,
+    "origem": "CAMP_HD_Ultra_Full_Calibration_R07.pdf",
+    "parametros": {
+      "sigma_mm": 0.1
+    },
+    "calibracao": {
+      "moldura": null,
+      "eax": "0x0",
+      "carta": 1,
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.4508986271641873,
+      "sha256_pixels": "0f14558e975b13398b5b211665aba71aafb16323abee715d3b5593d03cd55252",
+      "eventos": [
+        "0x1014c55d",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x101a0ec0",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a2240",
+        "0x101a282b",
+        "0x101a349d",
+        "0x101a1e3e",
+        "0x1014cf32",
+        "0x1014cf82",
+        "0x1014cfad",
+        "0x1014d2c8",
+        "0x1014b89b",
+        "0x1014b8d0"
+      ],
+      "matriz": [
+        [
+          1.0183729736853013,
+          7.201052304189545e-05,
+          -0.01844498420834327
+        ],
+        [
+          0.0016332593853082532,
+          0.997430718763356,
+          0.0009360218513357045
+        ],
+        [
+          -0.004343314132239462,
+          0.0006457949637714701,
+          1.0036975191684678
+        ]
+      ],
+      "media00_ajuste": 1.1319095004841477,
+      "max00_ajuste": 9.139896392822266,
+      "condicao": 1.0283592744012178
+    },
+    "verificacao": {
+      "moldura": null,
+      "eax": "0x0",
+      "carta": 1,
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.532260210701713,
+      "sha256_pixels": "0f2c650d5b8c3bf7150a580381321f911230a3aa38846b98678342f4dd01ff84",
+      "eventos": [
+        "0x1014c55d",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc",
+        "0x1014d2c8",
+        "0x1014b827",
+        "0x1014b89b",
+        "0x1014b8d0"
+      ],
+      "media76_288": 2.1072012714787456,
+      "media00_288": 1.1342558328627033,
+      "p95_00": 3.666377824626034,
+      "max00": 9.17458816686194,
+      "pior": "L13",
+      "media00_108": 1.006335354519039,
+      "media00_180": 1.2110081198689018,
+      "media00_gs": 0.8186082921977161,
+      "campos_acima_5": 9,
+      "campos_acima_10": 0
+    },
+    "etapa": "fim_cor",
+    "resultado": "passou",
+    "codigo": "0x0",
+    "segunda": "mesma_imagem_com_matriz",
+    "hash_entrada": "0f14558e975b13398b5b211665aba71aafb16323abee715d3b5593d03cd55252"
+  },
+  {
+    "caso": "sigma_mm_0.15",
+    "ppi": 300,
+    "origem": "CAMP_HD_Ultra_Full_Calibration_R07.pdf",
+    "parametros": {
+      "sigma_mm": 0.15
+    },
+    "calibracao": {
+      "moldura": null,
+      "eax": "0x0",
+      "carta": 1,
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.4508986271641873,
+      "sha256_pixels": "cb68062cf71dbbf8a9456a267efb67ebf9aadce47dbcdf74223aee921c3ef021",
+      "eventos": [
+        "0x1014c55d",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x101a0ec0",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a2240",
+        "0x101a282b",
+        "0x101a349d",
+        "0x101a1e3e",
+        "0x1014cf32",
+        "0x1014cf82",
+        "0x1014cfad",
+        "0x1014d2c8",
+        "0x1014b89b",
+        "0x1014b8d0"
+      ],
+      "matriz": [
+        [
+          1.0183729736853013,
+          7.201052304189545e-05,
+          -0.01844498420834327
+        ],
+        [
+          0.0016332593853082532,
+          0.997430718763356,
+          0.0009360218513357045
+        ],
+        [
+          -0.004343314132239462,
+          0.0006457949637714701,
+          1.0036975191684678
+        ]
+      ],
+      "media00_ajuste": 1.1319095004841477,
+      "max00_ajuste": 9.139896392822266,
+      "condicao": 1.0283592744012178
+    },
+    "verificacao": {
+      "moldura": null,
+      "eax": "0x0",
+      "carta": 1,
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.532260210701713,
+      "sha256_pixels": "627dcaa6522e9eb1082c8c5740f5aac53876b30c4a75199dcdd08b654c001f72",
+      "eventos": [
+        "0x1014c55d",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc",
+        "0x1014d2c8",
+        "0x1014b827",
+        "0x1014b89b",
+        "0x1014b8d0"
+      ],
+      "media76_288": 2.1072012714787456,
+      "media00_288": 1.1342558328627033,
+      "p95_00": 3.666377824626034,
+      "max00": 9.17458816686194,
+      "pior": "L13",
+      "media00_108": 1.006335354519039,
+      "media00_180": 1.2110081198689018,
+      "media00_gs": 0.8186082921977161,
+      "campos_acima_5": 9,
+      "campos_acima_10": 0
+    },
+    "etapa": "fim_cor",
+    "resultado": "passou",
+    "codigo": "0x0",
+    "segunda": "mesma_imagem_com_matriz",
+    "hash_entrada": "cb68062cf71dbbf8a9456a267efb67ebf9aadce47dbcdf74223aee921c3ef021"
+  },
+  {
+    "caso": "escala_0.98",
+    "ppi": 300,
+    "origem": "CAMP_HD_Ultra_Full_Calibration_R07.pdf",
+    "parametros": {
+      "escala": 0.98
+    },
+    "calibracao": {
+      "moldura": null,
+      "eax": "0x0",
+      "carta": 1,
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.4508986271641873,
+      "sha256_pixels": "d51df9719701c768e7c465f9417d9660cb2a3bb6174afc5a44c3918a4b893027",
+      "eventos": [
+        "0x1014c55d",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x101a0ec0",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a2240",
+        "0x101a282b",
+        "0x101a349d",
+        "0x101a1e3e",
+        "0x1014cf32",
+        "0x1014cf82",
+        "0x1014cfad",
+        "0x1014d2c8",
+        "0x1014b89b",
+        "0x1014b8d0"
+      ],
+      "matriz": [
+        [
+          1.0183729736853013,
+          7.201052304189545e-05,
+          -0.01844498420834327
+        ],
+        [
+          0.0016332593853082532,
+          0.997430718763356,
+          0.0009360218513357045
+        ],
+        [
+          -0.004343314132239462,
+          0.0006457949637714701,
+          1.0036975191684678
+        ]
+      ],
+      "media00_ajuste": 1.1319095004841477,
+      "max00_ajuste": 9.139896392822266,
+      "condicao": 1.0283592744012178
+    },
+    "verificacao": {
+      "moldura": null,
+      "eax": "0x0",
+      "carta": 1,
+      "campos": 288,
+      "usados": 108,
+      "ale": 1.532260210701713,
+      "sha256_pixels": "3c4d3942a4e810c18d60004c8943c0e0d5412328adfe76f177ac8257f1889e8c",
+      "eventos": [
+        "0x1014c55d",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc",
+        "0x1014d2c8",
+        "0x1014b827",
+        "0x1014b89b",
+        "0x1014b8d0"
+      ],
+      "media76_288": 2.1072012714787456,
+      "media00_288": 1.1342558328627033,
+      "p95_00": 3.666377824626034,
+      "max00": 9.17458816686194,
+      "pior": "L13",
+      "media00_108": 1.006335354519039,
+      "media00_180": 1.2110081198689018,
+      "media00_gs": 0.8186082921977161,
+      "campos_acima_5": 9,
+      "campos_acima_10": 0
+    },
+    "etapa": "fim_cor",
+    "resultado": "passou",
+    "codigo": "0x0",
+    "segunda": "mesma_imagem_com_matriz",
+    "hash_entrada": "d51df9719701c768e7c465f9417d9660cb2a3bb6174afc5a44c3918a4b893027"
+  },
+  {
+    "caso": "expoente_0.9",
+    "ppi": 300,
+    "origem": "CAMP_HD_Ultra_Full_Calibration_R07.pdf",
+    "parametros": {
+      "expoente": 0.9
+    },
+    "calibracao": {
+      "moldura": null,
+      "eax": "0x0",
+      "carta": 1,
+      "campos": 288,
+      "usados": 108,
+      "ale": 3.863553567065133,
+      "sha256_pixels": "940cc86d639aaaf1fa5045088f71e82500d33972608138da5cee6edea639bd18",
+      "eventos": [
+        "0x1014c55d",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x101a0ec0",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a2240",
+        "0x101a282b",
+        "0x101a349d",
+        "0x101a1e3e",
+        "0x1014cf32",
+        "0x1014cf82",
+        "0x1014cfad",
+        "0x1014d2c8",
+        "0x1014b89b",
+        "0x1014b8d0"
+      ],
+      "matriz": [
+        [
+          1.0380347328173132,
+          -0.00037281850735866395,
+          -0.03766191430995448
+        ],
+        [
+          -0.016655900089353495,
+          1.026266837213616,
+          -0.009610937124262368
+        ],
+        [
+          -0.024295879737522053,
+          -0.005959031036577066,
+          1.0302549107740993
+        ]
+      ],
+      "media00_ajuste": 2.7388492855760784,
+      "max00_ajuste": 9.439773559570312,
+      "condicao": 1.0672986268405555
+    },
+    "verificacao": {
+      "moldura": null,
+      "eax": "0x0",
+      "carta": 1,
+      "campos": 288,
+      "usados": 108,
+      "ale": 4.092564015476792,
+      "sha256_pixels": "ec35b3812ef992671a9f373f24fa6e7f7d7aae06efdc0f1ac9a4ba627764d2df",
+      "eventos": [
+        "0x1014c55d",
+        "0x101a4eb0",
+        "0x101a4300",
+        "0x101a3ee0",
+        "0x1014cd88",
+        "0x1014cefc",
+        "0x1014d2c8",
+        "0x1014b827",
+        "0x1014b89b",
+        "0x1014b8d0"
+      ],
+      "media76_288": 4.241108055203337,
+      "media00_288": 2.7662331234358692,
+      "p95_00": 4.867321652413116,
+      "max00": 9.426151334687267,
+      "pior": "L13",
+      "media00_108": 2.9858118491445547,
+      "media00_180": 2.634485888010657,
+      "media00_gs": 2.826472957071065,
+      "campos_acima_5": 14,
+      "campos_acima_10": 0
+    },
+    "etapa": "fim_cor",
+    "resultado": "passou",
+    "codigo": "0x0",
+    "segunda": "mesma_imagem_com_matriz",
+    "hash_entrada": "940cc86d639aaaf1fa5045088f71e82500d33972608138da5cee6edea639bd18"
+  }
+]

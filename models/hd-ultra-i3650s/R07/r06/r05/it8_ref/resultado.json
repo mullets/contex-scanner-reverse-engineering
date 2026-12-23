@@ -1,0 +1,118 @@
+{
+  "sha256_dll": "c0591ffff90a1a5488fc0a6238662b181110c7b78e5670c69000bc9e2095e174",
+  "sha256_it8": "a00812548b8dacc2c76e07f77f16383dcc4398e84ea9640c8de602c35fca9163",
+  "ReadIT8RefFile_101a4eb0": {
+    "principal": {
+      "tentativas": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "retorno_AL": 1,
+      "estado": 1,
+      "amostras": 288,
+      "com_nove_campos": 288,
+      "amostras_identicas_a_referencia_em_float32": 288
+    },
+    "alternativo": {
+      "tentativas": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8",
+        "C:\\ProgramData\\Contex\\TouchImage\\it8\\R220702.it8"
+      ],
+      "retorno_AL": 1,
+      "estado": 1,
+      "amostras": 288,
+      "com_nove_campos": 288,
+      "amostras_identicas_a_referencia_em_float32": 288
+    },
+    "ausente": {
+      "tentativas": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8",
+        "C:\\ProgramData\\Contex\\TouchImage\\it8\\R220702.it8"
+      ],
+      "retorno_AL": 0,
+      "estado": 3,
+      "amostras": 0,
+      "com_nove_campos": 0,
+      "amostras_identicas_a_referencia_em_float32": 0
+    },
+    "vazio": {
+      "tentativas": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "retorno_AL": 0,
+      "estado": 4,
+      "amostras": 0,
+      "com_nove_campos": 0,
+      "amostras_identicas_a_referencia_em_float32": 0
+    },
+    "apenas_cabecalho": {
+      "tentativas": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "retorno_AL": 0,
+      "estado": 5,
+      "amostras": 0,
+      "com_nove_campos": 0,
+      "amostras_identicas_a_referencia_em_float32": 0
+    },
+    "sem_GS23": {
+      "tentativas": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "retorno_AL": 1,
+      "estado": 1,
+      "amostras": 287,
+      "com_nove_campos": 287,
+      "amostras_identicas_a_referencia_em_float32": 287
+    }
+  },
+  "Perfil_100ab920": {
+    "principal": {
+      "tentativas": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "retorno_EAX": "0x0",
+      "amostras": 288,
+      "tripletas_lab_identicas_em_float64": 288
+    },
+    "alternativo": {
+      "tentativas": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "retorno_EAX": "0x80370400",
+      "amostras": 0,
+      "tripletas_lab_identicas_em_float64": 0
+    },
+    "ausente": {
+      "tentativas": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "retorno_EAX": "0x80370400",
+      "amostras": 0,
+      "tripletas_lab_identicas_em_float64": 0
+    },
+    "vazio": {
+      "tentativas": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "retorno_EAX": "0x84370365",
+      "amostras": 0,
+      "tripletas_lab_identicas_em_float64": 0
+    },
+    "apenas_cabecalho": {
+      "tentativas": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "retorno_EAX": "0x84370365",
+      "amostras": 0,
+      "tripletas_lab_identicas_em_float64": 0
+    },
+    "sem_GS23": {
+      "tentativas": [
+        "C:\\Programa\\WIDEsystem\\IT8\\R220702.it8"
+      ],
+      "retorno_EAX": "0x84370365",
+      "amostras": 287,
+      "tripletas_lab_identicas_em_float64": 287
+    }
+  }
+}

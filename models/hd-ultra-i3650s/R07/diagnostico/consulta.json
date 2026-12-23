@@ -1,0 +1,136 @@
+{
+  "sha256": {
+    "SCANdump.exe": "96b4d17afc6666a13a6a1f4a1e2c2f531be8870552abc669d9166509efc8cc87",
+    "GS.Calib.Scanner.dll": "4655bf7f754dafedc026ec6e432eefed76fb1a3460eff16f2b05f1d57eaf2fb9"
+  },
+  "casos": [
+    {
+      "entrada": {
+        "C0_3C": 9,
+        "C1_04": 0,
+        "C1_08": 1,
+        "C1_13": 5,
+        "C1_7C": 0,
+        "C1_80": 5
+      },
+      "cabecalho": {
+        "Generation": 9,
+        "ScannerFamily": 5,
+        "CameraCount": 5,
+        "ColorScanner": "TRUE"
+      }
+    },
+    {
+      "entrada": {
+        "C0_3C": 9,
+        "C1_04": 0,
+        "C1_08": 1,
+        "C1_13": 5,
+        "C1_7C": 1,
+        "C1_80": 5
+      },
+      "cabecalho": {
+        "Generation": 9,
+        "ScannerFamily": 5,
+        "CameraCount": 5,
+        "ColorScanner": "TRUE"
+      }
+    },
+    {
+      "entrada": {
+        "C0_3C": 9,
+        "C1_04": 7,
+        "C1_08": 1,
+        "C1_13": 5,
+        "C1_7C": 0,
+        "C1_80": 5
+      },
+      "cabecalho": {
+        "Generation": 9,
+        "ScannerFamily": 5,
+        "CameraCount": 5,
+        "ColorScanner": "TRUE"
+      }
+    },
+    {
+      "entrada": {
+        "C0_3C": 9,
+        "C1_04": 7,
+        "C1_08": 1,
+        "C1_13": 5,
+        "C1_7C": 1,
+        "C1_80": 5
+      },
+      "cabecalho": {
+        "Generation": 9,
+        "ScannerFamily": 5,
+        "CameraCount": 5,
+        "ColorScanner": "TRUE"
+      }
+    },
+    {
+      "entrada": {
+        "C0_3C": 9,
+        "C1_04": 8,
+        "C1_08": 1,
+        "C1_13": 5,
+        "C1_7C": 0,
+        "C1_80": 5
+      },
+      "cabecalho": {
+        "Generation": 9,
+        "ScannerFamily": 5,
+        "CameraCount": 5,
+        "ColorScanner": "TRUE"
+      }
+    },
+    {
+      "entrada": {
+        "C0_3C": 9,
+        "C1_04": 8,
+        "C1_08": 1,
+        "C1_13": 5,
+        "C1_7C": 1,
+        "C1_80": 5
+      },
+      "cabecalho": {
+        "Generation": 9,
+        "ScannerFamily": 5,
+        "CameraCount": 5,
+        "ColorScanner": "TRUE"
+      }
+    },
+    {
+      "entrada": {
+        "C0_3C": 4,
+        "C1_04": 7,
+        "C1_08": 0,
+        "C1_13": 2,
+        "C1_7C": 0,
+        "C1_80": 3
+      },
+      "cabecalho": {
+        "Generation": 4,
+        "ScannerFamily": 3,
+        "CameraCount": 2,
+        "ColorScanner": "FALSE"
+      }
+    },
+    {
+      "entrada": {
+        "C0_3C": 12,
+        "C1_04": 8,
+        "C1_08": 2,
+        "C1_13": 7,
+        "C1_7C": 1,
+        "C1_80": 8
+      },
+      "cabecalho": {
+        "Generation": 12,
+        "ScannerFamily": 8,
+        "CameraCount": 7,
+        "ColorScanner": "TRUE"
+      }
+    }
+  ]
+}

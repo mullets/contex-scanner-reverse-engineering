@@ -6,13 +6,13 @@ Notas abertas, medições e ferramentas do reparo e da engenharia reversa de sca
 
 English version: [README.en.md](README.en.md)
 
-## HD Ultra i3650s · Full Calibration
+## HD Ultra i3650s · Full Calibration R07
 
-[Prova R04 em PDF](models/hd-ultra-i3650s/R04/CAMP_HD_Ultra_Full_Calibration_R04.pdf?raw=true) · [Medições, código e testes](models/hd-ultra-i3650s/R04/) · [Relatório dos ensaios](models/hd-ultra-i3650s/R04/testes/CAMP_HD_Ultra_Ensaios_R04.pdf?raw=true)
+[Prova A4](models/hd-ultra-i3650s/R07/folhas/CAMP_HD_Ultra_Prova_Grafica_A4_R07.pdf?raw=true) · [Folha inteira](models/hd-ultra-i3650s/R07/folhas/CAMP_HD_Ultra_Full_Calibration_R07.pdf?raw=true) · [Bobina de 24″](models/hd-ultra-i3650s/R07/folhas/CAMP_HD_Ultra_Plotter_24_R07.pdf?raw=true) · [Papel, impressão e controle](models/hd-ultra-i3650s/R07/IMPRESSAO.md)
 
-Folha 6779G014, lote R220702, em escala de 1.105 × 593 mm. A R04 corrige a escala de cinzas e inclui uma versão para bobina de 24 polegadas, leitor de fotos e ensaios ICC. A prova impressa, a medição de cor e a aceitação pelo scanner continuam pendentes.
+A R07 amplia a moldura da carta IT8 para 0,75 mm e mantém o formato de 1.105 × 593 mm. A emulação do WIDEsystem concluiu o ajuste e a verificação de cor em 40 de 45 cenários. A validação física continua pendente. Comece pela prova A4 em escala de 100%.
 
-[Ensaios R04B, leitor de defeitos e calculadora de esquadro](models/hd-ultra-i3650s/R04/estresse/)
+[Relatório](models/hd-ultra-i3650s/R07/CAMP_HD_Ultra_Validacao_R07.pdf?raw=true) · [Código e ensaios](models/hd-ultra-i3650s/R07/) · [Pacote R07](models/hd-ultra-i3650s/pacotes/CAMP_HD_Ultra_Validacao_R07.zip?raw=true) · [Histórico das revisões](models/hd-ultra-i3650s/) · [Ensaios R04B](models/hd-ultra-i3650s/R04/estresse/)
 
 ## HP 815mfp · Folhas para impressão e manual técnico
 

@@ -1,0 +1,86 @@
+{
+  "CAMP_HD_Ultra_Full_Calibration_R07.pdf": {
+    "sha256": "3cc34278b599a16161421542296b4e4d07f3bae8d85837d672224e83e349fd7c",
+    "dimensoes_mm": [
+      1105.0,
+      593.0
+    ],
+    "fluxos_conferidos": 1,
+    "sha_faixa_496_523_600": "23e2df6250ab95c53a30582b14b2d29de54151d7c7278db6218f711a8cdd3f41",
+    "codigo": {
+      "retorno": 0,
+      "IT8": "R220702.it8",
+      "celulas": 800,
+      "erros": 0
+    },
+    "casos": {
+      "200_base": "acc707dc28f23bef2b160690c121723d9acec123b349ea5c4e21d81e0060f9bd",
+      "200_vertical_0.5px": "21987b99aef5bac18c506881feca57872b6d4a8edb6bad443a20e9ac9d505d9d",
+      "200_angulo_0.25": "08c4cf2233618a489bfa416fd9ffed726461a23499d29d5b6ec3f04dc4470543",
+      "200_preto_5": "ee6e55ebf22582b19b3c6f0d0b0a2dbc94dc415cc4ba087735fb5bbc3b364272",
+      "200_preto_10": "deb45ed5158454ab6f2a9627d84870a94ac5f8d2edde6cb236af475f8b92edef",
+      "200_sigma_mm_0.10": "8ca1bb173c50125b6bd3e1be85540c51de1ef7a6e531ac2289a0ed1c9d88d94d",
+      "200_sigma_mm_0.15": "80e2c64b6e8c2c3a042ecd673858affaaa6bdeace046fe10fdf24f3c5ecabc3a",
+      "200_escala_0.98": "f1a28a39ffe25b153438a4f62fdc44502acb0d18d0c1701cba778b0aab2fe979",
+      "200_expoente_0.9": "900788ad566fb01aaddba2e1d3b7d392f1f5582ac906745ce5a4008a257252f2",
+      "300_base": "0d77f503e5453984e12d9049638c9f6c07502cddba50c82691d96f10ea225910",
+      "300_vertical_0.5px": "0381111191d3d4d38891200658312ff29abdadf96be9a63913e3f854d3f38e1f",
+      "300_angulo_0.25": "5a77b137a80a7205f20339f49bde690efd0f4aecdc7c9585fd31465cccfd521b",
+      "300_preto_5": "f44aeb9955215f2af16ff38f6e5bbc76c09835c634a5ad7685ce85d1b5388efe",
+      "300_preto_10": "6bebb623073db4cf4bd161f9c06d198be9f129ef81632850ec930242aa30522f",
+      "300_sigma_mm_0.10": "0f14558e975b13398b5b211665aba71aafb16323abee715d3b5593d03cd55252",
+      "300_sigma_mm_0.15": "cb68062cf71dbbf8a9456a267efb67ebf9aadce47dbcdf74223aee921c3ef021",
+      "300_escala_0.98": "d51df9719701c768e7c465f9417d9660cb2a3bb6174afc5a44c3918a4b893027",
+      "300_expoente_0.9": "940cc86d639aaaf1fa5045088f71e82500d33972608138da5cee6edea639bd18",
+      "400_base": "0f31b78d7cb2335ee7842d50db74d70bb3af91ecb1415c217e0c730efcc55f2f",
+      "400_vertical_0.5px": "8c83557b049901c15132748e6c0d5d0bc6e905e5702bb71c52ec90cc8afcbf91",
+      "400_angulo_0.25": "1aa98ccdb8839e4b730edd04099fae4655a3a22da94a89c1cd81a2091e1b0e2c",
+      "400_preto_5": "1614303bbbade3aa863d80ce0ca01fdd2619bf3759c9f66632b2888872472b2a",
+      "400_preto_10": "4e62578911386bc75a591be5cbaf424a9c3c313246412a5b163c5bc5be71d7da",
+      "400_sigma_mm_0.10": "829e972fe1fa99df32c049775b40ece9ad127846173d3981b484f6dc59b38c90",
+      "400_sigma_mm_0.15": "24d6cd08bcf9656b51a917aace1abcb856551fb5a831f612a8c3f9377a0e3a8e",
+      "400_escala_0.98": "ced80c207202534df82b8283d5dec4be51d628e143559ff7c964ca9df0d8805d",
+      "400_expoente_0.9": "4662d706a679abcb291003f97c8e470664f312fc3ecb1c76b2a3b6d9b1b36cab",
+      "600_base": "4512aa2d095f4add6acf261de0f96df1a5c0f4cdb32fa6d72df99fd7e4dd77a9",
+      "600_vertical_0.5px": "c99137d493559c4bb9fff21ce8c6f3c0ab91fdd42f11beabfab5500035ebc261",
+      "600_angulo_0.25": "0aacbfc22982645bebf91b159d36a9c98ff727eb3311fb5f8ad6385ab3fddd5e",
+      "600_preto_5": "cc8e7c27366ad671bcea97ab9ab5db23fbb76fcdd9ade33c1946687e565ca9d0",
+      "600_preto_10": "7870c9839b59e4440636d53bb4a5e5008758149abfaae8297f717c553f53dd07",
+      "600_sigma_mm_0.10": "957f8a2d91907c2fbd133c82cc216558826002f883fdec0a7ccac45f6d0e0f0e",
+      "600_sigma_mm_0.15": "2cb9ee0e8ed9d49da3be379d66e1cdbf00f6aa5b4d098f665b7ee0ee5fb311fe",
+      "600_escala_0.98": "7877c65c13d9a60dd68ea31b03bea7cb894f99b48edaaf21da029edc881e8186",
+      "600_expoente_0.9": "c34368ed4f8ae4440c9012c8493bb85a8ae8ba003055431d942f9d9f52af3cbe",
+      "1200_base": "f8e6fdae2dbaaa109730e4661cbee97da1faf91015b09112078c38fb81720ac0",
+      "1200_vertical_0.5px": "3d2856927f732091c2c2ede3aaac2f9c054b415e0810021a3dee9e556a6dd939",
+      "1200_angulo_0.25": "38e6a11d5ef2226910095b8e86b1b619ff2cc36e9b023b1fdb212c6bdc4eafb5",
+      "1200_preto_5": "9dff6b7da8cfebbd6d90093747ab913ec765fb75a7a3431deac4a62d9f4848c3",
+      "1200_preto_10": "19109e162a51427f7ee9a5d107164032233199c85ee3dabb97226d1d6cb29ede",
+      "1200_sigma_mm_0.10": "8698926de177553a31d5c8ffc66afd319158d53651673230dea42e20ab929fdc",
+      "1200_sigma_mm_0.15": "09e6c734f17ffed87be58d2920b5d36fb3b1c0ed6a46f9b0210065bd08b0cb6e",
+      "1200_escala_0.98": "0223fedab054f27e35067d7b5f7f05d392468bb63cabd8b639e39149827578e8",
+      "1200_expoente_0.9": "37e5988c0a6abe6bffbb0efe72c883d3c25a1a783285081e1fa9b614a5353ef8"
+    }
+  },
+  "CAMP_HD_Ultra_Plotter_24_R07.pdf": {
+    "sha256": "be032a1e154b4d62366a2c803e13f0a78c9f965eb710ca549b9adb2853f95d71",
+    "dimensoes_mm": [
+      609.6,
+      1145.0
+    ],
+    "fluxos_conferidos": 1
+  },
+  "CAMP_HD_Ultra_Prova_Grafica_A4_R07.pdf": {
+    "sha256": "7da7648b91d13fd954802b3683e47c49ad65bfd5ad577c770bfd10b052d0e273",
+    "dimensoes_mm": [
+      210,
+      297
+    ],
+    "janelas_1_1": 7,
+    "recorte_IT8_mm": [
+      3.4,
+      18.2,
+      203.2,
+      177.8
+    ]
+  }
+}

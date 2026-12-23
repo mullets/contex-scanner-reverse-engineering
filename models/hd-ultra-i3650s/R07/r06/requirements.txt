@@ -1,0 +1,9 @@
+numpy==2.3.5
+pillow==13.0.0
+pymupdf==1.26.6
+pefile==2024.8.26
+unicorn==2.1.4
+capstone==5.0.9
+cabarchive==0.2.5
+py7zr==1.1.4
+scipy==1.17.0

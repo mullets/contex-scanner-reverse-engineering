@@ -6,13 +6,13 @@ Open notes, measurements and tools from repairing and reverse engineering Contex
 
 Portuguese version (main): [README.md](README.md)
 
-## HD Ultra i3650s · Full Calibration
+## HD Ultra i3650s · Full Calibration R07
 
-[R04 proof PDF](models/hd-ultra-i3650s/R04/CAMP_HD_Ultra_Full_Calibration_R04.pdf?raw=true) · [Measurements, code and tests in Portuguese](models/hd-ultra-i3650s/R04/) · [Test report (PT)](models/hd-ultra-i3650s/R04/testes/CAMP_HD_Ultra_Ensaios_R04.pdf?raw=true)
+[A4 proof](models/hd-ultra-i3650s/R07/folhas/CAMP_HD_Ultra_Prova_Grafica_A4_R07.pdf?raw=true) · [Full sheet](models/hd-ultra-i3650s/R07/folhas/CAMP_HD_Ultra_Full_Calibration_R07.pdf?raw=true) · [24-inch roll](models/hd-ultra-i3650s/R07/folhas/CAMP_HD_Ultra_Plotter_24_R07.pdf?raw=true) · [Print specifications (PT)](models/hd-ultra-i3650s/R07/IMPRESSAO.md)
 
-Sheet 6779G014, lot R220702, at 1,105 × 593 mm. R04 corrects the grayscale strip and adds a 24-inch roll layout, offline marker reader and ICC tests. Physical print checks, color measurements and scanner acceptance are pending.
+R07 widens the IT8 frame to 0.75 mm and keeps the 1,105 × 593 mm sheet size. Emulated WIDEsystem routines completed color adjustment and verification in 40 of 45 scenarios. Physical tests remain pending. Start with the A4 print proof at 100% scale.
 
-[R04B tests, marker inspection and roll measurement tools (PT)](models/hd-ultra-i3650s/R04/estresse/)
+[Report (PT)](models/hd-ultra-i3650s/R07/CAMP_HD_Ultra_Validacao_R07.pdf?raw=true) · [Code and tests](models/hd-ultra-i3650s/R07/) · [R07 package](models/hd-ultra-i3650s/pacotes/CAMP_HD_Ultra_Validacao_R07.zip?raw=true) · [Revision history](models/hd-ultra-i3650s/) · [R04B tests](models/hd-ultra-i3650s/R04/estresse/)
 
 ## HP 815mfp · Print sheets and technical manual
 
