@@ -6,13 +6,11 @@ Open notes, measurements and tools from repairing and reverse engineering Contex
 
 Portuguese version (main): [README.md](README.md)
 
-## HD Ultra i3650s · Full Calibration R07
+## HD Ultra i3650s · Full Calibration R08
 
-[A4 proof](models/hd-ultra-i3650s/R07/folhas/CAMP_HD_Ultra_Prova_Grafica_A4_R07.pdf?raw=true) · [Full sheet](models/hd-ultra-i3650s/R07/folhas/CAMP_HD_Ultra_Full_Calibration_R07.pdf?raw=true) · [24-inch roll](models/hd-ultra-i3650s/R07/folhas/CAMP_HD_Ultra_Plotter_24_R07.pdf?raw=true) · [Print specifications (PT)](models/hd-ultra-i3650s/R07/IMPRESSAO.md)
+[**Print R08 with center arrow**](models/hd-ultra-i3650s/R08/CAMP_HD_Ultra_Full_Calibration_R08.pdf?raw=true) · [R08 checks](models/hd-ultra-i3650s/R08/) · [Print specifications (PT)](models/hd-ultra-i3650s/R07/IMPRESSAO.md) · [Tests and revision history](models/hd-ultra-i3650s/)
 
-R07 widens the IT8 frame to 0.75 mm and keeps the 1,105 × 593 mm sheet size. Emulated WIDEsystem routines completed color adjustment and verification in 40 of 45 scenarios. Physical tests remain pending. Start with the A4 print proof at 100% scale.
-
-[Report (PT)](models/hd-ultra-i3650s/R07/CAMP_HD_Ultra_Validacao_R07.pdf?raw=true) · [Code and tests](models/hd-ultra-i3650s/R07/) · [R07 package](models/hd-ultra-i3650s/pacotes/CAMP_HD_Ultra_Validacao_R07.zip?raw=true) · [Revision history](models/hd-ultra-i3650s/) · [R04B tests](models/hd-ultra-i3650s/R04/estresse/)
+Print one 1,105 × 593 mm sheet at 100%. The center arrow points toward the leading edge. R08 keeps the R07 targets. Physical validation is pending.
 
 ## HP 815mfp · Print sheets and technical manual
 

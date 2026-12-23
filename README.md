@@ -6,13 +6,11 @@ Notas abertas, medições e ferramentas do reparo e da engenharia reversa de sca
 
 English version: [README.en.md](README.en.md)
 
-## HD Ultra i3650s · Full Calibration R07
+## HD Ultra i3650s · Full Calibration R08
 
-[Prova A4](models/hd-ultra-i3650s/R07/folhas/CAMP_HD_Ultra_Prova_Grafica_A4_R07.pdf?raw=true) · [Folha inteira](models/hd-ultra-i3650s/R07/folhas/CAMP_HD_Ultra_Full_Calibration_R07.pdf?raw=true) · [Bobina de 24″](models/hd-ultra-i3650s/R07/folhas/CAMP_HD_Ultra_Plotter_24_R07.pdf?raw=true) · [Papel, impressão e controle](models/hd-ultra-i3650s/R07/IMPRESSAO.md)
+[**Imprimir a R08 com seta**](models/hd-ultra-i3650s/R08/CAMP_HD_Ultra_Full_Calibration_R08.pdf?raw=true) · [Conferência da R08](models/hd-ultra-i3650s/R08/) · [Papel e impressão](models/hd-ultra-i3650s/R07/IMPRESSAO.md) · [Ensaios e revisões anteriores](models/hd-ultra-i3650s/)
 
-A R07 amplia a moldura da carta IT8 para 0,75 mm e mantém o formato de 1.105 × 593 mm. A emulação do WIDEsystem concluiu o ajuste e a verificação de cor em 40 de 45 cenários. A validação física continua pendente. Comece pela prova A4 em escala de 100%.
-
-[Relatório](models/hd-ultra-i3650s/R07/CAMP_HD_Ultra_Validacao_R07.pdf?raw=true) · [Código e ensaios](models/hd-ultra-i3650s/R07/) · [Pacote R07](models/hd-ultra-i3650s/pacotes/CAMP_HD_Ultra_Validacao_R07.zip?raw=true) · [Histórico das revisões](models/hd-ultra-i3650s/) · [Ensaios R04B](models/hd-ultra-i3650s/R04/estresse/)
+Uma folha de 1.105 × 593 mm a 100%. A seta central indica a borda de entrada. A R08 conserva a arte técnica da R07. A validação física continua pendente.
 
 ## HP 815mfp · Folhas para impressão e manual técnico
 

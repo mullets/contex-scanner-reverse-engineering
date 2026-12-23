@@ -1,10 +1,14 @@
-# Contex HD Ultra i3650s · Full Calibration R07
+# Contex HD Ultra i3650s · Full Calibration R08
 
-**CAMP · 23 de dezembro de 2026 · Prova experimental para o perfil ToW42**
+**[PDF para impressão · R08 com seta central](R08/CAMP_HD_Ultra_Full_Calibration_R08.pdf?raw=true)** · [Verificação da R08](R08/) · [Papel e impressão](R07/IMPRESSAO.md) · [Análise da P8000](R07/p8000/)
+
+Uma cópia de 1.105 × 593 mm em escala de 100%. A mesma folha é lida várias vezes no ciclo completo. A R08 acrescenta a seta no centro da borda de entrada e mantém os alvos da R07. A impressão e o funcionamento no scanner ainda precisam ser validados.
+
+![Prévia da folha R08](R08/CAMP_HD_Ultra_Folha_R08.png)
+
+## Ensaios anteriores e prova de bancada
 
 [Prova gráfica A4](R07/folhas/CAMP_HD_Ultra_Prova_Grafica_A4_R07.pdf?raw=true) · [Folha 1.105 × 593 mm](R07/folhas/CAMP_HD_Ultra_Full_Calibration_R07.pdf?raw=true) · [Bobina de 24″](R07/folhas/CAMP_HD_Ultra_Plotter_24_R07.pdf?raw=true) · [Especificação para o laboratório](R07/IMPRESSAO.md) · [ZIP R07](pacotes/CAMP_HD_Ultra_Validacao_R07.zip?raw=true)
-
-![Prévia da folha R07](R07/previas/CAMP_HD_Ultra_Folha_R07.png)
 
 A R07 preserva a referência R220702, o marcador, a geometria das cinco câmeras e a abertura interna da carta. A moldura externa passou de 0,50 a 0,75 mm. Na emulação, a detecção avançou de 28 para 40 acertos em 45 pares. Os 40 cenários reconhecidos completaram a verificação de cor. O ensaio de calibração básica retornou sucesso inclusive num controle com o branco no lugar do preto. A aprovação física depende de medição da impressão e ensaio no equipamento.
 
@@ -14,6 +18,7 @@ Usar o A4 apenas para testar a impressão. O [mapa de medição](R07/medicao/cen
 
 | Revisão | Conteúdo |
 |---|---|
+| [R08](R08/) | Seta no centro da borda de entrada. Uma folha para impressão |
 | [R07](R07/) | [Relatório](R07/CAMP_HD_Ultra_Validacao_R07.pdf), [ciclo básico](R07/basico/CICLO.md), [alinhamento](R07/checagens/alinhar.json), [comparador de medições](R07/medicao/) e ensaios com a arte final |
 | [R06](R07/r06/) | Perfis simulados, controle de emendas, cor, relatório e replay |
 | [R05](R07/r06/r05/) | WIDEsystem, marcador e referência IT8 |

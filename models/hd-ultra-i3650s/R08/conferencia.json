@@ -1,0 +1,24 @@
+{
+  "pdf": "CAMP_HD_Ultra_Full_Calibration_R08.pdf",
+  "mm": [
+    1105,
+    593
+  ],
+  "paginas": 1,
+  "centro_mm": 552.5,
+  "largura_seta_mm": 22,
+  "altura_seta_mm": 19,
+  "sha256_origem": "3cc34278b599a16161421542296b4e4d07f3bae8d85837d672224e83e349fd7c",
+  "sha256_pdf": "2af4aca94c16b14668b2563de621c2ff0f09f37929595e337fe05879216cf966",
+  "regiao_inalterada_y_mm": [
+    25,
+    593
+  ],
+  "sha256_fatias_cinza_600ppi": "a5bc86e7d930b476a5e1149cd56d32e8af7300e98487440987643cd3efa75708",
+  "marcador_emulado": {
+    "retorno": 0,
+    "it8": "R220702.it8",
+    "modulos": 800,
+    "erros": 0
+  }
+}
