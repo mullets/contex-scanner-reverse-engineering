@@ -3,14 +3,13 @@
 Pasta única do Hawk-Eye G36 da CAMP. Ela junta o que já estava espalhado no repositório (pesquisas de 6/dez, pacote de drivers, notas da fonte) com a pesquisa de 17/dez e os e-mails dos contatos. **A partir de 17/dez/2026 este é o modelo em foco** (o 815mfp já funciona com o PC).
 
 Rótulos: **FATO** (documento, foto ou e-mail citado), **RELATO** (o que o Rafael viu), **MEDIDO**, **DEDUÇÃO**, **NÃO VERIFICADO**.
-Não vão para o git: firmware, manuais em PDF e programas da Contex, nem o número de série do aparelho (ver `NOTICE.md`).
 
 ## Ficha
 
 | Campo | Valor | Rótulo |
 |---|---|---|
 | Modelo | Contex Hawk-Eye G36, vendido também como Vidar Nova 36e; código **HC68A** | FATO (página da Contex) |
-| Série na etiqueta | não vai para o git | — |
+| Série na etiqueta | não informado | — |
 | Fabricação / venda | à venda de ~ago/2006 a 2008; a Global Scanning confirma "vendido até 2008" | FATO (e-mail Mads Bergmann, 16/dez/2026) |
 | Família | 6ª geração Contex (mesmo firmware, ferramentas e códigos de erro do 815mfp e da série G600). Substituiu o Hawk-Eye Cx 36 (HA68A): mesmo corpo, outra placa de câmera, outra controladora e outra fonte | FATO (guia FSH/TSG/001; e-mail Graham 13/nov) |
 | Câmera | **1 câmera (A)**, CCD quadrilinear (RGB + P&B), 48 bits cor / 16 bits cinza, 30 000 pixels | FATO (folheto Contex) |

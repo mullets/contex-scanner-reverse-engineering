@@ -67,12 +67,8 @@ Every claim carries one of these labels, because a repair guide that mixes measu
 | [hardware/maps/](hardware/maps/) | Annotated board photos: test points, connectors, CPU pins |
 | [tools/](tools/) | Firmware analysis scripts, FPGA image parser, an ESP32 power-rail monitor, map generator |
 | [analysis/pt-BR-raw/](analysis/pt-BR-raw/) | Detailed firmware notes (error table, console commands, I/O map, modules, component list). **Portuguese only for now** |
-| [checksums/](checksums/) | SHA-256 of the proprietary files we worked from, so results are reproducible without redistributing them |
-| [backups/](backups/) | Where scanner parameter backups go (kept private, see below) |
-
-## What is deliberately not in this repository
-
-Firmware images, the vendor installers, the FPGA configuration files, the service manual PDFs and anything extracted from them are **copyrighted by their owners** and are not redistributed here. `checksums/SHA256SUMS-proprietary.txt` lists exactly which files we used. Scanner parameter backups (`backup.pmb` and similar) contain the serial number and the factory calibration of one specific machine, so they are git-ignored by default. See [NOTICE.md](NOTICE.md).
+| [checksums/](checksums/) | SHA-256 of reference files used in the tests |
+| [backups/](backups/) | Parameter backup history and references |
 
 ## Safety
 

@@ -77,12 +77,8 @@ Situação de suporte, família de modelos e anos de fabricação estão em [doc
 | [hardware/maps/](hardware/maps/) | Fotos anotadas: pontos de teste, conectores, pinos da CPU |
 | [tools/](tools/) | Scripts de análise de firmware, leitor de FPGA, monitor de trilhos com ESP32, gerador de mapas |
 | [analysis/pt-BR-raw/](analysis/pt-BR-raw/) | Notas detalhadas do firmware (tabela de erros, comandos, mapa de E/S, módulos, componentes). **Só em português por enquanto** |
-| [checksums/](checksums/) | SHA-256 dos arquivos proprietários usados, para reproduzir sem redistribuí-los |
-| [backups/](backups/) | Onde ficam os backups de parâmetros do scanner (privados) |
-
-## O que de propósito não está aqui
-
-Imagens de firmware, instaladores do fabricante, arquivos de FPGA, PDFs de manual de serviço e qualquer coisa extraída deles são **protegidos por direitos autorais** e não são redistribuídos. `checksums/SHA256SUMS-proprietary.txt` lista exatamente os arquivos usados. Backups de parâmetros (`backup.pmb` etc.) trazem número de série e calibração de fábrica de uma máquina específica e ficam fora do git por padrão. Veja [NOTICE.md](NOTICE.md).
+| [checksums/](checksums/) | SHA-256 dos arquivos de referência usados nos ensaios |
+| [backups/](backups/) | Histórico e referências dos backups de parâmetros |
 
 ## Segurança
 
