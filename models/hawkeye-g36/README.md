@@ -12,7 +12,7 @@ Rótulos: **FATO** (documento, foto ou e-mail citado), **RELATO** (o que o Rafae
 | Série na etiqueta | não informado | — |
 | Fabricação / venda | à venda de ~ago/2006 a 2008; a Global Scanning confirma "vendido até 2008" | FATO (e-mail Mads Bergmann, 16/dez/2026) |
 | Família | 6ª geração Contex (mesmo firmware, ferramentas e códigos de erro do 815mfp e da série G600). Substituiu o Hawk-Eye Cx 36 (HA68A): mesmo corpo, outra placa de câmera, outra controladora e outra fonte | FATO (guia FSH/TSG/001; e-mail Graham 13/nov) |
-| Câmera | Folheto: **1 câmera (A)**, CCD quadrilinear (RGB + P&B), 48 bits cor / 16 bits cinza, 30 000 pixels. SCANtest estudado na R08 indica duas câmeras; configuração da unidade a confirmar | FATO documental / NÃO VERIFICADO na unidade |
+| Câmera | **1 câmera (A)**, constatada nas fotos de 23/dez e relatada pelo operador; folheto: CCD quadrilinear (RGB + P&B), 48 bits cor / 16 bits cinza, 30 000 pixels. Configuração de duas câmeras da R08 é hipótese de laboratório, não a unidade física | FATO fotográfico / documental; parâmetros eletrônicos a ler |
 | Largura | 36" (914 mm) de leitura; mídia até 44" (1118 mm); espessura até 12 mm | FATO (folheto) |
 | Placas | **SUF** (controladora, SUFBdd), **LMF** (lâmpada + motor + gera o 3,3 V, LMFAdd), **CBM** (câmera, CBMAdd), **IMG** (FireWire + USB 2.0, IMGAdd), **SKD** (painel), **CRB** (smart card + chave DIP), "**SMPS tipo 2**" (fonte) | FATO (guia FSH/TSG/001) |
 | Fonte | "SMPS tipo 2", fabricante desconhecido. Só 3 saídas no borne TB2: 5,3 V, 12,5 V, 24 V. **Não é PPQ-1003D. Não tem 3,3 V** (vem da LMF) | FATO (guia) |
@@ -22,6 +22,10 @@ Rótulos: **FATO** (documento, foto ou e-mail citado), **RELATO** (o que o Rafae
 | Suporte | Descontinuado e sem suporte ("não vendemos peças fora de linha") | FATO (contex.com/support/hawkeye; e-mail Mads 16/dez) |
 | Defeitos observados | (1) **só liga depois de reconectar um conector de energia**; (2) **100-40076 CBx, FPGA CB done error** + **100-40035 CBx, Camera A not found** (WIDEsystem por USB, 17/dez) | RELATO / FATO (foto) |
 | Folha de calibração | **6799D171** "SM Calibration Sheet 42". A CAMP tem uma "folha do Hawk" (usada por engano no 815mfp em 16/dez) | FATO (registro do 815mfp) |
+
+## Atualização de bancada — 23/12/2026
+
+Fotografias do operador: CBM com etiqueta CBMB01(C); SUF com etiqueta SUFD01(B) sobre FPGA Altera APEX e componentes etiquetados SUF 001-2, 002-1, 003-1. A revisão impressa no PCB e a pinagem ainda precisam ser confirmadas. Scanner Maintenance apresentou aviso **55-105**, indicando scanner reconhecido há dois minutos e aquecimento mínimo de uma hora. A imagem comprova reconhecimento pelo SM, não desaparecimento definitivo dos erros de câmera/energia, nem aquisição ou calibração bem-sucedida. Veja [diário de bancada](registro-de-testes.md).
 
 ## Arquivos desta pasta
 
@@ -50,7 +54,7 @@ Rótulos: **FATO** (documento, foto ou e-mail citado), **RELATO** (o que o Rafae
 | **R11 LAB** | Full Calibration: correção lateral; cálculo NTSC/sRGB, Delta E, transporte parcial nativo em emulação; Teste 9 separado; testes físicos pendentes | [R11](calibracao/Full-Calibration/R11/) |
 | **R12 LAB** | Full Calibration: três falhas de contraste corrigidas; 19/19 positivos e 2/2 negativos em emulação nativa; validação física pendente | [R12](calibracao/Full-Calibration/R12/) |
 
-A R08 contém ensaios digitais de MTF/geometria, não confirmação de calibração física. A carta G02 R07 não está aprovada para produção. A divergência de quantidade de câmeras entre folheto e configuração de SCANtest ainda precisa ser resolvida na máquina.
+A R08 contém ensaios digitais de MTF/geometria, não confirmação de calibração física. A carta G02 R07 não está aprovada para produção. As fotos da unidade confirmam uma câmera central; a hipótese de duas câmeras em SCANtest R08 fica apenas como ensaio histórico. A configuração de software efetivamente carregada ainda deve ser lida, sem alterá-la.
 
 ### Arquivos grandes
 
@@ -82,4 +86,4 @@ O [script](reconstruir.py) confirma tamanho e SHA-256 de cada parte e do arquivo
 
 ---
 
-*English.* Single folder for CAMP's Contex Hawk-Eye G36 / Vidar Nova 36e (HC68A), the model in focus from 17 Dec 2026. One camera according to the brochure (two in the studied SCANtest configuration; verify the actual unit), SUF controller, LMF lamp/motor board (also makes the 3.3 V rail), CBM camera board, IMG FireWire + USB 2.0 interface, "SMPS type 2" supply with 5.3/12.5/24 V only. Faults: starts only after reseating a power connector; camera error. First lead: the 6833A106 harness between LMF, SUF and IMG (Reprotec). Files: hardware, software, calibration, contacts, diagnostic plan, bench log, sources.
+*English.* Single folder for CAMP's Contex Hawk-Eye G36 / Vidar Nova 36e (HC68A), the model in focus from 17 Dec 2026. One central camera confirmed by the operator and photos on 23 Dec 2026; historical two-camera SCANtest lab hypothesis does not describe this unit, SUF controller, LMF lamp/motor board (also makes the 3.3 V rail), CBM camera board, IMG FireWire + USB 2.0 interface, "SMPS type 2" supply with 5.3/12.5/24 V only. Faults: starts only after reseating a power connector; camera error. First lead: the 6833A106 harness between LMF, SUF and IMG (Reprotec). Files: hardware, software, calibration, contacts, diagnostic plan, bench log, sources.

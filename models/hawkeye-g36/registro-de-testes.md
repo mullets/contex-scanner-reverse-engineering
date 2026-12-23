@@ -24,3 +24,18 @@ Diário de bancada. Uma linha por teste: data/hora, o que foi feito, resultado, 
 | 17/dez 00h18 (foto `fotos/2026-12-17-widesystem-erros-camera.png`) | WIDEsystem, aba Status, scanner "HAWK-EYE G36 (USB)" | Scanner mode "Not Ready. Error detected"; Original "Not ready. Original position unknown". Mensagens: **100-40076 CBx, FPGA CB done error** e **100-40035 CBx, Camera A not found**. Na área de trabalho do PC há um arquivo `fw60079-13…` (o pacote do firmware 79) | FATO (foto) |
 | 17/dez 00h25 | Relato do Rafael | Para o G36 ligar, foi preciso **tirar e pôr o molex da placa** várias vezes, como no 815mfp. Ele acredita que o defeito é de **alimentação**. Qual molex: **o da placa-mãe (SUF)** (resposta 00h29) | RELATO |
 | 17/dez | Leitura dos manuais | FSG/TSG e FSG/MTM (mesma família): para 40-35 a 40-50 e 40-75/40-76, a sequência é **lâmpada acesa? → SCANtest Test 7 → conectores bem encaixados → cabos não trocados → tensões nas placas → trocar a placa da câmera**; ordem de suspeita: CBx, SUx, cabos | FATO (manual) |
+
+
+## 23/12/2026 — evidência fotográfica e reconhecimento pelo Scanner Maintenance
+
+| Evidência | Observação | Classificação |
+|---|---|---|
+| IMG_6640.jpeg / IMG_6641.jpeg | Unidade aberta e placa CBM com etiqueta CBMB01(C); uma única montagem óptica central e uma câmera, também confirmada pelo operador | FATO fotográfico / RELATO |
+| IMG_6651.jpeg / IMG_6659.jpeg (par de fotos) | Controladora SUF: etiqueta SUFD01(B) sobre FPGA Altera APEX; chips com etiquetas SUF 001-2, 002-1 e 003-1; quatro conectores multipinos alinhados e desocupados no instante da foto; conector J21 na parte superior. Pinagem e destinação de cada conector ainda não confirmadas | FATO fotográfico / NÃO VERIFICADO |
+| Mesmo par de fotos | Scanner Maintenance exibe 55-105: equipamento reconhecido (booted) há 2 minutos, recomendação de aquecimento mínimo de 1 hora antes de manutenção. Não há imagem do status atual WIDEsystem nem resultado de scan | FATO fotográfico |
+
+A ligação precisa ser remontada e conferida **com alimentação desligada** antes de energizar. Não presumir que os quatro conectores representam quatro câmeras físicas. Não trocar posições de flats ou alimentação pela aparência; identificar etiquetas e destinos com o equipamento desligado.
+
+Próximos passos: após fechar o equipamento e confirmar estabilidade, respeitar a hora de aquecimento, fotografar o WIDEsystem Status (em particular se 100-40076 e 100-40035 continuam), registrar versão do firmware e do Scanner Maintenance, abrir SCANtest em diagnóstico somente leitura, verificar a topologia de câmera e preservar backup de parâmetros restaurável. Nenhum comando destrutivo ou gravação de calibração da R12 LAB.
+
+As imagens originais foram fornecidas pelo operador; este registro textual não redistribui as fotografias.

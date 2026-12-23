@@ -81,6 +81,12 @@ Diretório local é descartável: se estiver vazio, recupere do GitHub. O invent
 - Inspeção visual apenas: linhas visíveis, mas contraste, largura e uniformidade não quantificados; moiré/aliasing aparente, sobretudo em B; imagem não permite distinguir defeito de impressão de amostragem da câmera. Não é teste físico de foco no scanner nem aprovação metrológica.
 - Próximo: confirmar mídia, escala de 100% e referência impressa de 100 mm após secagem; inspecionar B com lupa ou macro (período nominal ~0,30 mm; 10 pares em ~3 mm). Confirmar que não há linhas fundidas ou falhas de tinta. Preservar parâmetros antes do ajuste; usar B somente após conferência física. R03 e R24 não avaliadas nesta fotografia.
 
+### 23/12/2026 — Hawk G36: câmera única e Scanner Maintenance reconhece unidade
+
+- [Diário de bancada](models/hawkeye-g36/registro-de-testes.md): fotos do operador confirmam uma montagem óptica central, uma câmera e etiqueta CBMB01(C); SUF com etiqueta SUFD01(B) sobre FPGA Altera APEX e chips SUF 001-2, 002-1, 003-1. Hipótese de duas câmeras nos ensaios R08 é mantida como histórico, não configuração da unidade.
+- Foto do Scanner Maintenance: aviso 55-105, reconhecimento há 2 minutos e aquecimento mínimo recomendado de 1 hora. Não prova aquisição, eliminação dos erros 100-40076/100-40035, estabilidade elétrica ou calibração física. A configuração real do software e pinagem continuam a verificar.
+- Próximo: remontagem desligada, aquecimento com equipamento fechado, registrar WIDEsystem Status/versões, diagnóstico SCANtest somente leitura e backup restaurável antes de ajustes; R12 LAB continua sem autorização de gravação.
+
 ### Modelo para novas entradas
 
 - Data e responsável:
