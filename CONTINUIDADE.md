@@ -51,6 +51,14 @@ Diretório local é descartável: se estiver vazio, recupere do GitHub. O invent
 - Simulação independente de branco/preto, ganho, cinza e matriz: holdout 58 campos RMSE 5,81 → 0,38 níveis/255; não é calibração OEM, nem resultado físico. Todos os passos identificados foram classificados no relatório; basic firmware, alimentação, stitching (aplicabilidade pendente), cálculo/perfis/verificação OEM sRGB/NTSC e gravação faltam. Nenhuma gravação.
 - Próximo: fonte e câmera funcionais, confirmar topologia, obter alvo físico/lote medido, guardar backup restaurável, capturar logs e imagem em bancada somente leitura. Não operar com a folha LAB como referência certificada.
 
+### 23/12/2026 — Hawk Full Calibration R11 LAB
+
+- [R11](models/hawkeye-g36/calibracao/Full-Calibration/R11/) corrige falha IT8 a -10 mm lateral (X=99, largura 180 mm); 19/19 positivos IT8, 16/19 marcador (três contrastes severos ainda falham), 2/2 negativos rejeitados por ambos. 288/288 RGB iguais à R10. PDF SHA-256 469dfb7e9129122b6117ea84ba6eb525c46f06eae9577f6fe95c9535e0ee4913.
+- SM3185 nativo em emulação: matriz NTSC/sRGB e Delta E76 (108 registros selecionados), 14 ajustes concluídos e dois casos planos atingem ramo singular; 10 comparações de verificação com limiares injetados; quatro cenários de transporte com wrappers nativos e ctx_ldr simulado. Dispatcher identificou 51 estados, sem executar integralmente o assistente MFC.
+- SCANtest 7.9.3 Cam_Ajst.dll original: controle G02 aceito em duas configurações simuladas, 14 perfis Full Calibration rejeitados; regiões de R10/R11 digitalmente idênticas. Medição nativa da régua X=914,4 mm. Modelo independente: oito condições de sinal e cinco deslocamentos de stitching hipotético; não equivale ao firmware.
+- Não houve acesso físico ao Hawk, gravação, restauração, parâmetros certificados ou execução completa do wizard. Pendentes ACS/Basic/Gray/Check Calibration completos, transporte real, limites OEM, lote físico calibrado e validação óptica da máquina. R08 dedicada continua separada.
+- Próximo: reparar fonte/câmera, confirmar topologia, preservar backup restaurável, capturar logs e parâmetros no scanner somente em leitura. Não utilizar LAB como referência de produção.
+
 ### Modelo para novas entradas
 
 - Data e responsável:

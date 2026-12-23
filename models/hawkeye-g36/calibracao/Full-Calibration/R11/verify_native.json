@@ -1,0 +1,62 @@
+[
+  {
+    "entry": "0x449c57",
+    "measured": 4.0,
+    "limit": 5.0,
+    "result": "no_warning"
+  },
+  {
+    "entry": "0x449c57",
+    "measured": 5.0,
+    "limit": 5.0,
+    "result": "no_warning"
+  },
+  {
+    "entry": "0x449c57",
+    "measured": 5.1,
+    "limit": 5.0,
+    "result": "warning"
+  },
+  {
+    "entry": "0x449c57",
+    "measured": 20.0,
+    "limit": 10.0,
+    "result": "warning"
+  },
+  {
+    "entry": "0x449c57",
+    "measured": 50.0,
+    "limit": 10.0,
+    "result": "warning"
+  },
+  {
+    "entry": "0x449d44",
+    "measured": 4.0,
+    "limit": 5.0,
+    "result": "no_warning"
+  },
+  {
+    "entry": "0x449d44",
+    "measured": 5.0,
+    "limit": 5.0,
+    "result": "no_warning"
+  },
+  {
+    "entry": "0x449d44",
+    "measured": 5.1,
+    "limit": 5.0,
+    "result": "warning"
+  },
+  {
+    "entry": "0x449d44",
+    "measured": 20.0,
+    "limit": 10.0,
+    "result": "warning"
+  },
+  {
+    "entry": "0x449d44",
+    "measured": 50.0,
+    "limit": 10.0,
+    "result": "warning"
+  }
+]

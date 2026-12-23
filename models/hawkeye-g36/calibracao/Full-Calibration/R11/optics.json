@@ -1,0 +1,414 @@
+{
+  "mtf": [
+    {
+      "case": "R08_G02_control",
+      "cameras": "one",
+      "wrapper_AL": 1,
+      "start": 10,
+      "end": 7490,
+      "min_rgb": 60,
+      "max_dev": 4,
+      "accepted": 1,
+      "positive_rgb": 7480,
+      "active_maps": 7480,
+      "per_camera": [
+        {
+          "start": 10,
+          "end": 7490,
+          "min_rgb": 60,
+          "max_dev": 4,
+          "accepted": 1
+        }
+      ]
+    },
+    {
+      "case": "R08_G02_control",
+      "cameras": "two_hypothetical",
+      "wrapper_AL": 1,
+      "start": 10,
+      "end": 3740,
+      "min_rgb": 60,
+      "max_dev": 4,
+      "accepted": 1,
+      "positive_rgb": 7480,
+      "active_maps": 7480,
+      "per_camera": [
+        {
+          "start": 10,
+          "end": 3740,
+          "min_rgb": 60,
+          "max_dev": 4,
+          "accepted": 1
+        },
+        {
+          "start": 3760,
+          "end": 7490,
+          "min_rgb": 60,
+          "max_dev": 4,
+          "accepted": 1
+        }
+      ]
+    },
+    {
+      "case": "R10_white",
+      "cameras": "one",
+      "wrapper_AL": 1,
+      "start": 10,
+      "end": 7490,
+      "min_rgb": 256,
+      "max_dev": -1,
+      "accepted": 0,
+      "positive_rgb": 0,
+      "active_maps": 0,
+      "per_camera": [
+        {
+          "start": 10,
+          "end": 7490,
+          "min_rgb": 256,
+          "max_dev": -1,
+          "accepted": 0
+        }
+      ]
+    },
+    {
+      "case": "R10_white",
+      "cameras": "two_hypothetical",
+      "wrapper_AL": 1,
+      "start": 10,
+      "end": 3740,
+      "min_rgb": 256,
+      "max_dev": -1,
+      "accepted": 0,
+      "positive_rgb": 0,
+      "active_maps": 0,
+      "per_camera": [
+        {
+          "start": 10,
+          "end": 3740,
+          "min_rgb": 256,
+          "max_dev": -1,
+          "accepted": 0
+        },
+        {
+          "start": 3760,
+          "end": 7490,
+          "min_rgb": 256,
+          "max_dev": -1,
+          "accepted": 0
+        }
+      ]
+    },
+    {
+      "case": "R10_black",
+      "cameras": "one",
+      "wrapper_AL": 1,
+      "start": 10,
+      "end": 7490,
+      "min_rgb": 256,
+      "max_dev": -1,
+      "accepted": 0,
+      "positive_rgb": 0,
+      "active_maps": 0,
+      "per_camera": [
+        {
+          "start": 10,
+          "end": 7490,
+          "min_rgb": 256,
+          "max_dev": -1,
+          "accepted": 0
+        }
+      ]
+    },
+    {
+      "case": "R10_black",
+      "cameras": "two_hypothetical",
+      "wrapper_AL": 1,
+      "start": 10,
+      "end": 3740,
+      "min_rgb": 256,
+      "max_dev": -1,
+      "accepted": 0,
+      "positive_rgb": 0,
+      "active_maps": 0,
+      "per_camera": [
+        {
+          "start": 10,
+          "end": 3740,
+          "min_rgb": 256,
+          "max_dev": -1,
+          "accepted": 0
+        },
+        {
+          "start": 3760,
+          "end": 7490,
+          "min_rgb": 256,
+          "max_dev": -1,
+          "accepted": 0
+        }
+      ]
+    },
+    {
+      "case": "R10_gray",
+      "cameras": "one",
+      "wrapper_AL": 1,
+      "start": 10,
+      "end": 7490,
+      "min_rgb": 256,
+      "max_dev": -1,
+      "accepted": 0,
+      "positive_rgb": 0,
+      "active_maps": 0,
+      "per_camera": [
+        {
+          "start": 10,
+          "end": 7490,
+          "min_rgb": 256,
+          "max_dev": -1,
+          "accepted": 0
+        }
+      ]
+    },
+    {
+      "case": "R10_gray",
+      "cameras": "two_hypothetical",
+      "wrapper_AL": 1,
+      "start": 10,
+      "end": 3740,
+      "min_rgb": 256,
+      "max_dev": -1,
+      "accepted": 0,
+      "positive_rgb": 0,
+      "active_maps": 0,
+      "per_camera": [
+        {
+          "start": 10,
+          "end": 3740,
+          "min_rgb": 256,
+          "max_dev": -1,
+          "accepted": 0
+        },
+        {
+          "start": 3760,
+          "end": 7490,
+          "min_rgb": 256,
+          "max_dev": -1,
+          "accepted": 0
+        }
+      ]
+    },
+    {
+      "case": "R10_ruler_525mm",
+      "cameras": "one",
+      "wrapper_AL": 1,
+      "start": 10,
+      "end": 7490,
+      "min_rgb": 256,
+      "max_dev": -1,
+      "accepted": 0,
+      "positive_rgb": 0,
+      "active_maps": 0,
+      "per_camera": [
+        {
+          "start": 10,
+          "end": 7490,
+          "min_rgb": 256,
+          "max_dev": -1,
+          "accepted": 0
+        }
+      ]
+    },
+    {
+      "case": "R10_ruler_525mm",
+      "cameras": "two_hypothetical",
+      "wrapper_AL": 1,
+      "start": 10,
+      "end": 3740,
+      "min_rgb": 256,
+      "max_dev": -1,
+      "accepted": 0,
+      "positive_rgb": 0,
+      "active_maps": 0,
+      "per_camera": [
+        {
+          "start": 10,
+          "end": 3740,
+          "min_rgb": 256,
+          "max_dev": -1,
+          "accepted": 0
+        },
+        {
+          "start": 3760,
+          "end": 7490,
+          "min_rgb": 256,
+          "max_dev": -1,
+          "accepted": 0
+        }
+      ]
+    },
+    {
+      "case": "R10_diagonal_544mm",
+      "cameras": "one",
+      "wrapper_AL": 1,
+      "start": 10,
+      "end": 7490,
+      "min_rgb": 256,
+      "max_dev": -1,
+      "accepted": 0,
+      "positive_rgb": 0,
+      "active_maps": 0,
+      "per_camera": [
+        {
+          "start": 10,
+          "end": 7490,
+          "min_rgb": 256,
+          "max_dev": -1,
+          "accepted": 0
+        }
+      ]
+    },
+    {
+      "case": "R10_diagonal_544mm",
+      "cameras": "two_hypothetical",
+      "wrapper_AL": 1,
+      "start": 10,
+      "end": 3740,
+      "min_rgb": 256,
+      "max_dev": -1,
+      "accepted": 0,
+      "positive_rgb": 0,
+      "active_maps": 0,
+      "per_camera": [
+        {
+          "start": 10,
+          "end": 3740,
+          "min_rgb": 256,
+          "max_dev": -1,
+          "accepted": 0
+        },
+        {
+          "start": 3760,
+          "end": 7490,
+          "min_rgb": 256,
+          "max_dev": -1,
+          "accepted": 0
+        }
+      ]
+    },
+    {
+      "case": "R10_chevron_557mm",
+      "cameras": "one",
+      "wrapper_AL": 1,
+      "start": 10,
+      "end": 7490,
+      "min_rgb": 256,
+      "max_dev": -1,
+      "accepted": 0,
+      "positive_rgb": 0,
+      "active_maps": 0,
+      "per_camera": [
+        {
+          "start": 10,
+          "end": 7490,
+          "min_rgb": 256,
+          "max_dev": -1,
+          "accepted": 0
+        }
+      ]
+    },
+    {
+      "case": "R10_chevron_557mm",
+      "cameras": "two_hypothetical",
+      "wrapper_AL": 1,
+      "start": 10,
+      "end": 3740,
+      "min_rgb": 256,
+      "max_dev": -1,
+      "accepted": 0,
+      "positive_rgb": 0,
+      "active_maps": 0,
+      "per_camera": [
+        {
+          "start": 10,
+          "end": 3740,
+          "min_rgb": 256,
+          "max_dev": -1,
+          "accepted": 0
+        },
+        {
+          "start": 3760,
+          "end": 7490,
+          "min_rgb": 256,
+          "max_dev": -1,
+          "accepted": 0
+        }
+      ]
+    },
+    {
+      "case": "R10_chevron_567mm",
+      "cameras": "one",
+      "wrapper_AL": 1,
+      "start": 10,
+      "end": 7490,
+      "min_rgb": 256,
+      "max_dev": -1,
+      "accepted": 0,
+      "positive_rgb": 0,
+      "active_maps": 0,
+      "per_camera": [
+        {
+          "start": 10,
+          "end": 7490,
+          "min_rgb": 256,
+          "max_dev": -1,
+          "accepted": 0
+        }
+      ]
+    },
+    {
+      "case": "R10_chevron_567mm",
+      "cameras": "two_hypothetical",
+      "wrapper_AL": 1,
+      "start": 10,
+      "end": 3740,
+      "min_rgb": 256,
+      "max_dev": -1,
+      "accepted": 0,
+      "positive_rgb": 0,
+      "active_maps": 0,
+      "per_camera": [
+        {
+          "start": 10,
+          "end": 3740,
+          "min_rgb": 256,
+          "max_dev": -1,
+          "accepted": 0
+        },
+        {
+          "start": 3760,
+          "end": 7490,
+          "min_rgb": 256,
+          "max_dev": -1,
+          "accepted": 0
+        }
+      ]
+    }
+  ],
+  "centers": [
+    {
+      "nominal_mm": 76.2,
+      "ret": 1,
+      "center_sample": 292.4765567765568,
+      "aux": 10.265934065934067,
+      "estimated_mm": 76.18892045177044
+    },
+    {
+      "nominal_mm": 990.6,
+      "ret": 1,
+      "center_sample": 43492.47655677656,
+      "aux": 10.265934065934069,
+      "estimated_mm": 990.5889204517704
+    }
+  ],
+  "measured_width_mm": 914.4,
+  "warning": "R10 is not an OEM optical adjustment chart; comparison is diagnostic only"
+}

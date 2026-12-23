@@ -1,0 +1,366 @@
+[
+  {
+    "id": 0,
+    "logs": [
+      "--->Step::CTX_STITCH_WIZARD_STEP_WELCOME"
+    ],
+    "fault": null
+  },
+  {
+    "id": 1,
+    "logs": [
+      "--->Step::CTX_STITCH_WIZARD_STEP_LOAD_PAPER"
+    ],
+    "fault": null
+  },
+  {
+    "id": 2,
+    "logs": [
+      "--->Step::CTX_STITCH_WIZARD_STEP_ALIGNMENT_CAMERA_A"
+    ],
+    "fault": null
+  },
+  {
+    "id": 3,
+    "logs": [
+      "--->Step::CTX_STITCH_WIZARD_STEP_ALIGNMENT_CAMERA_C"
+    ],
+    "fault": null
+  },
+  {
+    "id": 4,
+    "logs": [
+      "--->Step::CTX_STITCH_WIZARD_STEP_ALIGNMENT_CAMERA_D"
+    ],
+    "fault": null
+  },
+  {
+    "id": 5,
+    "logs": [
+      "--->Step::CTX_STITCH_WIZARD_STEP_AUTO_STITCH_IN_PROGRESS"
+    ],
+    "fault": null
+  },
+  {
+    "id": 6,
+    "logs": [
+      "--->Step::CTX_STITCH_WIZARD_STEP_AUTO_STITCH_VIEW_RESULT"
+    ],
+    "fault": null
+  },
+  {
+    "id": 7,
+    "logs": [
+      "--->Step::CTX_STITCH_WIZARD_STEP_END"
+    ],
+    "fault": null
+  },
+  {
+    "id": 8,
+    "logs": [
+      "--->Step::CTX_CALIBRATION_WIZARD_STEP_LOAD_PAPER"
+    ],
+    "fault": null
+  },
+  {
+    "id": 9,
+    "logs": [
+      "--->Step::CTX_CALIBRATION_WIZARD_STEP_1"
+    ],
+    "fault": null
+  },
+  {
+    "id": 10,
+    "logs": [
+      "--->Step::CTX_CALIBRATION_WIZARD_STEP_REMOVE_PAPER"
+    ],
+    "fault": null
+  },
+  {
+    "id": 11,
+    "logs": [
+      "--->Step::CTX_CALIBRATION_WIZARD_STEP_2"
+    ],
+    "fault": null
+  },
+  {
+    "id": 12,
+    "logs": [
+      "--->Step::CTX_CALIBRATION_WIZARD_STEP_GRAY_INSERT_PAPER"
+    ],
+    "fault": null
+  },
+  {
+    "id": 13,
+    "logs": [
+      "--->Step::CTX_CALIBRATION_WIZARD_STEP_GRAY_SCAN"
+    ],
+    "fault": null
+  },
+  {
+    "id": 14,
+    "logs": [
+      "--->Step::CTX_CALIBRATION_WIZARD_STEP_GRAY_CALCULATE"
+    ],
+    "fault": null
+  },
+  {
+    "id": 15,
+    "logs": [
+      "--->Step::CTX_CALIBRATION_WIZARD_STEP_RGB_INSERT_PAPER"
+    ],
+    "fault": null
+  },
+  {
+    "id": 16,
+    "logs": [
+      "--->Step::CTX_CALIBRATION_WIZARD_STEP_RGB_SCAN"
+    ],
+    "fault": null
+  },
+  {
+    "id": 17,
+    "logs": [
+      "--->Step::CTX_CALIBRATION_WIZARD_STEP_CALCULATE"
+    ],
+    "fault": null
+  },
+  {
+    "id": 18,
+    "logs": [
+      "--->Step::CTX_CALIBRATION_WIZARD_STEP_VERIFY_LOAD_PAPER_NTSC"
+    ],
+    "fault": null
+  },
+  {
+    "id": 19,
+    "logs": [
+      "--->Step::CTX_CALIBRATION_WIZARD_STEP_VERIFY_CAMERA_A_IT8_NTSC"
+    ],
+    "fault": null
+  },
+  {
+    "id": 20,
+    "logs": [
+      "--->Step::CTX_CALIBRATION_WIZARD_STEP_VERIFY_LOAD_PAPER_SRGB"
+    ],
+    "fault": null
+  },
+  {
+    "id": 21,
+    "logs": [
+      "--->Step::CTX_CALIBRATION_WIZARD_STEP_VERIFY_CAMERA_A_IT8_SRGB"
+    ],
+    "fault": null
+  },
+  {
+    "id": 22,
+    "logs": [
+      "--->Step::CTX_CALIBRATION_WIZARD_STEP_DONE"
+    ],
+    "fault": null
+  },
+  {
+    "id": 23,
+    "logs": [
+      "--->Step::CTX_STITCH_WIZARD_AUTO_ALIGNMENT"
+    ],
+    "fault": null
+  },
+  {
+    "id": 24,
+    "logs": [
+      "--->Step::CTX_STITCH_WIZARD_AUTO_ALIGNMENT_RESULT"
+    ],
+    "fault": null
+  },
+  {
+    "id": 25,
+    "logs": [
+      "--->Step::CTX_CALIBRATION_WIZARD_PC_BASIC_CALIBRATION"
+    ],
+    "fault": null
+  },
+  {
+    "id": 26,
+    "logs": [
+      "--->Step::CTX_CALIBRATION_WIZARD_ACS"
+    ],
+    "fault": null
+  },
+  {
+    "id": 27,
+    "logs": [
+      "--->Step::CTX_CALIBRATION_WIZARD_STEP_LOAD_IT8"
+    ],
+    "fault": null
+  },
+  {
+    "id": 28,
+    "logs": [
+      "--->Step::CTX_CALIBRATION_WIZARD_STEP_SCAN_CAMERA_A_IT8_NTSC"
+    ],
+    "fault": null
+  },
+  {
+    "id": 29,
+    "logs": [
+      "--->Step::CTX_CALIBRATION_WIZARD_STEP_CALCULATE_SINGLE_CAMERA_NTSC"
+    ],
+    "fault": null
+  },
+  {
+    "id": 30,
+    "logs": [
+      "--->Step::CTX_CALIBRATION_WIZARD_STEP_SCAN_CAMERA_A_IT8_SRGB"
+    ],
+    "fault": null
+  },
+  {
+    "id": 31,
+    "logs": [
+      "--->Step::CTX_CALIBRATION_WIZARD_STEP_CALCULATE_SINGLE_CAMERA_SRGB"
+    ],
+    "fault": null
+  },
+  {
+    "id": 32,
+    "logs": [
+      "--->Step::CTX_SPECIAL_SCRAMBLE"
+    ],
+    "fault": null
+  },
+  {
+    "id": 33,
+    "logs": [
+      "--->Step::CTX_SPECIAL_WARNING"
+    ],
+    "fault": null
+  },
+  {
+    "id": 34,
+    "logs": [
+      "--->Step::CTX_GRAY_TEST_START_TEST"
+    ],
+    "fault": null
+  },
+  {
+    "id": 35,
+    "logs": [
+      "--->Step::CTX_GRAY_TEST_DO_TEST"
+    ],
+    "fault": null
+  },
+  {
+    "id": 36,
+    "logs": [
+      "--->Step::CTX_GRAY_TEST_SHOW_RESULT"
+    ],
+    "fault": null
+  },
+  {
+    "id": 37,
+    "logs": [
+      "--->Step::CTX_CHECK_CALIB_START_TEST"
+    ],
+    "fault": null
+  },
+  {
+    "id": 38,
+    "logs": [
+      "--->Step::CTX_CHECK_CALIB_DO_TEST"
+    ],
+    "fault": null
+  },
+  {
+    "id": 39,
+    "logs": [
+      "--->Step::CTX_CHECK_CALIB_SHOW_RESULT"
+    ],
+    "fault": null
+  },
+  {
+    "id": 40,
+    "logs": [
+      "--->Step::CTX_BASIC_CALIB_DEFAULT_VALUES_START"
+    ],
+    "fault": null
+  },
+  {
+    "id": 41,
+    "logs": [
+      "--->Step::CTX_BASIC_CALIB_DEFAULT_VALUES_DO"
+    ],
+    "fault": null
+  },
+  {
+    "id": 42,
+    "logs": [
+      "--->Step::CTX_BASIC_CALIB_DEFAULT_VALUES_RESULT"
+    ],
+    "fault": null
+  },
+  {
+    "id": 43,
+    "logs": [
+      "--->Step::CTX_ERASE_PMB_SELECTED"
+    ],
+    "fault": null
+  },
+  {
+    "id": 44,
+    "logs": [
+      "--->Step::CTX_ERASE_PMB_CONFIRM"
+    ],
+    "fault": null
+  },
+  {
+    "id": 45,
+    "logs": [
+      "--->Step::CTX_ERASE_PMB_DO"
+    ],
+    "fault": null
+  },
+  {
+    "id": 46,
+    "logs": [
+      "--->Step::CTX_ERASE_PMB_DONE"
+    ],
+    "fault": null
+  },
+  {
+    "id": 47,
+    "logs": [
+      "--->Step::CTX_RESTORE_FIRMWARE_START"
+    ],
+    "fault": null
+  },
+  {
+    "id": 48,
+    "logs": [
+      "--->Step::CTX_RESTORE_FIRMWARE_DO"
+    ],
+    "fault": null
+  },
+  {
+    "id": 49,
+    "logs": [
+      "--->Step::CTX_RESTORE_FIRMWARE_DONE"
+    ],
+    "fault": null
+  },
+  {
+    "id": 50,
+    "logs": [
+      "--->Step::CTX_STITCH_WIZARD_NON_OPERATIONAL"
+    ],
+    "fault": null
+  },
+  {
+    "id": 51,
+    "logs": [
+      ""
+    ],
+    "fault": null
+  }
+]

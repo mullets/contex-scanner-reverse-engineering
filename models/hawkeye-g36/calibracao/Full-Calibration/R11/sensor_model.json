@@ -1,0 +1,294 @@
+{
+  "pdf_sha256": "469dfb7e9129122b6117ea84ba6eb525c46f06eae9577f6fe95c9535e0ee4913",
+  "bands": [
+    {
+      "y": 250,
+      "min": 1.0,
+      "max": 1.0,
+      "mean": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "y": 340,
+      "min": 0.0,
+      "max": 0.0,
+      "mean": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "y": 399,
+      "min": 0.34901960784313724,
+      "max": 0.34901960784313724,
+      "mean": [
+        0.3490196078424697,
+        0.3490196078424697,
+        0.3490196078424697
+      ]
+    },
+    {
+      "y": 420,
+      "min": 0.5490196078431373,
+      "max": 0.5490196078431373,
+      "mean": [
+        0.5490196078444769,
+        0.5490196078444769,
+        0.5490196078444769
+      ]
+    },
+    {
+      "y": 441,
+      "min": 0.7490196078431373,
+      "max": 0.7490196078431373,
+      "mean": [
+        0.7490196078433502,
+        0.7490196078433502,
+        0.7490196078433502
+      ]
+    }
+  ],
+  "sensor": [
+    {
+      "case": "nominal",
+      "valid_fraction": 1.0,
+      "bad_sensor_channels": 0,
+      "saturated_white": 0,
+      "mean_span": [
+        0.72000509489899,
+        0.6768020032752952,
+        0.6336014608137823
+      ],
+      "gray_rmse_before": [
+        0.08043398023115332,
+        0.14653974775529585,
+        0.21318611470123397
+      ],
+      "gray_rmse_after": [
+        0.002313917539550194,
+        0.0022923883171767547,
+        0.0023222968328932936
+      ],
+      "guard": true
+    },
+    {
+      "case": "offset_shift",
+      "valid_fraction": 0.9952111111111112,
+      "bad_sensor_channels": 431,
+      "saturated_white": 431,
+      "mean_span": [
+        0.719996116681366,
+        0.6767964794149061,
+        0.6335953935998673
+      ],
+      "gray_rmse_before": [
+        0.05829099742297289,
+        0.053740163080117136,
+        0.10652177089306468
+      ],
+      "gray_rmse_after": [
+        0.002304832870781898,
+        0.002317527231715779,
+        0.0023136602687555768
+      ],
+      "guard": false
+    },
+    {
+      "case": "gain_loss",
+      "valid_fraction": 0.9986777777777778,
+      "bad_sensor_channels": 119,
+      "saturated_white": 0,
+      "mean_span": [
+        0.2736015467668954,
+        0.2571821026106078,
+        0.24076495333105008
+      ],
+      "gray_rmse_before": [
+        0.21999831033070577,
+        0.36854873582258413,
+        0.5171937659604404
+      ],
+      "gray_rmse_after": [
+        0.006080451543801103,
+        0.00607273012565008,
+        0.006067705096277412
+      ],
+      "guard": false
+    },
+    {
+      "case": "dead_pixels",
+      "valid_fraction": 0.9996,
+      "bad_sensor_channels": 36,
+      "saturated_white": 0,
+      "mean_span": [
+        0.7197083547871846,
+        0.6765276322339857,
+        0.6333420436114185
+      ],
+      "gray_rmse_before": [
+        0.08064209951937189,
+        0.14685588706638567,
+        0.2136036975587696
+      ],
+      "gray_rmse_after": [
+        0.0023044303557542387,
+        0.00230470715456286,
+        0.0023164030726536586
+      ],
+      "guard": false
+    },
+    {
+      "case": "saturation",
+      "valid_fraction": 0.08522222222222223,
+      "bad_sensor_channels": 82330,
+      "saturated_white": 82330,
+      "mean_span": [
+        0.959998850535094,
+        0.9513008908204341,
+        0.9526354137032449
+      ],
+      "gray_rmse_before": [
+        0.1074595237598797,
+        0.14853583175721075,
+        0.1717736243476778
+      ],
+      "gray_rmse_after": [
+        0.0016482045580441548,
+        0.0016639470381001158,
+        0.0016684178452861206
+      ],
+      "guard": false
+    },
+    {
+      "case": "channel_skew",
+      "valid_fraction": 1.0,
+      "bad_sensor_channels": 0,
+      "saturated_white": 0,
+      "mean_span": [
+        0.7199954082546312,
+        0.6768001211769277,
+        0.2534420846687634
+      ],
+      "gray_rmse_before": [
+        0.14364013782002216,
+        0.24302863948839235,
+        0.3429594367556558
+      ],
+      "gray_rmse_after": [
+        0.003999440824077019,
+        0.0039747223986945105,
+        0.004013096581536021
+      ],
+      "guard": true
+    },
+    {
+      "case": "lamp_drift",
+      "valid_fraction": 1.0,
+      "bad_sensor_channels": 0,
+      "saturated_white": 0,
+      "mean_span": [
+        0.7200066104868624,
+        0.6768019461705054,
+        0.6336031179702616
+      ],
+      "gray_rmse_before": [
+        0.04737900510443295,
+        0.10990871742861864,
+        0.175725071497708
+      ],
+      "gray_rmse_after": [
+        0.06066601713605131,
+        0.06065645088499444,
+        0.06066192556106065
+      ],
+      "guard": false
+    },
+    {
+      "case": "reversed_levels",
+      "valid_fraction": 0.0,
+      "bad_sensor_channels": 90000,
+      "saturated_white": 0,
+      "mean_span": [
+        -0.6902349998925724,
+        -0.6662425952557864,
+        -0.6315312045036597
+      ],
+      "gray_rmse_before": [
+        0.15798931468578828,
+        0.18693670308987592,
+        0.5200770995822444
+      ],
+      "gray_rmse_after": [
+        null,
+        null,
+        null
+      ],
+      "guard": false
+    }
+  ],
+  "geometry": {
+    "x_mm": 914.4,
+    "y_mm": 99.9994735256939,
+    "nominal_x": 914.4,
+    "nominal_y": 100,
+    "scale_x_error_pct": 0.0,
+    "scale_y_error_pct": -0.0005264743060950927
+  },
+  "stitch_sim": [
+    {
+      "injected_dx": 0,
+      "injected_dy": 0,
+      "best_dx": 0,
+      "best_dy": 0,
+      "best_mse": 0.0,
+      "second_mse": 64.0569365530303,
+      "ambiguous": false,
+      "matches": true
+    },
+    {
+      "injected_dx": 3,
+      "injected_dy": 2,
+      "best_dx": 3,
+      "best_dy": 2,
+      "best_mse": 0.0,
+      "second_mse": 64.0569365530303,
+      "ambiguous": false,
+      "matches": true
+    },
+    {
+      "injected_dx": -6,
+      "injected_dy": -3,
+      "best_dx": -6,
+      "best_dy": -3,
+      "best_mse": 0.0,
+      "second_mse": 64.0569365530303,
+      "ambiguous": false,
+      "matches": true
+    },
+    {
+      "injected_dx": 20,
+      "injected_dy": 0,
+      "best_dx": 20,
+      "best_dy": 0,
+      "best_mse": 0.0,
+      "second_mse": 64.0569365530303,
+      "ambiguous": false,
+      "matches": true
+    },
+    {
+      "injected_dx": 79,
+      "injected_dy": 0,
+      "best_dx": 79,
+      "best_dy": 0,
+      "best_mse": 0.0,
+      "second_mse": 64.0569365530303,
+      "ambiguous": false,
+      "matches": true
+    }
+  ],
+  "limits": "Engineering model thresholds only; no hardware, no firmware, no OEM stitch verification."
+}

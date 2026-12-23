@@ -1,0 +1,369 @@
+[
+  {
+    "case": "nominal",
+    "ready_input": true,
+    "paper_input": true,
+    "err_input": 0,
+    "results": {
+      "ready": 0,
+      "status_byte": 49,
+      "basic_payload": 0,
+      "scan": 0,
+      "remove": 0,
+      "status_after_remove": 0,
+      "scan_after_remove": 14848
+    },
+    "events": [
+      {
+        "function": "scanTestUnitReady",
+        "return_address": "0x43456d",
+        "return": 0
+      },
+      {
+        "function": "scanRead",
+        "return_address": "0x43340f",
+        "args": [
+          3080168,
+          21,
+          128,
+          0,
+          3080164
+        ],
+        "return": 0
+      },
+      {
+        "function": "scanSend",
+        "return_address": "0x420aaf",
+        "payload_length": 6,
+        "selector": 253,
+        "qualifier": 36,
+        "args": [
+          3080184,
+          6,
+          253,
+          36
+        ],
+        "payload6": "e6e1dc0f1011",
+        "return": 0
+      },
+      {
+        "function": "scanScan",
+        "return_address": "0x434be7",
+        "payload": "e0",
+        "return": 0
+      },
+      {
+        "function": "scanObjectPosition",
+        "return_address": "0x432f7e",
+        "args": [
+          0,
+          16777214
+        ],
+        "return": 0
+      },
+      {
+        "function": "scanRead",
+        "return_address": "0x43340f",
+        "args": [
+          3080168,
+          21,
+          128,
+          0,
+          3080164
+        ],
+        "return": 0
+      },
+      {
+        "function": "scanScan",
+        "return_address": "0x434be7",
+        "payload": "e0",
+        "return": 2
+      },
+      {
+        "function": "scanGetLastAsc",
+        "return_address": "0x434c0a",
+        "return": 14848
+      }
+    ],
+    "fault": null
+  },
+  {
+    "case": "paper_absent",
+    "ready_input": true,
+    "paper_input": false,
+    "err_input": 0,
+    "results": {
+      "ready": 0,
+      "status_byte": 0,
+      "basic_payload": 0,
+      "scan": 14848,
+      "remove": 0,
+      "status_after_remove": 0,
+      "scan_after_remove": 14848
+    },
+    "events": [
+      {
+        "function": "scanTestUnitReady",
+        "return_address": "0x43456d",
+        "return": 0
+      },
+      {
+        "function": "scanRead",
+        "return_address": "0x43340f",
+        "args": [
+          3080168,
+          21,
+          128,
+          0,
+          3080164
+        ],
+        "return": 0
+      },
+      {
+        "function": "scanSend",
+        "return_address": "0x420aaf",
+        "payload_length": 6,
+        "selector": 253,
+        "qualifier": 36,
+        "args": [
+          3080184,
+          6,
+          253,
+          36
+        ],
+        "payload6": "e6e1dc0f1011",
+        "return": 0
+      },
+      {
+        "function": "scanScan",
+        "return_address": "0x434be7",
+        "payload": "e0",
+        "return": 2
+      },
+      {
+        "function": "scanGetLastAsc",
+        "return_address": "0x434c0a",
+        "return": 14848
+      },
+      {
+        "function": "scanObjectPosition",
+        "return_address": "0x432f7e",
+        "args": [
+          0,
+          16777214
+        ],
+        "return": 0
+      },
+      {
+        "function": "scanRead",
+        "return_address": "0x43340f",
+        "args": [
+          3080168,
+          21,
+          128,
+          0,
+          3080164
+        ],
+        "return": 0
+      },
+      {
+        "function": "scanScan",
+        "return_address": "0x434be7",
+        "payload": "e0",
+        "return": 2
+      },
+      {
+        "function": "scanGetLastAsc",
+        "return_address": "0x434c0a",
+        "return": 14848
+      }
+    ],
+    "fault": null
+  },
+  {
+    "case": "not_ready",
+    "ready_input": false,
+    "paper_input": true,
+    "err_input": 0,
+    "results": {
+      "ready": 2,
+      "status_byte": 49,
+      "basic_payload": 2,
+      "scan": 1025,
+      "remove": 0,
+      "status_after_remove": 0,
+      "scan_after_remove": 14848
+    },
+    "events": [
+      {
+        "function": "scanTestUnitReady",
+        "return_address": "0x43456d",
+        "return": 2
+      },
+      {
+        "function": "scanRead",
+        "return_address": "0x43340f",
+        "args": [
+          3080168,
+          21,
+          128,
+          0,
+          3080164
+        ],
+        "return": 2
+      },
+      {
+        "function": "scanSend",
+        "return_address": "0x420aaf",
+        "payload_length": 6,
+        "selector": 253,
+        "qualifier": 36,
+        "args": [
+          3080184,
+          6,
+          253,
+          36
+        ],
+        "payload6": "e6e1dc0f1011",
+        "return": 2
+      },
+      {
+        "function": "scanScan",
+        "return_address": "0x434be7",
+        "payload": "e0",
+        "return": 2
+      },
+      {
+        "function": "scanGetLastAsc",
+        "return_address": "0x434c0a",
+        "return": 1025
+      },
+      {
+        "function": "scanObjectPosition",
+        "return_address": "0x432f7e",
+        "args": [
+          0,
+          16777214
+        ],
+        "return": 0
+      },
+      {
+        "function": "scanRead",
+        "return_address": "0x43340f",
+        "args": [
+          3080168,
+          21,
+          128,
+          0,
+          3080164
+        ],
+        "return": 2
+      },
+      {
+        "function": "scanScan",
+        "return_address": "0x434be7",
+        "payload": "e0",
+        "return": 2
+      },
+      {
+        "function": "scanGetLastAsc",
+        "return_address": "0x434c0a",
+        "return": 14848
+      }
+    ],
+    "fault": null
+  },
+  {
+    "case": "camera_error",
+    "ready_input": true,
+    "paper_input": true,
+    "err_input": 2,
+    "results": {
+      "ready": 0,
+      "status_byte": 49,
+      "basic_payload": 0,
+      "scan": 16384,
+      "remove": 0,
+      "status_after_remove": 0,
+      "scan_after_remove": 14848
+    },
+    "events": [
+      {
+        "function": "scanTestUnitReady",
+        "return_address": "0x43456d",
+        "return": 0
+      },
+      {
+        "function": "scanRead",
+        "return_address": "0x43340f",
+        "args": [
+          3080168,
+          21,
+          128,
+          0,
+          3080164
+        ],
+        "return": 0
+      },
+      {
+        "function": "scanSend",
+        "return_address": "0x420aaf",
+        "payload_length": 6,
+        "selector": 253,
+        "qualifier": 36,
+        "args": [
+          3080184,
+          6,
+          253,
+          36
+        ],
+        "payload6": "e6e1dc0f1011",
+        "return": 0
+      },
+      {
+        "function": "scanScan",
+        "return_address": "0x434be7",
+        "payload": "e0",
+        "return": 2
+      },
+      {
+        "function": "scanGetLastAsc",
+        "return_address": "0x434c0a",
+        "return": 16384
+      },
+      {
+        "function": "scanObjectPosition",
+        "return_address": "0x432f7e",
+        "args": [
+          0,
+          16777214
+        ],
+        "return": 0
+      },
+      {
+        "function": "scanRead",
+        "return_address": "0x43340f",
+        "args": [
+          3080168,
+          21,
+          128,
+          0,
+          3080164
+        ],
+        "return": 0
+      },
+      {
+        "function": "scanScan",
+        "return_address": "0x434be7",
+        "payload": "e0",
+        "return": 2
+      },
+      {
+        "function": "scanGetLastAsc",
+        "return_address": "0x434c0a",
+        "return": 14848
+      }
+    ],
+    "fault": null
+  }
+]
