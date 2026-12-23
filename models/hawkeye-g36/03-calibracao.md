@@ -2,6 +2,8 @@
 
 ## Folha de calibração
 
+**23/12/2026:** [Full Calibration 6799D171 R09 LAB](calibracao/Full-Calibration/R09/) — reconstrução geométrica integral experimental; identificação V3 e IT8 derivados de evidências do SM 3185, sem validação nativa nova, física ou metrológica. Não usar no assistente.
+
 - **FATO**: a folha do G36 é a **6799D171**, "SM Calibration Sheet, 42", packed". Tem áreas branca, preta e cinza e um alvo **AGFA IT8**.
   - Hess lista para Hawkeye G36 / Nova 36 e para G600 e HD3630/3650/4230/4250.
   - O cadastro militar NSN 7050-01-558-4539 liga a 6799D171 ao Hawk-Eye G36.

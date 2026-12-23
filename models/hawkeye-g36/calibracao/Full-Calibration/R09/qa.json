@@ -1,0 +1,217 @@
+{
+  "status": "digital geometry only; no OEM or physical validation",
+  "pdf_sha256": "ba5b2dbecda8d318f0b1ddb566fd7253f6da9ae3619eae79770de6b990536046",
+  "source_sha256": "7e354c5a083eefe49140a3592721c7f89015b4b2be09ba483a15b602de9b154d",
+  "marker_source_sha256": "9968554b04260385afc2343721389b2c70b8a44101ff433f9dddb6a5fb6dbecd",
+  "sheet_mm": [
+    1066.8,
+    600
+  ],
+  "active_x_mm": [
+    76.19999999999999,
+    990.5999999999999
+  ],
+  "marker_mm": [
+    900,
+    65,
+    960,
+    95
+  ],
+  "chart_mm": [
+    105,
+    55,
+    301.6,
+    167.64
+  ],
+  "marker_checks": [
+    {
+      "dpi": 100,
+      "bits": 800,
+      "different": 0,
+      "control_errors": 0
+    },
+    {
+      "dpi": 150,
+      "bits": 800,
+      "different": 0,
+      "control_errors": 0
+    },
+    {
+      "dpi": 200,
+      "bits": 800,
+      "different": 0,
+      "control_errors": 0
+    },
+    {
+      "dpi": 300,
+      "bits": 800,
+      "different": 0,
+      "control_errors": 0
+    },
+    {
+      "dpi": 400,
+      "bits": 800,
+      "different": 0,
+      "control_errors": 0
+    },
+    {
+      "dpi": 600,
+      "bits": 800,
+      "different": 0,
+      "control_errors": 0
+    },
+    {
+      "dpi": 1200,
+      "bits": 800,
+      "different": 0,
+      "control_errors": 0
+    }
+  ],
+  "black_modules": 206,
+  "blank_different": 206,
+  "inverted_different": 800,
+  "uniform_bands": [
+    {
+      "name": "white",
+      "min": 255,
+      "max": 255,
+      "mean": 255.0
+    },
+    {
+      "name": "black",
+      "min": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    {
+      "name": "gray1",
+      "min": 89,
+      "max": 89,
+      "mean": 89.0
+    },
+    {
+      "name": "gray2",
+      "min": 140,
+      "max": 140,
+      "mean": 140.0
+    },
+    {
+      "name": "gray3",
+      "min": 191,
+      "max": 191,
+      "mean": 191.0
+    }
+  ],
+  "chart_center_comparisons": 288,
+  "chart_max_rgb_difference_8bit": 0,
+  "known_roi_stress_200dpi": [
+    {
+      "dx_px": -80,
+      "dy_px": -20,
+      "blur_sigma_px": 0,
+      "different": 0
+    },
+    {
+      "dx_px": -80,
+      "dy_px": -20,
+      "blur_sigma_px": 1.5,
+      "different": 0
+    },
+    {
+      "dx_px": -80,
+      "dy_px": 0,
+      "blur_sigma_px": 0,
+      "different": 0
+    },
+    {
+      "dx_px": -80,
+      "dy_px": 0,
+      "blur_sigma_px": 1.5,
+      "different": 0
+    },
+    {
+      "dx_px": -80,
+      "dy_px": 20,
+      "blur_sigma_px": 0,
+      "different": 0
+    },
+    {
+      "dx_px": -80,
+      "dy_px": 20,
+      "blur_sigma_px": 1.5,
+      "different": 0
+    },
+    {
+      "dx_px": 0,
+      "dy_px": -20,
+      "blur_sigma_px": 0,
+      "different": 0
+    },
+    {
+      "dx_px": 0,
+      "dy_px": -20,
+      "blur_sigma_px": 1.5,
+      "different": 0
+    },
+    {
+      "dx_px": 0,
+      "dy_px": 0,
+      "blur_sigma_px": 0,
+      "different": 0
+    },
+    {
+      "dx_px": 0,
+      "dy_px": 0,
+      "blur_sigma_px": 1.5,
+      "different": 0
+    },
+    {
+      "dx_px": 0,
+      "dy_px": 20,
+      "blur_sigma_px": 0,
+      "different": 0
+    },
+    {
+      "dx_px": 0,
+      "dy_px": 20,
+      "blur_sigma_px": 1.5,
+      "different": 0
+    },
+    {
+      "dx_px": 80,
+      "dy_px": -20,
+      "blur_sigma_px": 0,
+      "different": 0
+    },
+    {
+      "dx_px": 80,
+      "dy_px": -20,
+      "blur_sigma_px": 1.5,
+      "different": 0
+    },
+    {
+      "dx_px": 80,
+      "dy_px": 0,
+      "blur_sigma_px": 0,
+      "different": 0
+    },
+    {
+      "dx_px": 80,
+      "dy_px": 0,
+      "blur_sigma_px": 1.5,
+      "different": 0
+    },
+    {
+      "dx_px": 80,
+      "dy_px": 20,
+      "blur_sigma_px": 0,
+      "different": 0
+    },
+    {
+      "dx_px": 80,
+      "dy_px": 20,
+      "blur_sigma_px": 1.5,
+      "different": 0
+    }
+  ]
+}

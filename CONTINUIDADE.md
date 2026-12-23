@@ -36,6 +36,13 @@ Diretório local é descartável: se estiver vazio, recupere do GitHub. O invent
 | 2026-12-23 | Acesso GitHub e árvore remota conferidos; criado protocolo de retomada. Nenhum arquivo técnico foi removido. | Recuperar o pacote R08 do Hawk e reconciliar o inventário com o remoto. |
 | 2026-12-23 | R01–R08 do Hawk recuperadas; R08 publicada no commit `e591f8ce15b73ff2be8f73394117a291648e06b9`; partes de arquivos grandes verificadas e reconstruídas localmente. | Identificar imagens genéricas, confirmar topologia de câmeras e validar alvos e chicotes na bancada. |
 
+### 23/12/2026 — Hawk Full Calibration R09 LAB
+
+- Criado [protótipo vetorial R09](models/hawkeye-g36/calibracao/Full-Calibration/R09/) da 6799D171, separado de R08 Teste 9 e HD Ultra. Layout confrontado com FSH/TSG/001 fig. 4-1; largura nominal 42″, altura 600 mm assumida. Marcador V3 do ensaio HP R19 reposicionado na janela nominal 36″; alvo de cores HP R24 preservado.
+- Recuperado instalador 3185 com hash confirmado; CAB externo extraído, nomes internos identificados. CAB InstallShield interno pendente.
+- Ensaios digitais: 7 × 800 módulos sem divergência, 18 leituras com ROI conhecida sem divergência, 288 centros RGB idênticos, cinco bandas uniformes. Não houve nova execução da rotina OEM, calibração física nem confirmação de valores colorimétricos.
+- Próximo: extrair SM.exe e IT8sheet.bmp, executar leitor original com a folha R09, medir/digitalizar folha original CAMP e confirmar lote; R10 depois dessas evidências. Não gravar parâmetros.
+
 ### Modelo para novas entradas
 
 - Data e responsável:
