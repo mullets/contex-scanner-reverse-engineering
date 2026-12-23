@@ -1,0 +1,10 @@
+{
+  "file": "WIDEsystem363-26795/inner/Ctx_Inf_(Win_XP)/ctxWIA.inf",
+  "sha256": "05e7a10b2760b13972b44b7fc264c8975bcc99ce2e9f388b2b04f0c1d0f2109f",
+  "models": [
+    "%sHC68A.USB%=Ctx.Usb,        \t\tUSB\\Vid_0CEF&Pid_0027",
+    "%sHC68AP.USB%=Ctx.Usb,       \t\tUSB\\Vid_0CEF&Pid_0028",
+    "%sHC68A.1394%=Ctx.SBP2,       \t\tSBP2\\Contex__&HC68A___________&CmdSetId104d8",
+    "%sHC68AP.1394%=Ctx.SBP2,       \t\tSBP2\\Contex__&HC68A+__________&CmdSetId104d8"
+  ]
+}

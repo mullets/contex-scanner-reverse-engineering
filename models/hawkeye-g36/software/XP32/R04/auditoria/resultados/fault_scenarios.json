@@ -1,0 +1,2238 @@
+[
+  {
+    "version": "793-33937",
+    "scenario": "single",
+    "complete": true,
+    "value": "test.CON",
+    "return_code": 1,
+    "lookups": 2,
+    "expected": [
+      "test.CON",
+      1
+    ],
+    "trace": [
+      [
+        "a",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "a",
+        "OpticalAdjust_Ref",
+        "test.CON"
+      ]
+    ]
+  },
+  {
+    "version": "793-33937",
+    "scenario": "multi",
+    "complete": true,
+    "value": "test.CON",
+    "return_code": 1,
+    "lookups": 4,
+    "expected": [
+      "test.CON",
+      1
+    ],
+    "trace": [
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "c"
+      ],
+      [
+        "c",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "c",
+        "OpticalAdjust_Ref",
+        "test.CON"
+      ]
+    ]
+  },
+  {
+    "version": "793-33937",
+    "scenario": "missing_target",
+    "complete": true,
+    "value": "Not Found",
+    "return_code": 0,
+    "lookups": 3,
+    "expected": [
+      "Not Found",
+      0
+    ],
+    "trace": [
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "b",
+        "OpticalAdjust_Ref",
+        "Not Found"
+      ]
+    ]
+  },
+  {
+    "version": "793-33937",
+    "scenario": "cycle_self",
+    "complete": false,
+    "value": "a",
+    "return_code": null,
+    "lookups": 440,
+    "expected": null,
+    "trace": [
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ]
+    ]
+  },
+  {
+    "version": "793-33937",
+    "scenario": "cycle_two",
+    "complete": false,
+    "value": "a",
+    "return_code": null,
+    "lookups": 440,
+    "expected": null,
+    "trace": [
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ]
+    ]
+  },
+  {
+    "version": "793-33937",
+    "scenario": "cycle_three",
+    "complete": false,
+    "value": "c",
+    "return_code": null,
+    "lookups": 440,
+    "expected": null,
+    "trace": [
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "c"
+      ],
+      [
+        "c",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "c"
+      ],
+      [
+        "c",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "c"
+      ],
+      [
+        "c",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "c"
+      ],
+      [
+        "c",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "c"
+      ],
+      [
+        "c",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "c"
+      ],
+      [
+        "c",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "c"
+      ],
+      [
+        "c",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "c"
+      ],
+      [
+        "c",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "c"
+      ],
+      [
+        "c",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "c"
+      ],
+      [
+        "c",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "c"
+      ],
+      [
+        "c",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "c"
+      ],
+      [
+        "c",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "c"
+      ],
+      [
+        "c",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ]
+    ]
+  },
+  {
+    "version": "793-33937",
+    "scenario": "case_folded",
+    "complete": true,
+    "value": "test.CON",
+    "return_code": 1,
+    "lookups": 3,
+    "expected": [
+      "test.CON",
+      1
+    ],
+    "trace": [
+      [
+        "a",
+        "ALIAS",
+        "B"
+      ],
+      [
+        "B",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "B",
+        "OpticalAdjust_Ref",
+        "test.CON"
+      ]
+    ]
+  },
+  {
+    "version": "793-33937",
+    "scenario": "chain_32",
+    "complete": true,
+    "value": "test.CON",
+    "return_code": 1,
+    "lookups": 34,
+    "expected": [
+      "test.CON",
+      1
+    ],
+    "trace": [
+      [
+        "a",
+        "ALIAS",
+        "a1"
+      ],
+      [
+        "a1",
+        "ALIAS",
+        "a2"
+      ],
+      [
+        "a2",
+        "ALIAS",
+        "a3"
+      ],
+      [
+        "a3",
+        "ALIAS",
+        "a4"
+      ],
+      [
+        "a4",
+        "ALIAS",
+        "a5"
+      ],
+      [
+        "a5",
+        "ALIAS",
+        "a6"
+      ],
+      [
+        "a6",
+        "ALIAS",
+        "a7"
+      ],
+      [
+        "a7",
+        "ALIAS",
+        "a8"
+      ],
+      [
+        "a8",
+        "ALIAS",
+        "a9"
+      ],
+      [
+        "a9",
+        "ALIAS",
+        "a10"
+      ],
+      [
+        "a10",
+        "ALIAS",
+        "a11"
+      ],
+      [
+        "a11",
+        "ALIAS",
+        "a12"
+      ],
+      [
+        "a12",
+        "ALIAS",
+        "a13"
+      ],
+      [
+        "a13",
+        "ALIAS",
+        "a14"
+      ],
+      [
+        "a14",
+        "ALIAS",
+        "a15"
+      ],
+      [
+        "a15",
+        "ALIAS",
+        "a16"
+      ],
+      [
+        "a16",
+        "ALIAS",
+        "a17"
+      ],
+      [
+        "a17",
+        "ALIAS",
+        "a18"
+      ],
+      [
+        "a18",
+        "ALIAS",
+        "a19"
+      ],
+      [
+        "a19",
+        "ALIAS",
+        "a20"
+      ],
+      [
+        "a20",
+        "ALIAS",
+        "a21"
+      ],
+      [
+        "a21",
+        "ALIAS",
+        "a22"
+      ],
+      [
+        "a22",
+        "ALIAS",
+        "a23"
+      ],
+      [
+        "a23",
+        "ALIAS",
+        "a24"
+      ],
+      [
+        "a24",
+        "ALIAS",
+        "a25"
+      ],
+      [
+        "a25",
+        "ALIAS",
+        "a26"
+      ],
+      [
+        "a26",
+        "ALIAS",
+        "a27"
+      ],
+      [
+        "a27",
+        "ALIAS",
+        "a28"
+      ],
+      [
+        "a28",
+        "ALIAS",
+        "a29"
+      ],
+      [
+        "a29",
+        "ALIAS",
+        "a30"
+      ],
+      [
+        "a30",
+        "ALIAS",
+        "a31"
+      ],
+      [
+        "a31",
+        "ALIAS",
+        "a32"
+      ],
+      [
+        "a32",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "a32",
+        "OpticalAdjust_Ref",
+        "test.CON"
+      ]
+    ]
+  },
+  {
+    "version": "793-33937",
+    "scenario": "buffer_8",
+    "complete": false,
+    "value": "Not Fou",
+    "return_code": null,
+    "lookups": 140,
+    "trace": [
+      [
+        "0x47",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "Not Fou",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "Not Fou",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "Not Fou",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "Not Fou",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "Not Fou",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "Not Fou",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "Not Fou",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "Not Fou",
+        "ALIAS",
+        "Not Found"
+      ]
+    ]
+  },
+  {
+    "version": "793-33937",
+    "scenario": "buffer_16",
+    "complete": true,
+    "value": "G6C1W36_Optical",
+    "return_code": 1,
+    "lookups": 3,
+    "trace": [
+      [
+        "0x47",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "OpticalAdjust_Ref",
+        "G6C1W36_OpticalAdjustpattern.CON"
+      ]
+    ]
+  },
+  {
+    "version": "793-33937",
+    "scenario": "buffer_32",
+    "complete": true,
+    "value": "G6C1W36_OpticalAdjustpattern.CO",
+    "return_code": 1,
+    "lookups": 3,
+    "trace": [
+      [
+        "0x47",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "OpticalAdjust_Ref",
+        "G6C1W36_OpticalAdjustpattern.CON"
+      ]
+    ]
+  },
+  {
+    "version": "793-33937",
+    "scenario": "buffer_64",
+    "complete": true,
+    "value": "G6C1W36_OpticalAdjustpattern.CON",
+    "return_code": 1,
+    "lookups": 3,
+    "trace": [
+      [
+        "0x47",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "OpticalAdjust_Ref",
+        "G6C1W36_OpticalAdjustpattern.CON"
+      ]
+    ]
+  },
+  {
+    "version": "793-33937",
+    "scenario": "buffer_128",
+    "complete": true,
+    "value": "G6C1W36_OpticalAdjustpattern.CON",
+    "return_code": 1,
+    "lookups": 3,
+    "trace": [
+      [
+        "0x47",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "OpticalAdjust_Ref",
+        "G6C1W36_OpticalAdjustpattern.CON"
+      ]
+    ]
+  },
+  {
+    "version": "793-33937",
+    "scenario": "buffer_260",
+    "complete": true,
+    "value": "G6C1W36_OpticalAdjustpattern.CON",
+    "return_code": 1,
+    "lookups": 3,
+    "trace": [
+      [
+        "0x47",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "OpticalAdjust_Ref",
+        "G6C1W36_OpticalAdjustpattern.CON"
+      ]
+    ]
+  },
+  {
+    "version": "796-44461",
+    "scenario": "single",
+    "complete": true,
+    "value": "test.CON",
+    "return_code": 1,
+    "lookups": 2,
+    "expected": [
+      "test.CON",
+      1
+    ],
+    "trace": [
+      [
+        "a",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "a",
+        "OpticalAdjust_Ref",
+        "test.CON"
+      ]
+    ]
+  },
+  {
+    "version": "796-44461",
+    "scenario": "multi",
+    "complete": true,
+    "value": "test.CON",
+    "return_code": 1,
+    "lookups": 4,
+    "expected": [
+      "test.CON",
+      1
+    ],
+    "trace": [
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "c"
+      ],
+      [
+        "c",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "c",
+        "OpticalAdjust_Ref",
+        "test.CON"
+      ]
+    ]
+  },
+  {
+    "version": "796-44461",
+    "scenario": "missing_target",
+    "complete": true,
+    "value": "Not Found",
+    "return_code": 0,
+    "lookups": 3,
+    "expected": [
+      "Not Found",
+      0
+    ],
+    "trace": [
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "b",
+        "OpticalAdjust_Ref",
+        "Not Found"
+      ]
+    ]
+  },
+  {
+    "version": "796-44461",
+    "scenario": "cycle_self",
+    "complete": false,
+    "value": "a",
+    "return_code": null,
+    "lookups": 440,
+    "expected": null,
+    "trace": [
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "a"
+      ]
+    ]
+  },
+  {
+    "version": "796-44461",
+    "scenario": "cycle_two",
+    "complete": false,
+    "value": "a",
+    "return_code": null,
+    "lookups": 440,
+    "expected": null,
+    "trace": [
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "a"
+      ]
+    ]
+  },
+  {
+    "version": "796-44461",
+    "scenario": "cycle_three",
+    "complete": false,
+    "value": "c",
+    "return_code": null,
+    "lookups": 440,
+    "expected": null,
+    "trace": [
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "c"
+      ],
+      [
+        "c",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "c"
+      ],
+      [
+        "c",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "c"
+      ],
+      [
+        "c",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "c"
+      ],
+      [
+        "c",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "c"
+      ],
+      [
+        "c",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "c"
+      ],
+      [
+        "c",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "c"
+      ],
+      [
+        "c",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "c"
+      ],
+      [
+        "c",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "c"
+      ],
+      [
+        "c",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "c"
+      ],
+      [
+        "c",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "c"
+      ],
+      [
+        "c",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "c"
+      ],
+      [
+        "c",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ],
+      [
+        "b",
+        "ALIAS",
+        "c"
+      ],
+      [
+        "c",
+        "ALIAS",
+        "a"
+      ],
+      [
+        "a",
+        "ALIAS",
+        "b"
+      ]
+    ]
+  },
+  {
+    "version": "796-44461",
+    "scenario": "case_folded",
+    "complete": true,
+    "value": "test.CON",
+    "return_code": 1,
+    "lookups": 3,
+    "expected": [
+      "test.CON",
+      1
+    ],
+    "trace": [
+      [
+        "a",
+        "ALIAS",
+        "B"
+      ],
+      [
+        "B",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "B",
+        "OpticalAdjust_Ref",
+        "test.CON"
+      ]
+    ]
+  },
+  {
+    "version": "796-44461",
+    "scenario": "chain_32",
+    "complete": true,
+    "value": "test.CON",
+    "return_code": 1,
+    "lookups": 34,
+    "expected": [
+      "test.CON",
+      1
+    ],
+    "trace": [
+      [
+        "a",
+        "ALIAS",
+        "a1"
+      ],
+      [
+        "a1",
+        "ALIAS",
+        "a2"
+      ],
+      [
+        "a2",
+        "ALIAS",
+        "a3"
+      ],
+      [
+        "a3",
+        "ALIAS",
+        "a4"
+      ],
+      [
+        "a4",
+        "ALIAS",
+        "a5"
+      ],
+      [
+        "a5",
+        "ALIAS",
+        "a6"
+      ],
+      [
+        "a6",
+        "ALIAS",
+        "a7"
+      ],
+      [
+        "a7",
+        "ALIAS",
+        "a8"
+      ],
+      [
+        "a8",
+        "ALIAS",
+        "a9"
+      ],
+      [
+        "a9",
+        "ALIAS",
+        "a10"
+      ],
+      [
+        "a10",
+        "ALIAS",
+        "a11"
+      ],
+      [
+        "a11",
+        "ALIAS",
+        "a12"
+      ],
+      [
+        "a12",
+        "ALIAS",
+        "a13"
+      ],
+      [
+        "a13",
+        "ALIAS",
+        "a14"
+      ],
+      [
+        "a14",
+        "ALIAS",
+        "a15"
+      ],
+      [
+        "a15",
+        "ALIAS",
+        "a16"
+      ],
+      [
+        "a16",
+        "ALIAS",
+        "a17"
+      ],
+      [
+        "a17",
+        "ALIAS",
+        "a18"
+      ],
+      [
+        "a18",
+        "ALIAS",
+        "a19"
+      ],
+      [
+        "a19",
+        "ALIAS",
+        "a20"
+      ],
+      [
+        "a20",
+        "ALIAS",
+        "a21"
+      ],
+      [
+        "a21",
+        "ALIAS",
+        "a22"
+      ],
+      [
+        "a22",
+        "ALIAS",
+        "a23"
+      ],
+      [
+        "a23",
+        "ALIAS",
+        "a24"
+      ],
+      [
+        "a24",
+        "ALIAS",
+        "a25"
+      ],
+      [
+        "a25",
+        "ALIAS",
+        "a26"
+      ],
+      [
+        "a26",
+        "ALIAS",
+        "a27"
+      ],
+      [
+        "a27",
+        "ALIAS",
+        "a28"
+      ],
+      [
+        "a28",
+        "ALIAS",
+        "a29"
+      ],
+      [
+        "a29",
+        "ALIAS",
+        "a30"
+      ],
+      [
+        "a30",
+        "ALIAS",
+        "a31"
+      ],
+      [
+        "a31",
+        "ALIAS",
+        "a32"
+      ],
+      [
+        "a32",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "a32",
+        "OpticalAdjust_Ref",
+        "test.CON"
+      ]
+    ]
+  },
+  {
+    "version": "796-44461",
+    "scenario": "buffer_8",
+    "complete": false,
+    "value": "Not Fou",
+    "return_code": null,
+    "lookups": 140,
+    "trace": [
+      [
+        "0x47",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "Not Fou",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "Not Fou",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "Not Fou",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "Not Fou",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "Not Fou",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "Not Fou",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "Not Fou",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "Not Fou",
+        "ALIAS",
+        "Not Found"
+      ]
+    ]
+  },
+  {
+    "version": "796-44461",
+    "scenario": "buffer_16",
+    "complete": true,
+    "value": "G6C1W36_Optical",
+    "return_code": 1,
+    "lookups": 3,
+    "trace": [
+      [
+        "0x47",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "OpticalAdjust_Ref",
+        "G6C1W36_OpticalAdjustpattern.CON"
+      ]
+    ]
+  },
+  {
+    "version": "796-44461",
+    "scenario": "buffer_32",
+    "complete": true,
+    "value": "G6C1W36_OpticalAdjustpattern.CO",
+    "return_code": 1,
+    "lookups": 3,
+    "trace": [
+      [
+        "0x47",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "OpticalAdjust_Ref",
+        "G6C1W36_OpticalAdjustpattern.CON"
+      ]
+    ]
+  },
+  {
+    "version": "796-44461",
+    "scenario": "buffer_64",
+    "complete": true,
+    "value": "G6C1W36_OpticalAdjustpattern.CON",
+    "return_code": 1,
+    "lookups": 3,
+    "trace": [
+      [
+        "0x47",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "OpticalAdjust_Ref",
+        "G6C1W36_OpticalAdjustpattern.CON"
+      ]
+    ]
+  },
+  {
+    "version": "796-44461",
+    "scenario": "buffer_128",
+    "complete": true,
+    "value": "G6C1W36_OpticalAdjustpattern.CON",
+    "return_code": 1,
+    "lookups": 3,
+    "trace": [
+      [
+        "0x47",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "OpticalAdjust_Ref",
+        "G6C1W36_OpticalAdjustpattern.CON"
+      ]
+    ]
+  },
+  {
+    "version": "796-44461",
+    "scenario": "buffer_260",
+    "complete": true,
+    "value": "G6C1W36_OpticalAdjustpattern.CON",
+    "return_code": 1,
+    "lookups": 3,
+    "trace": [
+      [
+        "0x47",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "OpticalAdjust_Ref",
+        "G6C1W36_OpticalAdjustpattern.CON"
+      ]
+    ]
+  }
+]

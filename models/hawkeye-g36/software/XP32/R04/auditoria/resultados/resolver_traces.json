@@ -1,0 +1,1922 @@
+[
+  {
+    "version": "793-33937",
+    "group": "numeric",
+    "section": "0x36",
+    "key": "OpticalAdjust_Ref",
+    "value": "G6C1W36_OpticalAdjustpattern.CON",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "0x36",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "OpticalAdjust_Ref",
+        "G6C1W36_OpticalAdjustpattern.CON"
+      ]
+    ],
+    "expected": [
+      "G6C1W36_OpticalAdjustpattern.CON",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "793-33937",
+    "group": "numeric",
+    "section": "0x36",
+    "key": "MTF_Limit",
+    "value": "20",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "0x36",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "MTF_Limit",
+        "20"
+      ]
+    ],
+    "expected": [
+      "20",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "793-33937",
+    "group": "numeric",
+    "section": "0x36",
+    "key": "MTF_MaxDiff_Limit",
+    "value": "17",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "0x36",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "MTF_MaxDiff_Limit",
+        "17"
+      ]
+    ],
+    "expected": [
+      "17",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "793-33937",
+    "group": "numeric",
+    "section": "0x36",
+    "key": "USES DLL",
+    "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "0x36",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "USES DLL",
+        "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll"
+      ]
+    ],
+    "expected": [
+      "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "793-33937",
+    "group": "numeric",
+    "section": "0x36",
+    "key": "NoiseTest",
+    "value": "5",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "0x36",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "NoiseTest",
+        "5"
+      ]
+    ],
+    "expected": [
+      "5",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "793-33937",
+    "group": "numeric",
+    "section": "0x36",
+    "key": "Scanner",
+    "value": "Not Found",
+    "return_code": 0,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "0x36",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "Scanner",
+        "Not Found"
+      ]
+    ],
+    "expected": [
+      "Not Found",
+      0
+    ],
+    "error": null
+  },
+  {
+    "version": "793-33937",
+    "group": "numeric",
+    "section": "0x47",
+    "key": "OpticalAdjust_Ref",
+    "value": "G6C1W36_OpticalAdjustpattern.CON",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "0x47",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "OpticalAdjust_Ref",
+        "G6C1W36_OpticalAdjustpattern.CON"
+      ]
+    ],
+    "expected": [
+      "G6C1W36_OpticalAdjustpattern.CON",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "793-33937",
+    "group": "numeric",
+    "section": "0x47",
+    "key": "MTF_Limit",
+    "value": "20",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "0x47",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "MTF_Limit",
+        "20"
+      ]
+    ],
+    "expected": [
+      "20",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "793-33937",
+    "group": "numeric",
+    "section": "0x47",
+    "key": "MTF_MaxDiff_Limit",
+    "value": "17",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "0x47",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "MTF_MaxDiff_Limit",
+        "17"
+      ]
+    ],
+    "expected": [
+      "17",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "793-33937",
+    "group": "numeric",
+    "section": "0x47",
+    "key": "USES DLL",
+    "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "0x47",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "USES DLL",
+        "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll"
+      ]
+    ],
+    "expected": [
+      "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "793-33937",
+    "group": "numeric",
+    "section": "0x47",
+    "key": "NoiseTest",
+    "value": "5",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "0x47",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "NoiseTest",
+        "5"
+      ]
+    ],
+    "expected": [
+      "5",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "793-33937",
+    "group": "numeric",
+    "section": "0x47",
+    "key": "Scanner",
+    "value": "Not Found",
+    "return_code": 0,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "0x47",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "Scanner",
+        "Not Found"
+      ]
+    ],
+    "expected": [
+      "Not Found",
+      0
+    ],
+    "error": null
+  },
+  {
+    "version": "793-33937",
+    "group": "named",
+    "section": "hc68a",
+    "key": "OpticalAdjust_Ref",
+    "value": "G6_H_C2W42_OpticalAdjustpattern.CON",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "hc68a",
+        "ALIAS",
+        "HAWKEYE C2"
+      ],
+      [
+        "HAWKEYE C2",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE C2",
+        "OpticalAdjust_Ref",
+        "G6_H_C2W42_OpticalAdjustpattern.CON"
+      ]
+    ],
+    "expected": [
+      "G6_H_C2W42_OpticalAdjustpattern.CON",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "793-33937",
+    "group": "named",
+    "section": "hc68a",
+    "key": "MTF_Limit",
+    "value": "25",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "hc68a",
+        "ALIAS",
+        "HAWKEYE C2"
+      ],
+      [
+        "HAWKEYE C2",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE C2",
+        "MTF_Limit",
+        "25"
+      ]
+    ],
+    "expected": [
+      "25",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "793-33937",
+    "group": "named",
+    "section": "hc68a",
+    "key": "MTF_MaxDiff_Limit",
+    "value": "17",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "hc68a",
+        "ALIAS",
+        "HAWKEYE C2"
+      ],
+      [
+        "HAWKEYE C2",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE C2",
+        "MTF_MaxDiff_Limit",
+        "17"
+      ]
+    ],
+    "expected": [
+      "17",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "793-33937",
+    "group": "named",
+    "section": "hc68a",
+    "key": "USES DLL",
+    "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Stitch.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "hc68a",
+        "ALIAS",
+        "HAWKEYE C2"
+      ],
+      [
+        "HAWKEYE C2",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE C2",
+        "USES DLL",
+        "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Stitch.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll"
+      ]
+    ],
+    "expected": [
+      "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Stitch.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "793-33937",
+    "group": "named",
+    "section": "hc68a",
+    "key": "NoiseTest",
+    "value": "5",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "hc68a",
+        "ALIAS",
+        "HAWKEYE C2"
+      ],
+      [
+        "HAWKEYE C2",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE C2",
+        "NoiseTest",
+        "5"
+      ]
+    ],
+    "expected": [
+      "5",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "793-33937",
+    "group": "named",
+    "section": "hc68a",
+    "key": "Scanner",
+    "value": "Not Found",
+    "return_code": 0,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "hc68a",
+        "ALIAS",
+        "HAWKEYE C2"
+      ],
+      [
+        "HAWKEYE C2",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE C2",
+        "Scanner",
+        "Not Found"
+      ]
+    ],
+    "expected": [
+      "Not Found",
+      0
+    ],
+    "error": null
+  },
+  {
+    "version": "793-33937",
+    "group": "named",
+    "section": "hawk-eye g36",
+    "key": "OpticalAdjust_Ref",
+    "value": "G6C1W36_OpticalAdjustpattern.CON",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "hawk-eye g36",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "OpticalAdjust_Ref",
+        "G6C1W36_OpticalAdjustpattern.CON"
+      ]
+    ],
+    "expected": [
+      "G6C1W36_OpticalAdjustpattern.CON",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "793-33937",
+    "group": "named",
+    "section": "hawk-eye g36",
+    "key": "MTF_Limit",
+    "value": "20",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "hawk-eye g36",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "MTF_Limit",
+        "20"
+      ]
+    ],
+    "expected": [
+      "20",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "793-33937",
+    "group": "named",
+    "section": "hawk-eye g36",
+    "key": "MTF_MaxDiff_Limit",
+    "value": "17",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "hawk-eye g36",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "MTF_MaxDiff_Limit",
+        "17"
+      ]
+    ],
+    "expected": [
+      "17",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "793-33937",
+    "group": "named",
+    "section": "hawk-eye g36",
+    "key": "USES DLL",
+    "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "hawk-eye g36",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "USES DLL",
+        "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll"
+      ]
+    ],
+    "expected": [
+      "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "793-33937",
+    "group": "named",
+    "section": "hawk-eye g36",
+    "key": "NoiseTest",
+    "value": "5",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "hawk-eye g36",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "NoiseTest",
+        "5"
+      ]
+    ],
+    "expected": [
+      "5",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "793-33937",
+    "group": "named",
+    "section": "hawk-eye g36",
+    "key": "Scanner",
+    "value": "Not Found",
+    "return_code": 0,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "hawk-eye g36",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "Scanner",
+        "Not Found"
+      ]
+    ],
+    "expected": [
+      "Not Found",
+      0
+    ],
+    "error": null
+  },
+  {
+    "version": "793-33937",
+    "group": "unknown",
+    "section": "__unknown__",
+    "key": "OpticalAdjust_Ref",
+    "value": "Not Found",
+    "return_code": 0,
+    "complete": true,
+    "lookups": 2,
+    "oracle_match": true,
+    "trace": [
+      [
+        "__unknown__",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "__unknown__",
+        "OpticalAdjust_Ref",
+        "Not Found"
+      ]
+    ],
+    "expected": [
+      "Not Found",
+      0
+    ],
+    "error": null
+  },
+  {
+    "version": "793-33937",
+    "group": "unknown",
+    "section": "__unknown__",
+    "key": "MTF_Limit",
+    "value": "Not Found",
+    "return_code": 0,
+    "complete": true,
+    "lookups": 2,
+    "oracle_match": true,
+    "trace": [
+      [
+        "__unknown__",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "__unknown__",
+        "MTF_Limit",
+        "Not Found"
+      ]
+    ],
+    "expected": [
+      "Not Found",
+      0
+    ],
+    "error": null
+  },
+  {
+    "version": "793-33937",
+    "group": "unknown",
+    "section": "__unknown__",
+    "key": "MTF_MaxDiff_Limit",
+    "value": "Not Found",
+    "return_code": 0,
+    "complete": true,
+    "lookups": 2,
+    "oracle_match": true,
+    "trace": [
+      [
+        "__unknown__",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "__unknown__",
+        "MTF_MaxDiff_Limit",
+        "Not Found"
+      ]
+    ],
+    "expected": [
+      "Not Found",
+      0
+    ],
+    "error": null
+  },
+  {
+    "version": "793-33937",
+    "group": "unknown",
+    "section": "__unknown__",
+    "key": "USES DLL",
+    "value": "Not Found",
+    "return_code": 0,
+    "complete": true,
+    "lookups": 2,
+    "oracle_match": true,
+    "trace": [
+      [
+        "__unknown__",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "__unknown__",
+        "USES DLL",
+        "Not Found"
+      ]
+    ],
+    "expected": [
+      "Not Found",
+      0
+    ],
+    "error": null
+  },
+  {
+    "version": "793-33937",
+    "group": "unknown",
+    "section": "__unknown__",
+    "key": "NoiseTest",
+    "value": "Not Found",
+    "return_code": 0,
+    "complete": true,
+    "lookups": 2,
+    "oracle_match": true,
+    "trace": [
+      [
+        "__unknown__",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "__unknown__",
+        "NoiseTest",
+        "Not Found"
+      ]
+    ],
+    "expected": [
+      "Not Found",
+      0
+    ],
+    "error": null
+  },
+  {
+    "version": "793-33937",
+    "group": "unknown",
+    "section": "__unknown__",
+    "key": "Scanner",
+    "value": "Not Found",
+    "return_code": 0,
+    "complete": true,
+    "lookups": 2,
+    "oracle_match": true,
+    "trace": [
+      [
+        "__unknown__",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "__unknown__",
+        "Scanner",
+        "Not Found"
+      ]
+    ],
+    "expected": [
+      "Not Found",
+      0
+    ],
+    "error": null
+  },
+  {
+    "version": "796-44461",
+    "group": "numeric",
+    "section": "0x36",
+    "key": "OpticalAdjust_Ref",
+    "value": "G6C1W36_OpticalAdjustpattern.CON",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "0x36",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "OpticalAdjust_Ref",
+        "G6C1W36_OpticalAdjustpattern.CON"
+      ]
+    ],
+    "expected": [
+      "G6C1W36_OpticalAdjustpattern.CON",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "796-44461",
+    "group": "numeric",
+    "section": "0x36",
+    "key": "MTF_Limit",
+    "value": "20",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "0x36",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "MTF_Limit",
+        "20"
+      ]
+    ],
+    "expected": [
+      "20",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "796-44461",
+    "group": "numeric",
+    "section": "0x36",
+    "key": "MTF_MaxDiff_Limit",
+    "value": "17",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "0x36",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "MTF_MaxDiff_Limit",
+        "17"
+      ]
+    ],
+    "expected": [
+      "17",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "796-44461",
+    "group": "numeric",
+    "section": "0x36",
+    "key": "USES DLL",
+    "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "0x36",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "USES DLL",
+        "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll"
+      ]
+    ],
+    "expected": [
+      "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "796-44461",
+    "group": "numeric",
+    "section": "0x36",
+    "key": "NoiseTest",
+    "value": "5",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "0x36",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "NoiseTest",
+        "5"
+      ]
+    ],
+    "expected": [
+      "5",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "796-44461",
+    "group": "numeric",
+    "section": "0x36",
+    "key": "Scanner",
+    "value": "Not Found",
+    "return_code": 0,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "0x36",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "Scanner",
+        "Not Found"
+      ]
+    ],
+    "expected": [
+      "Not Found",
+      0
+    ],
+    "error": null
+  },
+  {
+    "version": "796-44461",
+    "group": "numeric",
+    "section": "0x47",
+    "key": "OpticalAdjust_Ref",
+    "value": "G6C1W36_OpticalAdjustpattern.CON",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "0x47",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "OpticalAdjust_Ref",
+        "G6C1W36_OpticalAdjustpattern.CON"
+      ]
+    ],
+    "expected": [
+      "G6C1W36_OpticalAdjustpattern.CON",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "796-44461",
+    "group": "numeric",
+    "section": "0x47",
+    "key": "MTF_Limit",
+    "value": "20",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "0x47",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "MTF_Limit",
+        "20"
+      ]
+    ],
+    "expected": [
+      "20",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "796-44461",
+    "group": "numeric",
+    "section": "0x47",
+    "key": "MTF_MaxDiff_Limit",
+    "value": "17",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "0x47",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "MTF_MaxDiff_Limit",
+        "17"
+      ]
+    ],
+    "expected": [
+      "17",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "796-44461",
+    "group": "numeric",
+    "section": "0x47",
+    "key": "USES DLL",
+    "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "0x47",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "USES DLL",
+        "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll"
+      ]
+    ],
+    "expected": [
+      "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "796-44461",
+    "group": "numeric",
+    "section": "0x47",
+    "key": "NoiseTest",
+    "value": "5",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "0x47",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "NoiseTest",
+        "5"
+      ]
+    ],
+    "expected": [
+      "5",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "796-44461",
+    "group": "numeric",
+    "section": "0x47",
+    "key": "Scanner",
+    "value": "Not Found",
+    "return_code": 0,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "0x47",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "Scanner",
+        "Not Found"
+      ]
+    ],
+    "expected": [
+      "Not Found",
+      0
+    ],
+    "error": null
+  },
+  {
+    "version": "796-44461",
+    "group": "named",
+    "section": "hc68a",
+    "key": "OpticalAdjust_Ref",
+    "value": "G6_H_C2W42_OpticalAdjustpattern.CON",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "hc68a",
+        "ALIAS",
+        "HAWKEYE C2"
+      ],
+      [
+        "HAWKEYE C2",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE C2",
+        "OpticalAdjust_Ref",
+        "G6_H_C2W42_OpticalAdjustpattern.CON"
+      ]
+    ],
+    "expected": [
+      "G6_H_C2W42_OpticalAdjustpattern.CON",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "796-44461",
+    "group": "named",
+    "section": "hc68a",
+    "key": "MTF_Limit",
+    "value": "25",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "hc68a",
+        "ALIAS",
+        "HAWKEYE C2"
+      ],
+      [
+        "HAWKEYE C2",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE C2",
+        "MTF_Limit",
+        "25"
+      ]
+    ],
+    "expected": [
+      "25",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "796-44461",
+    "group": "named",
+    "section": "hc68a",
+    "key": "MTF_MaxDiff_Limit",
+    "value": "17",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "hc68a",
+        "ALIAS",
+        "HAWKEYE C2"
+      ],
+      [
+        "HAWKEYE C2",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE C2",
+        "MTF_MaxDiff_Limit",
+        "17"
+      ]
+    ],
+    "expected": [
+      "17",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "796-44461",
+    "group": "named",
+    "section": "hc68a",
+    "key": "USES DLL",
+    "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Stitch.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "hc68a",
+        "ALIAS",
+        "HAWKEYE C2"
+      ],
+      [
+        "HAWKEYE C2",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE C2",
+        "USES DLL",
+        "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Stitch.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll"
+      ]
+    ],
+    "expected": [
+      "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Stitch.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "796-44461",
+    "group": "named",
+    "section": "hc68a",
+    "key": "NoiseTest",
+    "value": "5",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "hc68a",
+        "ALIAS",
+        "HAWKEYE C2"
+      ],
+      [
+        "HAWKEYE C2",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE C2",
+        "NoiseTest",
+        "5"
+      ]
+    ],
+    "expected": [
+      "5",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "796-44461",
+    "group": "named",
+    "section": "hc68a",
+    "key": "Scanner",
+    "value": "Not Found",
+    "return_code": 0,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "hc68a",
+        "ALIAS",
+        "HAWKEYE C2"
+      ],
+      [
+        "HAWKEYE C2",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE C2",
+        "Scanner",
+        "Not Found"
+      ]
+    ],
+    "expected": [
+      "Not Found",
+      0
+    ],
+    "error": null
+  },
+  {
+    "version": "796-44461",
+    "group": "named",
+    "section": "hawk-eye g36",
+    "key": "OpticalAdjust_Ref",
+    "value": "G6C1W36_OpticalAdjustpattern.CON",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "hawk-eye g36",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "OpticalAdjust_Ref",
+        "G6C1W36_OpticalAdjustpattern.CON"
+      ]
+    ],
+    "expected": [
+      "G6C1W36_OpticalAdjustpattern.CON",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "796-44461",
+    "group": "named",
+    "section": "hawk-eye g36",
+    "key": "MTF_Limit",
+    "value": "20",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "hawk-eye g36",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "MTF_Limit",
+        "20"
+      ]
+    ],
+    "expected": [
+      "20",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "796-44461",
+    "group": "named",
+    "section": "hawk-eye g36",
+    "key": "MTF_MaxDiff_Limit",
+    "value": "17",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "hawk-eye g36",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "MTF_MaxDiff_Limit",
+        "17"
+      ]
+    ],
+    "expected": [
+      "17",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "796-44461",
+    "group": "named",
+    "section": "hawk-eye g36",
+    "key": "USES DLL",
+    "value": "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "hawk-eye g36",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "USES DLL",
+        "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll"
+      ]
+    ],
+    "expected": [
+      "Info.dll,LED.dll,Basic.dll,ComSCU.dll,Cam_Ajst.dll,Y_Axis.dll,Restart.dll,Noise.dll,ScnDmpTs.dll,LMx_Com.dll,CamAdjWz.dll",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "796-44461",
+    "group": "named",
+    "section": "hawk-eye g36",
+    "key": "NoiseTest",
+    "value": "5",
+    "return_code": 1,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "hawk-eye g36",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "NoiseTest",
+        "5"
+      ]
+    ],
+    "expected": [
+      "5",
+      1
+    ],
+    "error": null
+  },
+  {
+    "version": "796-44461",
+    "group": "named",
+    "section": "hawk-eye g36",
+    "key": "Scanner",
+    "value": "Not Found",
+    "return_code": 0,
+    "complete": true,
+    "lookups": 3,
+    "oracle_match": true,
+    "trace": [
+      [
+        "hawk-eye g36",
+        "ALIAS",
+        "HAWKEYE Cx 36+"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "HAWKEYE Cx 36+",
+        "Scanner",
+        "Not Found"
+      ]
+    ],
+    "expected": [
+      "Not Found",
+      0
+    ],
+    "error": null
+  },
+  {
+    "version": "796-44461",
+    "group": "unknown",
+    "section": "__unknown__",
+    "key": "OpticalAdjust_Ref",
+    "value": "Not Found",
+    "return_code": 0,
+    "complete": true,
+    "lookups": 2,
+    "oracle_match": true,
+    "trace": [
+      [
+        "__unknown__",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "__unknown__",
+        "OpticalAdjust_Ref",
+        "Not Found"
+      ]
+    ],
+    "expected": [
+      "Not Found",
+      0
+    ],
+    "error": null
+  },
+  {
+    "version": "796-44461",
+    "group": "unknown",
+    "section": "__unknown__",
+    "key": "MTF_Limit",
+    "value": "Not Found",
+    "return_code": 0,
+    "complete": true,
+    "lookups": 2,
+    "oracle_match": true,
+    "trace": [
+      [
+        "__unknown__",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "__unknown__",
+        "MTF_Limit",
+        "Not Found"
+      ]
+    ],
+    "expected": [
+      "Not Found",
+      0
+    ],
+    "error": null
+  },
+  {
+    "version": "796-44461",
+    "group": "unknown",
+    "section": "__unknown__",
+    "key": "MTF_MaxDiff_Limit",
+    "value": "Not Found",
+    "return_code": 0,
+    "complete": true,
+    "lookups": 2,
+    "oracle_match": true,
+    "trace": [
+      [
+        "__unknown__",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "__unknown__",
+        "MTF_MaxDiff_Limit",
+        "Not Found"
+      ]
+    ],
+    "expected": [
+      "Not Found",
+      0
+    ],
+    "error": null
+  },
+  {
+    "version": "796-44461",
+    "group": "unknown",
+    "section": "__unknown__",
+    "key": "USES DLL",
+    "value": "Not Found",
+    "return_code": 0,
+    "complete": true,
+    "lookups": 2,
+    "oracle_match": true,
+    "trace": [
+      [
+        "__unknown__",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "__unknown__",
+        "USES DLL",
+        "Not Found"
+      ]
+    ],
+    "expected": [
+      "Not Found",
+      0
+    ],
+    "error": null
+  },
+  {
+    "version": "796-44461",
+    "group": "unknown",
+    "section": "__unknown__",
+    "key": "NoiseTest",
+    "value": "Not Found",
+    "return_code": 0,
+    "complete": true,
+    "lookups": 2,
+    "oracle_match": true,
+    "trace": [
+      [
+        "__unknown__",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "__unknown__",
+        "NoiseTest",
+        "Not Found"
+      ]
+    ],
+    "expected": [
+      "Not Found",
+      0
+    ],
+    "error": null
+  },
+  {
+    "version": "796-44461",
+    "group": "unknown",
+    "section": "__unknown__",
+    "key": "Scanner",
+    "value": "Not Found",
+    "return_code": 0,
+    "complete": true,
+    "lookups": 2,
+    "oracle_match": true,
+    "trace": [
+      [
+        "__unknown__",
+        "ALIAS",
+        "Not Found"
+      ],
+      [
+        "__unknown__",
+        "Scanner",
+        "Not Found"
+      ]
+    ],
+    "expected": [
+      "Not Found",
+      0
+    ],
+    "error": null
+  }
+]
