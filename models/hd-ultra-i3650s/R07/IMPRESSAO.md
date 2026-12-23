@@ -11,6 +11,8 @@ Esse é o primeiro processo que eu testaria para aproximar a carta de cor. O [ar
 
 ## Opção para gráfica com plotter
 
+[Análise da Epson SureColor P8000, margens e 144 testes de rasterização](p8000/README.md)
+
 Se o laboratório não conseguir garantir a escala ou o tratamento das cores, pedir a mesma prova em **papel de prova RC semimate de 240 g/m²**, com jato de tinta pigmentada e perfil ICC medido para o conjunto de impressora, tinta, papel e modo de qualidade. O Epson Standard Proofing Paper (240), S045112, é uma referência de 24″ com espessura de 9 milésimos de polegada, cerca de 0,229 mm. A semelhança de espessura não garante a mesma resposta espectral.
 
 Se houver acesso às duas rotas, fazer uma única prova A4 de cada. Escolher pelo resultado medido, pela nitidez das linhas e pela planicidade. Se mudar a tecnologia de impressão, repetir a prova. Evitar Silk com textura evidente, acabamentos metálicos, montagem rígida, alvos colados ou emendas.
