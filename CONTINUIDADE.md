@@ -39,9 +39,10 @@ Diretório local é descartável: se estiver vazio, recupere do GitHub. O invent
 ### 23/12/2026 — Hawk Full Calibration R09 LAB
 
 - Criado [protótipo vetorial R09](models/hawkeye-g36/calibracao/Full-Calibration/R09/) da 6799D171, separado de R08 Teste 9 e HD Ultra. Layout confrontado com FSH/TSG/001 fig. 4-1; largura nominal 42″, altura 600 mm assumida. Marcador V3 do ensaio HP R19 reposicionado na janela nominal 36″; alvo de cores HP R24 preservado.
-- Recuperado instalador 3185 com hash confirmado; CAB externo extraído, nomes internos identificados. CAB InstallShield interno pendente.
+- Recuperado instalador 3185 com hash confirmado; CAB externo extraído, nomes internos identificados. CAB InstallShield interno extraído em segunda etapa: quatro arquivos, MD5 e tamanhos conferidos.
 - Ensaios digitais: 7 × 800 módulos sem divergência, 18 leituras com ROI conhecida sem divergência, 288 centros RGB idênticos, cinco bandas uniformes. Não houve nova execução da rotina OEM, calibração física nem confirmação de valores colorimétricos.
-- Próximo: extrair SM.exe e IT8sheet.bmp, executar leitor original com a folha R09, medir/digitalizar folha original CAMP e confirmar lote; R10 depois dessas evidências. Não gravar parâmetros.
+- Próximo: executar leitor original com a folha R09, medir/digitalizar folha original CAMP e confirmar lote; R10 depois dessas evidências. Não gravar parâmetros.
+- Segunda etapa: análise x86 estática confirmou constantes Lab e nome padrão, campos V3; decodificador independente R09 retornou V3, branco 95/0/0, preto 21/0/0 e IT8DATA.it8; três negativos rejeitados. Lotes C40209xx e C90701xx: ΔE76 médio 3,286 e máximo 12,054. IT8sheet.bmp é somente ilustração 145×100. Código, hashes, offsets e resultados registrados na R09. Validação nativa nova continua pendente.
 
 ### Modelo para novas entradas
 

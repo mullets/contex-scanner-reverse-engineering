@@ -1,0 +1,45 @@
+{
+  "default": {
+    "white": [
+      95.0,
+      0.0,
+      0.0
+    ],
+    "black": [
+      21.0,
+      0.0,
+      0.0
+    ],
+    "ref": "IT8data.it8",
+    "fraction": 0.00390625
+  },
+  "independent_marker_decode": {
+    "version": 3,
+    "white": [
+      95.0,
+      -0.0,
+      -0.0
+    ],
+    "black": [
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "filename": "IT8DATA.it8",
+    "field9": 1
+  },
+  "controls": {
+    "field_version": "control",
+    "field_control": "control",
+    "blank": "bars"
+  },
+  "lot_comparison": {
+    "n": 288,
+    "deltaE76_min": 0.31256999216175396,
+    "deltaE76_mean": 3.2858049529363584,
+    "deltaE76_max": 12.054086444023868,
+    "max_patch": "L19",
+    "default_srgb_out_of_gamut": 34
+  },
+  "method": "static PE constants and independent marker interpretation; no native execution"
+}

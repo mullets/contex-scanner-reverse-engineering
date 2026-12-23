@@ -1,0 +1,50 @@
+[
+  {
+    "name": "SM.exe",
+    "descriptor_ptr": 30658,
+    "name_offset": 36015,
+    "flags": 4,
+    "offset": 1912691,
+    "packed": 260297,
+    "size": 630784,
+    "blocks": 20,
+    "md5": "b7bb8c42048cd38382820ab883467bf1",
+    "sha256": "aa18b952b3f8cb5307de1ee82ab98610ad8e21bcb1a8f80802984aa39e4385cc"
+  },
+  {
+    "name": "IT8sheet.bmp",
+    "descriptor_ptr": 28657,
+    "name_offset": 35627,
+    "flags": 4,
+    "offset": 1411429,
+    "packed": 855,
+    "size": 7718,
+    "blocks": 1,
+    "md5": "7e0ccad3a1c99d8f55fc62b068ee7a83",
+    "sha256": "6cb07f4a077492a2440e88e34c451f904092fdd5f106dcd203b3aaa8dd0b6204"
+  },
+  {
+    "name": "it8data.it8",
+    "descriptor_ptr": 28135,
+    "name_offset": 35545,
+    "flags": 4,
+    "offset": 994157,
+    "packed": 7733,
+    "size": 20231,
+    "blocks": 1,
+    "md5": "420963d46f96e0eb97c578529c7299f0",
+    "sha256": "d0ba3a13845e3bc9d638622a388d4320ebedabb4c7e2f4ad305a531f401b2c5e"
+  },
+  {
+    "name": "c90701xx.it8",
+    "descriptor_ptr": 24655,
+    "name_offset": 35025,
+    "flags": 4,
+    "offset": 1109241,
+    "packed": 7692,
+    "size": 20232,
+    "blocks": 1,
+    "md5": "07d2cd62b1330edb4c02272943023897",
+    "sha256": "970e2584f517d341e5e9d608bf1b57a34779a83031f857ebe69e2617ee6ee79f"
+  }
+]
