@@ -1,0 +1,1127 @@
+[
+  {
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x42599a",
+      "0x4259f0",
+      "0x40dfa0"
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true,
+    "height": 1600,
+    "dx": -80,
+    "case": "normal",
+    "expected": true
+  },
+  {
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x42599a",
+      "0x4259f0",
+      "0x40dfa0"
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true,
+    "height": 1600,
+    "dx": -80,
+    "case": "blur",
+    "expected": true
+  },
+  {
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x42599a",
+      "0x4259f0",
+      "0x40dfa0"
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true,
+    "height": 1600,
+    "dx": -80,
+    "case": "noise",
+    "expected": true
+  },
+  {
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x42599a",
+      "0x4259f0",
+      "0x40dfa0"
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true,
+    "height": 1600,
+    "dx": -80,
+    "case": "tilt",
+    "expected": true
+  },
+  {
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x42599a",
+      "0x4259f0",
+      "0x40dfa0"
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true,
+    "height": 1600,
+    "dx": 0,
+    "case": "normal",
+    "expected": true
+  },
+  {
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x42599a",
+      "0x4259f0",
+      "0x40dfa0"
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true,
+    "height": 1600,
+    "dx": 0,
+    "case": "blur",
+    "expected": true
+  },
+  {
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x42599a",
+      "0x4259f0",
+      "0x40dfa0"
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true,
+    "height": 1600,
+    "dx": 0,
+    "case": "noise",
+    "expected": true
+  },
+  {
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x42599a",
+      "0x4259f0",
+      "0x40dfa0"
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true,
+    "height": 1600,
+    "dx": 0,
+    "case": "tilt",
+    "expected": true
+  },
+  {
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x42599a",
+      "0x4259f0",
+      "0x40dfa0"
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true,
+    "height": 1600,
+    "dx": 0,
+    "case": "contrast",
+    "expected": true
+  },
+  {
+    "pc": "0x425981",
+    "class": 0,
+    "version": 0,
+    "flags": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ref": "",
+    "lab": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x425981"
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": false,
+    "height": 1600,
+    "dx": 0,
+    "case": "blank",
+    "expected": false
+  },
+  {
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 0,
+    "flags": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "ref": "it8data.it8",
+    "lab": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x42599a",
+      "0x4259f0",
+      "0x40dfa0"
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": false,
+    "height": 1600,
+    "dx": 0,
+    "case": "mirror",
+    "expected": false
+  },
+  {
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x42599a",
+      "0x4259f0",
+      "0x40dfa0"
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true,
+    "height": 1600,
+    "dx": 80,
+    "case": "normal",
+    "expected": true
+  },
+  {
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x42599a",
+      "0x4259f0",
+      "0x40dfa0"
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true,
+    "height": 1600,
+    "dx": 80,
+    "case": "blur",
+    "expected": true
+  },
+  {
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x42599a",
+      "0x4259f0",
+      "0x40dfa0"
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true,
+    "height": 1600,
+    "dx": 80,
+    "case": "noise",
+    "expected": true
+  },
+  {
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x42599a",
+      "0x4259f0",
+      "0x40dfa0"
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true,
+    "height": 1600,
+    "dx": 80,
+    "case": "tilt",
+    "expected": true
+  },
+  {
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x42599a",
+      "0x4259f0",
+      "0x40dfa0"
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true,
+    "height": 2600,
+    "dx": -80,
+    "case": "normal",
+    "expected": true
+  },
+  {
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x42599a",
+      "0x4259f0",
+      "0x40dfa0"
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true,
+    "height": 2600,
+    "dx": -80,
+    "case": "blur",
+    "expected": true
+  },
+  {
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x42599a",
+      "0x4259f0",
+      "0x40dfa0"
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true,
+    "height": 2600,
+    "dx": 0,
+    "case": "normal",
+    "expected": true
+  },
+  {
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x42599a",
+      "0x4259f0",
+      "0x40dfa0"
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true,
+    "height": 2600,
+    "dx": 0,
+    "case": "blur",
+    "expected": true
+  },
+  {
+    "pc": "0x425981",
+    "class": 0,
+    "version": 0,
+    "flags": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ref": "",
+    "lab": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x425981"
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": false,
+    "height": 2600,
+    "dx": 0,
+    "case": "blank",
+    "expected": false
+  },
+  {
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x42599a",
+      "0x4259f0",
+      "0x40dfa0"
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true,
+    "height": 2600,
+    "dx": 80,
+    "case": "normal",
+    "expected": true
+  },
+  {
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x42599a",
+      "0x4259f0",
+      "0x40dfa0"
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true,
+    "height": 2600,
+    "dx": 80,
+    "case": "blur",
+    "expected": true
+  },
+  {
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x42599a",
+      "0x4259f0",
+      "0x40dfa0"
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true,
+    "height": 3200,
+    "dx": -80,
+    "case": "normal",
+    "expected": true
+  },
+  {
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x42599a",
+      "0x4259f0",
+      "0x40dfa0"
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true,
+    "height": 3200,
+    "dx": -80,
+    "case": "blur",
+    "expected": true
+  },
+  {
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x42599a",
+      "0x4259f0",
+      "0x40dfa0"
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true,
+    "height": 3200,
+    "dx": 0,
+    "case": "normal",
+    "expected": true
+  },
+  {
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x42599a",
+      "0x4259f0",
+      "0x40dfa0"
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true,
+    "height": 3200,
+    "dx": 0,
+    "case": "blur",
+    "expected": true
+  },
+  {
+    "pc": "0x425981",
+    "class": 2,
+    "version": 0,
+    "flags": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ref": "",
+    "lab": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x425981"
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": false,
+    "height": 3200,
+    "dx": 0,
+    "case": "blank",
+    "expected": false
+  },
+  {
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x42599a",
+      "0x4259f0",
+      "0x40dfa0"
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true,
+    "height": 3200,
+    "dx": 80,
+    "case": "normal",
+    "expected": true
+  },
+  {
+    "pc": "0x425ad3",
+    "class": 2,
+    "version": 3,
+    "flags": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "ref": "IT8DATA.it8",
+    "lab": [
+      95.0,
+      -0.0,
+      -0.0,
+      21.0,
+      -0.0,
+      -0.0
+    ],
+    "events": [
+      "0x4257ce",
+      "0x42599a",
+      "0x4259f0",
+      "0x40dfa0"
+    ],
+    "fault": null,
+    "invalid": [],
+    "stubs": [
+      "diagnostic_log",
+      "free_simulated_buffer",
+      "ftol",
+      "sprintf"
+    ],
+    "identified": true,
+    "height": 3200,
+    "dx": 80,
+    "case": "blur",
+    "expected": true
+  }
+]

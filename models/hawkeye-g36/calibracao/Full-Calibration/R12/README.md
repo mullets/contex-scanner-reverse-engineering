@@ -22,6 +22,7 @@ A R12 une cada barra de duas linhas em um único retângulo contínuo de 60 × 3
 | 60–192 | Falha | Aceita | Aceita |
 | 70–180 | Falha | Falha | Aceita |
 
+- Bateria histórica adicional R10 (marker_suite.py): 29 cenários com alturas 1600/2600/3200 px, deslocamentos ±80 px, desfoque, ruído, inclinação e contraste. R12 25/25 positivos, 4/4 negativos, zero divergências; veja marker_suite_r12.json.
 - Regressão original: 21 cenários em R12, 19/19 positivos e 2/2 negativos rejeitados tanto no marcador quanto no IT8. Escala ±0,1% em X/Y, ±1% XY, deslocamentos laterais ±5/±10 mm e avanço ±10/+25 mm; contraste 20–235 até 70–180. Perturbações testadas isoladamente. Não é garantia de qualquer combinação, impressora, mídia ou iluminação.
 - 7 resoluções de raster (100–1200 dpi), 800 bits cada, 0 divergências; 18 perturbações ROI conhecidas, 0 divergências. Códigos e 206 módulos preservados.
 - 288/288 campos RGB idênticos na aquisição nativa R11/R12; matriz/Delta E R11 continua aplicável às mesmas entradas digitais, não representa calibração física nova.
@@ -35,6 +36,7 @@ Python: numpy, scipy, PyMuPDF, reportlab, pefile, unicorn. Original SM3185 SHA-2
 ```sh
 python build.py "$HP" "$MARKER"
 python contrast_trace.py "$SM" "$R11" "$R12" "$HP" "$MARKER" contrast_trace.json
+python ../R10/marker_suite.py "$SM" "$R12" marker_suite_r12.json
 python ../R11/print_stress.py "$SM" "$R12" print_stress_r12.json
 python compare_it8.py "$SM" "$R11" "$R12" it8_equivalence.json
 python ../R11/optics_equivalence.py "$R11" "$R12" optics_equivalence.json

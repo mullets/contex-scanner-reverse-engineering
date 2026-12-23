@@ -71,6 +71,10 @@ Diretório local é descartável: se estiver vazio, recupere do GitHub. O invent
 - Replay CAMP sobre R12 executado em sequência (transporte simulado, marcador/IT8 originais, 288 RGB, modelo de sinal/registro, matriz/Delta E nativos NTSC e sRGB). NTSC 21,3759193 → 20,0988864; sRGB 20,1626206 → 19,7510071, entrada/releitura digitais. Final bloqueado, sem aprovação de referência colorimétrica e sem gravação.
 - Próximo: obter a estação Windows/SM3185 com Hawk funcional ou captura real de scanner equivalente inicializado, backup restaurável, lote medido e instrumentação inquiry/ReadBuffer; validar todas as etapas na bancada.
 
+### 23/12/2026 — Hawk R12: regressão histórica
+
+- Repetida a bateria original R10 de 29 cenários marker_suite.py sobre R12: 25/25 positivos reconhecidos, 4/4 negativos rejeitados, zero regressões. Inclui desfoque, ruído, inclinação, contraste e três alturas de aquisição. [Resultados](models/hawkeye-g36/calibracao/Full-Calibration/R12/marker_suite_r12.json). Não altera a ressalva de assistente completo e validação física pendentes.
+
 ### Modelo para novas entradas
 
 - Data e responsável:
