@@ -12,7 +12,8 @@
 | Ano de fabricação desta unidade | **preencher pela etiqueta: ____** | não registrado |
 | Número de série | **privado, não publicar** | |
 | Situação de suporte | Fabricante recusou suporte (RELATO do dono); veja [modelos e suporte](../../docs/pt-BR/modelos-e-suporte.md) | RELATO |
-| Defeitos | Partida difícil com a fonte original; erro de câmera/perfil (30-141, câmera B, Ready/Wait não confirmado); FireWire Código 10 no Windows | MEDIDO / RELATO |
+| Situação (23/dez/2026) | **Funciona**: FireWire a S100, fonte ATX, JETimage digitalizando. Pendente: qualidade de imagem (emenda e brilho entre câmeras), recalibração após o Erase Parameter Blocks, montagem definitiva da fonte. Veja o [estado atual](../../docs/pt-BR/estado-atual.md) | FATO / RELATO |
+| Defeitos originais | Partida difícil com a fonte original; erro de câmera/perfil (30-141, câmera B); FireWire Código 10 no Windows | MEDIDO / RELATO |
 
 Documentos: [achados](../../docs/pt-BR/hp815mfp-achados.md) · [registro de testes](../../docs/pt-BR/hp815mfp-registro-de-testes.md) · [roteiro de bancada](../../docs/pt-BR/hp815mfp-roteiro-de-bancada.md) · [solução barata da fonte](../../docs/pt-BR/solucao-barata-fonte.md).
 

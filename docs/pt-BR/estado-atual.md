@@ -1,5 +1,31 @@
 # HP 815mfp: estado atual
 
+## ATUALIZAÇÃO — 23/dez/2026: o scanner funciona
+**Resumo: o 815mfp liga, conversa com o PC pela FireWire e digitaliza pelo JETimage** (primeira digitalização completa em 18/dez, 16h45). O que ainda falta é ajuste de qualidade de imagem e a montagem definitiva da fonte. Os detalhes com hora estão no [registro de testes](hp815mfp-registro-de-testes.md).
+
+| Parte | Estado | Rótulo e fonte |
+|---|---|---|
+| **FireWire** | Resolvido. O scanner não responde a S400; com o `ohci1394.sys` do XP alterado para valer o `SidSpeed=0`, o XP fala a S100 e o Código 10 some. | FATO, 15/dez 15h19; [como resolvemos](firewire-codigo-10-como-resolvemos.md); script [tools/xp-ohci1394-s100](../../tools/xp-ohci1394-s100/) |
+| **PC** | iMac com Windows XP SP3 32 bits. | RELATO |
+| **Fonte** | A PPQ-1003D original saiu. Com uma ATX (só 12 V) o scanner ligava **toda vez**. Uma ATX nova com PFC ativo **não ligou de primeira** em 18/dez. Plano: ATX + 4 reguladores LM2596 + conversor 12→24 V numa placa de acrílico (desenhos em `design/suporte-reguladores/`), ainda não montado. | RELATO, 18/dez 12h27; FATO (registros de 6/dez) |
+| **Firmware** | Gravado o 079 (pacote `fw60079-1345`) em 18/dez. Versão anterior: Executable 1335. Conferir a nova na aba Info do WIDEsystem. | RELATO, 18/dez 14h59 |
+| **Parâmetros (PMB)** | "Erase Parameter Blocks" rodado em 18/dez para tirar o 100-50195 (stitch write failed). O erro sumiu (a confirmar na aba Status). Stitching e calibração foram apagados e precisam ser refeitos no Scanner Maintenance. Confirmar se o `backup.pmb` foi copiado para fora da TEMP. | RELATO, 18/dez 15h28 |
+| **Lâmpada** | Nova; o chicote estava desconectado em 15/dez e foi religado. Contador de horas não zerado. | RELATO, 15/dez 16h44 e 19h02 |
+| **Câmeras** | Perfis de luz de volta a ~75% no Test 9. A câmera B melhorou com o ajuste; a A ainda tem as pontas baixas ("domo"). | FATO (fotos do Test 9), 18/dez 13h41 e 14h11 |
+| **JETimage** | Funciona com 3 correções: configuração de fábrica do JETimage no registro, `ifl.dll` com 2 correções (offsets 71608 e 1ada5) e os componentes COM registrados de novo a partir de Program Files. Tudo no `corrigir-tudo-XP.bat`. | FATO, 18/dez 15h31–16h45; [tools/jetimage-patch](../../tools/jetimage-patch/) |
+| **Instalação do zero** | O montador [tools/pacote-815mfp](../../tools/pacote-815mfp/) gera o pacote do XP a partir da recuperação oficial da HP (REL24.1), já com a correção do JETimage. Não foi rodado de ponta a ponta num XP limpo. | FATO (código), não testado inteiro |
+
+**Primeira digitalização (18/dez 16h45), vista só pela foto da tela:** desalinhamento vertical de alguns pixels na emenda entre as câmeras; brilho desigual na metade esquerda; linha vertical fina na metade direita (sujeira no vidro?); borda esquerda da folha cortada. Falta medir no arquivo TIF.
+
+**Próximos passos**
+1. Medir o TIF da digitalização de 18/dez (deslocamento na emenda, brilho por câmera, a linha).
+2. Ajustar a inclinação da câmera A no Test 9, usando "Reference Image".
+3. Refazer stitching e calibração no Scanner Maintenance, com a folha certa do 815 (não rodar o Test 11 com a folha do Hawk-Eye).
+4. Montar a placa de reguladores; investigar a partida com a fonte com PFC (RC de reset / supervisor).
+5. Salvar as digitalizações no QNAP (FTP recomendado; o XP só fala SMB1).
+
+---
+
 ## ATUALIZAÇÃO — 14/dez/2026
 - SVR1 da PPQ ajustado: 5 V de 5,48 V para 5,22 V de média, com carga. A falha de partida continuou.
 - Com as tensões certas, nenhuma troca de trilho do lado da fonte faz o scanner partir. **Reencaixar o J18 na placa principal faz.** Suspeitos: as soldas e o contato do J18 na placa e o reset da placa principal. Detalhes no registro de testes (14/dez).
