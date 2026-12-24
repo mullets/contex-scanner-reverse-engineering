@@ -34,6 +34,7 @@ Diretório local é descartável: se estiver vazio, recupere do GitHub. O invent
 | Data | Etapa concluída | Próxima ação |
 |---|---|---|
 | 2026-12-23 | Acesso GitHub e árvore remota conferidos; criado protocolo de retomada. Nenhum arquivo técnico foi removido. | Recuperar o pacote R08 do Hawk e reconciliar o inventário com o remoto. |
+| 2026-12-24 | Tradução completa de `docs/pt-BR` para `docs/en` (36 notas; o registro de testes inteiro, ~25 mil palavras) e índice `docs/en/README.md`, ligado no `README.en.md`. O português continua sendo a cópia mestre. | Manter `docs/en` em dia quando entrarem notas novas em `docs/pt-BR`. |
 | 2026-12-24 | Revisão geral do repositório: índices do 815 atualizados (funciona), resumo em inglês `docs/en/hp815mfp-status-2026-12.md`, avisos de histórico em hipóteses/perguntas/achados/árvore, placa de reguladores v5, instaladores duplicados do Hawk R01 removidos (cópia única em XP32/R04). | Pendências do 815 em `docs/pt-BR/estado-atual.md` (item 0 a 5). |
 | 2026-12-23 | R01–R08 do Hawk recuperadas; R08 publicada no commit `e591f8ce15b73ff2be8f73394117a291648e06b9`; partes de arquivos grandes verificadas e reconstruídas localmente. | Identificar imagens genéricas, confirmar topologia de câmeras e validar alvos e chicotes na bancada. |
 

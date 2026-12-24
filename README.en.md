@@ -47,11 +47,12 @@ Every claim carries one of these labels, because a repair guide that mixes measu
 
 | Path | What is in it |
 |---|---|
-| [docs/pt-BR/hp815mfp-firewire-alimentacao-2026-12-07.md](docs/pt-BR/hp815mfp-firewire-alimentacao-2026-12-07.md) | Current TI source review and unexecuted power/reset/FireWire bench plan (Portuguese, English summary) |
+| [docs/en/README.md](docs/en/README.md) | **Index of all English notes** — every Portuguese note in `docs/pt-BR/` now has an English translation |
+| [docs/en/hp815mfp-power-and-firewire-2026-12-07.md](docs/en/hp815mfp-power-and-firewire-2026-12-07.md) | TI source review and power/reset/FireWire bench plan of 7 Dec (historical) |
 | [docs/en/models-and-support.md](docs/en/models-and-support.md) | Model family, similar models, years, support situation |
 | [docs/en/hp815mfp-status-2026-12.md](docs/en/hp815mfp-status-2026-12.md) | **Start here (Dec 2026): what fixed what — FireWire S100, power, JETimage** |
 | [docs/en/hp815mfp-findings.md](docs/en/hp815mfp-findings.md) | What we know about the 815mfp: hardware, power, panel LEDs, FireWire, serial console, firmware |
-| [docs/en/hp815mfp-test-log.md](docs/en/hp815mfp-test-log.md) | Everything tested so far, with results |
+| [docs/en/hp815mfp-test-log.md](docs/en/hp815mfp-test-log.md) | Everything tested, 4–18 Dec, with results (full translation) |
 | [docs/en/hp815mfp-bench-checklist.md](docs/en/hp815mfp-bench-checklist.md) | Step-by-step bench plan (oscilloscope, FireWire on macOS and Linux) |
 | [docs/en/hp815mfp-updates-2026-12-05.md](docs/en/hp815mfp-updates-2026-12-05.md) | 5 Dec update: nameplate, panel LED names, DIP switch, firmware-to-component links |
 | [docs/en/cheap-psu-solution.md](docs/en/cheap-psu-solution.md) | Unvalidated proposal; protection under review (~R$ 120 before revision): ATX for 12 V only + adjustable buck modules for 5.3 V and 3.3 V, with fuse and TVS |
