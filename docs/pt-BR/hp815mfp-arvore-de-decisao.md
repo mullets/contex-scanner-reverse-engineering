@@ -1,5 +1,7 @@
 # 72 — Árvore de decisão para a bancada de segunda, 7/dez/2026
 
+> **Atualização 24/dez/2026 — leia antes.** Este documento é de 6–7/dez, da fase de busca do defeito. Desde então: o **Código 10** foi resolvido (o scanner não responde a S400; XP forçado a S100: [como resolvemos](firewire-codigo-10-como-resolvemos.md)); a **câmera sem sinal** era o chicote da lâmpada desconectado (15/dez 19h02); a **partida** funciona com fonte ATX (a PPQ-1003D saiu); o **100-50195** sumiu com o Erase Parameter Blocks; e o scanner **digitaliza pelo JETimage** desde 18/dez. Situação de hoje: [estado atual](estado-atual.md). O texto abaixo fica como histórico; não refaça testes daqui sem conferir o [registro de testes](hp815mfp-registro-de-testes.md).
+
 ## Resumo
 1. Hoje não se grava nada. Primeiro vêm os testes que custam zero e só leem. Depois os que pedem console ou osciloscópio. Compra só no fim do dia, conforme o resultado.
 2. Partida (A): numa partida falha, a fonte funciona (+5 = 4,95 V). A pista líder é a forma da subida ou o reset da placa, não o nível de tensão (DEDUÇÃO, rel. 24). O teste-chave é o pino 110 (RESET) numa partida ruim.

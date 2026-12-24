@@ -18,10 +18,11 @@
 **Primeira digitalização (18/dez 16h45), vista só pela foto da tela:** desalinhamento vertical de alguns pixels na emenda entre as câmeras; brilho desigual na metade esquerda; linha vertical fina na metade direita (sujeira no vidro?); borda esquerda da folha cortada. Falta medir no arquivo TIF.
 
 **Próximos passos**
+0. Pendências curtas de 18/dez, sem dono até agora: confirmar que o `backup.pmb` foi copiado para fora da TEMP (é a única cópia dos parâmetros antigos); ler a versão do firmware na aba Info do WIDEsystem; confirmar na aba Status que o 100-50195 sumiu; instalar a porta RS-232 (DB9) atrás do scanner, pedida em 16/dez.
 1. Medir o TIF da digitalização de 18/dez (deslocamento na emenda, brilho por câmera, a linha).
 2. Ajustar a inclinação da câmera A no Test 9, usando "Reference Image".
 3. Refazer stitching e calibração no Scanner Maintenance, com a folha certa do 815 (não rodar o Test 11 com a folha do Hawk-Eye).
-4. Montar a placa de reguladores; investigar a partida com a fonte com PFC (RC de reset / supervisor).
+4. Montar a placa de reguladores v5 (24/dez: CPOWER 12→24 V no chassi, voltímetro do 24 V, chapa 188 × 70; [desenhos](../../design/suporte-reguladores/LEIA-ME.md)); investigar a partida com a fonte com PFC (RC de reset / supervisor).
 5. Salvar as digitalizações no QNAP (FTP recomendado; o XP só fala SMB1).
 
 ---
@@ -48,7 +49,7 @@ O Rafael pausou o projeto por tempo indeterminado. Este bloco resume onde tudo p
 **Documentos de referência**
 - [registro de testes](hp815mfp-registro-de-testes.md) · [fonte: componentes, compras e datasheet](fonte-ppq-lista-componentes.md) · [análise crítica da fonte](fonte-analise-critica-2026-12-09.md) · [retrospectiva da fonte](fonte-retrospectiva-2026-12-08.md)
 - Mapa, esquema reconstruído e ficha de identificação: `hardware/maps/fonte/` (também publicados como artifact)
-- Pendências de terceiros: o rascunho de resposta ao Henrik continua **não enviado** no Gmail. O projeto no Flux devia ser cancelado pelo Rafael até 10/dez.
+- Pendências de terceiros (10/dez): o rascunho ao Henrik não tinha sido enviado. **Superado em 18/dez:** e-mail com a solução enviado a Graham, Henrik e Mads. O projeto no Flux devia ser cancelado pelo Rafael até 10/dez.
 
 ---
 

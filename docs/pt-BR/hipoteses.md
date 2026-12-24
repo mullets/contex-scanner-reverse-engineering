@@ -1,5 +1,7 @@
 # HP 815mfp: hipóteses em aberto
 
+> **Atualização 24/dez/2026 — leia antes.** Este documento é de 6–7/dez, da fase de busca do defeito. Desde então: o **Código 10** foi resolvido (o scanner não responde a S400; XP forçado a S100: [como resolvemos](firewire-codigo-10-como-resolvemos.md)); a **câmera sem sinal** era o chicote da lâmpada desconectado (15/dez 19h02); a **partida** funciona com fonte ATX (a PPQ-1003D saiu); o **100-50195** sumiu com o Erase Parameter Blocks; e o scanner **digitaliza pelo JETimage** desde 18/dez. Situação de hoje: [estado atual](estado-atual.md). O texto abaixo fica como histórico; não refaça testes daqui sem conferir o [registro de testes](hp815mfp-registro-de-testes.md).
+
 **Revisado em: 7/dez/2026, noite.**
 
 Cada linha é uma **HIPÓTESE**. Nenhuma está provada. Na coluna "a favor" e "contra" entram só evidências já registradas, com o rótulo de cada uma (FATO, MEDIDO, RELATO, DEDUÇÃO). A última coluna diz qual teste separa esta hipótese das outras.

@@ -16,7 +16,7 @@ O contexto de descontinuação, a disponibilidade de suporte e as famílias de e
 
 | Scanner | Índice do modelo | Hardware / software | Calibração e ensaios |
 |---|---|---|---|
-| **HP Designjet 815mfp** | [Documentação](models/hp-designjet-815mfp/) | Comunicação FireWire em S100 no Windows XP registrada; fonte e alinhamento óptico em investigação | [Kit M03 / R03 / R01 / R24](HP-815mfp/); testes simulados, validação física das folhas pendente |
+| **HP Designjet 815mfp** | [Documentação](models/hp-designjet-815mfp/) | **Funciona (18/dez/2026)**: FireWire em S100 no XP, fonte ATX, JETimage digitalizando. Pendentes: emenda e brilho entre câmeras, recalibração, montagem definitiva da fonte ([estado atual](docs/pt-BR/estado-atual.md)) | [Kit M03 / R03 / R01 / R24](HP-815mfp/); testes simulados, validação física das folhas pendente |
 | **Contex Hawk-Eye G36** | [Documentação](models/hawkeye-g36/README.md) | USB reconhecida; falhas de partida e câmera em diagnóstico | [Calibração](models/hawkeye-g36/03-calibracao.md); [R08 — Teste 9](models/hawkeye-g36/calibracao/R08/), ensaios digitais; validação física pendente |
 | **Contex HD Ultra i3650s** | [Documentação](models/hd-ultra-i3650s/) | Pesquisa concentrada na geometria óptica e no ciclo de calibração | [Full Calibration R08](models/hd-ultra-i3650s/R08/); ensaios digitais disponíveis, validação física pendente |
 

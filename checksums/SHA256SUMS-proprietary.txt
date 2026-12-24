@@ -1,3 +1,5 @@
+# NOTE (24 Dec 2026): since 23 Dec some of these files ARE published in models/ (see NOTICE.md); this list is kept as the record of what was analysed.
+# NOTA (24/dez/2026): desde 23/dez parte destes arquivos ESTÁ publicada em models/ (veja NOTICE.md); a lista fica como registro do que foi analisado.
 # SHA-256 of the proprietary files analysed. NOT included in this repository. Obtain them from legitimate sources.
 # SHA-256 dos arquivos proprietários analisados. NÃO incluídos neste repositório. Obtenha-os de fontes legítimas.
 # 6G_1094.bin is our own flat image rebuilt from 6G_1094.fir by tools/firmware/hex2bin.py

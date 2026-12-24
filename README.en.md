@@ -49,6 +49,7 @@ Every claim carries one of these labels, because a repair guide that mixes measu
 |---|---|
 | [docs/pt-BR/hp815mfp-firewire-alimentacao-2026-12-07.md](docs/pt-BR/hp815mfp-firewire-alimentacao-2026-12-07.md) | Current TI source review and unexecuted power/reset/FireWire bench plan (Portuguese, English summary) |
 | [docs/en/models-and-support.md](docs/en/models-and-support.md) | Model family, similar models, years, support situation |
+| [docs/en/hp815mfp-status-2026-12.md](docs/en/hp815mfp-status-2026-12.md) | **Start here (Dec 2026): what fixed what — FireWire S100, power, JETimage** |
 | [docs/en/hp815mfp-findings.md](docs/en/hp815mfp-findings.md) | What we know about the 815mfp: hardware, power, panel LEDs, FireWire, serial console, firmware |
 | [docs/en/hp815mfp-test-log.md](docs/en/hp815mfp-test-log.md) | Everything tested so far, with results |
 | [docs/en/hp815mfp-bench-checklist.md](docs/en/hp815mfp-bench-checklist.md) | Step-by-step bench plan (oscilloscope, FireWire on macOS and Linux) |
@@ -76,7 +77,7 @@ The scanner's power supply has a ~400 V primary side. Measure only the secondary
 
 ## Status
 
-Work in progress. The 815mfp does not start reliably and its FireWire link fails with Windows Code 10; the cause is not yet isolated. J12 works (RS-232, 111607 baud); the original main board loads the cameras but stitching still fails. Boot rewrote the PMB after a format mismatch. Prioritize the [controlled power/reset/FireWire plan](docs/pt-BR/hp815mfp-firewire-alimentacao-2026-12-07.md); the cause of Code 10 and possible permanent damage remain open.
+**Update, 24 Dec 2026: the 815mfp works.** It starts on an ATX supply, talks to Windows XP over FireWire at S100 (Code 10 solved) and scans end to end with JETimage (first full scan on 18 Dec). Still open: stitch offset and brightness between the two cameras, recalibration after "Erase Parameter Blocks", and the final power-supply board. Summary in English: [docs/en/hp815mfp-status-2026-12.md](docs/en/hp815mfp-status-2026-12.md). The older notes below describe the fault-finding stage.
 
 ## Contributing
 

@@ -11,7 +11,7 @@ Diretório local é descartável: se estiver vazio, recupere do GitHub. O invent
 
 | Modelo | Hardware / software | Calibração | Próximo marco |
 |---|---|---|---|
-| HP Designjet 815mfp | [índice do modelo](models/hp-designjet-815mfp/) · [histórico](docs/pt-BR/estado-atual.md) · [FireWire Código 10](docs/pt-BR/firewire-codigo-10-como-resolvemos.md) | [kit M03, R03, R01 e R24 PT/EN](HP-815mfp/) | Conciliar estado real da bancada com registros históricos; verificar ajuste óptico e carta física |
+| HP Designjet 815mfp | [índice do modelo](models/hp-designjet-815mfp/) · [histórico](docs/pt-BR/estado-atual.md) · [FireWire Código 10](docs/pt-BR/firewire-codigo-10-como-resolvemos.md) | [kit M03, R03, R01 e R24 PT/EN](HP-815mfp/) | **Funciona desde 18/dez** ([estado atual](docs/pt-BR/estado-atual.md)). Próximo: medir o TIF da 1ª digitalização, ajustar câmera A, recalibrar com a folha do 815, montar placa de reguladores v5 |
 | Hawk-Eye G36 / HC68A | [índice](models/hawkeye-g36/README.md) · [hardware](models/hawkeye-g36/01-hardware.md) · [software](models/hawkeye-g36/02-software.md) · [diário](models/hawkeye-g36/registro-de-testes.md) | [calibração](models/hawkeye-g36/03-calibracao.md) | [R08 / Teste 9](models/hawkeye-g36/calibracao/R08/) publicada; identificar chicote 6833A106 e diagnosticar alimentação/câmera; validar fisicamente |
 | HD Ultra i3650s | [índice do modelo](models/hd-ultra-i3650s/) | [R08 com seta](models/hd-ultra-i3650s/R08/) · [ensaios](models/hd-ultra-i3650s/R08/ensaios/) | Validar impressão física e procedimento no aparelho; registrar resultados |
 
@@ -34,6 +34,7 @@ Diretório local é descartável: se estiver vazio, recupere do GitHub. O invent
 | Data | Etapa concluída | Próxima ação |
 |---|---|---|
 | 2026-12-23 | Acesso GitHub e árvore remota conferidos; criado protocolo de retomada. Nenhum arquivo técnico foi removido. | Recuperar o pacote R08 do Hawk e reconciliar o inventário com o remoto. |
+| 2026-12-24 | Revisão geral do repositório: índices do 815 atualizados (funciona), resumo em inglês `docs/en/hp815mfp-status-2026-12.md`, avisos de histórico em hipóteses/perguntas/achados/árvore, placa de reguladores v5, instaladores duplicados do Hawk R01 removidos (cópia única em XP32/R04). | Pendências do 815 em `docs/pt-BR/estado-atual.md` (item 0 a 5). |
 | 2026-12-23 | R01–R08 do Hawk recuperadas; R08 publicada no commit `e591f8ce15b73ff2be8f73394117a291648e06b9`; partes de arquivos grandes verificadas e reconstruídas localmente. | Identificar imagens genéricas, confirmar topologia de câmeras e validar alvos e chicotes na bancada. |
 
 ### 23/12/2026 — Hawk Full Calibration R09 LAB
