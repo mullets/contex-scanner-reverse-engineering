@@ -4,7 +4,17 @@
 
 Open notes, measurements and tools from repairing and reverse engineering Contex-built wide-format scanners, starting with the **HP Designjet 815mfp scanner** (the Contex Cougar/Chameleon family, boards `SUCF00`/`SUCF01`; initial analysis of package `6G_1094`, Executable `1335` observed on 7 Dec).
 
-Portuguese version (main): [README.md](README.md)
+Portuguese version (main): [README.md](README.md) · [Index of English notes](docs/en/README.md)
+
+## The three scanners
+
+| Scanner | Model index | State (24 Dec 2026) | Calibration |
+|---|---|---|---|
+| **HP Designjet 815mfp** (Contex GB67M) | [models/hp-designjet-815mfp](models/hp-designjet-815mfp/) | **Works.** Scans end to end with JETimage since 18 Dec: FireWire at S100 on XP (Code 10 solved), ATX supply. Open: stitch offset and brightness between cameras, camera A tilt, recalibration with the right sheet, final regulator board ([status](docs/en/hp815mfp-status-2026-12.md)) | [Kit M03 / R03 / R01 / R24](HP-815mfp/) — simulated tests; physical validation pending |
+| **Contex Hawk-Eye G36** (HC68A, Vidar Nova 36e) | [models/hawkeye-g36](models/hawkeye-g36/README.md) (Portuguese) | Recognised over USB; camera errors 100-40076 / 100-40035 and hard start under diagnosis. On 23 Dec Scanner Maintenance recognised it (warning 55-105); photos show **one** camera (CBMB01). Root cause not confirmed | [R08 Test 9](models/hawkeye-g36/calibracao/R08/) and [Full Calibration R09–R12 LAB](models/hawkeye-g36/calibracao/Full-Calibration/R12/) — emulation only, nothing written to the scanner |
+| **Contex HD Ultra i3650s** (RA67G, 5 cameras) | [models/hd-ultra-i3650s](models/hd-ultra-i3650s/) (Portuguese) | Work focused on rebuilding the calibration sheet (6779G014 / 6798G016); no electrical repair recorded | [Full Calibration R08](models/hd-ultra-i3650s/R08/) — digital tests; print and machine validation pending |
+
+Boards, supplies, firmware and sheets are **not interchangeable** between these models without evidence. The Hawk's supply is not the 815's PPQ-1003D, and its 42″ sheet (6799D171) fails on the 815.
 
 ## HD Ultra i3650s · Full Calibration R08
 
@@ -78,7 +88,11 @@ The scanner's power supply has a ~400 V primary side. Measure only the secondary
 
 ## Status
 
-**Update, 24 Dec 2026: the 815mfp works.** It starts on an ATX supply, talks to Windows XP over FireWire at S100 (Code 10 solved) and scans end to end with JETimage (first full scan on 18 Dec). Still open: stitch offset and brightness between the two cameras, recalibration after "Erase Parameter Blocks", and the final power-supply board. Summary in English: [docs/en/hp815mfp-status-2026-12.md](docs/en/hp815mfp-status-2026-12.md). The older notes below describe the fault-finding stage.
+**Update, 24 Dec 2026.**
+
+- **HP 815mfp: works.** It starts on an ATX supply, talks to Windows XP over FireWire at S100 (Code 10 solved) and scans end to end with JETimage (first full scan on 18 Dec). Still open: stitch offset and brightness between the two cameras, recalibration after "Erase Parameter Blocks", and the final power-supply board. Summary: [docs/en/hp815mfp-status-2026-12.md](docs/en/hp815mfp-status-2026-12.md). The older notes describe the fault-finding stage.
+- **Hawk-Eye G36: under diagnosis.** USB works; camera/FPGA errors and a hard start that looks like the 815's. Calibration sheet rebuilt up to R12 LAB, tested only in emulation.
+- **HD Ultra i3650s: calibration sheet R08 ready to print**; physical validation on the machine pending.
 
 ## Contributing
 

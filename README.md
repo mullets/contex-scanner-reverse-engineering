@@ -17,7 +17,7 @@ O contexto de descontinuação, a disponibilidade de suporte e as famílias de e
 | Scanner | Índice do modelo | Hardware / software | Calibração e ensaios |
 |---|---|---|---|
 | **HP Designjet 815mfp** | [Documentação](models/hp-designjet-815mfp/) | **Funciona (18/dez/2026)**: FireWire em S100 no XP, fonte ATX, JETimage digitalizando. Pendentes: emenda e brilho entre câmeras, recalibração, montagem definitiva da fonte ([estado atual](docs/pt-BR/estado-atual.md)) | [Kit M03 / R03 / R01 / R24](HP-815mfp/); testes simulados, validação física das folhas pendente |
-| **Contex Hawk-Eye G36** | [Documentação](models/hawkeye-g36/README.md) | USB reconhecida; falhas de partida e câmera em diagnóstico | [Calibração](models/hawkeye-g36/03-calibracao.md); [R08 — Teste 9](models/hawkeye-g36/calibracao/R08/), ensaios digitais; validação física pendente |
+| **Contex Hawk-Eye G36** | [Documentação](models/hawkeye-g36/README.md) | USB reconhecida; erros de câmera 100-40076/40035 e partida difícil em diagnóstico. Em 23/dez o Scanner Maintenance reconheceu o scanner (aviso 55-105); fotos confirmam **uma** câmera (CBMB01) | [Calibração](models/hawkeye-g36/03-calibracao.md); [R08 — Teste 9](models/hawkeye-g36/calibracao/R08/) e [Full Calibration R09–R12 LAB](models/hawkeye-g36/calibracao/Full-Calibration/R12/), só ensaios digitais; validação física pendente |
 | **Contex HD Ultra i3650s** | [Documentação](models/hd-ultra-i3650s/) | Pesquisa concentrada na geometria óptica e no ciclo de calibração | [Full Calibration R08](models/hd-ultra-i3650s/R08/); ensaios digitais disponíveis, validação física pendente |
 
 Cada equipamento tem características próprias; placas, fontes, firmware e cartas não devem ser considerados intercambiáveis sem evidência. Os caminhos históricos continuam disponíveis. Consulte os índices e os registros de bancada antes de intervir.
@@ -34,7 +34,7 @@ Scanner da família Contex Cougar/Chameleon Tx, etiqueta GB67M, duas câmeras, c
 
 - [Achados técnicos](docs/pt-BR/hp815mfp-achados.md), [inventário de placas](hardware/inventario-placas.md) e [mapas de hardware](hardware/maps/): fonte PPQ-1003D, placas, conectores, LEDs, câmeras e pontos de teste.
 - [Alimentação e FireWire — 7/dez](docs/pt-BR/hp815mfp-firewire-alimentacao-2026-12-07.md): documentação TI, reset, limites do DSO152 e testes A–B–A propostos, ainda não executados naquele registro.
-- [Fonte alternativa de 12 V](docs/pt-BR/fonte-nova-12v-250w.md), [proposta de baixo custo](docs/pt-BR/solucao-barata-fonte.md), [estudo de fonte V2](design/psu-v2/) e [pesquisa PPQ-1003D](research/psu/). A proposta de baixo custo não está validada: ATX no 12 V e módulos redutores para 5,3 V/3,3 V, com proteções em revisão. O estudo V2 está pausado no registro histórico.
+- [Fonte alternativa de 12 V](docs/pt-BR/fonte-nova-12v-250w.md), [proposta de baixo custo](docs/pt-BR/solucao-barata-fonte.md), [estudo de fonte V2](design/psu-v2/) e [pesquisa PPQ-1003D](research/psu/). A partida difícil foi resolvida com fonte ATX; a montagem definitiva (ATX + conversor 12→24 V + módulos LM2596) é a [placa de reguladores v5](design/suporte-reguladores/), ainda não montada. O estudo V2 está pausado no registro histórico.
 - [Atualizações de 5/dez](docs/pt-BR/hp815mfp-atualizacoes-2026-12-05.md): etiqueta, LEDs, chave de configuração e relação firmware/componentes.
 
 ### Software e firmware
@@ -63,13 +63,13 @@ Imprimir as três folhas a 100% de escala. A R24 de 42″ é a prova selecionada
 
 [Hipóteses](docs/pt-BR/hipoteses.md) · [Roteiro de bancada](docs/pt-BR/hp815mfp-roteiro-de-bancada.md) · [Ensaios de 7/dez](experiments/2026-12-07/README.md)
 
-Conciliar os relatos mais recentes de operação com o histórico de falhas da fonte PPQ-1003D e do stitching (pouca luz nas câmeras), verificar ajuste óptico e validar as cartas físicas. O sucesso da comunicação no XP não significa que o reparo de todos os subsistemas foi concluído.
+Desde 18/dez o scanner digitaliza de ponta a ponta pelo JETimage ([registro](docs/pt-BR/hp815mfp-registro-de-testes.md)). Pendentes, em ordem ([estado atual](docs/pt-BR/estado-atual.md)): medir o TIF da 1ª digitalização (emenda vertical e brilho entre câmeras), ajustar a inclinação da câmera A, recalibrar com a folha certa do 815 (a do Hawk não serve), confirmar a versão do firmware e onde ficou o `backup.pmb`, e montar a [placa de reguladores v5](design/suporte-reguladores/). Digitalizar funcionando não é o mesmo que calibração validada.
 
 ## 2. Contex Hawk-Eye G36 / Vidar Nova 36e (HC68A)
 
 [Índice do modelo](models/hawkeye-g36/README.md) · [Contatos e relatos](models/hawkeye-g36/04-contatos-e-relatos.md) · [Fontes](models/hawkeye-g36/fontes.md)
 
-Scanner da 6ª geração Contex, descrito no folheto como equipado com uma câmera CCD quadrilinear A (a configuração SCANtest estudada menciona duas; confirmar a unidade antes de usar os alvos), leitura de 36″, interfaces USB 2.0 e FireWire 400. O modelo foi vendido também como Vidar Nova 36e (HC68A). Não confundir com o Hawk-Eye Cx 36 (HA68A).
+Scanner da 6ª geração Contex, descrito no folheto como equipado com uma câmera CCD quadrilinear A (a configuração SCANtest estudada menciona duas; as fotos de 23/dez mostram **uma** montagem óptica e uma placa CBMB01(C) nesta unidade, confirmado pelo operador), leitura de 36″, interfaces USB 2.0 e FireWire 400. O modelo foi vendido também como Vidar Nova 36e (HC68A). Não confundir com o Hawk-Eye Cx 36 (HA68A).
 
 ### Hardware
 
@@ -82,18 +82,21 @@ Scanner da 6ª geração Contex, descrito no folheto como equipado com uma câme
 - [Drivers, interfaces e firmware](models/hawkeye-g36/02-software.md) · [Pacote de obtenção dos drivers](tools/pacote-hawkeye-g36/) · [Auditoria R02/R03](models/hawkeye-g36/software/auditoria/) · [XP32 R04](models/hawkeye-g36/software/XP32/R04/).
 - WIDEsystem reconheceu por USB o HAWK-EYE G36, mas registrou os erros `100-40076` (FPGA CB done error) e `100-40035` (Camera A not found). Esse reconhecimento não comprova funcionamento da câmera.
 - Firmware disponibilizado para o modelo: v79 build 1345. A versão efetivamente gravada nesta unidade ainda não foi confirmada no registro.
+- 23/dez: o Scanner Maintenance reconheceu o scanner (aviso 55-105, aquecer 1 h). Isso não prova que os erros de câmera sumiram; falta a aba Status do WIDEsystem depois do aquecimento.
 
 ### Calibração
 
 [Documentação de calibração](models/hawkeye-g36/03-calibracao.md) — folha de referência 6799D171 (SM Calibration Sheet 42″), arquivo IT8, procedimento e alvos mecânicos.
 
-**Revisões recuperadas:** [R05](models/hawkeye-g36/calibracao/R05/) · [R06](models/hawkeye-g36/calibracao/R06/) · [R07](models/hawkeye-g36/calibracao/R07/) · [R08 — Teste 9](models/hawkeye-g36/calibracao/R08/). A R08 contém ZIP original, relatório, scripts, resultados e padrões experimentais de MTF/geometria. Não constitui validação física nem aprovação da G02 R07 para produção. A R08 do HD Ultra é uma revisão distinta. O [índice do Hawk](models/hawkeye-g36/README.md#revisões-e-pacotes-recuperados) explica a recuperação dos arquivos grandes e a verificação SHA-256.
+**Revisões recuperadas:** [R05](models/hawkeye-g36/calibracao/R05/) · [R06](models/hawkeye-g36/calibracao/R06/) · [R07](models/hawkeye-g36/calibracao/R07/) · [R08 — Teste 9](models/hawkeye-g36/calibracao/R08/).
+
+**Full Calibration 6799D171 (LAB, 23/dez):** [R09](models/hawkeye-g36/calibracao/Full-Calibration/R09/) · [R10](models/hawkeye-g36/calibracao/Full-Calibration/R10/) · [R11](models/hawkeye-g36/calibracao/Full-Calibration/R11/) · [R12](models/hawkeye-g36/calibracao/Full-Calibration/R12/) (atual). Folha reconstruída e testada só em emulação do Scanner Maintenance 3185 (R12: 19/19 positivos, 2/2 negativos); não é referência certificada, e nada foi gravado no scanner. A R08 contém ZIP original, relatório, scripts, resultados e padrões experimentais de MTF/geometria. Não constitui validação física nem aprovação da G02 R07 para produção. A R08 do HD Ultra é uma revisão distinta. O [índice do Hawk](models/hawkeye-g36/README.md#revisões-e-pacotes-recuperados) explica a recuperação dos arquivos grandes e a verificação SHA-256.
 
 ### Ensaios e próximos passos
 
 [Registro de testes](models/hawkeye-g36/registro-de-testes.md) · [Plano de diagnóstico](models/hawkeye-g36/05-plano-de-diagnostico.md)
 
-O diário registra a detecção real por USB e os dois erros de câmera em 17/dez. A falha de configuração do FPGA, suas possíveis causas e a relação com a alimentação são hipóteses de diagnóstico, não reparos confirmados. Prioridades: avaliar chicote e alimentação, verificar a versão do firmware, realizar os testes físicos previstos e confrontar os resultados digitais da R08 com o equipamento, mantendo simulações separadas dos ensaios físicos.
+O diário registra a detecção real por USB e os dois erros de câmera em 17/dez. A falha de configuração do FPGA, suas possíveis causas e a relação com a alimentação são hipóteses de diagnóstico, não reparos confirmados. Prioridades: avaliar chicote e alimentação, verificar a versão do firmware, realizar os testes físicos previstos e confrontar os resultados digitais da R08 e da R12 LAB com o equipamento, mantendo simulações separadas dos ensaios físicos.
 
 ## 3. Contex HD Ultra i3650s
 
