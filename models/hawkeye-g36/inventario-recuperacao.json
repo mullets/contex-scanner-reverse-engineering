@@ -804,14 +804,14 @@
       "size": 12332816,
       "sha256": "8b5c915ddc61558afa5d9f1ab7c380c6482b362530774a27a18d2bf05ff34aaa",
       "git_blob_sha": "6e83b346826e1d11be14f0584bf87ced361048da",
-      "estado": "arquivo"
+      "estado": "cópia idêntica removida em 24/dez/2026; usar models/hawkeye-g36/software/XP32/R04/instaladores/ScannerMaintenance21-3185.exe"
     },
     {
       "path": "models/hawkeye-g36/historico/R01/CAMP_Hawk_G36_R01/software/instaladores/SCANtest796-44461.exe",
       "size": 11376608,
       "sha256": "a1de1a4a04b32e0278443ba4ed1547f01ce5e74846098d972e948256fc039519",
       "git_blob_sha": "9d4ee15c6317d13605d900bc3316f48aaa76d58d",
-      "estado": "arquivo"
+      "estado": "cópia idêntica removida em 24/dez/2026; usar models/hawkeye-g36/software/XP32/R04/instaladores/SCANtest796-44461.exe"
     },
     {
       "path": "models/hawkeye-g36/historico/R01/CAMP_Hawk_G36_R01/software/instaladores/WIDEsystem363-26795.exe",
@@ -825,7 +825,7 @@
       "size": 8985904,
       "sha256": "403a41cef14f84473c3194ceb4a88e95e9c6b1d68ca1d33a7d788509cc773e51",
       "git_blob_sha": "19a19d740c7c03c6dbdb641dd58c27954d057db5",
-      "estado": "arquivo"
+      "estado": "cópia idêntica removida em 24/dez/2026; usar models/hawkeye-g36/software/XP32/R04/instaladores/SCANtest793-33937.exe"
     },
     {
       "path": "models/hawkeye-g36/hardware/mapas/CAMP_G36_P21_SUF.png",
