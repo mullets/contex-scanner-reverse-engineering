@@ -64,8 +64,16 @@ A base v3 é uma peça única impressa. Use **ASA ou ABS** (amolecem perto de 95
 ## Gabarito para acrílico (16/dez 19h)
 O Rafael vai furar uma chapa de acrílico de 3 mm usando o gabarito impresso: `gabarito-acrilico-A4-1-1.pdf` (`gabarito_acrilico.py`). A chapa mede 214 × 70 mm e leva os 4 módulos, o step-up (aba de 26 mm) e a plaquinha CN3/CN2 (aba de 19 mm). São 24 furos: A Ø3,2 ×16, B Ø3,2 ×2, C Ø2,7 ×2, D Ø3,4 ×4.
 
-## Conversor 12→24 V (16/dez 19h01), decisão pendente
+## Conversor 12→24 V (16/dez 19h01), decidido em 24/dez (veja v5)
 O Rafael vai usar o conversor CPOWER 12→24 V fixo: 5 A / 120 W, entrada de 12–14 V, encapsulado em alumínio, 63 × 60 × 22 mm, 100 g (dados do anúncio, R$ 94,90). Ele **substitui o step-up**.
 - DEDUÇÃO: o LM2596 não consegue tirar 24 V de 24 V (precisa de ~2–3 V de folga). Então o 24 V sai direto do conversor, e o módulo de 12 V passa a ser alimentado pelos 24 V.
 - Proposta: fixar o conversor no chassi de metal, e não no acrílico. A chapa de acrílico perde a aba do step-up (fica com ~188 mm).
-- PENDENTE (Rafael): na 4ª posição, a do 24 V, vai (a) um voltímetro de painel ou (b) nada. O gabarito, a projeção e a fiação ainda mostram o step-up e serão refeitos depois dessa decisão.
+- DECIDIDO (24/dez): voltímetro de painel na posição do 24 V. Desenhos refeitos na v5, abaixo.
+
+## v5 (24/dez/2026): CPOWER no chassi + voltímetro do 24 V
+Decisão do Rafael (24/dez): na posição do 24 V vai um **voltímetro de painel**. O conversor **CPOWER 12→24 V** (63 × 60 × 22 mm) fica preso no chassi de metal, fora da chapa, e substitui o step-up.
+- A chapa encolhe para **188 × 70 mm** (sem a aba do step-up). Furação: A Ø3,2 ×12 (3 módulos), C Ø2,7 ×2, D Ø3,4 ×4, e o **recorte E de 30 × 11 mm** para um voltímetro mini 0,36" (corpo ~30 × 11 mm).
+- O voltímetro 0,56" (recorte 26,5 × 45,5) **não cabe**: o recorte comeria o furo D da fixação na chapa do scanner. Com outro modelo, mudar `VM` em `gerar_v5.py` e conferir.
+- Fiação: ATX 12 V → CPOWER → +24 V (branco) → CN2 pino 13, voltímetro e entrada do módulo do **12 V**; os módulos de 5,3 V e 3,3 V continuam no 12 V da ATX. Sem fio de 27 V.
+- Arquivos: `gerar_v5.py` (geometria, `v5-base.dxf/.stl`), `v5-gabarito-acrilico-A4-1-1.pdf`, `v5-projecao-A3-1-1.pdf`, `v5-fiacao-A3.pdf`. Os arquivos v3 ficam como histórico.
+- NÃO VERIFICADO: medidas dos módulos e do voltímetro (estimadas por foto); corrente de cada trilho (o LM2596 dá ~2–3 A).
