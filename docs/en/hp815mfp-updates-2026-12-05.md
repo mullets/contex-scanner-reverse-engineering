@@ -1,5 +1,7 @@
 # HP Designjet 815mfp: updates of 5 Dec 2026
 
+> **Update, 24 Dec 2026 — read first.** This document is from the fault-finding stage (5–7 Dec). Since then: **Code 10** was solved (the scanner does not answer at S400; XP forced to S100: [how we solved it](firewire-code-10-how-we-solved-it.md)); the **camera without signal** was the lamp harness unplugged (15 Dec); **start-up** works on an ATX supply (the PPQ-1003D is gone); and the scanner **scans through JETimage** since 18 Dec. Current situation: [status, Dec 2026](hp815mfp-status-2026-12.md).
+
 New photos from the owner (nameplate, operator panel, configuration DIP switch, camera board, the original PC's FireWire card) and five static analyses that link the firmware to the board components. The firmware work is **static only**: nothing in sections 5 and 6 was measured on the scanner. Photos are in [hardware/photos](../../hardware/photos/).
 
 ## 1. Nameplate
